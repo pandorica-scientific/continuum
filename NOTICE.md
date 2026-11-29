@@ -64,11 +64,28 @@ themselves are not distributed — all 3,437 of them would be 9.8 GB.
   v5.1.2. Public domain.
 - [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, derived from
   Natural Earth. Public domain.
+- Natural Earth roads and populated places, from the same release, drawn under
+  the drive-time map. Public domain.
 
 Country attribution in Natural Earth generally follows de facto boundaries and
 is not a statement of sovereignty. Continuum overrides this in one place:
 Crimea and Sevastopol are filed under Ukraine rather than Russia — see
 `REGION_ADMIN_OVERRIDES` in `src/lib/life/geo/aliases.ts`.
+
+## Fast chargers
+
+`assets/datasets/superchargers.json` lists Tesla Supercharger sites in Europe,
+© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under
+the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Fetched through the Overpass API by `scripts/fetch-superchargers.mjs` and
+reduced to position, name and number of stalls.
+
+## Drive times
+
+Drive times on the Trips screen are computed by an
+[OSRM](https://project-osrm.org/) server from OpenStreetMap data — the public
+demo server unless `CONTINUUM_ROUTING_URL` names another. Nothing of it is
+distributed with Continuum.
 
 ## Optical character recognition
 

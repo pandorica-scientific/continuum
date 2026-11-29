@@ -382,6 +382,16 @@ only the session.
   that draws geometry, and it keeps the arithmetic out of the components —
   `projection.ts`, `labels.ts` and `foil.ts` are pure and unit-tested, so the
   Svelte files are markup over them
+- `src/lib/life/reach/` — how far a car gets from a pin in a given time, opened
+  from Trips. A routing server answers for points, not areas, so `grid.ts`
+  chooses a grid of them, `survey.ts` asks in two passes and `contour.ts` draws
+  the bands between the answers; `ev.ts` adds an electric car's charging time
+  and says in its header that it is an estimate. All of it is pure and takes the
+  network as an argument. The one outside question — the pin and the grid round
+  it, never a name — is asked by `src/lib/server/life/drive.ts`, which paces
+  every request from the instance and reads its address from
+  `CONTINUUM_ROUTING_URL`, OSRM's public demo by default. The map under the
+  bands is drawn from `geodata/drive.json.gz`, never from a tile server
 - `geodata/` and `assets/place-icons/` — what the map is drawn from, neither of them
   source. `scripts/fetch-geodata.mjs` builds the first at image-build time from
   Natural Earth and GeoNames: country and province outlines, time-zone bands,

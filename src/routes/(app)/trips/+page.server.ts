@@ -19,6 +19,7 @@ import {
 	tripFigures
 } from '$lib/server/life/trips';
 import { writeVisitsForEndedTrips } from '$lib/server/life/visits';
+import { routingHost } from '$lib/server/life/drive';
 import { tripReadiness } from '$lib/server/life/readiness';
 import { readinessWord, worstOf } from '$lib/life/readiness';
 import type { Actions, PageServerLoad } from './$types';
@@ -84,7 +85,9 @@ export const load: PageServerLoad = async ({ url }) => {
 		people: people.map((p) => ({ ...p, hue: hues.get(p.id) ?? '--fg3' })),
 		// A trip deleted from its own page lands here with its id, so the undo bar
 		// can offer it back. Null once the sweep has taken it, or for a stale link.
-		removedTrip: await removedTripFrom(url.searchParams.get('removed'))
+		removedTrip: await removedTripFrom(url.searchParams.get('removed')),
+		// Where the drive-time map asks its one outside question, so it can say so.
+		routingHost: routingHost()
 	};
 };
 

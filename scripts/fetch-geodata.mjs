@@ -22,6 +22,13 @@
  * Split per country that is 253 files, median 36 kB, largest Russia at 2.2 MB.
  * The download takes about two seconds on a CI runner.
  *
+ * The drive-time map adds one more file, `drive.json.gz`: Europe's main roads
+ * and cities from the same Natural Earth release, and the fast chargers from
+ * the committed dataset, whose coverage decides the box all three are cut to.
+ *
+ *   Natural Earth roads 10m      50.5 MB   main roads only, see the size it prints
+ *   Natural Earth places 10m      4.9 MB   name, position and population
+ *
  * ## Why one province file and not two
  *
  * The design loaded Natural Earth's 50m file for nine large countries and the
@@ -356,6 +363,87 @@ const COORDINATE_PRECISION = 3;
 /** The viewBox the map is fitted into. The colour bands are measured in it. */
 const VIEW = { width: 960, height: 480, inset: 26 };
 
+/**
+ * What the drive-time map is drawn over. The same Natural Earth release as
+ * the provinces, so the roads meet the borders they were drawn against.
+ */
+const ROADS_URL =
+	'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_roads.geojson';
+const CITIES_URL =
+	'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson';
+const CHARGERS_SOURCE = join('assets', 'datasets', 'superchargers.json');
+const DRIVE_FILE = 'drive.json.gz';
+
+/**
+ * The classes of road worth a line on a map somebody plans a day's drive on.
+ *
+ * Natural Earth's own words for them. The rest — `Road`, `Track`, `Unknown`,
+ * the ferries — are five times the bytes and read as noise at this scale.
+ */
+const MAIN_ROADS = new Set(['Major Highway', 'Secondary Highway', 'Beltway', 'Bypass']);
+
+/** Two decimals is about a kilometre: finer than a road is drawn at any zoom this map has. */
+const roadPoint = ([lon, lat]) => [Math.round(lon * 100) / 100, Math.round(lat * 100) / 100];
+
+/**
+ * Main roads, cities and fast chargers, in one document.
+ *
+ * Clipped to the box the charger dataset says it covers, which is the one
+ * place that box is written down: a drive-time map with roads where it has no
+ * chargers would promise an electric car something it cannot check.
+ *
+ * Plain arrays rather than GeoJSON: the server cuts out the part a map is
+ * looking at, and nothing reads this as geometry.
+ */
+async function buildDriveLayers() {
+	// Committed, not fetched: see scripts/fetch-superchargers.mjs for why.
+	const chargerSource = JSON.parse(readFileSync(CHARGERS_SOURCE, 'utf8'));
+	const coverage = chargerSource.metadata.coverage;
+	const covered = ([lon, lat]) =>
+		lon >= coverage.west && lon <= coverage.east && lat >= coverage.south && lat <= coverage.north;
+
+	const roadSource = JSON.parse(await download(ROADS_URL, 'natural-earth roads 10m'));
+	const roads = [];
+	for (const source of roadSource.features) {
+		if (!source.geometry || !MAIN_ROADS.has(source.properties.type)) continue;
+		const lines =
+			source.geometry.type === 'LineString'
+				? [source.geometry.coordinates]
+				: source.geometry.coordinates;
+		for (const line of lines) {
+			// Kept whole when any of it is inside: a motorway cut at the box's edge
+			// would stop short of the border it was heading for.
+			if (!line.some(covered)) continue;
+			const rounded = line.map(roadPoint);
+			// Rounding puts neighbouring points on top of each other; one is enough.
+			const kept = rounded.filter(
+				(point, at) =>
+					at === 0 || point[0] !== rounded[at - 1][0] || point[1] !== rounded[at - 1][1]
+			);
+			if (kept.length > 1) roads.push(kept);
+		}
+	}
+
+	const citySource = JSON.parse(await download(CITIES_URL, 'natural-earth populated places 10m'));
+	const cities = citySource.features
+		.map((source) => [
+			source.properties.name,
+			round(source.geometry.coordinates[0]),
+			round(source.geometry.coordinates[1]),
+			Number(source.properties.pop_max) || 0
+		])
+		.filter(
+			([name, lon, lat]) => typeof name === 'string' && name.length > 0 && covered([lon, lat])
+		)
+		// Largest first, so a map that has room for twenty labels takes the first twenty.
+		.sort((a, b) => b[3] - a[3]);
+
+	const chargers = chargerSource.sites;
+
+	await writePacked(DRIVE_FILE, { coverage, roads, cities, chargers });
+	return { roads: roads.length, cities: cities.length, chargers: chargers.length };
+}
+
 const exists = async (path) => {
 	try {
 		return (await stat(path)).size > 0;
@@ -604,6 +692,14 @@ async function main() {
 	const worldPath = join(DIRECTORY, 'countries-50m.json');
 
 	if (await exists(manifestPath)) {
+		// A geodata/ from before the drive-time map has everything but its one
+		// file. Built on its own, so nobody refetches 40 MB of provinces for it —
+		// and a failure here must not delete what is already good.
+		if (!(await exists(join(DIRECTORY, DRIVE_FILE)))) {
+			keepOnFailure = true;
+			await buildDriveLayers();
+			return;
+		}
 		console.log('  have geodata/ — delete it to refetch');
 		return;
 	}
@@ -768,10 +864,20 @@ async function main() {
 	const { places, version: placesVersion } = buildPlaces(byAdmin, codes);
 	await writePacked('places.json.gz', places);
 
+	// ---- What the drive-time map is drawn over ----
+	const drive = await buildDriveLayers();
+
 	const manifest = {
 		version: 1,
 		generated: new Date().toISOString().slice(0, 10),
-		sources: { world: WORLD_URL, admin1: ADMIN1_URL, zones: ZONES_URL, continents: CONTINENTS_URL },
+		sources: {
+			world: WORLD_URL,
+			admin1: ADMIN1_URL,
+			zones: ZONES_URL,
+			continents: CONTINENTS_URL,
+			roads: ROADS_URL,
+			cities: CITIES_URL
+		},
 		precision: COORDINATE_PRECISION,
 		view: VIEW,
 		countries: codes,
@@ -784,7 +890,9 @@ async function main() {
 		// How many curated places this build carries, and which vintage of the
 		// dataset they came from — so an instance can say what it holds.
 		places: places.length,
-		placesVersion
+		placesVersion,
+		// How many roads, cities and chargers the drive-time map has to draw.
+		drive
 	};
 	await writeFile(manifestPath, JSON.stringify(manifest));
 
@@ -838,6 +946,9 @@ ${entries}
 // A build tool, not a module: running on import is what a `node scripts/…`
 // entry point does, and nothing should be able to start a 40 MB download by
 // importing it.
+/** Set when a run only ADDS to a geodata/ that was already complete. */
+let keepOnFailure = false;
+
 const RUN_DIRECTLY = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 try {
@@ -845,7 +956,7 @@ try {
 } catch (error) {
 	// A half-written geodata/ would be treated as complete by the `exists` check
 	// on the next run, and the failure would look like a rendering bug days later.
-	await rm(DIRECTORY, { recursive: true, force: true }).catch(() => {});
+	if (!keepOnFailure) await rm(DIRECTORY, { recursive: true, force: true }).catch(() => {});
 	console.error(`\ndesign:geodata — ${error.message}`);
 	process.exit(1);
 }

@@ -65,15 +65,15 @@ Continuum is for you if you…
 
 One server on your network holds all of it, and every screen is the same ledger seen from a different side.
 
-|                          |                                                                                                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 💰 **Money**             | Accounts in their own currencies, a register of months, cash flow as a Sankey, rules that file what repeats, and tags that group a project across accounts                |
-| 🏢 **Assets**            | Flats with drawable floor plans, tenancies and bills; mortgages with fixation periods and what-if repayments; a portfolio fed by broker reports                           |
-| 🧾 **Earning and owing** | Payslips read into monthly salary figures, yearly tax statements per person and country, and a retirement projection built on the rest                                    |
-| 🗂️ **Paper**             | Photograph a page and get a cropped, flattened PDF; it is read in the background, searchable by what is printed inside it, and filed on shelves you name                  |
-| 📅 **Time**              | Renewals, expiries, due dates and tenancy ends become one calendar, with an ics feed and two-way sync to Google, iCloud or CalDAV                                         |
-| 🏠 **The house**         | Rooms, lights, blinds, radiators and sensors through Home Assistant — switched from the same screen, with the month's kWh landing on the lived-in flat's electricity bill |
-| ✈️ **Life**              | Trips with bookings and passport readiness, a world map that fills itself in as trips end, a cookbook that scales to the number eating, and shelves for what you collect  |
+|                          |                                                                                                                                                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 💰 **Money**             | Accounts in their own currencies, a register of months, cash flow as a Sankey, rules that file what repeats, and tags that group a project across accounts                                                     |
+| 🏢 **Assets**            | Flats with drawable floor plans, tenancies and bills; mortgages with fixation periods and what-if repayments; a portfolio fed by broker reports                                                                |
+| 🧾 **Earning and owing** | Payslips read into monthly salary figures, yearly tax statements per person and country, and a retirement projection built on the rest                                                                         |
+| 🗂️ **Paper**             | Photograph a page and get a cropped, flattened PDF; it is read in the background, searchable by what is printed inside it, and filed on shelves you name                                                       |
+| 📅 **Time**              | Renewals, expiries, due dates and tenancy ends become one calendar, with an ics feed and two-way sync to Google, iCloud or CalDAV                                                                              |
+| 🏠 **The house**         | Rooms, lights, blinds, radiators and sensors through Home Assistant — switched from the same screen, with the month's kWh landing on the lived-in flat's electricity bill                                      |
+| ✈️ **Life**              | Trips with bookings and passport readiness, a map of how far a car gets in a day, a world map that fills itself in as trips end, a cookbook that scales to the number eating, and shelves for what you collect |
 
 Every row is a module. Switch off what you do not want and it leaves the navigation with it.
 

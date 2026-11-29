@@ -13,6 +13,7 @@
 	import StampWall from '$lib/life/trips/StampWall.svelte';
 	import TripDialog from '$lib/life/trips/TripDialog.svelte';
 	import IdeaDialog from '$lib/life/trips/IdeaDialog.svelte';
+	import ReachDialog from '$lib/life/reach/ReachDialog.svelte';
 	import type { Tile } from '$lib/components/tiles';
 
 	let { data, form } = $props();
@@ -26,6 +27,8 @@
 	 */
 	let making = $state<'new' | (typeof data.ideas)[number] | null>(null);
 	let addingIdea = $state(false);
+	/** The drive-time map. A tool for deciding where to go, so it has no route of its own. */
+	let measuringReach = $state(false);
 
 	// `on` says which dialog a rejected submission's message belongs to, so it reopens there.
 	$effect(() => {
@@ -157,6 +160,10 @@
 	caption="Somewhere you would like to go, and the ones you are actually going on."
 >
 	{#snippet actions()}
+		<!-- Beside the primary action and plainly not it: the screen has one. -->
+		<button class="btn" type="button" onclick={() => (measuringReach = true)}>
+			<Icon name="car" size={16} /> How far by car
+		</button>
 		<a
 			class="btn btn-primary"
 			href="/trips/new"
@@ -255,6 +262,10 @@
 		<Eyebrow icon="globe" label="Past trips" hue="--rose" />
 		<StampWall years={years.map(([year, trips]) => [year, trips])} initial={years[0]?.[0]} />
 	</section>
+{/if}
+
+{#if measuringReach}
+	<ReachDialog routingHost={data.routingHost} onclose={() => (measuringReach = false)} />
 {/if}
 
 {#if addingIdea}

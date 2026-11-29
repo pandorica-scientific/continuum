@@ -9,8 +9,8 @@ test named for a behaviour often exercises several modules.
 Before adding a test file, run `npm run test:where <module>` and read what is
 already here. Extend an existing file when the behaviour belongs with it.
 
-3846 static tests across 361 files, covering 293 modules.
-213 modules under `src/lib` are imported by no test.
+3891 static tests across 363 files, covering 299 modules.
+215 modules under `src/lib` are imported by no test.
 
 ## Modules
 
@@ -327,6 +327,26 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 - `tests/unit/map-projection.test.ts` (unit, 9 tests)
 
+### `src/lib/life/reach/contour.ts`
+
+- `tests/unit/drive-reach.test.ts` (unit, 29 tests)
+
+### `src/lib/life/reach/draw.ts`
+
+- `tests/unit/drive-reach.test.ts` (unit, 29 tests)
+
+### `src/lib/life/reach/ev.ts`
+
+- `tests/unit/drive-reach.test.ts` (unit, 29 tests)
+
+### `src/lib/life/reach/grid.ts`
+
+- `tests/unit/drive-reach.test.ts` (unit, 29 tests)
+
+### `src/lib/life/reach/survey.ts`
+
+- `tests/unit/drive-reach.test.ts` (unit, 29 tests)
+
 ### `src/lib/life/readiness.ts`
 
 - `tests/unit/readiness.test.ts` (unit, 20 tests)
@@ -578,9 +598,9 @@ already here. Extend an existing file when the behaviour belongs with it.
 ### `src/lib/server/api/errors.ts`
 
 - `tests/integration/api-files.test.ts` (integration, 6 tests)
-- `tests/integration/api-tables.test.ts` (integration, 31 tests)
+- `tests/integration/api-tables.test.ts` (integration, 32 tests)
 - `tests/integration/trip-plans.test.ts` (integration, 37 tests)
-- `tests/unit/api-tables.test.ts` (unit, 27 tests)
+- `tests/unit/api-tables.test.ts` (unit, 29 tests)
 
 ### `src/lib/server/api/files.ts`
 
@@ -589,17 +609,17 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/api/respond.ts`
 
-- `tests/unit/api-access.test.ts` (unit, 12 tests)
+- `tests/unit/api-access.test.ts` (unit, 13 tests)
 - `tests/unit/api-auth.test.ts` (unit, 6 tests)
 
 ### `src/lib/server/api/tables.ts`
 
-- `tests/integration/api-tables.test.ts` (integration, 31 tests)
-- `tests/unit/api-tables.test.ts` (unit, 27 tests)
+- `tests/integration/api-tables.test.ts` (integration, 32 tests)
+- `tests/unit/api-tables.test.ts` (unit, 29 tests)
 
 ### `src/lib/server/api/tokens.ts`
 
-- `tests/integration/api-tables.test.ts` (integration, 31 tests)
+- `tests/integration/api-tables.test.ts` (integration, 32 tests)
 - `tests/integration/auth-concurrency.test.ts` (integration, 9 tests)
 
 ### `src/lib/server/auth/cookies.ts`
@@ -647,7 +667,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/auth/token-hash.ts`
 
-- `tests/integration/api-tables.test.ts` (integration, 31 tests)
+- `tests/integration/api-tables.test.ts` (integration, 32 tests)
 - `tests/integration/auth-concurrency.test.ts` (integration, 9 tests)
 - `tests/unit/api-tokens.test.ts` (unit, 4 tests)
 
@@ -809,7 +829,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/account-lifecycle.test.ts` (integration, 7 tests)
 - `tests/integration/account-organisation.test.ts` (integration, 4 tests)
 - `tests/integration/api-files.test.ts` (integration, 6 tests)
-- `tests/integration/api-tables.test.ts` (integration, 31 tests)
+- `tests/integration/api-tables.test.ts` (integration, 32 tests)
 - `tests/integration/archive-scope.test.ts` (integration, 5 tests)
 - `tests/integration/auth-concurrency.test.ts` (integration, 9 tests)
 - `tests/integration/auto-assign-lane.test.ts` (integration, 4 tests)
@@ -888,7 +908,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/trip-plans.test.ts` (integration, 37 tests)
 - `tests/integration/trip-readiness.test.ts` (integration, 4 tests)
 - `tests/integration/trip-suggestions.test.ts` (integration, 5 tests)
-- `tests/unit/api-tables.test.ts` (unit, 27 tests)
+- `tests/unit/api-tables.test.ts` (unit, 29 tests)
 - `tests/unit/calendar-credentials.test.ts` (unit, 8 tests)
 - `tests/unit/migration-metadata.test.ts` (unit, 6 tests)
 - `tests/unit/sql-predicates.test.ts` (unit, 2 tests)
@@ -1267,6 +1287,10 @@ already here. Extend an existing file when the behaviour belongs with it.
 ### `src/lib/server/life/cellar.ts`
 
 - `tests/integration/cellar-counts.test.ts` (integration, 9 tests)
+
+### `src/lib/server/life/drive.ts`
+
+- `tests/unit/drive-times.test.ts` (unit, 12 tests)
 
 ### `src/lib/server/life/places.ts`
 
@@ -1706,6 +1730,8 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/life/map/depends.ts`
 - `src/lib/life/map/foil.ts`
 - `src/lib/life/map/materials.ts`
+- `src/lib/life/reach/ReachDialog.svelte`
+- `src/lib/life/reach/ReachMap.svelte`
 - `src/lib/life/trips/AttachDialog.svelte`
 - `src/lib/life/trips/BookingDialog.svelte`
 - `src/lib/life/trips/BookingTimeline.svelte`

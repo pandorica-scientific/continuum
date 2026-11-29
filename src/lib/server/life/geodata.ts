@@ -125,6 +125,41 @@ export async function countryOutlines(slug: string): Promise<Uint8Array | null> 
 	return new Uint8Array(await readFile(path));
 }
 
+/**
+ * What the drive-time map is drawn over and counts on: main roads, cities and
+ * fast chargers, for the part of the world the charger dataset covers, as
+ * `scripts/fetch-geodata.mjs` packed them.
+ *
+ * Plain arrays rather than GeoJSON, because nothing here is handed to a
+ * geometry library whole — the server cuts out the part a map is looking at.
+ */
+export interface DriveDocument {
+	/** The box all three layers were cut to, in degrees. */
+	coverage: { west: number; south: number; east: number; north: number };
+	/** Each road as [longitude, latitude] points. */
+	roads: [number, number][][];
+	/** [name, longitude, latitude, population], largest first. */
+	cities: [string, number, number, number][];
+	/** [longitude, latitude, name, stalls]. */
+	chargers: [number, number, string, number][];
+}
+
+/** Held once read, like the manifest, and for the same reason. Absence is not cached. */
+let drive: DriveDocument | null = null;
+
+export async function driveDocument(): Promise<DriveDocument | null> {
+	if (drive) return drive;
+	const path = join(GEODATA_DIR, 'drive.json.gz');
+	if (!existsSync(path)) return null;
+	try {
+		drive = JSON.parse(gunzipSync(await readFile(path)).toString('utf8')) as DriveDocument;
+	} catch {
+		// Half-written by a fetch still running: no document yet, and not cached.
+		return null;
+	}
+	return drive;
+}
+
 /** Documents that belong to the whole map rather than to one country. */
 const SHARED: Record<string, string> = {
 	zones: 'zones.json.gz',

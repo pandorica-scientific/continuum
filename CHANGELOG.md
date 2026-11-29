@@ -2,6 +2,21 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.13.0 — Unreleased
+
+> Trips can show how far a car gets from a pin in a given time, before anybody has picked where to go.
+
+### ✨ Added
+
+- 🚗 **"How far by car", beside New trip, draws where a drive of up to twelve hours reaches** — put a pin on the map, choose a time, and the area comes back in bands of travel time with its size and its farthest point.
+- 🔌 **An electric car counts its charging** — range, the charge it starts and stops at and how long a charge takes are yours to state, and a place past the first charge counts only where a Tesla Supercharger is near enough to have stopped at. It is an estimate and says so: stops are not planned along the road.
+- 🔍 **Fine detail samples a long drive every ten kilometres** — the quick picture is drawn first and the detailed one replaces it, a minute or two later for a twelve-hour drive.
+- 🗺️ **The map under it is drawn from the instance's own data** — countries, Europe's main roads and 1,148 of its cities from Natural Earth and 1,700 charger sites from OpenStreetMap, 316 kB altogether, with no map tiles fetched from anywhere.
+
+### 🔧 Changed
+
+- 🌐 **Asking for a drive time sends the pin to a routing server** — the pin and a grid of points round it, through this server and never from the browser, with nothing that says whose they are, and only when Calculate is pressed. It is OSRM's public demo server unless `CONTINUUM_ROUTING_URL` names one of your own, and the dialog names the server it asks.
+
 ## 0.12.2 — Unreleased
 
 > Every country's places worth seeing now have their engravings, drawn in the shape they were made.
