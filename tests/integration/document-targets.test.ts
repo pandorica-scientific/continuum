@@ -17,7 +17,10 @@ import {
 	taxStatement,
 	tenancy,
 	trip,
-	tripIdea
+	tripIdea,
+	healthCondition,
+	healthVisit,
+	imagingStudy
 } from '$lib/server/db/schema';
 import { shelfIdByKey } from '$lib/server/documents/shelves';
 import { upsertTag } from '$lib/server/tags';
@@ -72,7 +75,10 @@ const target = {
 	trip: rowId('dt-trip'),
 	trip_idea: rowId('dt-trip-idea'),
 	bottle: rowId('dt-bottle'),
-	recipe: rowId('dt-recipe')
+	recipe: rowId('dt-recipe'),
+	health_visit: rowId('dt-health-visit'),
+	health_condition: rowId('dt-health-condition'),
+	imaging_study: rowId('dt-imaging-study')
 } as const;
 
 /** The shelf and the category the two Life rows above have to hang from. */
@@ -163,6 +169,23 @@ beforeAll(async () => {
 	await testDb
 		.insert(recipe)
 		.values({ id: target.recipe, categoryId: recipeCategoryId, name: 'Ragù' });
+	await testDb.insert(healthCondition).values({
+		id: target.health_condition,
+		personId: target.person,
+		name: 'Hypothyroidism'
+	});
+	await testDb.insert(healthVisit).values({
+		id: target.health_visit,
+		personId: target.person,
+		visitedOn: '2025-03-12',
+		kind: 'specialist',
+		specialty: 'Endocrinology'
+	});
+	await testDb.insert(imagingStudy).values({
+		id: target.imaging_study,
+		personId: target.person,
+		title: 'Chest X-ray'
+	});
 }, 180_000);
 
 afterAll(async () => {
@@ -261,7 +284,10 @@ describe('the registry', () => {
 			'Trips',
 			'Trip ideas',
 			'Bottles',
-			'Recipes'
+			'Recipes',
+			'Health visits',
+			'Health conditions',
+			'Imaging'
 		]);
 	});
 });
@@ -291,6 +317,13 @@ describe('naming a row of every kind', () => {
 		// a person half-remembers, and employer-or-authority is what tells them
 		// apart in a picker.
 		expect(names.get('organisation')?.get(target.organisation)?.meta).toBe('employer');
+		// The person leads, because the Health shelf's cards are the people.
+		expect(names.get('health_visit')?.get(target.health_visit)?.name).toBe(
+			'Jana Nováková · Endocrinology 2025-03-12'
+		);
+		expect(names.get('imaging_study')?.get(target.imaging_study)?.name).toBe(
+			'Jana Nováková · Chest X-ray'
+		);
 	});
 
 	it('names only the rows it was asked for', async () => {

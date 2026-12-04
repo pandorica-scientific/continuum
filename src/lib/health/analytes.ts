@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+/**
+ * The catalogue and the household's own tests, as one set of analytes.
+ *
+ * Client-safe: the review form searches and converts in the browser with the
+ * same registry the server files with, so what it previews is what is saved.
+ */
+import { ANALYTE_CATEGORIES, CATALOGUE, type Analyte, type AnalyteCategory } from './catalogue';
+
+/** A household's own test, as the server hands it over. */
+export interface CustomAnalyte {
+	key: string;
+	name: string;
+	category: string;
+	canonicalUnit: string;
+	decimals: number;
+	aliases: string[];
+}
+
+export interface HealthAnalyte extends Omit<Analyte, 'plausible'> {
+	plausible?: Analyte['plausible'];
+	custom: boolean;
+}
+
+function categoryOf(raw: string): AnalyteCategory {
+	return raw in ANALYTE_CATEGORIES ? (raw as AnalyteCategory) : 'other';
+}
+
+export function fromCustom(custom: CustomAnalyte): HealthAnalyte {
+	return {
+		key: custom.key,
+		category: categoryOf(custom.category),
+		names: { en: custom.name },
+		aliases: custom.aliases,
+		canonicalUnit: custom.canonicalUnit,
+		decimals: custom.decimals,
+		ranges: [],
+		custom: true
+	};
+}
+
+export function analyteRegistry(customs: readonly CustomAnalyte[]): Map<string, HealthAnalyte> {
+	const registry = new Map<string, HealthAnalyte>();
+	for (const analyte of CATALOGUE) registry.set(analyte.key, { ...analyte, custom: false });
+	for (const custom of customs) registry.set(custom.key, fromCustom(custom));
+	return registry;
+}
+
+/**
+ * The key a new household test is stored under: `custom_` and the name's
+ * letters. The prefix is what keeps it from ever colliding with a key the
+ * catalogue adds later, and the database refuses any other shape.
+ */
+export function customKey(name: string): string {
+	const slug = name
+		.normalize('NFD')
+		.replace(/[̀-ͯ]/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '_')
+		.replace(/^_+|_+$/g, '')
+		.slice(0, 40);
+	return `custom_${slug || 'test'}`;
+}
+
+/** The name a screen shows: the English one, which every analyte has. */
+export function analyteLabel(analyte: Pick<Analyte, 'names'>): string {
+	return analyte.names.en;
+}
+
+/** Categories in the order the catalogue declares them, with labels. */
+export const CATEGORY_ORDER = Object.keys(ANALYTE_CATEGORIES) as AnalyteCategory[];

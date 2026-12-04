@@ -112,6 +112,19 @@ describe('which tables /api/v1/tables reaches', () => {
 				'recipe_tag_link'
 			],
 			collections: ['bottle', 'collection', 'tasting', 'tasting_note'],
+			health: [
+				'health_condition',
+				'health_profile',
+				'health_visit',
+				'imaging_image',
+				'imaging_study',
+				'lab_alias',
+				'lab_analyte',
+				'lab_report',
+				'lab_result',
+				'medication',
+				'vaccination'
+			],
 			shared: [
 				'currency',
 				'currency_rate',
@@ -177,6 +190,7 @@ describe('which tables /api/v1/tables reaches', () => {
 			'bottle.photo',
 			'contact.photo',
 			'document.stored_name',
+			'imaging_image.stored_name',
 			'import_file.stored_name',
 			'property.images',
 			'recipe.photo',
@@ -233,6 +247,7 @@ describe('which tables /api/v1/tables reaches', () => {
 			'entity.id',
 			'equity_grant.document_id',
 			'import_file.document_id',
+			'lab_report.document_id',
 			'lane.entity_id',
 			'property_bill.document_id',
 			'salary_entry.document_id',
@@ -403,6 +418,7 @@ describe('values across the wire', () => {
 	// kind added later fails here rather than being passed through unchecked.
 	it('knows every kind of column a reachable table has', () => {
 		const known = new Set([
+			'PgArray',
 			'PgBigInt64',
 			'PgBoolean',
 			'PgChar',
@@ -422,6 +438,13 @@ describe('values across the wire', () => {
 				.map((c) => `${t.name}.${c.name}: ${c.column.columnType}`)
 		);
 		expect(unknown).toEqual([]);
+	});
+
+	it('takes a list of text in a text[] column and nothing else', () => {
+		const aliases = column('lab_analyte', 'aliases');
+		expect(fromJson(aliases, ['TSH', 'Tyreotropin'])).toEqual(['TSH', 'Tyreotropin']);
+		expect(() => fromJson(aliases, 'TSH')).toThrow(/a list of text/);
+		expect(() => fromJson(aliases, ['TSH', 3])).toThrow(/a list of text/);
 	});
 
 	it('passes JSON through to a jsonb column and refuses an object anywhere else', () => {

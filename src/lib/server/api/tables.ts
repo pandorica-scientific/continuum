@@ -99,6 +99,8 @@ const READ_ONLY_COLUMNS = new Set([
 	'bottle.photo',
 	'bottle.label_photo',
 	'property.images',
+	'imaging_image.stored_name',
+	'imaging_image.preview_name',
 	// What the app reads by name. A system shelf and a built-in document type
 	// are what code files paper on and reads paper as; a flag turned off here
 	// would let the next screen delete one, and turned on it would make a
@@ -243,6 +245,18 @@ const TABLE_REACH: Record<string, Reach> = {
 	recipe_step: 'cookbook',
 	recipe_tag: 'cookbook',
 	recipe_tag_link: 'cookbook',
+
+	health_condition: 'health',
+	health_profile: 'health',
+	health_visit: 'health',
+	imaging_image: 'health',
+	imaging_study: 'health',
+	lab_alias: 'health',
+	lab_analyte: 'health',
+	lab_report: 'health',
+	lab_result: 'health',
+	medication: 'health',
+	vaccination: 'health',
 
 	bottle: 'collections',
 	collection: 'collections',
@@ -650,14 +664,18 @@ export function fromJson(column: ApiColumn, value: unknown): unknown {
 		case 'PgVarchar':
 			if (typeof value === 'string') return value;
 			throw refuse('text');
-		default:
-			// A kind of column nobody has taught this function: refused rather than
-			// passed through, and `api-tables.test.ts` names every kind a table has.
-			throw new ApiError(
-				`Column "${column.name}" cannot be written or filtered over the API.`,
-				400
-			);
+		case 'PgArray': {
+			// Only text[] is taught: the names a test is also printed as, and the
+			// notes a reading was stored with.
+			const base = (column.column as PgColumn & { baseColumn?: PgColumn }).baseColumn;
+			if (base?.columnType !== 'PgText') break;
+			if (Array.isArray(value) && value.every((item) => typeof item === 'string')) return value;
+			throw refuse('a list of text');
+		}
 	}
+	// A kind of column nobody has taught this function: refused rather than
+	// passed through, and `api-tables.test.ts` names every kind a table has.
+	throw new ApiError(`Column "${column.name}" cannot be written or filtered over the API.`, 400);
 }
 
 /**
@@ -671,6 +689,8 @@ function fromQuery(column: ApiColumn, raw: string): unknown {
 	switch (column.column.dataType) {
 		case 'json':
 			throw new ApiError(`Column "${column.name}" holds JSON and cannot be filtered on.`, 400);
+		case 'array':
+			throw new ApiError(`Column "${column.name}" holds a list and cannot be filtered on.`, 400);
 		case 'boolean':
 			if (raw === 'true' || raw === 'false') return raw === 'true';
 			throw new ApiError(`Column "${column.name}" is filtered with true or false.`, 400);

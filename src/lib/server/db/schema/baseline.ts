@@ -21,6 +21,7 @@ import { organisationsCheckSql } from './organisations';
 import { taxCheckSql } from './tax';
 import { investmentsSql } from './investments';
 import { lifeCheckSql, lifeIndexSql, lifeSeedSql } from './life';
+import { healthCheckSql } from './health';
 import { moneySeedSql } from './money';
 
 /**
@@ -155,7 +156,8 @@ export const BASELINE_SECTIONS: BaselineSection[] = [
 			documentsCheckSql,
 			organisationsCheckSql,
 			lifeCheckSql,
-			taxCheckSql
+			taxCheckSql,
+			healthCheckSql
 		])
 	},
 	{ title: 'One visit per trip destination', sql: lifeIndexSql },

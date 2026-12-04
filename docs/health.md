@@ -1,0 +1,141 @@
+# Health
+
+Each person's lab results over time, the medicines they take, their conditions,
+visits and vaccinations, and their X-rays, kept together for whoever asks next.
+It is its own area in the navigation, with its own screens, and can be switched
+off with the **Health** module like any other.
+
+Everything stays on the instance. A lab report is read on the server, by the same
+reader that searches the archive. No page or value is sent anywhere to be read.
+
+## Whose record it is
+
+Every screen shows one person at a time, picked with the switch under the
+summary tiles. The switch is hidden when the household has only one person. The
+screen remembers who you last looked at.
+
+There is no privacy between members. Anyone who can sign in can read everyone's
+record, as they can the rest of the household. A record that has to stay private
+does not belong on a shared instance.
+
+**Profile** on the Overview holds a person's sex, birth date, blood type and
+allergies. Sex and age choose which reference range a value is compared with.
+When the profile has no birth date, the birth year from Household is used.
+
+## Lab results
+
+### In as paper
+
+Drop a PDF, or a photo of the printout, on **Lab results**. Each file is filed
+in Documents on the **Health** shelf as a medical record linked to the person,
+so the original is never lost. Uploading the same file twice does not file it
+twice.
+
+A PDF with a text layer, which is what a lab's portal exports, is read at once.
+A scan or a photo is OCRed in the background first. Its report shows _reading_
+until that finishes, and then opens like any other.
+
+### Checked by a person
+
+A report is read into rows: test, value, unit and the range the lab printed.
+**No row reaches a chart until somebody confirms the report.** The review page
+shows the page next to the rows, and for each row:
+
+- **which test it is**, with suggestions when the name on the page was not
+  recognised. **+ new test** adds one the catalogue lacks, with its unit.
+- **the value, unit and printed range**, corrected where the reader got them
+  wrong. A value printed as `< 0.5` keeps its `<`, and is drawn as a hollow dot.
+- **charted as**, the value in the test's own unit after conversion, as it will
+  appear on the chart.
+- **use**, cleared for lines that are not results, such as urine tests filed in
+  the same report, or a stray header.
+
+Confirming needs the day the sample was taken and at least one row that can be
+charted. A confirmed report can be reopened, read again, or removed. **Type in
+results** starts an empty report for values from a paper that was never scanned.
+
+### Names in any language
+
+The catalogue knows 71 common tests across blood count, metabolism, kidney,
+liver, lipids, thyroid, iron, vitamins, inflammation, clotting, hormones and
+cardiac markers. It knows them by 913 names in English, Czech, German, Polish
+and Spanish, with their usual abbreviations:
+
+- haemoglobin is also `Hb`, `HGB`, `Hämoglobin` and `Hemoglobina`
+- TSH is also `Tyreotropin`, `hTSH` and `s-TSH`
+
+Names are matched without regard to case, accents, punctuation or word order.
+Words such as _serum_, _plasma_, _basal_ or _nalačno_ (fasting) are ignored, and
+a near miss is still found. A name the matcher did not know, chosen by hand at
+review, is learned when the report is confirmed. The next report from the same
+lab then matches itself.
+
+### One unit per test
+
+Each test is charted in one unit: the one most labs print it in. Whatever a lab
+printed is converted to that unit:
+
+- `µg/l` against `ng/ml`, or `U/l` against `µkat/l`
+- `mg/dl` against `mmol/l` for glucose, cholesterol or creatinine, by molar mass
+- HbA1c in `%` against `mmol/mol`
+
+The value and unit as printed are kept beside the converted one. A unit that
+cannot be converted for that test is shown at review and never charted.
+
+### Ranges for this person
+
+Every reading is compared with the range printed on its own report. A lab's
+range is the one its method was calibrated against. When a report printed no
+range, the catalogue's range for the person's sex and age on the day the sample
+was taken is used instead. There are separate ranges for men, women and
+children, where they differ. The test's own page shows that typical range, and
+says when it had to assume an adult, or either sex, because the profile is
+missing a birth date or sex.
+
+### Over time
+
+**Lab results** groups every test followed by category. Each row has a small
+curve, the latest value, its range, and a flag when it is outside. A test's own
+page draws every reading on a real time axis, with:
+
+- the printed range as a band behind the line
+- out-of-range readings in red
+- dashed lines where a medicine was started or stopped, labelled with its
+  strength
+
+That puts _TSH fell after Euthyrox went to 75 µg_ on one chart.
+
+## Medication, conditions, visits
+
+- **Medication** lists what is taken now and what was taken before, each with a
+  bar across the same years. **Stop today** keeps the medicine as history rather
+  than deleting it. A medicine can name the condition it is for.
+- **Conditions** are active, chronic or resolved, with the medicines and visits
+  that go with each. Their paperwork is filed against them from Documents.
+- **Visits & vaccines** holds who was seen, when and why, with documents filed
+  against each visit. Every vaccine is listed with the day its next dose is due.
+  Only a vaccine's latest dose counts towards that, so a booster clears the old
+  reminder.
+
+## Imaging
+
+An imaging study is one sitting, such as _chest X-ray, 12 March_. It holds the
+pictures taken in it and the radiologist's report, filed from Documents.
+Pictures are ordinary image files: JPEG, PNG, WebP, TIFF or BMP, as a clinic's
+portal exports them, or a photo of a light box. The original is kept untouched.
+A browser cannot draw TIFF or BMP, so a PNG is stored next to those for the
+screen, at most 3000 pixels on its long edge.
+
+The viewer zooms with the wheel, the buttons or a double-click, and pans by
+dragging. It can change brightness and contrast and invert the picture, and the
+arrow keys move between the study's pictures. **Original** downloads the file
+exactly as it was added.
+
+DICOM is not read. Most clinic viewers can export a study as images.
+
+## Over the API
+
+Health is its own area for API tokens. A token limited to it can reach the
+health tables under `/api/v1/tables` and nothing else. A token limited to other
+areas cannot reach them. The columns that name an image's files can be read and
+never written.

@@ -8,11 +8,12 @@ import { SHELF_SEED_ROWS } from '$lib/server/db/schema/documents';
 // The four shelves the application writes to by name, kept in one registry so
 // a rename is a one-line change instead of one at every writer.
 describe('the written-to shelf keys', () => {
-	it('are four, and each is seeded as a system shelf', () => {
+	it('are five, and each is seeded as a system shelf', () => {
 		const seeded = new Map(SHELF_SEED_ROWS.map((s) => [s.key, s]));
 		for (const key of Object.values(SYSTEM_SHELF_KEYS))
 			expect(seeded.get(key)?.system, key).toBe(true);
 		expect(Object.values(SYSTEM_SHELF_KEYS).sort()).toEqual([
+			'health',
 			'inbox',
 			'income_tax',
 			'property',

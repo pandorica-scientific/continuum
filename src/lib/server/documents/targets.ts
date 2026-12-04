@@ -39,7 +39,10 @@ import {
 	tenancy,
 	transaction,
 	trip,
-	tripIdea
+	tripIdea,
+	healthCondition,
+	healthVisit,
+	imagingStudy
 } from '$lib/server/db/schema';
 import { archiveScopePredicate, assertDocumentExists, NO_SUCH_DOCUMENT } from './visibility';
 
@@ -66,7 +69,10 @@ export const DOCUMENT_TARGET_KINDS = [
 	'trip',
 	'trip_idea',
 	'bottle',
-	'recipe'
+	'recipe',
+	'health_visit',
+	'health_condition',
+	'imaging_study'
 ] as const;
 
 export type DocumentTargetKind = (typeof DOCUMENT_TARGET_KINDS)[number];
@@ -341,6 +347,37 @@ const REGISTRY: Record<DocumentTargetKind, TargetKindSpec> = {
 				join ${recipeCategory} on ${recipeCategory.id} = ${recipe.categoryId}`,
 			read: (raw) => ({ meta: raw.meta == null ? undefined : String(raw.meta) })
 		}
+	}),
+	// Health records, linked from their own screens rather than picked here — a
+	// discharge letter is attached on the visit it came out of. The person goes
+	// first in each name because the Health shelf's cards ARE the people.
+	health_visit: defineKind('health_visit', {
+		groupLabel: 'Health visits',
+		pickable: false,
+		nameSql: sql`
+			select ${healthVisit.id} as id,
+			       ${person.name} || ' · ' || coalesce(nullif(${healthVisit.specialty}, ''), nullif(${healthVisit.provider}, ''), ${healthVisit.kind})
+			         || ' ' || ${healthVisit.visitedOn} as name
+			from ${healthVisit}
+			join ${person} on ${person.id} = ${healthVisit.personId}`
+	}),
+	health_condition: defineKind('health_condition', {
+		groupLabel: 'Health conditions',
+		pickable: false,
+		nameSql: sql`
+			select ${healthCondition.id} as id,
+			       ${person.name} || ' · ' || ${healthCondition.name} as name
+			from ${healthCondition}
+			join ${person} on ${person.id} = ${healthCondition.personId}`
+	}),
+	imaging_study: defineKind('imaging_study', {
+		groupLabel: 'Imaging',
+		pickable: false,
+		nameSql: sql`
+			select ${imagingStudy.id} as id,
+			       ${person.name} || ' · ' || ${imagingStudy.title} as name
+			from ${imagingStudy}
+			join ${person} on ${person.id} = ${imagingStudy.personId}`
 	})
 };
 

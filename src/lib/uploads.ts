@@ -23,6 +23,12 @@ export const UPLOAD_EXTENSIONS = [
 	// picture.
 	'.heic',
 	'.heif',
+	// A radiograph handed over on a CD or exported from a clinic portal is a
+	// TIFF or a BMP as often as a JPEG. No browser draws either, so Health keeps
+	// the original and stores a PNG beside it for the screen.
+	'.tif',
+	'.tiff',
+	'.bmp',
 	'.pdf',
 	// Original statement files, kept for re-parsing.
 	'.csv',

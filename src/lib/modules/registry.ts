@@ -29,7 +29,12 @@ export const MODULES = {
 	// granularity here is per-feature everywhere else.
 	trips: { emoji: '🧳', label: 'Trips', note: 'ideas, trips and the map they fill in' },
 	cookbook: { emoji: '🍳', label: 'Cookbook', note: 'recipes this household cooks' },
-	collections: { emoji: '🍷', label: 'Collections', note: 'shelves of things you keep' }
+	collections: { emoji: '🍷', label: 'Collections', note: 'shelves of things you keep' },
+	health: {
+		emoji: '🩺',
+		label: 'Health',
+		note: 'lab results over time, medication, conditions, vaccinations and imaging'
+	}
 } as const;
 
 /**
@@ -83,7 +88,8 @@ export interface Screen {
 
 /** The hues an area may take. Every one is a token in app.css, so a name that
  *  does not exist fails the build rather than rendering an invisible colour. */
-type AreaHue = 'brand' | 'teal' | 'purple' | 'blue' | 'orange' | 'indigo' | 'fg3' | 'rose';
+type AreaHue =
+	'brand' | 'teal' | 'purple' | 'blue' | 'orange' | 'indigo' | 'fg3' | 'rose' | 'series-health';
 
 export interface Area {
 	key: string;
@@ -202,6 +208,26 @@ export const AREAS: Area[] = [
 			{ path: '/map', label: 'Map', icon: 'globe', module: 'trips' },
 			{ path: '/cookbook', label: 'Cookbook', icon: 'chefhat', module: 'cookbook' },
 			{ path: '/collections', label: 'Collections', icon: 'bottle', module: 'collections' }
+		]
+	},
+	// After Life, and its own row rather than a screen inside it: a household
+	// opens it for a different reason, and it has six screens of its own.
+	//
+	// The Health & care series colour rather than a traffic-light hue, which
+	// would read as a verdict on everybody's health; it is the colour the same
+	// spending already wears in cash flow.
+	{
+		key: 'health',
+		label: 'Health',
+		icon: 'heart',
+		hue: 'series-health',
+		screens: [
+			{ path: '/health', label: 'Overview', icon: 'heart', module: 'health' },
+			{ path: '/health/labs', label: 'Lab results', icon: 'flask', module: 'health' },
+			{ path: '/health/medications', label: 'Medication', icon: 'pill', module: 'health' },
+			{ path: '/health/conditions', label: 'Conditions', icon: 'pulse', module: 'health' },
+			{ path: '/health/visits', label: 'Visits & vaccines', icon: 'stethoscope', module: 'health' },
+			{ path: '/health/imaging', label: 'Imaging', icon: 'image', module: 'health' }
 		]
 	}
 ];
