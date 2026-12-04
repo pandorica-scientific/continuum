@@ -92,6 +92,53 @@ children, where they differ. The test's own page shows that typical range, and
 says when it had to assume an adult, or either sex, because the profile is
 missing a birth date or sex.
 
+The typical ranges live in `src/lib/health/reference.ts`: every test, by sex
+and age from birth to old age, in its canonical unit. They come from Czech and
+European laboratory tables (the Czech Haematology Society's blood count tables,
+Synlab CZ), harmonised and population studies (CALIPER for children, NORIP,
+Pathology Harmony), large reference laboratories (ARUP), and guidelines for
+tests read against a target rather than a population: ESC/EAS for lipids,
+ADA/WHO for glucose and HbA1c, KDIGO for eGFR, WHO for haemoglobin and
+ferritin. Each test says which kind its range is, a note on what moves it,
+and its sources, all shown under _Where the typical range comes from_ on its
+page. Where a chart uses a typical range rather than a printed one, its band
+is grey and the readout says _typical range_.
+
+A typical range is a fallback. Labs differ by method, and Czech labs print
+some limits narrower than these (men's haemoglobin from 135, vitamin D from
+75 nmol/L), so a report may flag a value the app does not.
+
+### Worth a look
+
+The Overview and each test's page list combinations of results that published
+guidelines single out, read from the latest confirmed values, the medicine list
+and the profile. Each says how soon to ask (at the next visit, soon, or just
+good to know), what the combination is often seen with, the values it rests
+on, which medicines were being taken, and the guideline or paper behind it.
+They are never worded as a diagnosis.
+
+The rules live in `src/lib/health/pattern-data.ts`, run by
+`src/lib/health/patterns.ts`:
+
+- **Derived values** worked out from tests measured the same day: eGFR
+  (CKD-EPI 2021), albumin-adjusted calcium, LDL by Sampson, non-HDL
+  cholesterol, FIB-4 and others. They appear under _Calculated from these
+  results_ and have pages of their own.
+- **Rules over combinations**, such as a high TSH while taking levothyroxine
+  with calcium, iron or a stomach-acid medicine (all three cut its
+  absorption), or a suppressed TSH with high calcium, which an overactive
+  thyroid can cause.
+- **Medicines and what they move**: a medicine on the list is matched by its
+  generic or Czech, German, Polish, Spanish or brand name, and a test's page
+  says what it is known to do to that value.
+
+Conditions are written in a small expression language (`src/lib/health/expr.ts`)
+over test keys, `key.low` and `key.high` for the range each reading was held
+against, `age`, `female` and `male`. A value not measured is unknown, so a rule
+whose inputs are missing says nothing rather than guessing. Every rule is parsed
+by `tests/unit/health-pattern-data`, which fails on a name that is neither a
+test nor a derived value.
+
 ### Over time
 
 **Lab results** groups every test followed by category. Each row has a small
