@@ -61,7 +61,7 @@
 			onpointerleave={() => (hover = null)}
 		>
 			{#each g.bands as band, i (i)}
-				<path d={band} class="band" />
+				<path d={band.path} class="band" class:typical={band.typical} />
 			{/each}
 
 			{#each g.yTicks as tick (tick.value)}
@@ -118,7 +118,8 @@
 				<strong class="mono">{active.value.toFixed(decimals)} {unit}</strong>
 				{#if active.low !== null || active.high !== null}
 					<span class="mono quiet">
-						range {active.low?.toFixed(decimals) ?? '…'}–{active.high?.toFixed(decimals) ?? '…'}
+						{active.typical ? 'typical range' : 'range'}
+						{active.low?.toFixed(decimals) ?? '…'}–{active.high?.toFixed(decimals) ?? '…'}
 					</span>
 				{/if}
 			</div>
@@ -140,6 +141,11 @@
 		stroke: color-mix(in srgb, var(--green) 35%, transparent);
 		stroke-width: 1;
 		stroke-dasharray: 3 3;
+	}
+	/* The catalogue's range for this person's sex and age: a guess, so grey. */
+	.band.typical {
+		fill: color-mix(in srgb, var(--fg3) 12%, transparent);
+		stroke: color-mix(in srgb, var(--fg3) 45%, transparent);
 	}
 	.grid {
 		stroke: var(--bd);

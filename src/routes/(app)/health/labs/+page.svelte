@@ -18,7 +18,7 @@
 		FLAG_PILL,
 		REPORT_STATUS,
 		change,
-		printedRange,
+		rangeLabel,
 		printedValue,
 		sparkPath
 	} from '$lib/health/view';
@@ -170,7 +170,12 @@
 									>
 									<span class="mono unit">{a.unit}</span>
 									<span class="mono meta"
-										>{printedRange(a.latest.low, a.latest.high, a.decimals)}</span
+										>{rangeLabel(
+											a.latest.low,
+											a.latest.high,
+											a.decimals,
+											a.latest.rangeSource
+										)}</span
 									>
 								</span>
 								<span class="flag">

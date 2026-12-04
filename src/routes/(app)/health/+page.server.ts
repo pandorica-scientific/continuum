@@ -40,6 +40,7 @@ export const load: PageServerLoad = async ({ parent }) => {
 					value: `${summary.latest.comparator ?? ''}${summary.latest.value.toFixed(decimals)}`,
 					low: summary.latest.low,
 					high: summary.latest.high,
+					rangeSource: summary.latest.rangeSource,
 					decimals,
 					flag: summary.latest.flag,
 					on: summary.latest.collectedOn

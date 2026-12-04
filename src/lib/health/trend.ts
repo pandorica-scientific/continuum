@@ -24,6 +24,14 @@ export interface TrendPoint {
 	flagged: boolean;
 	/** "<" or ">": the value is a detection limit, drawn hollow. */
 	bound: boolean;
+	/** The range is the catalogue's typical one, the report having printed none. */
+	typical?: boolean;
+}
+
+export interface TrendBand {
+	path: string;
+	/** Drawn from the catalogue's typical range rather than a printed one. */
+	typical: boolean;
 }
 
 export interface TrendMarker {
@@ -45,9 +53,11 @@ export interface TrendGeometry {
 	/**
 	 * The reference band as closed shapes, one per run of points that carry a
 	 * range: a lab's range changes when the lab does, and a band drawn across a
-	 * point with no range would claim one that was never printed.
+	 * point with no range would claim one that was never printed. A run also
+	 * breaks where the range stops being the report's own and becomes the
+	 * catalogue's, which is drawn differently because it is a guess.
 	 */
-	bands: string[];
+	bands: TrendBand[];
 	yTicks: { value: number; y: number; label: string }[];
 	xTicks: { x: number; label: string }[];
 	/** `lane` is the label's row, so labels of markers close together do not overprint. */
@@ -186,7 +196,7 @@ export function trendGeometry(
 
 	// The band: a run of consecutive points with a range each. A run of one is
 	// drawn as a short bar either side of its point, so it is still visible.
-	const bands: string[] = [];
+	const bands: TrendBand[] = [];
 	let run: PlacedTrendPoint[] = [];
 	const flush = () => {
 		if (run.length === 0) return;
@@ -202,12 +212,15 @@ export function trendGeometry(
 		const bottom = [...edge]
 			.reverse()
 			.map((p) => `${p.x.toFixed(1)},${yFor(p.low ?? axis.min).toFixed(1)}`);
-		bands.push(`M${top.join(' L')} L${bottom.join(' L')} Z`);
+		bands.push({ path: `M${top.join(' L')} L${bottom.join(' L')} Z`, typical: !!run[0].typical });
 		run = [];
 	};
 	for (const point of placed) {
 		if (point.low === null && point.high === null) flush();
-		else run.push(point);
+		else {
+			if (run.length > 0 && !!run[0].typical !== !!point.typical) flush();
+			run.push(point);
+		}
 	}
 	flush();
 

@@ -75,6 +75,20 @@ export function printedRange(low: number | null, high: number | null, decimals: 
 	return '';
 }
 
+/**
+ * A range as shown beside a value, marked "typical" when it is the catalogue's
+ * for the person's sex and age rather than one the report printed.
+ */
+export function rangeLabel(
+	low: number | null,
+	high: number | null,
+	decimals: number,
+	source: 'printed' | 'typical' | null
+): string {
+	const range = printedRange(low, high, decimals);
+	return range && source === 'typical' ? `${range} typical` : range;
+}
+
 /** "+0.4" / "−1.2" against the previous reading, at the analyte's decimals. */
 export function change(latest: number, previous: number | null, decimals: number): string | null {
 	if (previous === null) return null;

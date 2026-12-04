@@ -23,6 +23,8 @@ import {
 	uploadReport,
 	type RowEdit
 } from '$lib/server/health';
+import { catalogueAnalyte } from '$lib/health/catalogue';
+import { typicalRange } from '$lib/health/ranges';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 
@@ -325,5 +327,46 @@ describe('review and confirm', () => {
 		const [point] = await analyteSeries(personId, 'hba1c', testDb);
 		// 6.1 % DCCT is 43 mmol/mol IFCC.
 		expect(point.value).toBeCloseTo(43.2, 0);
+	});
+
+	it('holds a value whose report printed no range against the typical one for that day', async () => {
+		const id = await createManualReport(
+			{ personId, collectedOn: '2025-02-10', labName: 'GP' },
+			testDb
+		);
+		await saveReview(
+			id,
+			{
+				personId,
+				collectedOn: '2025-02-10',
+				labName: 'GP',
+				note: '',
+				removed: [],
+				rows: [
+					{
+						id: null,
+						included: true,
+						analyteKey: 'ft3',
+						rawName: '',
+						value: '9.5',
+						unit: 'pmol/l',
+						range: ''
+					}
+				]
+			},
+			testDb
+		);
+		expect(await confirmReport(id, testDb)).toMatchObject({ ok: true });
+		const [point] = await analyteSeries(personId, 'ft3', testDb);
+		// The profile is a man born 1985-06-14: 39 on the sample date.
+		const typical = typicalRange(catalogueAnalyte('ft3')!.ranges, { sex: 'male', age: 39.66 })!;
+		expect(point).toMatchObject({
+			rangeSource: 'typical',
+			low: typical.low,
+			high: typical.high,
+			flag: 'high'
+		});
+		const summary = (await analyteSummaries(personId, testDb)).find((s) => s.key === 'ft3');
+		expect(summary?.latest.rangeSource).toBe('typical');
 	});
 });

@@ -10,7 +10,7 @@
 	import TrendChart from '$lib/health/TrendChart.svelte';
 	import type { Tile } from '$lib/components/tiles';
 	import type { TrendMarker } from '$lib/health/trend';
-	import { FLAG_PILL, change, printedRange, printedValue } from '$lib/health/view';
+	import { FLAG_PILL, change, printedRange, printedValue, rangeLabel } from '$lib/health/view';
 
 	let { data } = $props();
 
@@ -81,6 +81,9 @@
 			: []
 	);
 
+	const anyTypical = $derived(data.series.some((p) => p.rangeSource === 'typical'));
+	const anyPrinted = $derived(data.series.some((p) => p.rangeSource === 'printed'));
+
 	const otherNames = $derived(
 		[a.names.cs, a.names.de, a.names.pl, a.names.es, ...a.aliases]
 			.filter((n): n is string => Boolean(n) && n !== a.name)
@@ -113,7 +116,11 @@
 			title="{a.name} for {data.healthPerson.name}, {data.series.length} readings"
 		/>
 		<p class="legend">
-			<span class="key band"></span> range printed on each report
+			{#if anyPrinted}<span class="key band"></span> range printed on the report{/if}
+			{#if anyTypical}
+				<span class="key band typical"></span> typical range for {data.healthPerson.name}'s sex and
+				age, where the report printed none
+			{/if}
 			<span class="key dot"></span> reading
 			<span class="key dot flagged"></span> outside its range
 			{#if markers.length}<span class="key marker"></span> medication started or stopped{/if}
@@ -131,7 +138,9 @@
 							{printedValue(p.value, a.decimals, p.comparator)}
 							<span class="quiet">{a.unit}</span>
 						</span>
-						<span class="mono quiet range">{printedRange(p.low, p.high, a.decimals)}</span>
+						<span class="mono quiet range"
+							>{rangeLabel(p.low, p.high, a.decimals, p.rangeSource)}</span
+						>
 						{#if p.flag && p.flag !== 'normal'}
 							<Pill hue={FLAG_PILL[p.flag].hue}>{FLAG_PILL[p.flag].label}</Pill>
 						{/if}
@@ -182,6 +191,10 @@
 	.key.band {
 		background: var(--green-wash);
 		border: 1px dashed color-mix(in srgb, var(--green) 45%, transparent);
+	}
+	.key.band.typical {
+		background: color-mix(in srgb, var(--fg3) 12%, transparent);
+		border-color: color-mix(in srgb, var(--fg3) 45%, transparent);
 	}
 	.key.dot {
 		border-radius: var(--radius-pill);

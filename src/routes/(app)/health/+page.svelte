@@ -14,7 +14,7 @@
 	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
 	import type { Tile } from '$lib/components/tiles';
 	import type { IconName } from '$lib/icons';
-	import { BLOOD_TYPES, CONDITION_STATUS, FLAG_PILL, printedRange } from '$lib/health/view';
+	import { BLOOD_TYPES, CONDITION_STATUS, FLAG_PILL, rangeLabel } from '$lib/health/view';
 	import { ageOn } from '$lib/health/ranges';
 	import type { TimelineKind } from '$lib/server/health/overview';
 
@@ -112,7 +112,8 @@
 							<a class="row" href="/health/labs/analytes/{row.key}">
 								<span class="name">{row.name}</span>
 								<span class="mono value">{row.value} <span class="quiet">{row.unit}</span></span>
-								<span class="mono quiet range">{printedRange(row.low, row.high, row.decimals)}</span
+								<span class="mono quiet range"
+									>{rangeLabel(row.low, row.high, row.decimals, row.rangeSource)}</span
 								>
 								{#if row.flag}<Pill hue={FLAG_PILL[row.flag].hue}>{FLAG_PILL[row.flag].label}</Pill
 									>{/if}

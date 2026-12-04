@@ -90,6 +90,22 @@ describe('trendGeometry', () => {
 		}
 	});
 
+	it('starts a new band where the range becomes the typical one from the catalogue', () => {
+		const typical = (on: string, value: number) => ({ ...point(on, value), typical: true });
+		const g = trendGeometry(
+			[
+				point('2024-01-01', 5),
+				point('2024-03-01', 5.1),
+				typical('2024-06-01', 5.3),
+				typical('2024-09-01', 6.2)
+			],
+			[],
+			800,
+			260
+		);
+		expect(g.bands.map((b) => b.typical)).toEqual([false, true]);
+	});
+
 	it('draws a single reading in the middle', () => {
 		const g = trendGeometry([point('2024-05-01', 5)], [], 800, 260);
 		expect(g.points[0].x).toBeCloseTo(g.plot.x + g.plot.w / 2, 0);

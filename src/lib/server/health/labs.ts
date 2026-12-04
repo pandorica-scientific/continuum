@@ -40,12 +40,12 @@ import {
 	type ReportLine
 } from '$lib/health/parse';
 import { buildIndex, learnedKey, matchName, type NameIndex } from '$lib/health/names';
-import { resolveRow } from '$lib/health/canonical';
+import { flagAgainst, resolveRow } from '$lib/health/canonical';
 import type { HealthAnalyte } from '$lib/health/analytes';
-import type { RangeSubject } from '$lib/health/ranges';
+import { typicalRange, type RangeSubject } from '$lib/health/ranges';
 import type { EnumValue } from '$lib/enums';
 import { labKey, learnedAliases, loadRegistry, teachAlias } from './analytes';
-import { loadProfile, rangeSubjectOn } from './profile';
+import { loadProfile, rangeSubjectOn, type HealthProfile } from './profile';
 
 type Status = EnumValue<'lab_report.status'>;
 
@@ -700,10 +700,46 @@ export interface SeriesPoint {
 	collectedOn: string;
 	value: number;
 	comparator: EnumValue<'lab_result.comparator'> | null;
+	/** The range the value is held against: its report's, or the catalogue's typical one. */
 	low: number | null;
 	high: number | null;
+	/** Where `low` and `high` came from. Null when neither the report nor the catalogue has one. */
+	rangeSource: 'printed' | 'typical' | null;
 	flag: EnumValue<'lab_result.flag'> | null;
 	labName: string;
+}
+
+type StoredPoint = Omit<SeriesPoint, 'rangeSource'>;
+
+/**
+ * A point whose report printed no range gets the catalogue's typical range for
+ * the person's sex and age on that day, and its flag decided against it.
+ *
+ * Worked out on reading rather than stored, so a better range in the catalogue
+ * or a birth date added to the profile reaches every chart at once — and a
+ * child's band steps up with the child rather than staying where it was the
+ * day the report was confirmed. The stored flag is the same arithmetic done
+ * then, so a point with nothing to compare against keeps it.
+ */
+function withTypical(
+	point: StoredPoint,
+	analyte: HealthAnalyte | undefined,
+	profile: HealthProfile | null
+): SeriesPoint {
+	if (point.low !== null || point.high !== null) return { ...point, rangeSource: 'printed' };
+	const typical = analyte?.ranges.length
+		? typicalRange(analyte.ranges, rangeSubjectOn(profile, point.collectedOn))
+		: null;
+	if (!typical || (typical.low === null && typical.high === null)) {
+		return { ...point, rangeSource: null };
+	}
+	return {
+		...point,
+		low: typical.low,
+		high: typical.high,
+		rangeSource: 'typical',
+		flag: flagAgainst(point.value, point.comparator, typical.low, typical.high) ?? point.flag
+	};
 }
 
 /** Every confirmed value of one analyte for one person, oldest first. */
@@ -736,7 +772,14 @@ export async function analyteSeries(
 			)
 		)
 		.orderBy(asc(labReport.collectedOn), asc(labResult.sort));
-	return rows.map((row) => ({ ...row, collectedOn: row.collectedOn!, value: row.value! }));
+	const [registry, profile] = await Promise.all([
+		loadRegistry(handle),
+		loadProfile(personId, handle)
+	]);
+	const analyte = registry.get(analyteKey);
+	return rows.map((row) =>
+		withTypical({ ...row, collectedOn: row.collectedOn!, value: row.value! }, analyte, profile)
+	);
 }
 
 export interface AnalyteSummary {
@@ -779,10 +822,14 @@ export async function analyteSummaries(
 		)
 		.orderBy(asc(labReport.collectedOn), asc(labResult.sort));
 
+	const [registry, profile] = await Promise.all([
+		loadRegistry(handle),
+		loadProfile(personId, handle)
+	]);
 	const byKey = new Map<string, SeriesPoint[]>();
 	for (const row of rows) {
 		const list = byKey.get(row.key!) ?? [];
-		list.push({
+		const stored: StoredPoint = {
 			reportId: row.reportId,
 			collectedOn: row.collectedOn!,
 			value: row.value!,
@@ -791,7 +838,8 @@ export async function analyteSummaries(
 			high: row.high,
 			flag: row.flag,
 			labName: row.labName
-		});
+		};
+		list.push(withTypical(stored, registry.get(row.key!), profile));
 		byKey.set(row.key!, list);
 	}
 	return [...byKey.entries()].map(([key, points]) => ({
