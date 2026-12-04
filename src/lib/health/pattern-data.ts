@@ -32,9 +32,9 @@ export const PATTERN_DATA: PatternData = {
 					high: 2.55
 				}
 			],
-			note: 'Use only when both come from the same sample. Use the measured calcium when albumin is within range. Adjustment is unreliable when albumin < 20 g/L, in advanced CKD and in acid-base disturbance; ionised calcium is the reference method. Many labs report their own locally derived adjusted calcium; prefer it when present.',
+			note: 'Use only when both come from the same sample. Use the measured calcium when albumin is within range. Adjustment is unreliable when albumin < 20 g/L, in advanced CKD and in acid-base disturbance; ionised calcium is the reference method. Many labs report their own locally derived adjusted calcium; prefer it when present. A 2025 population study (22,658 paired samples) found unadjusted total calcium agreed with ionised calcium better than either Payne formula, especially when albumin < 30 g/L, so treat the adjusted value with caution when albumin is low.',
 			sources: [
-				'Payne RB et al. Interpretation of serum calcium in patients with abnormal serum proteins. BMJ 1973;4:643-6 (albumin-adjusted calcium, SI form 0.02 mmol/L per g/L)',
+				"Payne RB et al. BMJ 1973;4:643-6 derived the original adjustment (Ca - albumin + 4.0 in mg/100 mL, ~0.025 mmol/L per g/L). The formula used here, Ca + 0.02 x (40 - albumin), is the widely used 'simplified Payne' variant (named as such in JAMA Netw Open 2025, PMID 39836424)",
 				'Society for Endocrinology Endocrine Emergency Guidance: acute hypercalcaemia (Walsh J et al., Endocr Connect 2016;5:G9-G11)',
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
 			]
@@ -66,13 +66,14 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['creatinine'],
 			windowDays: 0,
 			formula:
-				'142 * pow(min(creatinine / 88.4 / (0.7 * female + 0.9 * male), 1), -0.241 * female - 0.302 * male) * pow(max(creatinine / 88.4 / (0.7 * female + 0.9 * male), 1), -1.2) * pow(0.9938, age) * (1 + 0.012 * female)',
+				'142 / pow(min(creatinine / (88.4 * (0.7 * female + 0.9 * male)), 1), 0.241 * female + 0.302 * male) / pow(max(creatinine / (88.4 * (0.7 * female + 0.9 * male)), 1), 1.2) * pow(0.9938, age) * (1.012 * female + male)',
+			validIf: 'age >= 18',
 			ranges: [
 				{
 					low: 60
 				}
 			],
-			note: "Adults (age >= 18) only. Prefer the lab-reported egfr when present. Inaccurate with very high or low muscle mass, amputation, creatine supplements, a high-meat meal before sampling, and in acute kidney injury. Cystatin C (missing test) confirms. This is the ternary/min/max form; the app's evaluator implements it in code, not in `when`.",
+			note: 'Adults (age >= 18) only. Prefer the lab-reported egfr when present. Inaccurate with very high or low muscle mass, amputation, creatine supplements, a high-meat meal before sampling, and in acute kidney injury. Cystatin C (missing test) confirms. Negative exponents are written as division (x^-a = 1 / pow(x, a)) so the formula needs no unary minus. Creatinine is converted from umol/L to mg/dL with 88.4.',
 			sources: [
 				'Inker LA et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med 2021;385:1737-49 (CKD-EPI 2021)',
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
@@ -129,7 +130,7 @@ export const PATTERN_DATA: PatternData = {
 					high: 3.0
 				}
 			],
-			note: 'Underestimates LDL when LDL is low (< 1.8) or TG 2-4.5. Prefer the Sampson value. Do not compute when TG > 4.5 mmol/L.',
+			note: 'Underestimates LDL when LDL is low (< 1.8) or TG 2-4.5. Prefer the Sampson value. Do not compute when TG > 4.5 mmol/L. 2.2 is the conventional rounding of the exact mmol/L factor 2.18.',
 			sources: [
 				'Friedewald WT et al. Clin Chem 1972;18:499-502 (LDL = TC - HDL - TG/2.2 in mmol/L; invalid TG > 4.5 mmol/L)',
 				'2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach F et al., Eur Heart J 2020;41:111-88)'
@@ -143,7 +144,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['cholesterol', 'hdl', 'triglycerides'],
 			windowDays: 0,
 			formula:
-				'(cholesterol * 38.67 / 0.948 - hdl * 38.67 / 0.971 - (triglycerides * 88.57 / 8.56 + triglycerides * 88.57 * (cholesterol * 38.67 - hdl * 38.67) / 2140 - triglycerides * 88.57 * triglycerides * 88.57 / 16100) - 9.44) / 38.67',
+				'(cholesterol * 38.67 / 0.948 - hdl * 38.67 / 0.971 - (triglycerides * 88.57 / 8.56 + triglycerides * 88.57 * (cholesterol - hdl) * 38.67 / 2140 - pow(triglycerides * 88.57, 2) / 16100) - 9.44) / 38.67',
 			validIf: 'triglycerides <= 9.0',
 			ranges: [
 				{
@@ -355,7 +356,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['tsh', 'ft4'],
 			when: 'tsh > tsh.high AND ft4 < ft4.low',
 			windowDays: 30,
-			says: 'A high TSH together with a low free T4 is the usual picture of an underactive thyroid. Worth discussing with your doctor.',
+			says: 'A high TSH together with a low free T4 is often seen when the thyroid is underactive. Worth discussing with your doctor.',
 			unless:
 				'Levothyroxine started or dose changed less than 6 weeks before; recovery phase after a serious illness (TSH can overshoot briefly).',
 			sources: [
@@ -368,7 +369,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'TSH mildly high, FT4 normal',
 			severity: 'info',
 			inputs: ['tsh', 'ft4'],
-			when: 'tsh > tsh.high AND tsh <= 10 AND ft4 >= ft4.low AND ft4 <= ft4.high',
+			when: 'tsh > tsh.high AND tsh < 10 AND ft4 >= ft4.low AND ft4 <= ft4.high',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone'],
 			says: 'TSH is a little high while free T4 is normal. This is common and often settles. Guidelines suggest repeating TSH, free T4 and anti-TPO after 2-3 months before deciding anything.',
@@ -381,13 +382,13 @@ export const PATTERN_DATA: PatternData = {
 		},
 		{
 			id: 'thyroid_subclinical_hypo_tsh10',
-			title: 'TSH above 10 with FT4 normal',
+			title: 'TSH 10 or higher with FT4 normal',
 			severity: 'attention',
 			inputs: ['tsh', 'ft4'],
-			when: 'tsh > 10 AND ft4 >= ft4.low',
+			when: 'tsh >= 10 AND ft4 >= ft4.low AND ft4 <= ft4.high',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone'],
-			says: 'TSH is above 10 while free T4 is still normal. At this level guidelines usually discuss treatment, especially under about 70. Worth raising with your doctor; it is normally confirmed with a repeat test.',
+			says: 'TSH is 10 or higher while free T4 is still normal. UK guidance is to repeat the test after about 3 months; if TSH is still 10 or higher, treatment is usually discussed, especially under about 65-70. Worth raising with your doctor.',
 			unless: 'Recovery after an illness; recent iodine contrast.',
 			sources: [
 				'Pearce SHS et al. 2013 ETA Guideline: Management of subclinical hypothyroidism. Eur Thyroid J 2013;2:215-28',
@@ -399,7 +400,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'High TSH with positive anti-TPO',
 			severity: 'attention',
 			inputs: ['tsh', 'ft4', 'anti_tpo'],
-			when: 'tsh > tsh.high AND ft4 >= ft4.low AND anti_tpo > anti_tpo.high',
+			when: 'tsh > tsh.high AND ft4 >= ft4.low AND ft4 <= ft4.high AND anti_tpo > anti_tpo.high',
 			windowDays: 365,
 			unlessMedication: ['thyroid_hormone'],
 			says: "A raised TSH with thyroid antibodies (anti-TPO) is often seen when the immune system is slowly affecting the thyroid (Hashimoto's). It makes a move to an underactive thyroid more likely over the years. Worth discussing with your doctor, especially if planning a pregnancy.",
@@ -420,7 +421,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < tsh.low AND (ft4 > ft4.high OR ft3 > ft3.high)',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone', 'biotin'],
-			says: 'A low TSH with a high free T4 or free T3 is the usual picture of an overactive thyroid. Worth contacting your doctor rather than waiting long, particularly with a racing heart, weight loss or tremor.',
+			says: 'A low TSH with a high free T4 or free T3 is often seen when the thyroid is overactive. Worth contacting your doctor soon rather than waiting for a routine visit, particularly with a racing heart, weight loss or tremor.',
 			unless:
 				'Taking too much levothyroxine (see levothyroxine_tsh_suppressed); biotin supplements (falsely low TSH / high FT4); first trimester of pregnancy.',
 			sources: [
@@ -437,7 +438,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < 0.1 AND ft4 <= ft4.high AND ft4 >= ft4.low',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone', 'biotin'],
-			says: 'TSH is fully suppressed while thyroid hormones are normal. When this persists it is linked to a higher chance of an irregular heartbeat and bone loss, especially after 65. Worth asking your doctor about a repeat test.',
+			says: 'TSH is fully suppressed (below 0.1) while thyroid hormones are normal. When this lasts, it is linked to a higher chance of an irregular heartbeat and bone thinning, especially after 65. Guidance is to repeat the test after about 3 months. Worth asking your doctor.',
 			unless:
 				'Recent illness, high-dose steroids, first trimester of pregnancy; FT3 high (then thyroid_primary_hyper applies).',
 			sources: [
@@ -484,7 +485,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < tsh.low AND (ft4 > ft4.high OR ft3 > ft3.high) AND calcium_corrected > calcium.high',
 			windowDays: 30,
 			unlessMedication: ['biotin'],
-			says: 'Excess thyroid hormone speeds up bone turnover, and in about 1 in 5 people with an overactive thyroid calcium rises a little. This is the real link between thyroid tests and calcium. If calcium stays high once the thyroid is treated, doctors usually check the parathyroid glands (PTH). Worth raising with your doctor.',
+			says: 'Too much thyroid hormone speeds up bone turnover, and in some people with an overactive thyroid (about 1 in 5 in published case series) calcium rises a little. This is the main recognised link between thyroid results and calcium. If calcium stays high once the thyroid has settled, doctors usually check parathyroid hormone (PTH). Worth raising with your doctor.',
 			sources: [
 				'Bassett JHD, Williams GR. Role of thyroid hormones in skeletal development and bone maintenance. Endocr Rev 2016;37:135-87; hypercalcaemia in ~20% of hyperthyroid patients, usually < 3.0 mmol/L with suppressed PTH (case series reviewed in Cureus 2024 / PMC11492973)',
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
@@ -501,7 +502,7 @@ export const PATTERN_DATA: PatternData = {
 				allOf: ['thyroid_hormone'],
 				anyOf: ['calcium_supplement', 'iron_supplement', 'ppi']
 			},
-			says: 'You take levothyroxine together with calcium, iron or a stomach-acid medicine (PPI). These are well known to reduce how much levothyroxine is absorbed, which can push TSH up. Taking levothyroxine at least 4 hours apart from calcium and iron often helps. Worth asking your doctor or pharmacist before changing anything.',
+			says: 'You take levothyroxine together with calcium, iron or a stomach-acid medicine (PPI). These are known to reduce how much levothyroxine is absorbed, which can push TSH up. Taking levothyroxine several hours apart from calcium and iron (labels say at least 2 to 4 hours) often helps. Worth asking your doctor or pharmacist before changing anything.',
 			unless: 'Levothyroxine dose changed less than 6 weeks before the test.',
 			sources: [
 				'Singh N, Singh PN, Hershman JM. Effect of calcium carbonate on the absorption of levothyroxine. JAMA 2000;283:2822-5',
@@ -521,7 +522,7 @@ export const PATTERN_DATA: PatternData = {
 				allOf: ['thyroid_hormone']
 			},
 			unlessMedication: ['biotin'],
-			says: 'TSH is fully suppressed while you take levothyroxine, which usually means the dose is more than the body needs. Over time this is linked to bone loss and an irregular heartbeat, especially after 65. Worth asking your doctor whether the dose is still right.',
+			says: 'TSH is fully suppressed while you take levothyroxine, which can mean the dose is more than your body needs right now. Over time this is linked to bone thinning and an irregular heartbeat, especially after 65. Worth asking your doctor whether the dose is still right.',
 			unless:
 				'TSH deliberately kept low after thyroid cancer treatment (your specialist will have said so); biotin.',
 			sources: [
@@ -664,7 +665,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin'],
 			when: 'calcium_corrected >= 2.6 AND calcium_corrected < 3.0',
 			windowDays: 0,
-			says: 'Calcium (adjusted for albumin) is above the level at which UK guidance recommends a parathyroid hormone (PTH) test. Worth raising with your doctor.',
+			says: 'Calcium (adjusted for albumin) is 2.6 or higher. UK guidance is to repeat the test; if it is this high on two occasions, a parathyroid hormone (PTH) test is the usual next step. Worth raising with your doctor.',
 			sources: [
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
 			]
@@ -836,7 +837,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['mcv'],
 			when: 'hgb < hgb.low AND ferritin < 30',
 			windowDays: 30,
-			says: 'Haemoglobin and ferritin (iron stores) are both low, the usual picture of iron-deficiency anaemia. In men and in women after menopause doctors normally look for a cause, often in the gut. Worth discussing with your doctor.',
+			says: 'Haemoglobin and ferritin (iron stores) are both low, a combination often seen with iron deficiency. In men and in women after the menopause, doctors normally look for the reason, often in the gut. Worth discussing with your doctor.',
 			sources: [
 				'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51',
 				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
@@ -888,7 +889,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'High transferrin saturation with high ferritin',
 			severity: 'attention',
 			inputs: ['tsat', 'ferritin'],
-			when: 'tsat > 45 AND ferritin > ferritin.high',
+			when: '(female == 1 AND tsat > 45 AND ferritin > 200) OR (male == 1 AND tsat > 50 AND ferritin > 300)',
 			windowDays: 30,
 			unlessMedication: ['iron_supplement'],
 			says: 'Transferrin saturation and ferritin are both high. Together this is the pattern used to look for iron overload, including the inherited condition haemochromatosis. Worth discussing with your doctor; a repeat fasting test and a gene test are usual next steps.',
@@ -933,12 +934,13 @@ export const PATTERN_DATA: PatternData = {
 			severity: 'attention',
 			inputs: ['vitamin_b12'],
 			optionalInputs: ['mcv', 'hgb'],
-			when: 'vitamin_b12 < 148 AND (mcv > mcv.high OR hgb < hgb.low)',
+			when: 'vitamin_b12 < 133 AND (mcv > mcv.high OR hgb < hgb.low)',
 			windowDays: 30,
 			says: 'Vitamin B12 is low and the blood count shows large red cells or anaemia. Together this is often seen with B12 deficiency, which is worth treating early to protect the nerves. Worth discussing with your doctor.',
 			sources: [
 				'Devalia V, Hamilton MS, Molloy AM. Guidelines for the diagnosis and treatment of cobalamin and folate disorders (BSH). Br J Haematol 2014;166:496-513 (B12 < 148 pmol/L; folate < 7 nmol/L)',
-				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA'
+				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA',
+				'NICE NG239 Vitamin B12 deficiency in over 16s, table 1 (fetched https://www.nice.org.uk/guidance/ng239/chapter/Recommendations): total B12 < 133 pmol/L deficiency likely; 133-258 indeterminate (consider active B12 or MMA); metformin and PPIs listed as risk factors'
 			]
 		},
 		{
@@ -959,7 +961,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'Borderline B12 on metformin or a PPI',
 			severity: 'info',
 			inputs: ['vitamin_b12'],
-			when: 'vitamin_b12 < 260',
+			when: 'vitamin_b12 < 258',
 			windowDays: 0,
 			medication: {
 				anyOf: ['metformin', 'ppi']
@@ -1003,7 +1005,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'Haematocrit and haemoglobin both high',
 			severity: 'attention',
 			inputs: ['hct', 'hgb'],
-			when: 'hgb > hgb.high AND ((male AND hct > 52) OR (female AND hct > 48))',
+			when: 'hgb > hgb.high AND ((male == 1 AND hct > 52) OR (female == 1 AND hct > 48))',
 			windowDays: 0,
 			unlessMedication: ['testosterone'],
 			says: 'Haematocrit and haemoglobin are both high. If this persists, doctors look for a reason (smoking, sleep apnoea, testosterone, dehydration, or a bone-marrow cause). Worth raising with your doctor.',
@@ -1149,7 +1151,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide', 'loop_diuretic']
 			},
-			says: 'You take a water tablet (thiazide or loop diuretic), which is well known to lower potassium. Below 3.0 it needs prompt attention. Worth raising with your doctor.',
+			says: 'You take a water tablet (thiazide or loop diuretic), which is well known to lower potassium. Your potassium is low. Worth raising with your doctor.',
 			sources: [
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
 				'Loop diuretic SmPCs (furosemide, torasemide) section 4.4/4.8 (hypokalaemia, hyponatraemia, hypocalcaemia, hyperuricaemia)'
@@ -1211,7 +1213,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['corticosteroid']
 			},
-			says: "You take a steroid medicine (e.g. prednisone, methylprednisolone, dexamethasone, or high-dose inhaled steroids). These switch off the body's own cortisol, so a low result is expected. It also means the steroid should never be stopped suddenly. Worth mentioning at your next review.",
+			says: "You take a steroid medicine (e.g. prednisone, methylprednisolone, dexamethasone, or high-dose inhaled steroids). These can switch off the body's own cortisol, so a low result is expected. It also means the steroid should not be stopped suddenly without medical advice. Worth mentioning at your next review.",
 			sources: [
 				'Beuschlein F et al. ESE/Endocrine Society clinical practice guideline: diagnosis and therapy of glucocorticoid-induced adrenal insufficiency. Eur J Endocrinol 2024;190:G25-G51'
 			]
@@ -1238,7 +1240,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide', 'loop_diuretic']
 			},
-			says: 'You take a water tablet (thiazide or loop diuretic), which is known to raise uric acid, the cause of gout. Worth mentioning to your doctor, especially if you have had painful swollen joints.',
+			says: 'You take a water tablet (thiazide or loop diuretic), which is known to raise uric acid; a high uric acid can lead to gout. Worth mentioning to your doctor, especially if you have had painful swollen joints.',
 			sources: [
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
 				'Loop diuretic SmPCs (furosemide, torasemide) section 4.4/4.8 (hypokalaemia, hyponatraemia, hypocalcaemia, hyperuricaemia)',
@@ -1285,7 +1287,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['nt_probnp', 'egfr'],
 			when: 'nt_probnp > nt_probnp.high AND nt_probnp <= 2000 AND egfr >= 60',
 			windowDays: 90,
-			says: "NT-proBNP, a marker released when the heart is under strain, is raised while kidney function is normal (so the kidneys don't explain it). Guidelines usually suggest a heart scan (echocardiogram). Worth discussing with your doctor.",
+			says: "NT-proBNP, a marker released when the heart is under strain, is raised while kidney function is normal (so the kidneys don't explain it). Depending on symptoms, doctors often arrange a heart scan (echocardiogram); UK guidance does so within 6 weeks when the level is 400-2000 ng/L. Worth discussing with your doctor.",
 			unless:
 				'Atrial fibrillation and lung conditions also raise it; with eGFR < 60 it rises from kidney function alone and is harder to read.',
 			sources: [
@@ -1410,7 +1412,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['ldh'],
 			when: 'bilirubin > bilirubin.high AND bilirubin < 100 AND bilirubin_direct_fraction < 0.2 AND alt <= alt.high AND alp <= alp.high AND hgb >= hgb.low',
 			windowDays: 0,
-			says: "Bilirubin is mildly raised, almost all of it the 'unconjugated' kind, while liver enzymes and haemoglobin are normal. This is the typical picture of Gilbert's syndrome, a common harmless inherited trait that shows up more when fasting or ill. Worth confirming with your doctor once.",
+			says: "Bilirubin is mildly raised, almost all of it the 'unconjugated' kind, while liver enzymes and haemoglobin are normal. This pattern is very often due to Gilbert's syndrome, a common harmless inherited trait that shows up more when fasting or ill. Worth mentioning to your doctor once so it is on record.",
 			unless: 'LDH raised (possible red-cell breakdown, see haemolysis_pattern).',
 			sources: [
 				'Fretzayas A et al. Gilbert syndrome. Eur J Pediatr 2012;171:11-5; BSG 2018 abnormal liver blood tests guideline (isolated unconjugated hyperbilirubinaemia with normal liver enzymes and blood count)',
@@ -1539,7 +1541,7 @@ export const PATTERN_DATA: PatternData = {
 			severity: 'info',
 			inputs: ['alt'],
 			optionalInputs: ['triglycerides', 'glucose', 'hba1c', 'hdl'],
-			when: 'alt > alt.high AND (triglycerides >= 1.7 OR glucose >= 5.6 OR hba1c >= 39 OR (male AND hdl < 1.0) OR (female AND hdl < 1.3))',
+			when: 'alt > alt.high AND (triglycerides >= 1.7 OR glucose >= 5.6 OR hba1c >= 39 OR (male == 1 AND hdl < 1.0) OR (female == 1 AND hdl < 1.3))',
 			windowDays: 90,
 			says: 'ALT is raised together with high triglycerides, low HDL or higher blood sugar. This combination is often seen with fatty liver linked to metabolism (MASLD). Worth discussing with your doctor, who may calculate a liver scarring score.',
 			sources: ['EASL-EASD-EASO Clinical Practice Guidelines on MASLD. J Hepatol 2024;81:492-542']
@@ -1564,7 +1566,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['glucose', 'hba1c'],
 			when: 'glucose >= 7.0 AND hba1c >= 48',
 			windowDays: 0,
-			says: 'Fasting glucose and HbA1c from the same blood draw are both above the levels guidelines use for diabetes. Two different tests agreeing like this is how doctors usually confirm it. Worth booking a visit soon.',
+			says: 'Fasting glucose and HbA1c from the same blood draw are both above the levels guidelines use for diabetes. Worth booking a visit with your doctor soon to talk it through.',
 			unless: 'Glucose not fasting (a non-fasting value needs >= 11.1); acute illness or steroids.',
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
@@ -1635,7 +1637,7 @@ export const PATTERN_DATA: PatternData = {
 			title: 'High triglycerides, low HDL and raised fasting glucose',
 			severity: 'info',
 			inputs: ['triglycerides', 'hdl', 'glucose'],
-			when: 'triglycerides >= 1.7 AND glucose >= 5.6 AND ((male AND hdl < 1.0) OR (female AND hdl < 1.3))',
+			when: 'triglycerides >= 1.7 AND glucose >= 5.6 AND ((male == 1 AND hdl < 1.0) OR (female == 1 AND hdl < 1.3))',
 			windowDays: 30,
 			says: "High triglycerides, low HDL and raised fasting glucose are three of the five features of 'metabolic syndrome' (waist size and blood pressure are the others). Together they raise heart and diabetes risk. Worth discussing with your doctor.",
 			sources: [
@@ -1662,7 +1664,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['triglycerides'],
 			when: 'triglycerides > 10 AND triglycerides <= 20',
 			windowDays: 0,
-			says: 'Triglycerides are above 10, the level linked to a higher risk of pancreatitis. Guidelines suggest repeating a fasting test within 1-2 weeks. Worth contacting your doctor.',
+			says: 'Triglycerides are above 10, the level linked to a higher risk of pancreatitis. UK guidance is to repeat a fasting test after 5 days to 2 weeks. Worth contacting your doctor.',
 			unless: 'Not fasting (still worth repeating fasting).',
 			sources: [
 				'NICE CG181 (2014) / NG238 (2023) lipid modification: TG > 20 mmol/L (not due to alcohol or poor glucose control) refer urgently; TG 10-20 repeat fasting in 5-14 days and refer if still > 10',
@@ -1671,12 +1673,12 @@ export const PATTERN_DATA: PatternData = {
 		},
 		{
 			id: 'ldl_very_high_fh',
-			title: 'LDL 4.9 or total cholesterol above 7.5',
+			title: 'LDL 4.9 or higher, total cholesterol above 9 or non-HDL above 7.5',
 			severity: 'attention',
-			optionalInputs: ['ldl', 'cholesterol', 'hdl', 'triglycerides'],
-			when: 'ldl >= 4.9 OR ldl_sampson >= 4.9 OR cholesterol > 7.5',
+			optionalInputs: ['ldl', 'cholesterol', 'hdl', 'triglycerides', 'non_hdl'],
+			when: 'ldl >= 4.9 OR ldl_sampson >= 4.9 OR cholesterol > 9.0 OR non_hdl > 7.5 OR non_hdl_calc > 7.5',
 			windowDays: 0,
-			says: 'LDL or total cholesterol is high enough that guidelines suggest thinking about inherited high cholesterol (familial hypercholesterolaemia), especially if relatives had heart problems young. Worth discussing with your doctor; family members may also benefit from testing.',
+			says: 'LDL, non-HDL or total cholesterol is high enough that guidelines suggest a specialist look and thinking about inherited high cholesterol (familial hypercholesterolaemia), especially if relatives had heart problems young. Worth discussing with your doctor; family members may also benefit from testing.',
 			unless:
 				'Untreated hypothyroidism, nephrotic syndrome or cholestasis can raise LDL (see ldl_high_tsh_high).',
 			sources: [
@@ -1757,6 +1759,20 @@ export const PATTERN_DATA: PatternData = {
 			sources: [
 				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44 (Hct > 54%: stop until it falls; urology referral if PSA > 4 ng/mL or rise > 1.4 ng/mL within 12 months)'
 			]
+		},
+		{
+			id: 'calcium_corrected_low_severe',
+			title: 'Adjusted calcium below 1.9 mmol/L',
+			severity: 'prompt',
+			inputs: ['calcium', 'albumin'],
+			when: 'calcium_corrected < 1.9',
+			windowDays: 0,
+			says: 'Calcium (adjusted for albumin) is very low. At this level doctors want to know soon, and urgently with tingling around the mouth or in the fingers, muscle cramps or spasms.',
+			unless:
+				'Very low albumin makes the adjusted value unreliable; a repeat or an ionised calcium settles it.',
+			sources: [
+				'Turner J et al. Society for Endocrinology Endocrine Emergency Guidance: acute hypocalcaemia. Endocr Connect 2016;5:G7-G8 (fetched, PMC5314808): symptoms typically below ~1.9 mmol/L; severe < 1.9 or symptomatic; thyroidectomy is the commonest cause of acute hypocalcaemia; check magnesium (PPI-associated hypomagnesaemia)'
+			]
 		}
 	],
 	medications: [
@@ -1787,7 +1803,6 @@ export const PATTERN_DATA: PatternData = {
 				'Prothyrid',
 				'Euthyrox N',
 				'Eutirox',
-				'Levothroid',
 				'Dexnon'
 			],
 			affects: [
@@ -1846,7 +1861,7 @@ export const PATTERN_DATA: PatternData = {
 		{
 			generic: 'carbimazole',
 			classes: ['antithyroid'],
-			names: ['carbimazole', 'karbimazol', 'Carbimazol', 'Carbimazol Henning', 'Neo Tomizol'],
+			names: ['carbimazole', 'karbimazol', 'Carbimazol', 'Carbimazol Henning'],
 			affects: [
 				{
 					analyte: 'neut_abs',
@@ -2407,7 +2422,7 @@ export const PATTERN_DATA: PatternData = {
 		{
 			generic: 'pravastatin',
 			classes: ['statin'],
-			names: ['pravastatin', 'prawastatyna', 'pravastatina', 'Pravasin', 'Lipemol', 'Liplat'],
+			names: ['pravastatin', 'prawastatyna', 'pravastatina', 'Pravasin', 'Liplat'],
 			affects: [
 				{
 					analyte: 'ck',
@@ -2889,8 +2904,7 @@ export const PATTERN_DATA: PatternData = {
 				'Mitrip',
 				'Piramil',
 				'Vivace',
-				'Acovil',
-				'Carasel'
+				'Acovil'
 			],
 			affects: [
 				{
@@ -2927,9 +2941,7 @@ export const PATTERN_DATA: PatternData = {
 				'Prenessa',
 				'Co-Prenessa',
 				'Triplixam',
-				'Coversyl',
-				'Coversyl Plus',
-				'Coveram'
+				'Coversyl'
 			],
 			affects: [
 				{
@@ -4041,8 +4053,7 @@ export const PATTERN_DATA: PatternData = {
 				'Ibufen',
 				'Espidifen',
 				'Dalsy',
-				'Neobrufen',
-				'Algiasdin'
+				'Neobrufen'
 			],
 			affects: [
 				{
@@ -4232,8 +4243,7 @@ export const PATTERN_DATA: PatternData = {
 				'Diaprel MR',
 				'Gliclada',
 				'Diazidan',
-				'Diamicron',
-				'Unidiamicron'
+				'Diamicron'
 			],
 			affects: [
 				{
@@ -4322,5 +4332,198 @@ export const PATTERN_DATA: PatternData = {
 			]
 		}
 	],
-	trends: []
+	trends: [
+		{
+			id: 'egfr_rapid_decline',
+			analyte: 'egfr',
+			title: 'Kidney function (eGFR) falling quickly',
+			severity: 'attention',
+			shape: 'slope_per_year',
+			below: -5,
+			minReadings: 3,
+			minSpanDays: 365,
+			maxSpanDays: 1095,
+			says: 'Kidney function (eGFR) has been falling by more than 5 points a year, which kidney guidelines call rapid decline. Worth discussing with your doctor.',
+			sources: [
+				'KDIGO 2012 CKD guideline, ch. 2.1 (progression: decline in G category with >=25% eGFR fall; rapid progression = sustained decline >5 mL/min/1.73m2/year)',
+				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
+			]
+		},
+		{
+			id: 'egfr_certain_drift',
+			analyte: 'egfr',
+			title: 'Kidney function (eGFR) fell by a quarter or more',
+			severity: 'attention',
+			shape: 'relative_change',
+			from: 'baseline',
+			below: -0.25,
+			minReadings: 2,
+			minSpanDays: 90,
+			maxSpanDays: 365,
+			says: 'Kidney function (eGFR) has fallen by a quarter or more within a year. Guidelines treat a sustained fall this size as a real change rather than normal day-to-day variation, so it is usually re-checked. Worth discussing with your doctor.',
+			sources: [
+				'KDIGO 2012 CKD guideline, ch. 2.1 (progression: decline in G category with >=25% eGFR fall; rapid progression = sustained decline >5 mL/min/1.73m2/year)',
+				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
+			]
+		},
+		{
+			id: 'creatinine_rise_after_raasi',
+			analyte: 'creatinine',
+			title: 'Creatinine up since starting a blood-pressure medicine',
+			severity: 'attention',
+			shape: 'relative_change',
+			from: 'baseline',
+			above: 0.3,
+			minReadings: 2,
+			minSpanDays: 1,
+			maxSpanDays: 28,
+			medication: {
+				anyOf: ['acei', 'arb', 'arni']
+			},
+			says: "Creatinine rose by more than 30% within 4 weeks of starting or increasing an ACE inhibitor or ARB. A small rise is expected and fine, but above 30% guidelines advise the prescriber to review. Contact your doctor; don't stop it yourself.",
+			sources: [
+				'KDIGO 2024 Practice Point 3.6.4: continue ACEi/ARB unless serum creatinine rises >30% within 4 weeks of starting or increasing dose; check creatinine and K within 2-4 weeks'
+			]
+		},
+		{
+			id: 'creatinine_rise_on_methotrexate',
+			analyte: 'creatinine',
+			title: 'Creatinine rising on methotrexate',
+			severity: 'attention',
+			shape: 'relative_change',
+			from: 'baseline',
+			above: 0.3,
+			minReadings: 2,
+			minSpanDays: 30,
+			maxSpanDays: 365,
+			medication: {
+				anyOf: ['methotrexate']
+			},
+			says: 'Creatinine has risen by more than 30% within a year while you take methotrexate, which the kidneys clear. Monitoring guidelines advise discussing this with your prescriber.',
+			sources: [
+				'Ledingham J et al. BSR and BHPR guideline for the prescription and monitoring of non-biologic DMARDs. Rheumatology 2017;56:865-8 (withhold/discuss if ALT/AST > 100 U/L, neutrophils < 1.6, platelets < 140, creatinine rise > 30% over 12 months)'
+			]
+		},
+		{
+			id: 'hba1c_crossed_prediabetes',
+			analyte: 'hba1c',
+			title: 'HbA1c has crossed into the prediabetes range',
+			severity: 'info',
+			shape: 'crosses',
+			threshold: 39,
+			direction: 'up',
+			minReadings: 2,
+			minSpanDays: 90,
+			says: "HbA1c has moved from the normal range into the 'prediabetes' range. This is the stage where lifestyle changes help most. Worth mentioning to your doctor.",
+			sources: [
+				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions',
+				'NICE PH38 Type 2 diabetes: prevention in people at high risk (HbA1c 42-47 mmol/mol or FPG 6.1-6.9 mmol/L = high risk)'
+			]
+		},
+		{
+			id: 'ferritin_falling',
+			analyte: 'ferritin',
+			title: 'Ferritin falling',
+			severity: 'info',
+			shape: 'relative_change',
+			from: 'baseline',
+			below: -0.5,
+			minReadings: 2,
+			minSpanDays: 180,
+			says: 'Ferritin (iron stores) has fallen by half or more over several months. A steady fall usually has a reason (diet, periods, blood loss, poor absorption) worth looking into with your doctor, even while it is still in range.',
+			sources: [
+				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
+				'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51'
+			]
+		},
+		{
+			id: 'hgb_drop',
+			analyte: 'hgb',
+			title: 'Haemoglobin dropped',
+			severity: 'attention',
+			shape: 'relative_change',
+			from: 'previous',
+			below: -0.15,
+			minReadings: 2,
+			minSpanDays: 1,
+			maxSpanDays: 90,
+			says: 'Haemoglobin has dropped by about 15% or more since the previous test, within 3 months. A fall this size is worth checking with your doctor.',
+			sources: [
+				'Schulman S, Kearon C (ISTH). Definition of major bleeding in clinical investigations of antihemostatic medicinal products. J Thromb Haemost 2005;3:692-4 (Hb fall >= 20 g/L)'
+			]
+		},
+		{
+			id: 'hgb_drop_on_anticoagulant',
+			analyte: 'hgb',
+			title: 'Haemoglobin dropped on a blood thinner',
+			severity: 'prompt',
+			shape: 'relative_change',
+			from: 'previous',
+			below: -0.15,
+			minReadings: 2,
+			minSpanDays: 1,
+			maxSpanDays: 90,
+			medication: {
+				anyOf: ['vka', 'doac']
+			},
+			says: 'You take a blood thinner and haemoglobin has dropped by about 15% or more since the previous test, within 3 months, which can be a sign of hidden bleeding. Contact your doctor soon, urgently with black stools, vomiting blood or feeling faint.',
+			sources: [
+				'Schulman S, Kearon C (ISTH). Definition of major bleeding in clinical investigations of antihemostatic medicinal products. J Thromb Haemost 2005;3:692-4 (Hb fall >= 20 g/L)',
+				'Keeling D et al. Guidelines on oral anticoagulation with warfarin - fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses; target usually 2.5, range 2-3)'
+			]
+		},
+		{
+			id: 'psa_velocity',
+			analyte: 'psa',
+			title: 'PSA rising quickly',
+			severity: 'info',
+			shape: 'slope_per_year',
+			above: 0.75,
+			minReadings: 3,
+			minSpanDays: 540,
+			unlessMedication: ['five_ari', 'testosterone'],
+			says: 'PSA has been rising by more than 0.75 a year over several tests. PSA rises naturally with age and prostate size and after cycling or infection, and guidelines put limited weight on speed alone, but it is worth mentioning at your next visit.',
+			sources: [
+				'Carter HB et al. Longitudinal evaluation of prostate-specific antigen levels in men with and without prostate disease. JAMA 1992;267:2215-20 (PSA velocity > 0.75 ug/L/year over >= 3 readings in ~18 months)',
+				'EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (2024/2025): PSA velocity and doubling time add little to screening decisions; repeat a raised PSA after a few weeks before acting'
+			]
+		},
+		{
+			id: 'psa_rise_on_5ari',
+			analyte: 'psa',
+			title: 'PSA rising on finasteride or dutasteride',
+			severity: 'attention',
+			shape: 'consecutive',
+			count: 2,
+			direction: 'up',
+			minReadings: 3,
+			minSpanDays: 30,
+			medication: {
+				anyOf: ['five_ari']
+			},
+			says: 'You take finasteride or dutasteride, which keep PSA low, and PSA has gone up on two tests in a row. The labels advise checking any confirmed rise from the lowest value on treatment. Worth discussing with your doctor.',
+			sources: [
+				'Proscar (finasteride) and Avodart (dutasteride) SmPC section 4.4: PSA falls ~50% within 6 months; double the value for comparison with normal ranges; any confirmed rise from the lowest value warrants evaluation'
+			]
+		},
+		{
+			id: 'vitamin_b12_falling_on_metformin',
+			analyte: 'vitamin_b12',
+			title: 'Vitamin B12 falling on metformin',
+			severity: 'info',
+			shape: 'relative_change',
+			from: 'baseline',
+			below: -0.25,
+			minReadings: 2,
+			minSpanDays: 180,
+			medication: {
+				anyOf: ['metformin']
+			},
+			says: 'B12 has been drifting down while you take metformin, a known effect. Worth asking your doctor whether to check further or supplement.',
+			sources: [
+				'MHRA Drug Safety Update June 2022: metformin and reduced vitamin B12 levels - new advice for monitoring patients at risk (EU PRAC/CMDh SmPC update 2022)',
+				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA'
+			]
+		}
+	]
 };

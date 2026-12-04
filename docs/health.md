@@ -128,6 +128,12 @@ The rules live in `src/lib/health/pattern-data.ts`, run by
   with calcium, iron or a stomach-acid medicine (all three cut its
   absorption), or a suppressed TSH with high calcium, which an overactive
   thyroid can cause.
+- **Trends** over a test's readings: eGFR falling more than 5 a year,
+  creatinine up by more than 30 % since starting an ACE inhibitor or ARB
+  (measured from the last reading before the medicine), HbA1c crossing into
+  the prediabetes range, haemoglobin down 15 % since the previous test, and
+  others. Each is one of four shapes: a slope per year, a relative change, a
+  crossing between the last two readings, or a run of rises or falls.
 - **Medicines and what they move**: a medicine on the list is matched by its
   generic or Czech, German, Polish, Spanish or brand name, and a test's page
   says what it is known to do to that value.

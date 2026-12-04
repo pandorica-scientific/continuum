@@ -233,6 +233,92 @@ describe('health patterns', () => {
 		expect(findPatterns(compiled, steady, woman, []).findings).toEqual([]);
 	});
 
+	it('measures a change on a medicine from the last reading before it started', () => {
+		const onCalcium = compile(
+			{
+				...DATA,
+				trends: [
+					{
+						id: 'creatinine_up_on_calcium',
+						analyte: 'creatinine',
+						title: 'Creatinine up',
+						severity: 'attention',
+						shape: 'relative_change',
+						from: 'baseline',
+						above: 0.3,
+						minReadings: 2,
+						minSpanDays: 0,
+						medication: { anyOf: ['calcium_supplement'] },
+						says: 'Up since starting.',
+						sources: ['test']
+					}
+				]
+			},
+			KNOWN
+		);
+		const calcium = { name: 'Vitacalcin', startedOn: '2025-01-01', stoppedOn: null };
+		const ids = (values: [string, number][]) =>
+			findPatterns(onCalcium, new Map([['creatinine', values.map(([on, v]) => r(on, v))]]), woman, [
+				calcium
+			]).findings.map((f) => f.id);
+		// 60 long before, 70 just before starting, 95 after: +36 % from 70.
+		expect(
+			ids([
+				['2023-01-01', 60],
+				['2024-12-01', 70],
+				['2025-03-01', 95]
+			])
+		).toEqual(['creatinine_up_on_calcium']);
+		// 75 just before, 95 after: +27 %, though +58 % from the very first.
+		expect(
+			ids([
+				['2023-01-01', 60],
+				['2024-12-01', 75],
+				['2025-03-01', 95]
+			])
+		).toEqual([]);
+		// Nothing before the start: measured from the first reading after it.
+		expect(
+			ids([
+				['2025-02-01', 70],
+				['2025-03-01', 95]
+			])
+		).toEqual(['creatinine_up_on_calcium']);
+	});
+
+	it('counts a crossing only between the last two readings', () => {
+		const crossing = compile(
+			{
+				...DATA,
+				trends: [
+					{
+						id: 'tsh_crossed',
+						analyte: 'tsh',
+						title: 'TSH crossed 4',
+						severity: 'info',
+						shape: 'crosses',
+						threshold: 4,
+						direction: 'up',
+						minReadings: 2,
+						minSpanDays: 0,
+						says: 'Crossed.',
+						sources: ['test']
+					}
+				]
+			},
+			KNOWN
+		);
+		const ids = (values: number[]) =>
+			findPatterns(
+				crossing,
+				new Map([['tsh', values.map((v, i) => r(`202${i}-01-01`, v))]]),
+				woman,
+				[]
+			).findings.map((f) => f.id);
+		expect(ids([5, 3, 4.5])).toEqual(['tsh_crossed']);
+		expect(ids([3, 5, 6])).toEqual([]);
+	});
+
 	it('says which results a medicine taken at the time is known to move', () => {
 		const readings = new Map([['tsh', [r('2025-03-01', 1.2, 0.27, 4.2)]]]);
 		const effects = findPatterns(compiled, readings, woman, [

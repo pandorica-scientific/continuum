@@ -311,23 +311,30 @@ function medicineGate(
 	unless: readonly string[] | undefined,
 	taken: readonly { medicine: TakenMedicine; classes: Set<string> }[],
 	day: string
-): { pass: boolean; medicines: string[] } {
+): { pass: boolean; medicines: string[]; startedOn: string | null } {
 	const active = taken.filter((t) => takenOn(t.medicine, day));
 	const has = (cls: string) => active.filter((t) => t.classes.has(cls));
-	if (unless?.some((cls) => has(cls).length > 0)) return { pass: false, medicines: [] };
-	if (!condition) return { pass: true, medicines: [] };
-	const used = new Set<string>();
+	const no = { pass: false, medicines: [], startedOn: null };
+	if (unless?.some((cls) => has(cls).length > 0)) return no;
+	if (!condition) return { pass: true, medicines: [], startedOn: null };
+	const used = new Set<TakenMedicine>();
 	for (const cls of condition.allOf ?? []) {
 		const found = has(cls);
-		if (found.length === 0) return { pass: false, medicines: [] };
-		found.forEach((t) => used.add(t.medicine.name));
+		if (found.length === 0) return no;
+		found.forEach((t) => used.add(t.medicine));
 	}
 	if (condition.anyOf?.length) {
 		const found = condition.anyOf.flatMap(has);
-		if (found.length === 0) return { pass: false, medicines: [] };
-		found.forEach((t) => used.add(t.medicine.name));
+		if (found.length === 0) return no;
+		found.forEach((t) => used.add(t.medicine));
 	}
-	return { pass: true, medicines: [...used] };
+	// The latest start among them: the day the combination began.
+	const starts = [...used].map((m) => m.startedOn).filter((d): d is string => Boolean(d));
+	return {
+		pass: true,
+		medicines: [...new Set([...used].map((m) => m.name))],
+		startedOn: starts.length ? starts.reduce((a, b) => (b > a ? b : a)) : null
+	};
 }
 
 function evaluateRule(
@@ -403,21 +410,37 @@ function beyond(value: number, limits: { below?: number; above?: number }): bool
 	);
 }
 
-function trendHolds(def: TrendDef, readings: readonly Reading[]): boolean {
+/**
+ * `startedOn` is when the medicine a trend is about began, if it is about one:
+ * a change is then measured from the last reading before it, or failing that
+ * the first one after.
+ */
+function trendHolds(
+	def: TrendDef,
+	readings: readonly Reading[],
+	startedOn: string | null
+): boolean {
 	const last = readings[readings.length - 1];
 	switch (def.shape) {
 		case 'slope_per_year':
 			return beyond(slopePerYear(readings), def);
 		case 'relative_change': {
-			const from = def.from === 'baseline' ? readings[0] : readings[readings.length - 2];
-			if (!from || from.value === 0) return false;
+			const from =
+				def.from === 'previous'
+					? readings[readings.length - 2]
+					: startedOn
+						? (readings.findLast((r) => r.on <= startedOn) ??
+							readings.find((r) => r.on > startedOn))
+						: readings[0];
+			if (!from || from === last || from.value === 0) return false;
 			return beyond((last.value - from.value) / from.value, def);
 		}
 		case 'crosses': {
-			const before = readings.slice(0, -1);
+			const previous = readings[readings.length - 2];
+			if (!previous) return false;
 			return def.direction === 'up'
-				? last.value >= def.threshold && before.every((r) => r.value < def.threshold)
-				: last.value <= def.threshold && before.every((r) => r.value > def.threshold);
+				? previous.value < def.threshold && last.value >= def.threshold
+				: previous.value > def.threshold && last.value <= def.threshold;
 		}
 		case 'consecutive': {
 			const run = readings.slice(-(def.count + 1));
@@ -445,7 +468,7 @@ function evaluateTrend(
 	if (readings.length < def.minReadings) return null;
 	if (daysBetween(readings[0].on, last.on) < def.minSpanDays) return null;
 	const gate = medicineGate(def.medication, def.unlessMedication, taken, last.on);
-	if (!gate.pass || !trendHolds(def, readings)) return null;
+	if (!gate.pass || !trendHolds(def, readings, gate.startedOn)) return null;
 	return {
 		id: def.id,
 		kind: 'trend',
