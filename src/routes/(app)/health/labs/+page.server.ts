@@ -7,10 +7,12 @@ import {
 	advanceReading,
 	analyteSummaries,
 	createManualReport,
+	healthPatterns,
 	listReports,
 	loadRegistry,
 	postedPerson,
-	uploadReport
+	uploadReport,
+	type SeriesPoint
 } from '$lib/server/health';
 import { CATEGORY_ORDER } from '$lib/health/analytes';
 import type { Actions, PageServerLoad } from './$types';
@@ -31,10 +33,11 @@ const REPORT_EXTENSIONS = new Set([
 export const load: PageServerLoad = async ({ parent }) => {
 	const { healthPerson } = await parent();
 	await advanceReading(healthPerson.id);
-	const [reports, summaries, registry] = await Promise.all([
+	const [reports, summaries, registry, patterns] = await Promise.all([
 		listReports(healthPerson.id),
 		analyteSummaries(healthPerson.id),
-		loadRegistry()
+		loadRegistry(),
+		healthPatterns(healthPerson.id)
 	]);
 
 	const order = [...registry.keys()];
@@ -59,7 +62,41 @@ export const load: PageServerLoad = async ({ parent }) => {
 				order.indexOf(a.key) - order.indexOf(b.key)
 		);
 
-	return { reports, analytes };
+	// Worked out from the readings above, never typed or read: a panel of their own, last.
+	const calculated = patterns.derived.map((d) => {
+		const { low, high, value } = d.latest;
+		const flag: SeriesPoint['flag'] =
+			high !== null && value > high
+				? 'high'
+				: low !== null && value < low
+					? 'low'
+					: low !== null || high !== null
+						? 'normal'
+						: null;
+		return {
+			key: d.key,
+			name: d.name,
+			category: 'calculated' as const,
+			unit: d.unit,
+			decimals: d.decimals,
+			count: d.recent.length,
+			latest: {
+				reportId: '',
+				collectedOn: d.latest.on,
+				value,
+				comparator: null,
+				low,
+				high,
+				rangeSource: low !== null || high !== null ? ('typical' as const) : null,
+				flag,
+				labName: 'calculated'
+			} satisfies SeriesPoint,
+			previous: d.previous?.value ?? null,
+			recent: d.recent
+		};
+	});
+
+	return { reports, analytes: [...analytes, ...calculated] };
 };
 
 export const actions: Actions = {

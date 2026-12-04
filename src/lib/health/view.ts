@@ -16,6 +16,13 @@ export const FLAG_PILL: Record<LabFlag, { hue: Hue; label: string }> = {
 	normal: { hue: 'green', label: 'in range' }
 };
 
+/** How soon a pattern is worth raising, as a pill. */
+export const SEVERITY_PILL: Record<'info' | 'attention' | 'prompt', { hue: Hue; label: string }> = {
+	prompt: { hue: 'red', label: 'ask soon' },
+	attention: { hue: 'yellow', label: 'next visit' },
+	info: { hue: 'blue', label: 'good to know' }
+};
+
 export const REPORT_STATUS: Record<EnumValue<'lab_report.status'>, { hue: Hue; label: string }> = {
 	reading: { hue: 'blue', label: 'reading' },
 	draft: { hue: 'yellow', label: 'to check' },

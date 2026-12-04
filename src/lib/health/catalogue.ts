@@ -22,13 +22,15 @@
  * except the enzymes (U/L, not µkat/l — the Czech habit converts exactly) and
  * the handful where mass units are the norm (ferritin, CRP, PSA).
  *
- * Reference ranges: TYPICAL adult and paediatric ranges, used only when a
- * report printed none, and labelled as such on screen. The range printed on a
- * report is that lab's, for that method, and always wins. LOINC codes are given
+ * Reference ranges live in `reference.ts`, by sex and age with their sources,
+ * and are joined on here: used only when a report printed none, and labelled
+ * as such on screen. The range printed on a report is that lab's, for that
+ * method, and always wins. LOINC codes are given
  * where the code for the canonical unit's property is certain and omitted
  * otherwise: a missing code is a gap, a wrong one is a lie.
  */
 import type { ConversionFacts } from './units';
+import { REFERENCE } from './reference';
 
 export type Sex = 'female' | 'male';
 
@@ -96,9 +98,9 @@ function differential(
 	stem: string,
 	names: AnalyteNames,
 	aliases: string[],
-	pct: { loinc: string; ranges: RangeRule[] },
-	abs: { loinc: string; ranges: RangeRule[] }
-): Analyte[] {
+	pct: { loinc: string },
+	abs: { loinc: string }
+): Omit<Analyte, 'ranges'>[] {
 	const all = [...Object.values(names), ...aliases];
 	return [
 		{
@@ -111,7 +113,6 @@ function differential(
 			canonicalUnit: '%',
 			decimals: 1,
 			loinc: pct.loinc,
-			ranges: pct.ranges,
 			plausible: [0, 100]
 		},
 		{
@@ -124,13 +125,12 @@ function differential(
 			canonicalUnit: '10^9/L',
 			decimals: 2,
 			loinc: abs.loinc,
-			ranges: abs.ranges,
 			plausible: [0, 300]
 		}
 	];
 }
 
-export const CATALOGUE: readonly Analyte[] = [
+const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 	// ---- Blood count ----
 	{
 		key: 'wbc',
@@ -154,13 +154,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '10^9/L',
 		decimals: 1,
 		loinc: '6690-2',
-		ranges: [
-			{ ageTo: 1, low: 6, high: 17.5 },
-			{ ageFrom: 1, ageTo: 6, low: 5, high: 15.5 },
-			{ ageFrom: 6, ageTo: 12, low: 4.5, high: 13.5 },
-			{ ageFrom: 12, ageTo: 18, low: 4.5, high: 11 },
-			{ ageFrom: 18, low: 4, high: 10 }
-		],
 		plausible: [0.1, 500]
 	},
 	{
@@ -185,13 +178,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '10^12/L',
 		decimals: 2,
 		loinc: '789-8',
-		ranges: [
-			{ ageFrom: 1, ageTo: 12, low: 3.9, high: 5.3 },
-			{ ageFrom: 12, ageTo: 18, sex: 'female', low: 3.8, high: 5.1 },
-			{ ageFrom: 12, ageTo: 18, sex: 'male', low: 4.1, high: 5.5 },
-			{ ageFrom: 18, sex: 'female', low: 3.8, high: 5.2 },
-			{ ageFrom: 18, sex: 'male', low: 4, high: 5.8 }
-		],
 		plausible: [0.5, 10]
 	},
 	{
@@ -210,14 +196,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		// Some German and Dutch labs print mmol/L, counted per haem.
 		molarMass: 16114,
 		loinc: '718-7',
-		ranges: [
-			{ ageFrom: 0.5, ageTo: 6, low: 105, high: 140 },
-			{ ageFrom: 6, ageTo: 12, low: 115, high: 155 },
-			{ ageFrom: 12, ageTo: 18, sex: 'female', low: 120, high: 160 },
-			{ ageFrom: 12, ageTo: 18, sex: 'male', low: 130, high: 160 },
-			{ ageFrom: 18, sex: 'female', low: 120, high: 160 },
-			{ ageFrom: 18, sex: 'male', low: 135, high: 175 }
-		],
 		plausible: [20, 260]
 	},
 	{
@@ -234,13 +212,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '%',
 		decimals: 1,
 		loinc: '4544-3',
-		ranges: [
-			{ ageFrom: 1, ageTo: 12, low: 33, high: 44 },
-			{ ageFrom: 12, ageTo: 18, sex: 'female', low: 35, high: 46 },
-			{ ageFrom: 12, ageTo: 18, sex: 'male', low: 37, high: 49 },
-			{ ageFrom: 18, sex: 'female', low: 35, high: 47 },
-			{ ageFrom: 18, sex: 'male', low: 40, high: 50 }
-		],
 		plausible: [10, 75]
 	},
 	{
@@ -257,10 +228,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'fL',
 		decimals: 1,
 		loinc: '787-2',
-		ranges: [
-			{ ageFrom: 1, ageTo: 12, low: 75, high: 90 },
-			{ ageFrom: 12, low: 82, high: 98 }
-		],
 		plausible: [40, 160]
 	},
 	{
@@ -277,10 +244,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'pg',
 		decimals: 1,
 		loinc: '785-6',
-		ranges: [
-			{ ageFrom: 1, ageTo: 12, low: 24, high: 31 },
-			{ ageFrom: 12, low: 28, high: 34 }
-		],
 		plausible: [10, 50]
 	},
 	{
@@ -297,7 +260,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'g/L',
 		decimals: 0,
 		loinc: '786-4',
-		ranges: [{ low: 320, high: 360 }],
 		plausible: [200, 450]
 	},
 	{
@@ -314,7 +276,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '%',
 		decimals: 1,
 		loinc: '788-0',
-		ranges: [{ low: 10, high: 15.2 }],
 		plausible: [5, 40]
 	},
 	{
@@ -331,10 +292,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '10^9/L',
 		decimals: 0,
 		loinc: '777-3',
-		ranges: [
-			{ ageTo: 18, low: 150, high: 450 },
-			{ ageFrom: 18, low: 150, high: 400 }
-		],
 		plausible: [1, 2500]
 	},
 	{
@@ -351,7 +308,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'fL',
 		decimals: 1,
 		loinc: '32623-1',
-		ranges: [{ low: 7.5, high: 12.5 }],
 		plausible: [3, 25]
 	},
 
@@ -360,14 +316,9 @@ export const CATALOGUE: readonly Analyte[] = [
 		'neut',
 		{ en: 'Neutrophils', cs: 'Neutrofily', pl: 'Neutrofile', de: 'Neutrophile', es: 'Neutrófilos' },
 		['NEU', 'NEUT', 'Neutrophile Granulozyten', 'Granulocyty neutrofilní', 'Segmenty'],
-		{ loinc: '770-8', ranges: [{ low: 45, high: 70 }] },
+		{ loinc: '770-8' },
 		{
-			loinc: '751-8',
-			ranges: [
-				{ ageFrom: 1, ageTo: 6, low: 1.5, high: 8.5 },
-				{ ageFrom: 6, ageTo: 18, low: 1.8, high: 8 },
-				{ ageFrom: 18, low: 2, high: 7 }
-			]
+			loinc: '751-8'
 		}
 	),
 	...differential(
@@ -375,42 +326,32 @@ export const CATALOGUE: readonly Analyte[] = [
 		{ en: 'Lymphocytes', cs: 'Lymfocyty', pl: 'Limfocyty', de: 'Lymphozyten', es: 'Linfocitos' },
 		['LYM', 'LYMPH', 'LY'],
 		{
-			loinc: '736-9',
-			ranges: [
-				{ ageFrom: 1, ageTo: 6, low: 35, high: 65 },
-				{ ageFrom: 6, ageTo: 18, low: 25, high: 50 },
-				{ ageFrom: 18, low: 20, high: 45 }
-			]
+			loinc: '736-9'
 		},
 		{
-			loinc: '731-0',
-			ranges: [
-				{ ageFrom: 1, ageTo: 6, low: 2, high: 8 },
-				{ ageFrom: 6, ageTo: 18, low: 1.2, high: 5.2 },
-				{ ageFrom: 18, low: 0.8, high: 4 }
-			]
+			loinc: '731-0'
 		}
 	),
 	...differential(
 		'mono',
 		{ en: 'Monocytes', cs: 'Monocyty', pl: 'Monocyty', de: 'Monozyten', es: 'Monocitos' },
 		['MON', 'MONO', 'MO'],
-		{ loinc: '5905-5', ranges: [{ low: 2, high: 12 }] },
-		{ loinc: '742-7', ranges: [{ low: 0.08, high: 1.2 }] }
+		{ loinc: '5905-5' },
+		{ loinc: '742-7' }
 	),
 	...differential(
 		'eos',
 		{ en: 'Eosinophils', cs: 'Eozinofily', pl: 'Eozynofile', de: 'Eosinophile', es: 'Eosinófilos' },
 		['EOS', 'EO', 'Eosinophils'],
-		{ loinc: '713-8', ranges: [{ low: 0, high: 5 }] },
-		{ loinc: '711-2', ranges: [{ low: 0, high: 0.5 }] }
+		{ loinc: '713-8' },
+		{ loinc: '711-2' }
 	),
 	...differential(
 		'baso',
 		{ en: 'Basophils', cs: 'Bazofily', pl: 'Bazofile', de: 'Basophile', es: 'Basófilos' },
 		['BAS', 'BASO', 'BA'],
-		{ loinc: '706-2', ranges: [{ low: 0, high: 1.5 }] },
-		{ loinc: '704-7', ranges: [{ low: 0, high: 0.2 }] }
+		{ loinc: '706-2' },
+		{ loinc: '704-7' }
 	),
 
 	// ---- Glucose & metabolism ----
@@ -435,7 +376,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		molarMass: 180.16,
 		loinc: '14749-6',
 		// Fasting. A report that names a random or post-prandial sample prints its own.
-		ranges: [{ low: 3.9, high: 5.6 }],
 		plausible: [0.5, 60]
 	},
 	{
@@ -466,7 +406,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		// The DCCT/NGSP percentage is related to IFCC mmol/mol by the master
 		// equation, which has an offset: IFCC = 10.929 × (NGSP − 2.15).
 		conversions: [{ unit: '%', factor: 10.929, offset: -23.497 }],
-		ranges: [{ low: 20, high: 42 }],
 		plausible: [10, 200]
 	},
 	{
@@ -480,7 +419,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		// Moles and international units are not one dimension; 6 pmol per µIU
 		// is the conversion the WHO standard and most labs use.
 		conversions: [{ unit: 'pmol/L', factor: 1 / 6 }],
-		ranges: [{ low: 2.6, high: 24.9 }],
 		plausible: [0.1, 1000]
 	},
 
@@ -500,13 +438,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 0,
 		molarMass: 113.12,
 		loinc: '14682-9',
-		ranges: [
-			{ ageFrom: 1, ageTo: 6, low: 15, high: 40 },
-			{ ageFrom: 6, ageTo: 12, low: 25, high: 60 },
-			{ ageFrom: 12, ageTo: 18, low: 40, high: 90 },
-			{ ageFrom: 18, sex: 'female', low: 49, high: 90 },
-			{ ageFrom: 18, sex: 'male', low: 64, high: 104 }
-		],
 		plausible: [5, 2500]
 	},
 	{
@@ -517,11 +448,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 1,
 		molarMass: 60.06,
-		ranges: [
-			{ ageTo: 18, low: 1.8, high: 6.4 },
-			{ ageFrom: 18, ageTo: 50, low: 2.8, high: 8 },
-			{ ageFrom: 50, low: 3.2, high: 8.2 }
-		],
 		plausible: [0.5, 80]
 	},
 	{
@@ -550,7 +476,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mL/min/1.73m²',
 		decimals: 0,
 		loinc: '98979-8',
-		ranges: [{ low: 90 }],
 		plausible: [1, 200]
 	},
 	{
@@ -568,11 +493,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 0,
 		molarMass: 168.11,
 		loinc: '14933-6',
-		ranges: [
-			{ ageTo: 12, low: 120, high: 330 },
-			{ ageFrom: 12, sex: 'female', low: 142, high: 339 },
-			{ ageFrom: 12, sex: 'male', low: 202, high: 416 }
-		],
 		plausible: [30, 1500]
 	},
 
@@ -585,7 +505,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 0,
 		loinc: '2951-2',
-		ranges: [{ low: 136, high: 145 }],
 		plausible: [90, 200]
 	},
 	{
@@ -596,7 +515,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 1,
 		loinc: '2823-3',
-		ranges: [{ low: 3.5, high: 5.1 }],
 		plausible: [1, 10]
 	},
 	{
@@ -607,7 +525,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 0,
 		loinc: '2075-0',
-		ranges: [{ low: 98, high: 107 }],
 		plausible: [60, 150]
 	},
 	{
@@ -619,10 +536,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 40.078,
 		loinc: '17861-6',
-		ranges: [
-			{ ageTo: 18, low: 2.2, high: 2.7 },
-			{ ageFrom: 18, low: 2.15, high: 2.55 }
-		],
 		plausible: [0.5, 5]
 	},
 	{
@@ -633,7 +546,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 2,
 		molarMass: 24.305,
-		ranges: [{ low: 0.66, high: 1.07 }],
 		plausible: [0.1, 4]
 	},
 	{
@@ -654,10 +566,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		// Reported as elemental phosphorus.
 		molarMass: 30.974,
-		ranges: [
-			{ ageFrom: 1, ageTo: 18, low: 1, high: 1.9 },
-			{ ageFrom: 18, low: 0.81, high: 1.45 }
-		],
 		plausible: [0.1, 6]
 	},
 
@@ -685,11 +593,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '1742-6',
-		ranges: [
-			{ ageTo: 18, low: 0, high: 40 },
-			{ ageFrom: 18, sex: 'female', low: 0, high: 35 },
-			{ ageFrom: 18, sex: 'male', low: 0, high: 50 }
-		],
 		plausible: [0, 20000]
 	},
 	{
@@ -715,11 +618,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '1920-8',
-		ranges: [
-			{ ageTo: 18, low: 0, high: 45 },
-			{ ageFrom: 18, sex: 'female', low: 0, high: 35 },
-			{ ageFrom: 18, sex: 'male', low: 0, high: 50 }
-		],
 		plausible: [0, 20000]
 	},
 	{
@@ -747,11 +645,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '2324-2',
-		ranges: [
-			{ ageTo: 18, low: 0, high: 30 },
-			{ ageFrom: 18, sex: 'female', low: 0, high: 40 },
-			{ ageFrom: 18, sex: 'male', low: 0, high: 60 }
-		],
 		plausible: [0, 10000]
 	},
 	{
@@ -769,12 +662,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 0,
 		loinc: '6768-6',
 		// Bone growth: children run several times the adult range.
-		ranges: [
-			{ ageFrom: 1, ageTo: 10, low: 140, high: 400 },
-			{ ageFrom: 10, ageTo: 16, low: 100, high: 500 },
-			{ ageFrom: 16, ageTo: 18, low: 50, high: 220 },
-			{ ageFrom: 18, low: 40, high: 130 }
-		],
 		plausible: [5, 5000]
 	},
 	{
@@ -803,7 +690,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 1,
 		molarMass: 584.66,
 		loinc: '14631-6',
-		ranges: [{ low: 0, high: 21 }],
 		plausible: [0, 1000]
 	},
 	{
@@ -831,7 +717,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 1,
 		molarMass: 584.66,
 		loinc: '14629-0',
-		ranges: [{ low: 0, high: 5 }],
 		plausible: [0, 700]
 	},
 	{
@@ -842,7 +727,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'g/L',
 		decimals: 1,
 		loinc: '1751-7',
-		ranges: [{ low: 35, high: 52 }],
 		plausible: [5, 70]
 	},
 	{
@@ -868,7 +752,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'g/L',
 		decimals: 1,
 		loinc: '2885-2',
-		ranges: [{ low: 64, high: 83 }],
 		plausible: [20, 140]
 	},
 
@@ -887,7 +770,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '2532-0',
-		ranges: [{ ageFrom: 18, low: 135, high: 225 }],
 		plausible: [10, 30000]
 	},
 	{
@@ -904,10 +786,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '2157-6',
-		ranges: [
-			{ ageFrom: 18, sex: 'female', low: 0, high: 170 },
-			{ ageFrom: 18, sex: 'male', low: 0, high: 190 }
-		],
 		plausible: [0, 200000]
 	},
 	{
@@ -918,7 +796,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '1798-8',
-		ranges: [{ low: 28, high: 100 }],
 		plausible: [1, 20000]
 	},
 	{
@@ -929,7 +806,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'U/L',
 		decimals: 0,
 		loinc: '3040-3',
-		ranges: [{ low: 13, high: 60 }],
 		plausible: [1, 20000]
 	},
 
@@ -959,10 +835,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 386.65,
 		loinc: '14647-2',
-		ranges: [
-			{ ageTo: 18, low: 0, high: 4.4 },
-			{ ageFrom: 18, low: 0, high: 5 }
-		],
 		plausible: [0.5, 30]
 	},
 	{
@@ -988,10 +860,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 386.65,
 		loinc: '14646-4',
-		ranges: [
-			{ sex: 'female', low: 1.2 },
-			{ sex: 'male', low: 1 }
-		],
 		plausible: [0.1, 6]
 	},
 	{
@@ -1019,10 +887,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 2,
 		molarMass: 386.65,
-		ranges: [
-			{ ageTo: 18, low: 0, high: 2.8 },
-			{ ageFrom: 18, low: 0, high: 3 }
-		],
 		plausible: [0.05, 25]
 	},
 	{
@@ -1039,7 +903,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mmol/L',
 		decimals: 2,
 		molarMass: 386.65,
-		ranges: [{ low: 0, high: 3.8 }],
 		plausible: [0.1, 30]
 	},
 	{
@@ -1057,7 +920,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 885.7,
 		loinc: '14927-8',
-		ranges: [{ low: 0, high: 1.7 }],
 		plausible: [0.1, 120]
 	},
 
@@ -1085,12 +947,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mIU/L',
 		decimals: 2,
 		loinc: '3016-3',
-		ranges: [
-			{ ageFrom: 1, ageTo: 6, low: 0.7, high: 5.97 },
-			{ ageFrom: 6, ageTo: 12, low: 0.6, high: 4.84 },
-			{ ageFrom: 12, ageTo: 18, low: 0.51, high: 4.3 },
-			{ ageFrom: 18, low: 0.27, high: 4.2 }
-		],
 		plausible: [0.001, 500]
 	},
 	{
@@ -1117,7 +973,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 1,
 		molarMass: 776.87,
 		loinc: '14920-3',
-		ranges: [{ low: 12, high: 22 }],
 		plausible: [1, 150]
 	},
 	{
@@ -1144,7 +999,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 650.97,
 		loinc: '14928-6',
-		ranges: [{ low: 3.1, high: 6.8 }],
 		plausible: [0.5, 60]
 	},
 	{
@@ -1172,7 +1026,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'IU/mL',
 		decimals: 1,
 		loinc: '8099-4',
-		ranges: [{ low: 0, high: 34 }],
 		plausible: [0, 20000]
 	},
 
@@ -1186,10 +1039,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 1,
 		molarMass: 55.845,
 		loinc: '14798-3',
-		ranges: [
-			{ sex: 'female', low: 9, high: 30 },
-			{ sex: 'male', low: 11, high: 30 }
-		],
 		plausible: [0.5, 120]
 	},
 	{
@@ -1200,11 +1049,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'µg/L',
 		decimals: 0,
 		loinc: '2276-4',
-		ranges: [
-			{ ageTo: 18, low: 10, high: 140 },
-			{ ageFrom: 18, sex: 'female', low: 13, high: 150 },
-			{ ageFrom: 18, sex: 'male', low: 30, high: 400 }
-		],
 		plausible: [0.5, 100000]
 	},
 	{
@@ -1221,7 +1065,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'g/L',
 		decimals: 2,
 		loinc: '3034-6',
-		ranges: [{ low: 2, high: 3.6 }],
 		plausible: [0.2, 8]
 	},
 	{
@@ -1245,10 +1088,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '%',
 		decimals: 0,
 		loinc: '2502-3',
-		ranges: [
-			{ sex: 'female', low: 15, high: 50 },
-			{ sex: 'male', low: 20, high: 50 }
-		],
 		plausible: [1, 100]
 	},
 
@@ -1286,7 +1125,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		molarMass: 400.64,
 		// Sufficiency rather than a population range: half the population sits
 		// below 75 in a northern winter, which is the point of measuring it.
-		ranges: [{ low: 75, high: 250 }],
 		plausible: [2, 1000]
 	},
 	{
@@ -1313,7 +1151,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 0,
 		molarMass: 1355.37,
 		loinc: '14685-2',
-		ranges: [{ low: 145, high: 569 }],
 		plausible: [20, 6000]
 	},
 	{
@@ -1340,7 +1177,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 1,
 		molarMass: 441.4,
 		loinc: '14732-2',
-		ranges: [{ low: 10, high: 42 }],
 		plausible: [1, 200]
 	},
 
@@ -1367,7 +1203,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mg/L',
 		decimals: 1,
 		loinc: '1988-5',
-		ranges: [{ low: 0, high: 5 }],
 		plausible: [0, 700]
 	},
 	{
@@ -1398,13 +1233,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mm/h',
 		decimals: 0,
 		loinc: '4537-7',
-		ranges: [
-			{ ageTo: 18, low: 0, high: 10 },
-			{ ageFrom: 18, ageTo: 50, sex: 'female', low: 0, high: 20 },
-			{ ageFrom: 18, ageTo: 50, sex: 'male', low: 0, high: 15 },
-			{ ageFrom: 50, sex: 'female', low: 0, high: 30 },
-			{ ageFrom: 50, sex: 'male', low: 0, high: 20 }
-		],
 		plausible: [0, 200]
 	},
 
@@ -1424,7 +1252,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: '',
 		decimals: 2,
 		loinc: '6301-6',
-		ranges: [{ low: 0.8, high: 1.2 }],
 		plausible: [0.5, 15]
 	},
 	{
@@ -1450,7 +1277,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 's',
 		decimals: 1,
 		loinc: '3173-2',
-		ranges: [{ low: 25, high: 37 }],
 		plausible: [10, 250]
 	},
 	{
@@ -1467,7 +1293,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'g/L',
 		decimals: 2,
 		loinc: '3255-7',
-		ranges: [{ low: 1.8, high: 4.2 }],
 		plausible: [0.2, 15]
 	},
 	{
@@ -1478,7 +1303,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'mg/L',
 		decimals: 2,
 		loinc: '48065-7',
-		ranges: [{ low: 0, high: 0.5 }],
 		plausible: [0, 120]
 	},
 
@@ -1504,10 +1328,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 2,
 		molarMass: 288.42,
 		loinc: '14913-8',
-		ranges: [
-			{ ageFrom: 18, sex: 'female', low: 0.29, high: 1.67 },
-			{ ageFrom: 18, sex: 'male', low: 8.6, high: 29 }
-		],
 		plausible: [0.01, 150]
 	},
 	{
@@ -1519,7 +1339,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		decimals: 0,
 		molarMass: 362.46,
 		// A morning sample; an evening one prints its own, much lower, range.
-		ranges: [{ low: 166, high: 507 }],
 		plausible: [1, 3500]
 	},
 	{
@@ -1545,12 +1364,6 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'µg/L',
 		decimals: 2,
 		loinc: '2857-1',
-		ranges: [
-			{ ageFrom: 18, ageTo: 50, sex: 'male', low: 0, high: 2.5 },
-			{ ageFrom: 50, ageTo: 60, sex: 'male', low: 0, high: 3.5 },
-			{ ageFrom: 60, ageTo: 70, sex: 'male', low: 0, high: 4.5 },
-			{ ageFrom: 70, sex: 'male', low: 0, high: 6.5 }
-		],
 		plausible: [0, 20000]
 	},
 
@@ -1563,13 +1376,15 @@ export const CATALOGUE: readonly Analyte[] = [
 		canonicalUnit: 'ng/L',
 		decimals: 0,
 		loinc: '33762-6',
-		ranges: [
-			{ ageTo: 75, low: 0, high: 125 },
-			{ ageFrom: 75, low: 0, high: 450 }
-		],
 		plausible: [0, 200000]
 	}
 ];
+
+/** Every test, with its typical ranges from `reference.ts`. */
+export const CATALOGUE: readonly Analyte[] = ENTRIES.map((entry) => ({
+	...entry,
+	ranges: REFERENCE[entry.key]?.ranges ?? []
+}));
 
 const BY_KEY = new Map(CATALOGUE.map((analyte) => [analyte.key, analyte]));
 

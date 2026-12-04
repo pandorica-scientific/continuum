@@ -8,7 +8,7 @@ import {
 	parseRange,
 	parseReport
 } from '$lib/health/parse';
-import { CATALOGUE, catalogueAnalyte } from '$lib/health/catalogue';
+import { CATALOGUE, catalogueAnalyte, type RangeRule } from '$lib/health/catalogue';
 import { buildIndex, matchName } from '$lib/health/names';
 import { flagAgainst, resolveRow } from '$lib/health/canonical';
 import { ageOn, typicalRange } from '$lib/health/ranges';
@@ -309,7 +309,15 @@ describe('flagAgainst', () => {
 });
 
 describe('typicalRange', () => {
-	const hgb = catalogueAnalyte('hgb')!.ranges;
+	// Fixed bands, so the test is of the picking and not of today's data.
+	const hgb: RangeRule[] = [
+		{ ageFrom: 0.5, ageTo: 6, low: 105, high: 140 },
+		{ ageFrom: 6, ageTo: 12, low: 115, high: 155 },
+		{ ageFrom: 12, ageTo: 18, sex: 'female', low: 120, high: 160 },
+		{ ageFrom: 12, ageTo: 18, sex: 'male', low: 130, high: 160 },
+		{ ageFrom: 18, sex: 'female', low: 120, high: 160 },
+		{ ageFrom: 18, sex: 'male', low: 135, high: 175 }
+	];
 
 	it('picks the band for the sex and age', () => {
 		expect(typicalRange(hgb, { sex: 'female', age: 40 })).toMatchObject({ low: 120, high: 160 });

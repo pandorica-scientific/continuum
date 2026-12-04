@@ -2,12 +2,17 @@
 import { error } from '@sveltejs/kit';
 import {
 	analyteSeries,
+	derivedDef,
+	healthPatterns,
 	loadProfile,
 	loadRegistry,
 	medicationSpans,
-	rangeSubjectOn
+	rangeSubjectOn,
+	type SeriesPoint
 } from '$lib/server/health';
 import { typicalRange } from '$lib/health/ranges';
+import type { AnalyteNames } from '$lib/health/catalogue';
+import { REFERENCE } from '$lib/health/reference';
 import { localToday } from '$lib/dates';
 import type { PageServerLoad } from './$types';
 
@@ -15,28 +20,75 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 	const { healthPerson } = await parent();
 	const registry = await loadRegistry();
 	const analyte = registry.get(params.key);
-	if (!analyte) error(404, 'No such test');
-	const [series, medications, profile] = await Promise.all([
-		analyteSeries(healthPerson.id, analyte.key),
+	// A derived value — a corrected calcium, an eGFR worked out here — has a
+	// page like a test, drawn from the readings it is computed from.
+	const derived = analyte ? undefined : derivedDef(params.key);
+	if (!analyte && !derived) error(404, 'No such test');
+
+	const [measured, medications, profile, patterns] = await Promise.all([
+		analyte ? analyteSeries(healthPerson.id, analyte.key) : Promise.resolve([]),
 		medicationSpans(healthPerson.id),
-		loadProfile(healthPerson.id)
+		loadProfile(healthPerson.id),
+		healthPatterns(healthPerson.id)
 	]);
-	// The range a value would be read against today, for the caption: the
-	// band on the chart is each report's own.
-	const today = typicalRange(analyte.ranges, rangeSubjectOn(profile, localToday()));
+	const series: SeriesPoint[] = analyte
+		? measured
+		: (patterns.derivedSeries.get(params.key) ?? []).map((r) => ({
+				reportId: '',
+				collectedOn: r.on,
+				value: r.value,
+				comparator: null,
+				low: r.low,
+				high: r.high,
+				rangeSource: r.low !== null || r.high !== null ? 'typical' : null,
+				flag:
+					r.high !== null && r.value > r.high
+						? 'high'
+						: r.low !== null && r.value < r.low
+							? 'low'
+							: r.low !== null || r.high !== null
+								? 'normal'
+								: null,
+				labName: 'calculated'
+			}));
+
+	const ranges = analyte?.ranges ?? derived?.ranges ?? [];
+	// The range a value would be read against today, for the caption.
+	const today = typicalRange(ranges, rangeSubjectOn(profile, localToday()));
 	return {
-		analyte: {
-			key: analyte.key,
-			name: analyte.names.en,
-			names: analyte.names,
-			aliases: analyte.aliases.slice(0, 8),
-			unit: analyte.canonicalUnit,
-			decimals: analyte.decimals,
-			loinc: analyte.loinc ?? null,
-			custom: analyte.custom
-		},
+		analyte: analyte
+			? {
+					key: analyte.key,
+					name: analyte.names.en,
+					names: analyte.names,
+					aliases: analyte.aliases.slice(0, 8),
+					unit: analyte.canonicalUnit,
+					decimals: analyte.decimals,
+					loinc: analyte.loinc ?? null,
+					custom: analyte.custom,
+					derived: null
+				}
+			: {
+					key: derived!.key,
+					name: derived!.name,
+					names: { en: derived!.name } as AnalyteNames,
+					aliases: [],
+					unit: derived!.unit,
+					decimals: derived!.decimals,
+					loinc: null,
+					custom: false,
+					derived: {
+						formula: derived!.formula,
+						inputs: derived!.inputs.map((key) => registry.get(key)?.names.en ?? key),
+						note: derived!.note ?? null,
+						sources: derived!.sources
+					}
+				},
 		typical: today && (today.low !== null || today.high !== null) ? today : null,
+		reference: analyte && REFERENCE[analyte.key] ? REFERENCE[analyte.key] : null,
 		series,
-		medications
+		medications,
+		findings: patterns.findings.filter((f) => f.keys.includes(params.key)),
+		effects: patterns.effects.filter((e) => e.analyte === params.key)
 	};
 };

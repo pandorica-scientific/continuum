@@ -55,7 +55,7 @@
 	});
 
 	const groups = $derived.by(() => {
-		const out: { category: AnalyteCategory; rows: typeof visible }[] = [];
+		const out: { category: AnalyteCategory | 'calculated'; rows: typeof visible }[] = [];
 		for (const row of visible) {
 			const last = out[out.length - 1];
 			if (last && last.category === row.category) last.rows.push(row);
@@ -143,7 +143,11 @@
 	<div class="panels">
 		{#each groups as group (group.category)}
 			<div class="card panel">
-				<h2 class="eyebrow">{ANALYTE_CATEGORIES[group.category]}</h2>
+				<h2 class="eyebrow">
+					{group.category === 'calculated'
+						? 'Calculated from these results'
+						: ANALYTE_CATEGORIES[group.category]}
+				</h2>
 				<ul class="analytes">
 					{#each group.rows as a (a.key)}
 						{@const flag = a.latest.flag}

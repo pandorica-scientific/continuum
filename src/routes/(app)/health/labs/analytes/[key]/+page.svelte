@@ -8,6 +8,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
 	import TrendChart from '$lib/health/TrendChart.svelte';
+	import FindingList from '$lib/health/FindingList.svelte';
 	import type { Tile } from '$lib/components/tiles';
 	import type { TrendMarker } from '$lib/health/trend';
 	import { FLAG_PILL, change, printedRange, printedValue, rangeLabel } from '$lib/health/view';
@@ -64,7 +65,7 @@
 						wash: 'purple'
 					},
 					{
-						label: 'Typical range',
+						label: data.reference?.kind === 'decision' ? 'Target' : 'Typical range',
 						value: data.typical
 							? printedRange(data.typical.low, data.typical.high, a.decimals) || '—'
 							: '—',
@@ -91,7 +92,12 @@
 	);
 </script>
 
-<ScreenHeader title={a.name} caption="In {a.unit}, whatever unit each lab printed it in." />
+<ScreenHeader
+	title={a.name}
+	caption={a.derived
+		? `Worked out from ${a.derived.inputs.join(', ')} measured the same day.`
+		: `In ${a.unit}, whatever unit each lab printed it in.`}
+/>
 
 {#if tiles.length}<SummaryBand {tiles} />{/if}
 
@@ -127,12 +133,30 @@
 		</p>
 	</section>
 
+	{#if data.findings.length || data.effects.length}
+		<section class="section card">
+			<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
+			{#if data.findings.length}<FindingList findings={data.findings} />{/if}
+			{#each data.effects as e (e.medicine + e.generic)}
+				<p class="effect">
+					<strong>{e.medicine}</strong>
+					{#if e.medicine.toLowerCase() !== e.generic}<span class="quiet">({e.generic})</span>{/if}
+					— {e.how}
+				</p>
+			{/each}
+		</section>
+	{/if}
+
 	<section class="section card">
 		<Eyebrow icon="folders" hue="--purple" label="Every reading" />
 		<ul class="readings">
 			{#each [...data.series].reverse() as p, i (i)}
 				<li>
-					<a href="/health/labs/{p.reportId}">
+					<svelte:element
+						this={p.reportId ? 'a' : 'div'}
+						class="reading"
+						href={p.reportId ? `/health/labs/${p.reportId}` : undefined}
+					>
 						<span class="mono date">{p.collectedOn}</span>
 						<span class="mono value">
 							{printedValue(p.value, a.decimals, p.comparator)}
@@ -145,11 +169,44 @@
 							<Pill hue={FLAG_PILL[p.flag].hue}>{FLAG_PILL[p.flag].label}</Pill>
 						{/if}
 						<span class="quiet lab">{p.labName}</span>
-					</a>
+					</svelte:element>
 				</li>
 			{/each}
 		</ul>
 	</section>
+{/if}
+
+{#if a.derived}
+	<p class="names quiet">
+		Formula <span class="mono">{a.derived.formula}</span>.
+		{#if a.derived.note}{a.derived.note}{/if}
+	</p>
+	<details class="basis">
+		<summary class="quiet">Where the formula comes from</summary>
+		<ul class="quiet">
+			{#each a.derived.sources as source (source)}<li>{source}</li>{/each}
+		</ul>
+	</details>
+{/if}
+
+{#if data.reference}
+	<details class="basis">
+		<summary class="quiet">
+			Where the typical range comes from
+			{#if data.reference.kind === 'decision'}— a clinical target, not the spread of healthy people{:else if data.reference.kind === 'mixed'}—
+				a population range at some ages, a clinical target at others{/if}
+		</summary>
+		{#if data.reference.note}<p class="quiet">{data.reference.note}</p>{/if}
+		<ul class="quiet">
+			{#each data.reference.sources as source (source)}
+				<li>
+					{#if source.startsWith('http')}<a href={source} rel="noreferrer" target="_blank"
+							>{source}</a
+						>{:else}{source}{/if}
+				</li>
+			{/each}
+		</ul>
+	</details>
 {/if}
 
 {#if otherNames.length || a.loinc}
@@ -212,7 +269,7 @@
 		margin: 0;
 		padding: 0;
 	}
-	.readings a {
+	.reading {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
@@ -223,10 +280,10 @@
 		text-decoration: none;
 		font-size: var(--text-md);
 	}
-	.readings li:first-child a {
+	.readings li:first-child .reading {
 		border-top: none;
 	}
-	.readings a:hover .value {
+	a.reading:hover .value {
 		color: var(--blue);
 	}
 	.date {
@@ -242,6 +299,26 @@
 	.lab {
 		flex: 1;
 		text-align: right;
+	}
+	.basis {
+		margin-top: var(--space-8);
+		max-width: 80ch;
+	}
+	.basis summary {
+		cursor: pointer;
+	}
+	.basis p,
+	.basis ul {
+		margin: var(--space-3) 0 0;
+	}
+	.basis a {
+		color: inherit;
+		word-break: break-all;
+	}
+	.effect {
+		margin: 0;
+		font-size: var(--text-md);
+		max-width: 72ch;
 	}
 	.quiet {
 		color: var(--fg3);

@@ -6,6 +6,7 @@ import {
 	dateField,
 	enumField,
 	healthOverview,
+	healthPatterns,
 	loadProfile,
 	loadRegistry,
 	postedPerson,
@@ -19,14 +20,16 @@ export const load: PageServerLoad = async ({ parent }) => {
 	const { healthPerson } = await parent();
 	await advanceReading(healthPerson.id);
 	const today = localToday();
-	const [overview, profile, registry] = await Promise.all([
+	const [overview, profile, registry, patterns] = await Promise.all([
 		healthOverview(healthPerson.id, today, ''),
 		loadProfile(healthPerson.id),
-		loadRegistry()
+		loadRegistry(),
+		healthPatterns(healthPerson.id)
 	]);
 	return {
 		today,
 		profile,
+		findings: patterns.findings,
 		overview: {
 			...overview,
 			// Named and rounded here, so the screen does not need the catalogue.

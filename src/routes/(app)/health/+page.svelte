@@ -12,6 +12,7 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import IconTile from '$lib/components/IconTile.svelte';
 	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
+	import FindingList from '$lib/health/FindingList.svelte';
 	import type { Tile } from '$lib/components/tiles';
 	import type { IconName } from '$lib/icons';
 	import { BLOOD_TYPES, CONDITION_STATUS, FLAG_PILL, rangeLabel } from '$lib/health/view';
@@ -95,6 +96,16 @@
 
 <div class="board">
 	<div class="column">
+		{#if data.findings.length}
+			<section class="card">
+				<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
+				<FindingList findings={data.findings} />
+				<p class="quiet">
+					Combinations of results that published guidelines single out, read from the latest
+					confirmed values. Not a diagnosis — a list of things to ask about.
+				</p>
+			</section>
+		{/if}
 		<section class="card">
 			<Eyebrow icon="flask" hue="--purple" label="Out of range">
 				{#snippet right()}<a class="open" href="/health/labs">Open →</a>{/snippet}

@@ -15,3 +15,4 @@ export * from './imaging';
 export * from './overview';
 export * from './form';
 export * from './documents';
+export * from './patterns';

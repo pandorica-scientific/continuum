@@ -791,11 +791,11 @@ export interface AnalyteSummary {
 	recent: number[];
 }
 
-/** One line per analyte this person has confirmed values for. */
-export async function analyteSummaries(
+/** Every confirmed value of every analyte for one person, oldest first per key. */
+export async function allSeries(
 	personId: string,
 	handle: Queryable = db
-): Promise<AnalyteSummary[]> {
+): Promise<Map<string, SeriesPoint[]>> {
 	const rows = await handle
 		.select({
 			key: labResult.analyteKey,
@@ -842,6 +842,15 @@ export async function analyteSummaries(
 		list.push(withTypical(stored, registry.get(row.key!), profile));
 		byKey.set(row.key!, list);
 	}
+	return byKey;
+}
+
+/** One line per analyte this person has confirmed values for. */
+export async function analyteSummaries(
+	personId: string,
+	handle: Queryable = db
+): Promise<AnalyteSummary[]> {
+	const byKey = await allSeries(personId, handle);
 	return [...byKey.entries()].map(([key, points]) => ({
 		key,
 		count: points.length,

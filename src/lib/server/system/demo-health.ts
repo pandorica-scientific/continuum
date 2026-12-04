@@ -103,8 +103,12 @@ const JANA_REPORTS: DemoReport[] = [
 		daysAgo: 24,
 		lab: 'Synlab Praha',
 		lines: [
-			['tsh', 'S-TSH', 1.6, 'mIU/l', 0.27, 4.2],
-			['ft4', 'S-fT4', 16.3, 'pmol/l', 12, 22],
+			// Up again since the calcium tablets started: the pattern the
+			// levothyroxine-with-binders rule is there to point out.
+			['tsh', 'S-TSH', 4.6, 'mIU/l', 0.27, 4.2],
+			['ft4', 'S-fT4', 13.4, 'pmol/l', 12, 22],
+			['calcium', 'S-Vápník', 2.36, 'mmol/l', 2.15, 2.55],
+			['albumin', 'S-Albumin', 44, 'g/l', 35, 52],
 			['hgb', 'B-Hemoglobin', 133, 'g/l', 120, 160],
 			['ferritin', 'S-Ferritin', 58, 'µg/l', 13, 150],
 			['cholesterol', 'S-Cholesterol', 4.8, 'mmol/l', 2.9, 5.0],
@@ -307,6 +311,15 @@ export async function seedDemoHealth(
 			strength: '2000 IU',
 			dose: '1 capsule daily, October to April',
 			startedOn: isoDay(-400)
+		},
+		{
+			id: uuidv7(),
+			personId: people.jana,
+			name: 'Calcichew D3',
+			strength: '500 mg / 400 IU',
+			dose: '1 tablet with breakfast',
+			reason: 'Low bone density',
+			startedOn: isoDay(-200)
 		},
 		{
 			id: uuidv7(),
