@@ -189,3 +189,38 @@ describe('critical span text', () => {
 		expect(criticalSpanText('high', 1.25, 1.25, '', 1)).toBe('above 1.3');
 	});
 });
+
+describe('a value printed as a bound', () => {
+	it('is low or high only where the bound proves it', () => {
+		const under = { ...r('2025-01-01', 20, 0, 15), comparator: '<' as const };
+		expect(outsideFinding(potassium, under)).toBeNull();
+		const over = { ...r('2025-01-01', 6.5, 3.5, 5.1), comparator: '>' as const };
+		expect(outsideFinding(potassium, over)?.id).toBe('potassium_high');
+		const lowBound = { ...r('2025-01-01', 3.0, 3.5, 5.1), comparator: '<' as const };
+		expect(outsideFinding(potassium, lowBound)?.id).toBe('potassium_low');
+	});
+
+	it('never counts as a change for a pair, and a zero gives no percentage', () => {
+		const def: PairDef = {
+			id: 'k_cr',
+			a: 'potassium',
+			b: 'creatinine',
+			relation: 'positive',
+			why: 'Kidneys.',
+			windowDays: 0,
+			together: { require: 'one_outside', title: 'T', says: 'T.', severity: 'info' },
+			aAlone: { title: 'A', says: 'A.', severity: 'info', require: 'none' },
+			strength: 'moderate',
+			sources: ['t']
+		};
+		const v = (key: string): Variation | undefined =>
+			({ potassium: { rcvUp: 10, rcvDown: 10 }, creatinine: { rcvUp: 10, rcvDown: 10 } })[key];
+		const k = [r('2025-01-01', 4), { ...r('2025-06-01', 6), comparator: '>' as const }];
+		const cr = [r('2025-01-01', 80, 45, 90), r('2025-06-01', 81, 45, 90)];
+		expect(pairFinding(def, k, cr, v)).toBeNull();
+		const zero = [r('2025-01-01', 0), r('2025-06-01', 0)];
+		const kUp = [r('2025-01-01', 4), r('2025-06-01', 6)];
+		const found = pairFinding({ ...def, b: 'creatinine' }, kUp, zero, v)!;
+		expect(found.values[1].change).toBeUndefined();
+	});
+});

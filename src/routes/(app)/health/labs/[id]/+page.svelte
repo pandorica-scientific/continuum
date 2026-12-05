@@ -23,7 +23,13 @@
 	import { buildIndex, searchAnalytes } from '$lib/health/names';
 	import { parseRange, readValue } from '$lib/health/parse';
 	import { resolveRow } from '$lib/health/canonical';
-	import { FLAG_PILL, REPORT_STATUS, printedRange, printedValue } from '$lib/health/view';
+	import {
+		FLAG_PILL,
+		REPORT_STATUS,
+		matchNotesFor,
+		printedRange,
+		printedValue
+	} from '$lib/health/view';
 	import { documentFileHref, fileKindForExt } from '$lib/ui/file-viewer';
 
 	let { data, form } = $props();
@@ -51,6 +57,9 @@
 		value: string;
 		unit: string;
 		range: string;
+		/** What the reader wrote about the match, and the test it was about. */
+		stored: string[];
+		readAs: string;
 	}
 
 	let fresh = 0;
@@ -64,7 +73,9 @@
 			line: row.line,
 			value: row.rawValue,
 			unit: row.unit ?? '',
-			range: row.rawRange ?? ''
+			range: row.rawRange ?? '',
+			stored: row.warnings,
+			readAs: row.analyteKey ?? ''
 		}));
 	}
 
@@ -89,27 +100,29 @@
 		note = report.note;
 	}
 
-	// A read-again or a reopen changes the rows underneath; follow them.
+	// A read-again, a reopen or a save changes the rows underneath; follow them.
+	// The rows themselves are the signal: a read-again within one request goes
+	// draft → reading → draft, so the status alone can look unchanged while every
+	// row was replaced.
+	const serverRows = $derived(`${report.status}|${report.rows.map((row) => row.id).join(',')}`);
 	// svelte-ignore state_referenced_locally
-	let seenStatus = $state(data.report.status);
+	let seenRows = $state(serverRows);
 	$effect(() => {
-		if (report.status !== seenStatus) {
-			seenStatus = report.status;
+		if (serverRows !== seenRows) {
+			seenRows = serverRows;
 			reset();
 		}
 	});
 
-	// A new household test came back from the server: put it on the row that asked.
-	$effect(() => {
-		if (form?.on === 'analyte' && 'created' in form && typeof form.created === 'string') {
-			const at = Number(form.rowIndex);
-			if (rows[at] && registry.has(form.created)) {
-				rows[at].analyteKey = form.created;
-				rows[at].included = true;
-			}
-			addingAnalyteFor = null;
+	/** A new household test came back: put it on the row that asked, found by its key. */
+	function placeNewAnalyte(rowKey: string | undefined, created: unknown) {
+		const row = rows.find((r) => r.key === rowKey);
+		if (row && typeof created === 'string' && registry.has(created)) {
+			row.analyteKey = created;
+			row.included = true;
 		}
-	});
+		addingAnalyteFor = null;
+	}
 
 	// Still being read by OCR: look again until it has been.
 	$effect(() => {
@@ -135,7 +148,10 @@
 			analyte,
 			data.subject
 		);
-		const warnings = [...resolved.warnings];
+		const warnings = [
+			...matchNotesFor(row.stored, row.analyteKey === row.readAs),
+			...resolved.warnings
+		];
 		if (row.range.trim() && !range) warnings.push('Range not understood.');
 		return { analyte, resolved, warnings };
 	}
@@ -181,7 +197,9 @@
 			line: '',
 			value: '',
 			unit: '',
-			range: ''
+			range: '',
+			stored: [],
+			readAs: ''
 		});
 	}
 
@@ -499,10 +517,13 @@
 			class="dialog"
 			method="POST"
 			action="?/newAnalyte"
-			use:enhance={() =>
-				async ({ update }) => {
+			use:enhance={() => {
+				const rowKey = addingAnalyteFor === null ? undefined : rows[addingAnalyteFor]?.key;
+				return async ({ result, update }) => {
 					await update({ reset: false });
-				}}
+					if (result.type === 'success') placeNewAnalyte(rowKey, result.data?.created);
+				};
+			}}
 		>
 			<ActionError message={form?.on === 'analyte' ? (form?.message ?? null) : null} />
 			<input type="hidden" name="rowIndex" value={addingAnalyteFor} />

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import {
 	documentLink,
@@ -17,7 +17,10 @@ import {
 	confirmReport,
 	createManualReport,
 	loadReport,
+	listMedications,
 	readReport,
+	saveCondition,
+	saveMedication,
 	saveProfile,
 	saveReview,
 	uploadReport,
@@ -202,6 +205,26 @@ describe('a scan', () => {
 		expect(report!.rows.find((row) => row.rawName === 'S-Glukóza')?.analyteKey).toBe('glucose');
 	});
 
+	it('files its rows once when two loads read it at the same time', async () => {
+		const id = await scannedReport(CZECH_SCAN);
+		const [a, b] = await Promise.all([readReport(id, testDb), readReport(id, testDb)]);
+		expect([a, b]).toEqual(['draft', 'draft']);
+		const single = await scannedReport(CZECH_SCAN.replace('12.03.2025', '13.03.2025'));
+		await readReport(single, testDb);
+		const rows = await testDb.select().from(labResult).where(eq(labResult.reportId, id));
+		const once = await testDb.select().from(labResult).where(eq(labResult.reportId, single));
+		expect(rows.length).toBe(once.length);
+	});
+
+	it('fails at once when the file is one nothing here can read', async () => {
+		const doc = await makeDocument(testDb, { shelfKey: 'health', storedName: 'x.tif', ext: 'TIF' });
+		const [report] = await testDb
+			.insert(labReport)
+			.values({ id: crypto.randomUUID(), personId, documentId: doc.id, status: 'reading' })
+			.returning({ id: labReport.id });
+		expect(await readReport(report.id, testDb)).toBe('failed');
+	});
+
 	it('stays reading while nothing has been read, and fails once the job gave up', async () => {
 		const doc = await makeDocument(testDb, { shelfKey: 'health', storedName: 'x.jpg', ext: 'JPG' });
 		const [report] = await testDb
@@ -287,9 +310,15 @@ describe('review and confirm', () => {
 		expect(series[0].value).toBeCloseTo(5.9, 5);
 		expect(series[1].value).toBeCloseTo(6.105, 2);
 
-		// Untick a row and it leaves the chart.
-		await testDb.update(labResult).set({ included: false }).where(eq(labResult.reportId, scan));
+		// Untick one row and that value leaves the chart; the report's other rows stay.
+		const creatinineBefore = (await analyteSeries(personId, 'creatinine', testDb)).length;
+		expect(creatinineBefore).toBeGreaterThan(0);
+		await testDb
+			.update(labResult)
+			.set({ included: false })
+			.where(and(eq(labResult.reportId, scan), eq(labResult.analyteKey, 'glucose')));
 		expect((await analyteSeries(personId, 'glucose', testDb)).length).toBe(1);
+		expect((await analyteSeries(personId, 'creatinine', testDb)).length).toBe(creatinineBefore);
 
 		const summaries = await analyteSummaries(personId, testDb);
 		const glucose = summaries.find((summary) => summary.key === 'glucose');
@@ -368,5 +397,44 @@ describe('review and confirm', () => {
 		});
 		const summary = (await analyteSummaries(personId, testDb)).find((s) => s.key === 'ft3');
 		expect(summary?.latest.rangeSource).toBe('typical');
+	});
+});
+
+const conditionInput = (name: string) => ({
+	name,
+	code: '',
+	status: 'chronic' as const,
+	onsetOn: null,
+	resolvedOn: null,
+	notes: ''
+});
+const medicineInput = (conditionId: string | null) => ({
+	name: 'Euthyrox',
+	strength: '50 µg',
+	dose: '',
+	asNeeded: false,
+	reason: '',
+	conditionId,
+	prescriber: '',
+	startedOn: null,
+	stoppedOn: null,
+	notes: ''
+});
+
+describe('records', () => {
+	it('links a medicine only to a condition of the same person', async () => {
+		const other = await makePerson(testDb, { name: 'Someone else' });
+		const theirs = await saveCondition(other.id, null, conditionInput('Asthma'), testDb);
+		const mine = await saveCondition(personId, null, conditionInput('Hashimoto'), testDb);
+		const crossed = await saveMedication(personId, null, medicineInput(theirs), testDb);
+		const own = await saveMedication(personId, null, medicineInput(mine), testDb);
+		const meds = await listMedications(personId, testDb);
+		expect(meds.find((m) => m.id === crossed)?.conditionId).toBeNull();
+		expect(meds.find((m) => m.id === own)?.conditionId).toBe(mine);
+		// An id that is nobody's links to nothing rather than failing the save.
+		const stale = await saveMedication(personId, null, medicineInput(crypto.randomUUID()), testDb);
+		expect(
+			(await listMedications(personId, testDb)).find((m) => m.id === stale)?.conditionId
+		).toBeNull();
 	});
 });

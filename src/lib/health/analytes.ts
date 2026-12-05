@@ -52,14 +52,27 @@ export function analyteRegistry(customs: readonly CustomAnalyte[]): Map<string, 
  * catalogue adds later, and the database refuses any other shape.
  */
 export function customKey(name: string): string {
-	const slug = name
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.toLowerCase()
+	const folded = name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+	const slug = folded
 		.replace(/[^a-z0-9]+/g, '_')
 		.replace(/^_+|_+$/g, '')
 		.slice(0, 40);
-	return `custom_${slug || 'test'}`;
+	// Letters the slug cannot spell (Cyrillic, Greek, …) would otherwise make
+	// every such name the same key; a short hash of the name keeps them apart,
+	// and the same name still gives the same key.
+	const unspelled = /[^\p{ASCII}]/u.test(folded.replace(/[^\p{L}\p{N}]/gu, ''));
+	const tail = unspelled ? nameHash(name.trim().toLowerCase()) : '';
+	return `custom_${[slug, tail].filter(Boolean).join('_') || 'test'}`;
+}
+
+/** FNV-1a, 32 bits, as eight hex digits: short, stable, and only ever a tiebreak. */
+function nameHash(text: string): string {
+	let hash = 0x811c9dc5;
+	for (const char of text) {
+		hash ^= char.codePointAt(0)!;
+		hash = Math.imul(hash, 0x01000193) >>> 0;
+	}
+	return hash.toString(16).padStart(8, '0');
 }
 
 /** The name a screen shows: the English one, which every analyte has. */

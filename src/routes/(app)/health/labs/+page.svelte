@@ -106,7 +106,7 @@
 <ActionError message={form?.message ?? null} />
 
 <UploadDropzone
-	accept=".pdf,.png,.jpg,.jpeg,.webp,.heic,.heif,.tif,.tiff"
+	accept=".pdf,.png,.jpg,.jpeg,.webp,.heic,.heif"
 	multiple
 	idleText="Drop a lab report here — its PDF, or a photo of the paper"
 	busyText="Reading the report…"

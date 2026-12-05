@@ -13,6 +13,7 @@
  * for the screen — the original is what a doctor is sent, the preview is
  * what a person looks at.
  */
+import { ownLink } from './records';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { extname } from 'node:path';
@@ -122,6 +123,11 @@ export async function saveStudy(
 	input: StudyInput,
 	handle: Queryable = db
 ): Promise<string> {
+	input = {
+		...input,
+		visitId: await ownLink('visit', personId, input.visitId, handle),
+		conditionId: await ownLink('condition', personId, input.conditionId, handle)
+	};
 	if (id) {
 		await handle
 			.update(imagingStudy)
@@ -154,6 +160,9 @@ async function removeFiles(file: { storedName: string; previewName: string | nul
 	if (file.previewName) await removeUpload(file.previewName).catch(() => false);
 }
 
+/** 50 megapixels: about 200 MB as RGBA, the most a preview is drawn from. */
+const MAX_PREVIEW_PIXELS = 50_000_000;
+
 interface Decoded {
 	width: number;
 	height: number;
@@ -173,6 +182,9 @@ async function decode(bytes: Uint8Array, ext: string): Promise<Decoded | null> {
 		const width = image.getWidth();
 		const height = image.getHeight();
 		if (BROWSER_DRAWS.has(ext)) return { width, height, preview: null };
+		// Drawing decodes every pixel before scaling: refuse what would take
+		// gigabytes rather than risk the server. The original is still kept.
+		if (width * height > MAX_PREVIEW_PIXELS) return { width, height, preview: null };
 
 		const scale = Math.min(1, PREVIEW_LONG_EDGE / Math.max(width, height));
 		let pixmap = image.toPixmap();

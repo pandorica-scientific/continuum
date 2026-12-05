@@ -18,17 +18,7 @@ import { CATEGORY_ORDER } from '$lib/health/analytes';
 import type { Actions, PageServerLoad } from './$types';
 
 /** What a lab report can arrive as: its PDF, or a photograph or scan of the paper. */
-const REPORT_EXTENSIONS = new Set([
-	'.pdf',
-	'.png',
-	'.jpg',
-	'.jpeg',
-	'.webp',
-	'.heic',
-	'.heif',
-	'.tif',
-	'.tiff'
-]);
+const REPORT_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.heic', '.heif']);
 
 export const load: PageServerLoad = async ({ parent }) => {
 	const { healthPerson } = await parent();

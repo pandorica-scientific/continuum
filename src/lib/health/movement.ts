@@ -87,8 +87,12 @@ const days = (a: string, b: string) =>
 	Math.abs(Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS;
 
 export function sideOf(reading: Reading): 'low' | 'high' | null {
-	if (reading.low !== null && reading.value < reading.low) return 'low';
-	if (reading.high !== null && reading.value > reading.high) return 'high';
+	// "<20" proves only that it is under 20: low if 20 is under the range, never
+	// high. ">300" the other way round.
+	const upperBound = reading.comparator === '<' || reading.comparator === '<=';
+	const lowerBound = reading.comparator === '>' || reading.comparator === '>=';
+	if (!lowerBound && reading.low !== null && reading.value < reading.low) return 'low';
+	if (!upperBound && reading.high !== null && reading.value > reading.high) return 'high';
 	return null;
 }
 
@@ -167,8 +171,11 @@ export function pairFinding(
 	// About now: the newest pair has to be each test's newest reading.
 	if (now.a !== seriesA.at(-1) || now.b !== seriesB.at(-1)) return null;
 
-	const da = moved(before.a.value, now.a.value, variation(def.a));
-	const db = moved(before.b.value, now.b.value, variation(def.b));
+	// A bound is not a value to measure a change from or to.
+	const change = (from: Reading, to: Reading, v: Variation | undefined) =>
+		from.comparator || to.comparator ? null : moved(from.value, to.value, v);
+	const da = change(before.a, now.a, variation(def.a));
+	const db = change(before.b, now.b, variation(def.b));
 	const expected = (d: Direction) => (def.relation === 'positive' ? d : flip(d));
 
 	let text: PairText | null = null;
@@ -193,7 +200,9 @@ export function pairFinding(
 	}
 	if (!text) return null;
 
-	const change = (from: Reading, to: Reading) => to.value / from.value - 1;
+	// Null where the earlier value is zero: no percentage to give.
+	const fraction = (from: Reading, to: Reading) =>
+		from.value > 0 ? to.value / from.value - 1 : undefined;
 	return {
 		id: `${def.id}_${which}`,
 		kind: 'pair',
@@ -206,14 +215,14 @@ export function pairFinding(
 				key: def.a,
 				value: now.a.value,
 				on: now.a.on,
-				change: change(before.a, now.a),
+				change: fraction(before.a, now.a),
 				since: before.a.on
 			},
 			{
 				key: def.b,
 				value: now.b.value,
 				on: now.b.on,
-				change: change(before.b, now.b),
+				change: fraction(before.b, now.b),
 				since: before.b.on
 			}
 		],

@@ -165,6 +165,9 @@
 		color: var(--fg3);
 		font-size: var(--text-sm);
 	}
+	.sources li {
+		overflow-wrap: anywhere;
+	}
 	.sources ul {
 		margin: var(--space-2) 0 0;
 		padding-left: var(--space-6);

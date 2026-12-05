@@ -29,6 +29,27 @@ export interface ConditionRow {
 
 export type ConditionInput = Omit<ConditionRow, 'id'>;
 
+/**
+ * A condition or visit id only if it is this person's own: a stale id, or one
+ * of someone else's, links to nothing rather than across people or to a row
+ * the foreign key would refuse.
+ */
+export async function ownLink(
+	kind: 'condition' | 'visit',
+	personId: string,
+	id: string | null,
+	handle: Queryable = db
+): Promise<string | null> {
+	if (!id) return null;
+	const table = kind === 'condition' ? healthCondition : healthVisit;
+	const [row] = await handle
+		.select({ id: table.id })
+		.from(table)
+		.where(and(eq(table.id, id), eq(table.personId, personId)))
+		.limit(1);
+	return row?.id ?? null;
+}
+
 /** Active and chronic first, then what has been resolved, most recent first. */
 export async function listConditions(
 	personId: string,
@@ -146,6 +167,10 @@ export async function saveMedication(
 	input: MedicationInput,
 	handle: Queryable = db
 ): Promise<string> {
+	input = {
+		...input,
+		conditionId: await ownLink('condition', personId, input.conditionId, handle)
+	};
 	if (id) {
 		await handle
 			.update(medication)
@@ -296,6 +321,10 @@ export async function saveVisit(
 	input: VisitInput,
 	handle: Queryable = db
 ): Promise<string> {
+	input = {
+		...input,
+		conditionId: await ownLink('condition', personId, input.conditionId, handle)
+	};
 	if (id) {
 		await handle
 			.update(healthVisit)

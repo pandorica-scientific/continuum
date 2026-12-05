@@ -161,3 +161,22 @@ export function spanBars(
 	const step = years.length > 16 ? 5 : years.length > 8 ? 2 : 1;
 	return { bars, from, years: years.filter((y) => y.year % step === 0) };
 }
+
+/**
+ * The warnings about how a row was matched, written when the report was read:
+ * an ambiguous name, a near spelling, several figures on one line. They hold
+ * for the match they were written about, so a row keeps them until the person
+ * picks another test (the figures one, about the line itself, always).
+ */
+export const MATCH_NOTES = {
+	ambiguous: 'More than one test has this name — check which.',
+	several: 'Several figures on this line; the first was taken as the result.'
+} as const;
+
+export function matchNotesFor(stored: readonly string[], keptMatch: boolean): string[] {
+	return stored.filter(
+		(w) =>
+			w === MATCH_NOTES.several ||
+			(keptMatch && (w === MATCH_NOTES.ambiguous || w.startsWith('Read as ')))
+	);
+}

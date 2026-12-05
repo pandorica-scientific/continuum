@@ -133,7 +133,13 @@ export async function healthPatterns(
 	const measured = new Map<string, Reading[]>(
 		[...series].map(([key, points]) => [
 			key,
-			points.map((p) => ({ on: p.collectedOn, value: p.value, low: p.low, high: p.high }))
+			points.map((p) => ({
+				on: p.collectedOn,
+				value: p.value,
+				low: p.low,
+				high: p.high,
+				comparator: p.comparator
+			}))
 		])
 	);
 	const result = findPatterns(
@@ -180,7 +186,7 @@ export async function healthPatterns(
 					on: v.on,
 					href: `/health/labs/analytes/${v.key}`,
 					change:
-						v.change === undefined
+						v.change === undefined || !Number.isFinite(v.change)
 							? null
 							: `${v.change >= 0 ? '+' : '−'}${Math.round(Math.abs(v.change) * 100)} % since ${v.since}`
 				};

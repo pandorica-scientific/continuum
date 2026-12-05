@@ -12,6 +12,7 @@
  * person chose differently from what the matcher would have chosen becomes a
  * learned wording, so the same lab's next report matches itself.
  */
+import { MATCH_NOTES, matchNotesFor } from '$lib/health/view';
 import { and, asc, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { db, type Db, type Queryable } from '$lib/server/db';
@@ -25,7 +26,9 @@ import {
 	medication,
 	person
 } from '$lib/server/db/schema';
-import { createDocument } from '$lib/server/documents/mutations';
+import { insertDocumentAggregate } from '$lib/server/documents/mutations';
+import { enqueueExtraction } from '$lib/server/documents/extract/queue';
+import { isExtractable } from '$lib/server/documents/extract';
 import { systemShelfId } from '$lib/server/documents/shelves';
 import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
 import { hashBytes, readUpload, removeUpload, saveUploadBytes } from '$lib/server/system/files';
@@ -142,11 +145,9 @@ function rowValues(row: ParsedRow, sort: number, context: DerivationContext) {
 		context.subject
 	);
 	const warnings = [...resolved.warnings];
-	if (match?.ambiguous) warnings.unshift('More than one test has this name — check which.');
+	if (match?.ambiguous) warnings.unshift(MATCH_NOTES.ambiguous);
 	if (match?.by === 'fuzzy') warnings.unshift(`Read as ${analyte?.names.en} from a near spelling.`);
-	if (row.extraValues > 0) {
-		warnings.push('Several figures on this line; the first was taken as the result.');
-	}
+	if (row.extraValues > 0) warnings.push(MATCH_NOTES.several);
 	return {
 		id: uuidv7(),
 		sort,
@@ -201,7 +202,10 @@ export async function readReport(reportId: string, handle: Queryable = db): Prom
 		.limit(1);
 	if (!report) return null;
 	if (report.status !== 'reading') return report.status;
-	if (!report.documentId || !report.storedName) {
+	// No file, or one nothing here can read: no text is ever coming, so say so
+	// now rather than after the patience runs out.
+	const ext = (report.ext ?? '').toLowerCase().replace(/^\./, '');
+	if (!report.documentId || !report.storedName || !isExtractable(ext)) {
 		await handle.update(labReport).set({ status: 'failed' }).where(eq(labReport.id, reportId));
 		return 'failed';
 	}
@@ -210,7 +214,7 @@ export async function readReport(reportId: string, handle: Queryable = db): Prom
 	let source: EnumValue<'lab_report.source'> = 'text_layer';
 	let confidence: number | null = null;
 
-	if ((report.ext ?? '').toLowerCase().replace(/^\./, '') === 'pdf') {
+	if (ext === 'pdf') {
 		const bytes = await readUpload(report.storedName);
 		if (bytes) lines = await textLayerLines(bytes);
 	}
@@ -245,14 +249,27 @@ export async function readReport(reportId: string, handle: Queryable = db): Prom
 	const rows = parsed.rows.map((row, i) => ({ ...rowValues(row, i, context), reportId }));
 	const status: Status = rows.length > 0 ? 'draft' : 'failed';
 
-	await handle.transaction(async (tx) => {
-		await tx.delete(labResult).where(eq(labResult.reportId, reportId));
-		if (rows.length > 0) await tx.insert(labResult).values(rows);
-		await tx
+	// Claim the report first: only the one load that moves it out of `reading`
+	// writes its rows. Two loads at once (the list's poll and the review page's)
+	// would otherwise both insert, the second unable to see the first's rows.
+	const claimed = await handle.transaction(async (tx) => {
+		const won = await tx
 			.update(labReport)
 			.set({ status, source, confidence, collectedOn, labName })
-			.where(and(eq(labReport.id, reportId), eq(labReport.status, 'reading')));
+			.where(and(eq(labReport.id, reportId), eq(labReport.status, 'reading')))
+			.returning({ id: labReport.id });
+		if (won.length === 0) return false;
+		await tx.delete(labResult).where(eq(labResult.reportId, reportId));
+		if (rows.length > 0) await tx.insert(labResult).values(rows);
+		return true;
 	});
+	if (!claimed) {
+		const [now] = await handle
+			.select({ status: labReport.status })
+			.from(labReport)
+			.where(eq(labReport.id, reportId));
+		return (now?.status as Status | undefined) ?? status;
+	}
 	return status;
 }
 
@@ -311,34 +328,41 @@ export async function uploadReport(
 	const ext = (input.fileName.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'pdf').toUpperCase();
 	const documentId = uuidv7();
 	const reportId = uuidv7();
+	// The file is saved first; the document and the report then go in together,
+	// so a failure leaves neither behind (and the file is removed), and the
+	// extraction job is asked for only once both have committed.
 	try {
-		await createDocument(
-			{
-				id: documentId,
-				name: `Lab results · ${who.name}`,
-				shelfId: await systemShelfId(SYSTEM_SHELF_KEYS.health, handle),
-				type: 'medical_record',
-				storedName,
-				ext,
-				addedOn: input.today,
-				expiresOn: null,
-				expiryVerb: 'expires',
-				targetIds: [input.personId],
-				tagNames: [],
-				contentHash
-			},
-			handle
-		);
-		await handle.insert(labReport).values({
-			id: reportId,
-			personId: input.personId,
-			documentId,
-			status: 'reading'
+		const shelfId = await systemShelfId(SYSTEM_SHELF_KEYS.health, handle);
+		await handle.transaction(async (tx) => {
+			await insertDocumentAggregate(
+				{
+					id: documentId,
+					name: `Lab results · ${who.name}`,
+					shelfId,
+					type: 'medical_record',
+					storedName,
+					ext,
+					addedOn: input.today,
+					expiresOn: null,
+					expiryVerb: 'expires',
+					targetIds: [input.personId],
+					tagNames: [],
+					contentHash
+				},
+				tx
+			);
+			await tx.insert(labReport).values({
+				id: reportId,
+				personId: input.personId,
+				documentId,
+				status: 'reading'
+			});
 		});
 	} catch (cause) {
 		await removeUpload(storedName).catch(() => undefined);
 		throw cause;
 	}
+	await enqueueExtraction(documentId, handle);
 	const status = (await readReport(reportId, handle)) ?? 'reading';
 	return { ok: true, reportId, status, duplicate: false };
 }
@@ -549,6 +573,19 @@ export async function saveReview(
 		}
 
 		const context = await derivationContext(input.personId, input.labName, input.collectedOn, tx);
+		// How each row was matched when read, so a save keeps what still applies.
+		const before = new Map(
+			(
+				await tx
+					.select({
+						id: labResult.id,
+						analyteKey: labResult.analyteKey,
+						warnings: labResult.warnings
+					})
+					.from(labResult)
+					.where(eq(labResult.reportId, reportId))
+			).map((row) => [row.id, row])
+		);
 		for (const [sort, edit] of input.rows.entries()) {
 			const analyte = edit.analyteKey ? (context.registry.get(edit.analyteKey) ?? null) : null;
 			const value = readValue(edit.value);
@@ -578,10 +615,14 @@ export async function saveReview(
 				canonicalLow: resolved.canonicalLow,
 				canonicalHigh: resolved.canonicalHigh,
 				flag: resolved.flag,
-				warnings:
-					edit.range.trim() && !range
-						? [...resolved.warnings, 'Range not understood.']
-						: resolved.warnings,
+				warnings: [
+					...matchNotesFor(
+						(edit.id ? before.get(edit.id)?.warnings : null) ?? [],
+						(edit.id ? before.get(edit.id)?.analyteKey : null) === (analyte?.key ?? null)
+					),
+					...resolved.warnings,
+					...(edit.range.trim() && !range ? ['Range not understood.'] : [])
+				],
 				included: edit.included
 			};
 			if (edit.id) {

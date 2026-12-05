@@ -32,10 +32,22 @@ describe('whether a grant reaches an area', () => {
 
 describe('paper that belongs to an area of its own', () => {
 	it('keeps a payslip from any token without Salary, Documents or not', () => {
-		const payslip = [{ type: 'payslip', area: 'salary' }];
-		expect(documentTypesOutOfReach({ access: 'read', areas: ['documents'] })).toEqual(payslip);
-		expect(documentTypesOutOfReach({ access: 'read', areas: ['trips'] })).toEqual(payslip);
-		expect(documentTypesOutOfReach({ access: 'read', areas: ['documents', 'salary'] })).toEqual([]);
+		const payslip = { type: 'payslip', area: 'salary' };
+		const medical = { type: 'medical_record', area: 'health' };
+		expect(documentTypesOutOfReach({ access: 'read', areas: ['documents'] })).toEqual([
+			payslip,
+			medical
+		]);
+		expect(documentTypesOutOfReach({ access: 'read', areas: ['trips'] })).toEqual([
+			payslip,
+			medical
+		]);
+		expect(documentTypesOutOfReach({ access: 'read', areas: ['documents', 'salary'] })).toEqual([
+			medical
+		]);
+		expect(
+			documentTypesOutOfReach({ access: 'read', areas: ['documents', 'salary', 'health'] })
+		).toEqual([]);
 		expect(documentTypesOutOfReach({ access: 'read', areas: null })).toEqual([]);
 	});
 });

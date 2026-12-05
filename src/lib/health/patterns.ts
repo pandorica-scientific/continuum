@@ -143,6 +143,12 @@ export interface Reading {
 	value: number;
 	low: number | null;
 	high: number | null;
+	/**
+	 * Set when the lab printed a bound, not a value: "<20" is any figure under
+	 * 20. A bound says which side of the range it is on only where it proves it,
+	 * and never counts as a change or feeds a formula or trend.
+	 */
+	comparator?: '<' | '<=' | '>' | '>=' | null;
 }
 
 export interface TakenMedicine {
@@ -331,6 +337,8 @@ function computeDerived(
 				if (reading) values.set(key, reading);
 			}
 			if (values.size < def.inputs.length) continue;
+			// A detection limit is not a value to compute with.
+			if ([...values.values()].some((r) => r.comparator)) continue;
 			const lookup = (name: string): Value => {
 				const sex = sexTerms(subject, name);
 				if (sex !== undefined) return sex;
@@ -537,9 +545,9 @@ function evaluateTrend(
 		const age = subject.ageOn(last.on);
 		if (age === null || age < def.ageFrom) return null;
 	}
-	let readings = def.maxSpanDays
-		? all.filter((r) => daysBetween(r.on, last.on) <= def.maxSpanDays!)
-		: [...all];
+	let readings = (
+		def.maxSpanDays ? all.filter((r) => daysBetween(r.on, last.on) <= def.maxSpanDays!) : all
+	).filter((r) => !r.comparator);
 	if (def.shape === 'persistent') {
 		let start = readings.length;
 		while (start > 0 && pastLimit(def, readings[start - 1])) start--;

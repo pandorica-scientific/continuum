@@ -3212,12 +3212,9 @@ export const PATTERN_DATA: PatternData = {
 			names: [
 				'sacubitril/valsartan',
 				'sakubitril',
-				'valsartan',
 				'Sacubitril',
 				'sakubitryl',
-				'walsartan',
 				'sacubitrilo',
-				'valsartán',
 				'Entresto',
 				'Neparvis'
 			],

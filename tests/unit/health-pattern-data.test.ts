@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATALOGUE } from '$lib/health/catalogue';
 import { PATTERN_DATA } from '$lib/health/pattern-data';
-import { compile } from '$lib/health/patterns';
+import { compile, matchMedicine } from '$lib/health/patterns';
 import { typicalRange } from '$lib/health/ranges';
 
 const known = new Set(CATALOGUE.map((analyte) => analyte.key));
@@ -12,6 +12,13 @@ const classes = new Set(PATTERN_DATA.medications.flatMap((m) => [m.generic, ...m
 describe('the pattern data', () => {
 	it('parses every formula and rule, reading only tests and derived values that exist', () => {
 		expect(() => compile(PATTERN_DATA, known)).not.toThrow();
+	});
+
+	it('matches a single drug to itself, not to a combination containing it', () => {
+		const generics = (name: string) =>
+			matchMedicine(name, PATTERN_DATA.medications).map((m) => m.generic);
+		expect(generics('Valsartan 80 mg')).toEqual(['valsartan']);
+		expect(generics('Entresto 49/51 mg')).toEqual(['sacubitril/valsartan']);
 	});
 
 	it('names each thing once', () => {

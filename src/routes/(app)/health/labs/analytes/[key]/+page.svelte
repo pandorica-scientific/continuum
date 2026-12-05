@@ -26,7 +26,8 @@
 			low: p.low,
 			high: p.high,
 			flagged: p.flag === 'low' || p.flag === 'high' || p.flag === 'abnormal',
-			bound: p.comparator !== null
+			bound: p.comparator !== null,
+			typical: p.rangeSource === 'typical'
 		}))
 	);
 	const markers = $derived<TrendMarker[]>(
@@ -230,7 +231,7 @@
 							<details>
 								<summary>
 									<span class="partner">
-										<a href="/health/labs/analytes/{p.key}">{p.name}</a>
+										<span class="name">{p.name}</span>
 										<span class="quiet"
 											>{p.relation === 'positive' ? 'same way' : 'opposite way'}</span
 										>
@@ -250,7 +251,10 @@
 										><Icon name="chevronDown" size={14} /></span
 									>
 								</summary>
-								<p class="why">{p.why}</p>
+								<p class="why">
+									{p.why}
+									<a href="/health/labs/analytes/{p.key}">Open {p.name} →</a>
+								</p>
 							</details>
 						</li>
 					{/each}
@@ -414,12 +418,12 @@
 		flex-wrap: wrap;
 		gap: 0 var(--space-3);
 	}
-	.partner a {
+	.partner .name {
 		font-weight: 500;
-		color: inherit;
 	}
-	.partner a:hover {
+	.why a {
 		color: var(--blue);
+		white-space: nowrap;
 	}
 	.latest {
 		font-size: var(--text-sm);
@@ -503,7 +507,11 @@
 	}
 	.basis a {
 		color: inherit;
-		word-break: break-all;
+	}
+	/* A source can be one long URL; it breaks rather than widening the page. */
+	.basis li,
+	.basis p {
+		overflow-wrap: anywhere;
 	}
 	.quiet {
 		color: var(--fg3);

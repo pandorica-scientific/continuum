@@ -152,3 +152,17 @@ describe('editDistance', () => {
 		expect(editDistance('abc', 'xyz', 1)).toBe(2);
 	});
 });
+
+describe('customKey', () => {
+	it('spells a Latin name and keeps names it cannot spell apart', async () => {
+		const { customKey } = await import('$lib/health/analytes');
+		expect(customKey('Cystatin C')).toBe('custom_cystatin_c');
+		expect(customKey('Kyselina močová')).toBe('custom_kyselina_mocova');
+		const ferritin = customKey('Ферритин');
+		const glucose = customKey('Глюкоза');
+		expect(ferritin).toMatch(/^custom_[a-z0-9_]+$/);
+		expect(ferritin).not.toBe(glucose);
+		expect(customKey('Ферритин')).toBe(ferritin);
+		expect(customKey('Ферритин 2')).not.toBe(customKey('Глюкоза 2'));
+	});
+});
