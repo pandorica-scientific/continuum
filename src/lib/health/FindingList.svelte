@@ -28,6 +28,7 @@
 						<span class="mono">{v.text}</span>
 						<span class="quiet">{v.unit}</span>
 						{#if f.kind === 'trend'}<span class="mono quiet">{v.on}</span>{/if}
+						{#if v.change}<span class="mono quiet">{v.change}</span>{/if}
 					</a>
 				{/each}
 			</p>

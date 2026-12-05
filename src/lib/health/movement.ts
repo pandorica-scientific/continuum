@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+/**
+ * Two more ways a set of results is worth a look, beside the rules and trends
+ * of `patterns.ts`:
+ *
+ * - **outside**: the latest reading of a test is below or above the range it
+ *   was held against, with what that side usually means, and "ask soon" past
+ *   a laboratory critical value.
+ * - **pairs**: two tests that physiology ties together, read across the two
+ *   latest days both were measured. Partners can move together, one can move
+ *   while the other stays put, or they can move against each other; each says
+ *   something only where the data gives it a text.
+ *
+ * Whether a test "moved" is decided by its reference change value: the change
+ * between two of one person's results that day-to-day biological variation
+ * and the analyser's imprecision would not explain, 95 % two-sided. A test
+ * with no such figure never counts as having moved, so a pair needing it stays
+ * silent rather than guessing.
+ */
+import type { Finding, Reading, Severity } from './patterns';
+
+export interface OutsideText {
+	title: string;
+	says: string;
+	severity: 'info' | 'attention';
+	/** At or past this (in the canonical unit) the finding asks to be raised soon. */
+	promptAt?: number | null;
+	promptSays?: string | null;
+	sources: readonly string[];
+}
+
+export interface OutsideDef {
+	key: string;
+	low: OutsideText | null;
+	high: OutsideText | null;
+}
+
+/** Significant rise and fall between two results, in per cent. */
+export interface Variation {
+	rcvUp: number;
+	rcvDown: number;
+}
+
+export interface PairText {
+	title: string;
+	says: string;
+	severity: Severity;
+}
+
+export interface PairDef {
+	id: string;
+	a: string;
+	b: string;
+	relation: 'positive' | 'negative';
+	why: string;
+	/** How far apart two readings may be and still count as one day's pair. */
+	windowDays: number;
+	together?:
+		(PairText & { require: 'one_outside' | 'both_outside'; towards?: Direction | null }) | null;
+	aAlone?: (PairText & { direction?: Direction | null }) | null;
+	bAlone?: (PairText & { direction?: Direction | null }) | null;
+	opposite?: PairText | null;
+	strength: 'strong' | 'moderate' | 'weak';
+	sources: readonly string[];
+}
+
+export type Direction = 'up' | 'down';
+
+const DAY_MS = 86_400_000;
+const days = (a: string, b: string) =>
+	Math.abs(Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS;
+
+export function sideOf(reading: Reading): 'low' | 'high' | null {
+	if (reading.low !== null && reading.value < reading.low) return 'low';
+	if (reading.high !== null && reading.value > reading.high) return 'high';
+	return null;
+}
+
+/** The latest reading of a test against what its side of the range means. */
+export function outsideFinding(def: OutsideDef, latest: Reading | undefined): Finding | null {
+	if (!latest) return null;
+	const side = sideOf(latest);
+	const text = side ? def[side] : null;
+	if (!side || !text) return null;
+	const prompt =
+		text.promptAt !== null &&
+		text.promptAt !== undefined &&
+		(side === 'low' ? latest.value <= text.promptAt : latest.value >= text.promptAt);
+	return {
+		id: `${def.key}_${side}`,
+		kind: 'outside',
+		title: text.title,
+		severity: prompt ? 'prompt' : text.severity,
+		says: prompt && text.promptSays ? `${text.promptSays} ${text.says}` : text.says,
+		on: latest.on,
+		values: [{ key: def.key, value: latest.value, on: latest.on }],
+		medicines: [],
+		sources: text.sources
+	};
+}
+
+/**
+ * Up, down, or null for a change no bigger than the test's own noise. Null
+ * too when the test has no reference change value or the earlier result is
+ * not positive.
+ */
+export function moved(
+	from: number,
+	to: number,
+	variation: Variation | undefined
+): Direction | null {
+	if (!variation || from <= 0) return null;
+	const change = (to / from - 1) * 100;
+	if (change > variation.rcvUp) return 'up';
+	if (-change > variation.rcvDown) return 'down';
+	return null;
+}
+
+/**
+ * The days both tests were measured, newest last: each reading of `a` with
+ * the nearest reading of `b` no more than `windowDays` away.
+ */
+function pairedDays(
+	a: readonly Reading[],
+	b: readonly Reading[],
+	windowDays: number
+): { a: Reading; b: Reading }[] {
+	const out: { a: Reading; b: Reading }[] = [];
+	for (const ra of a) {
+		let best: Reading | null = null;
+		for (const rb of b) {
+			const gap = days(ra.on, rb.on);
+			if (gap <= windowDays && (!best || gap < days(ra.on, best.on))) best = rb;
+		}
+		if (best && !out.some((p) => p.b === best)) out.push({ a: ra, b: best });
+	}
+	return out;
+}
+
+const flip = (d: Direction): Direction => (d === 'up' ? 'down' : 'up');
+
+export function pairFinding(
+	def: PairDef,
+	seriesA: readonly Reading[] | undefined,
+	seriesB: readonly Reading[] | undefined,
+	variation: (key: string) => Variation | undefined
+): Finding | null {
+	if (!seriesA?.length || !seriesB?.length) return null;
+	const paired = pairedDays(seriesA, seriesB, def.windowDays);
+	if (paired.length < 2) return null;
+	const [before, now] = paired.slice(-2);
+	// About now: the newest pair has to be each test's newest reading.
+	if (now.a !== seriesA.at(-1) || now.b !== seriesB.at(-1)) return null;
+
+	const da = moved(before.a.value, now.a.value, variation(def.a));
+	const db = moved(before.b.value, now.b.value, variation(def.b));
+	const expected = (d: Direction) => (def.relation === 'positive' ? d : flip(d));
+
+	let text: PairText | null = null;
+	let which = '';
+	if (da && db && db === expected(da)) {
+		const t = def.together;
+		const outside = [sideOf(now.a), sideOf(now.b)].filter(Boolean).length;
+		const enough = t?.require === 'both_outside' ? outside === 2 : outside >= 1;
+		if (t && enough && (!t.towards || t.towards === da)) [text, which] = [t, 'together'];
+	} else if (da && db) {
+		if (def.opposite) [text, which] = [def.opposite, 'opposite'];
+	} else if (da && !db) {
+		const t = def.aAlone;
+		if (t && (!t.direction || t.direction === da)) [text, which] = [t, `${def.a}_alone`];
+	} else if (db && !da) {
+		const t = def.bAlone;
+		if (t && (!t.direction || t.direction === db)) [text, which] = [t, `${def.b}_alone`];
+	}
+	if (!text) return null;
+
+	const change = (from: Reading, to: Reading) => to.value / from.value - 1;
+	return {
+		id: `${def.id}_${which}`,
+		kind: 'pair',
+		title: text.title,
+		severity: text.severity,
+		says: text.says,
+		on: now.a.on > now.b.on ? now.a.on : now.b.on,
+		values: [
+			{
+				key: def.a,
+				value: now.a.value,
+				on: now.a.on,
+				change: change(before.a, now.a),
+				since: before.a.on
+			},
+			{
+				key: def.b,
+				value: now.b.value,
+				on: now.b.on,
+				change: change(before.b, now.b),
+				since: before.b.on
+			}
+		],
+		medicines: [],
+		sources: def.sources
+	};
+}

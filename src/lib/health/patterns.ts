@@ -21,6 +21,13 @@
  * `pattern-data.ts`, each item with the guideline it came from; this module is
  * only the arithmetic, so it can be tested without any of it.
  */
+import {
+	outsideFinding,
+	pairFinding,
+	type OutsideDef,
+	type PairDef,
+	type Variation
+} from './movement';
 import { evaluate, namesIn, parse, type Node, type Value } from './expr';
 import type { RangeRule, Sex } from './catalogue';
 import { typicalRange } from './ranges';
@@ -122,6 +129,12 @@ export interface PatternData {
 	rules: readonly RuleDef[];
 	medications: readonly MedicationDef[];
 	trends: readonly TrendDef[];
+	/** What below and above range mean, per test. */
+	outside?: readonly OutsideDef[];
+	/** Reference change values per test, for whether a result moved. */
+	variation?: Readonly<Record<string, Variation>>;
+	/** Tests that move together, or should. */
+	pairs?: readonly PairDef[];
 }
 
 /** One confirmed reading, in its test's canonical unit, with the range it is held against. */
@@ -148,11 +161,14 @@ export interface FindingValue {
 	key: string;
 	value: number;
 	on: string;
+	/** For a pair: the change as a fraction since the reading of `since`. */
+	change?: number;
+	since?: string;
 }
 
 export interface Finding {
 	id: string;
-	kind: 'rule' | 'trend';
+	kind: 'rule' | 'trend' | 'outside' | 'pair';
 	title: string;
 	severity: Severity;
 	says: string;
@@ -251,7 +267,17 @@ export function compile(data: PatternData, known: ReadonlySet<string>) {
 		})),
 		rules: data.rules.map((def) => ({ def, tree: check(def.id, parse(def.when)) })),
 		medications: data.medications,
-		trends: data.trends
+		trends: data.trends,
+		outside: data.outside ?? [],
+		variation: data.variation ?? {},
+		pairs: (data.pairs ?? []).map((def) => {
+			for (const key of [def.a, def.b]) {
+				if (!known.has(key) && !derivedKeys.has(key)) {
+					throw new Error(`${def.id} pairs "${key}", which is neither a test nor a derived value.`);
+				}
+			}
+			return def;
+		})
 	};
 }
 
@@ -560,6 +586,25 @@ export function findPatterns(
 	}
 	for (const trend of compiled.trends) {
 		const finding = evaluateTrend(trend, series, taken, subject);
+		if (finding) findings.push(finding);
+	}
+	for (const pair of compiled.pairs) {
+		const finding = pairFinding(
+			pair,
+			series(pair.a),
+			series(pair.b),
+			(key) => compiled.variation[key]
+		);
+		if (finding) findings.push(finding);
+	}
+	// A value outside its range says what that side means, unless a rule that
+	// read it already said something more particular.
+	const ruled = new Set(
+		findings.filter((f) => f.kind === 'rule').flatMap((f) => f.values.map((v) => v.key))
+	);
+	for (const def of compiled.outside) {
+		if (ruled.has(def.key)) continue;
+		const finding = outsideFinding(def, series(def.key)?.at(-1));
 		if (finding) findings.push(finding);
 	}
 	findings.sort(

@@ -48,6 +48,8 @@ export interface ShownValue {
 	unit: string;
 	on: string;
 	href: string;
+	/** For a pair: how far it moved, and since when, e.g. "+50 % since 2025-01-01". */
+	change: string | null;
 }
 
 export interface ShownFinding extends Omit<Finding, 'values'> {
@@ -126,7 +128,11 @@ export async function healthPatterns(
 					text: formatValue(v.value, d.decimals),
 					unit: d.unit,
 					on: v.on,
-					href: `/health/labs/analytes/${v.key}`
+					href: `/health/labs/analytes/${v.key}`,
+					change:
+						v.change === undefined
+							? null
+							: `${v.change >= 0 ? '+' : '−'}${Math.round(Math.abs(v.change) * 100)} % since ${v.since}`
 				};
 			})
 		};

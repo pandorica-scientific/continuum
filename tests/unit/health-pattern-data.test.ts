@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CATALOGUE } from '$lib/health/catalogue';
 import { PATTERN_DATA } from '$lib/health/pattern-data';
 import { compile } from '$lib/health/patterns';
+import { typicalRange } from '$lib/health/ranges';
 
 const known = new Set(CATALOGUE.map((analyte) => analyte.key));
 const derivedKeys = new Set(PATTERN_DATA.derived.map((d) => d.key));
@@ -61,10 +62,56 @@ describe('the pattern data', () => {
 		expect(unsourced).toEqual([]);
 	});
 
+	it('explains below and above range only for tests that exist, with sources', () => {
+		const outside = PATTERN_DATA.outside ?? [];
+		expect(outside.map((d) => d.key).filter((k) => !known.has(k))).toEqual([]);
+		const sides = outside.flatMap((d) => [d.low, d.high]).filter((t) => t !== null);
+		expect(sides.filter((t) => t.sources.length === 0).map((t) => t.title)).toEqual([]);
+	});
+
+	it('asks soon only past the typical adult range, on the right side', () => {
+		const wrong = (PATTERN_DATA.outside ?? []).flatMap((d) => {
+			const analyte = CATALOGUE.find((a) => a.key === d.key)!;
+			const adult = typicalRange(analyte.ranges, { sex: 'male', age: 40 });
+			const bad: string[] = [];
+			const below = d.low?.promptAt;
+			const above = d.high?.promptAt;
+			if (below != null && adult?.low != null && below >= adult.low) bad.push(`${d.key} low`);
+			if (above != null && adult?.high != null && above <= adult.high) bad.push(`${d.key} high`);
+			return bad;
+		});
+		expect(wrong).toEqual([]);
+	});
+
+	it('pairs two different tests once each, with a source and something to say', () => {
+		const pairs = PATTERN_DATA.pairs ?? [];
+		const seen = pairs.map((p) => [p.a, p.b].sort().join('+'));
+		expect(seen.filter((k, i) => seen.indexOf(k) !== i)).toEqual([]);
+		expect(pairs.filter((p) => p.a === p.b).map((p) => p.id)).toEqual([]);
+		expect(pairs.filter((p) => p.sources.length === 0).map((p) => p.id)).toEqual([]);
+		expect(
+			pairs.filter((p) => !p.together && !p.aAlone && !p.bAlone && !p.opposite).map((p) => p.id)
+		).toEqual([]);
+	});
+
+	it('has a reference change value only for tests that exist', () => {
+		const keys = Object.keys(PATTERN_DATA.variation ?? {});
+		expect(keys.filter((k) => !known.has(k))).toEqual([]);
+		for (const v of Object.values(PATTERN_DATA.variation ?? {})) {
+			expect(v.rcvUp).toBeGreaterThan(0);
+			expect(v.rcvDown).toBeGreaterThan(0);
+		}
+	});
+
 	it('never words a finding as a diagnosis', () => {
 		const diagnostic =
 			/\byou have (diabetes|anaemia|anemia|hypo|hyper|kidney disease|liver disease|cancer|gout)|\byou are (diabetic|anaemic|hypothyroid)\b|\bdiagnos(is|ed) (of|with)\b/i;
 		expect(PATTERN_DATA.rules.filter((r) => diagnostic.test(r.says)).map((r) => r.id)).toEqual([]);
 		expect(PATTERN_DATA.trends.filter((t) => diagnostic.test(t.says)).map((t) => t.id)).toEqual([]);
+		const texts = [
+			...(PATTERN_DATA.outside ?? []).flatMap((d) => [d.low, d.high]),
+			...(PATTERN_DATA.pairs ?? []).flatMap((p) => [p.together, p.aAlone, p.bAlone, p.opposite])
+		].filter((t) => t != null);
+		expect(texts.filter((t) => diagnostic.test(t.says)).map((t) => t.title)).toEqual([]);
 	});
 });

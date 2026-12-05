@@ -4661,5 +4661,8 @@ export const PATTERN_DATA: PatternData = {
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
 			]
 		}
-	]
+	],
+	outside: [],
+	variation: {},
+	pairs: []
 };
