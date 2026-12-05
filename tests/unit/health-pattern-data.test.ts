@@ -105,6 +105,24 @@ describe('the pattern data', () => {
 		}
 	});
 
+	it('describes rather than tells the reader what to do', () => {
+		const directive =
+			/\b(worth (asking|raising|discussing|booking|contacting|mentioning)|ask your|contact (your|a) |book(ing)? a|see (your|a) (doctor|gp)|should|must|don't|today|as soon as)\b/i;
+		const texts = [
+			...PATTERN_DATA.rules.map((r) => [r.id, r.says] as const),
+			...PATTERN_DATA.trends.map((t) => [t.id, t.says] as const),
+			...(PATTERN_DATA.outside ?? []).flatMap((d) =>
+				[d.low, d.high].filter((t) => t !== null).map((t) => [d.key, t.says] as const)
+			),
+			...(PATTERN_DATA.pairs ?? []).flatMap((p) =>
+				[p.together, p.aAlone, p.bAlone, p.opposite]
+					.filter((t) => t != null)
+					.map((t) => [p.id, t.says] as const)
+			)
+		];
+		expect(texts.filter(([, says]) => directive.test(says)).map(([id]) => id)).toEqual([]);
+	});
+
 	it('never words a finding as a diagnosis', () => {
 		const diagnostic =
 			/\byou have (diabetes|anaemia|anemia|hypo|hyper|kidney disease|liver disease|cancer|gout)|\byou are (diabetic|anaemic|hypothyroid)\b|\bdiagnos(is|ed) (of|with)\b/i;

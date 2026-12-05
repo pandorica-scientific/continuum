@@ -80,7 +80,12 @@ export interface ShownFinding extends Omit<Finding, 'values'> {
 	criticalText: string | null;
 }
 
-/** "below 2.5–2.8 mmol/L", "above 6.0 mmol/L": low to high, whichever side. */
+function placesOf(value: number): number {
+	const text = String(value);
+	return text.includes('.') ? text.split('.')[1].length : 0;
+}
+
+/** "below 2.5–2.8 mmol/L", "above 100 mIU/L": low to high, whichever side. */
 export function criticalSpanText(
 	side: 'low' | 'high',
 	from: number,
@@ -89,10 +94,9 @@ export function criticalSpanText(
 	decimals: number
 ): string {
 	const [lo, hi] = from < to ? [from, to] : [to, from];
-	const span =
-		lo === hi
-			? formatValue(lo, decimals)
-			: `${formatValue(lo, decimals)}–${formatValue(hi, decimals)}`;
+	// A limit is a round figure a list chose; 100 is not "100.00".
+	const shown = (v: number) => formatValue(v, Math.min(decimals, placesOf(v)));
+	const span = lo === hi ? shown(lo) : `${shown(lo)}–${shown(hi)}`;
 	return `${side === 'low' ? 'below' : 'above'} ${span}${unit ? ` ${unit}` : ''}`;
 }
 

@@ -7,9 +7,12 @@
  *
  * Compiled from a research pass over clinical guidelines (NICE, KDIGO, ESC/EAS,
  * ETA/ATA, WHO, ADA), the primary papers behind each formula, and the Czech
- * and Spanish medicine registers (SÚKL, CIMA). Wording is for a household and
- * never a diagnosis: each rule says what a combination is often seen with and
- * that it is worth asking a doctor about.
+ * and Spanish medicine registers (SÚKL, CIMA). Wording is for a household,
+ * descriptive and never a diagnosis: each text says what a result or
+ * combination is often seen with and what guidelines describe, never what to
+ * do. Also here: what below and above range mean per test, with the span of
+ * published critical-value lists; tests that usually move together; and the
+ * reference change values that decide whether a result moved.
  *
  * Every rule and formula is parsed when the module loads; a name that is
  * neither a test nor a derived value fails `tests/unit/health-pattern-data`.
@@ -356,7 +359,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['tsh', 'ft4'],
 			when: 'tsh > tsh.high AND ft4 < ft4.low',
 			windowDays: 30,
-			says: 'A high TSH together with a low free T4 is often seen when the thyroid is underactive. Worth discussing with your doctor.',
+			says: 'A high TSH together with a low free T4 is often seen when the thyroid is underactive. Doctors commonly read this pair together with any recent illness or medicine changes.',
 			unless:
 				'Levothyroxine started or dose changed less than 6 weeks before; recovery phase after a serious illness (TSH can overshoot briefly).',
 			sources: [
@@ -372,7 +375,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh > tsh.high AND tsh < 10 AND ft4 >= ft4.low AND ft4 <= ft4.high',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone'],
-			says: 'TSH is a little high while free T4 is normal. This is common and often settles. Guidelines suggest repeating TSH, free T4 and anti-TPO after 2-3 months before deciding anything.',
+			says: 'TSH is a little high while free T4 is normal. This is common and often settles. Guidelines describe repeating TSH, free T4 and anti-TPO after 2-3 months as the usual step before any decision.',
 			unless:
 				'Older adults (TSH normally drifts up with age); recovery from illness; on levothyroxine (see levothyroxine rules); biotin supplements.',
 			sources: [
@@ -388,7 +391,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh >= 10 AND ft4 >= ft4.low AND ft4 <= ft4.high',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone'],
-			says: 'TSH is 10 or higher while free T4 is still normal. UK guidance is to repeat the test after about 3 months; if TSH is still 10 or higher, treatment is usually discussed, especially under about 65-70. Worth raising with your doctor.',
+			says: 'TSH is 10 or higher while free T4 is still normal. UK guidance describes a repeat test after about 3 months; if TSH is still 10 or higher, treatment is usually discussed, especially under about 65-70.',
 			unless: 'Recovery after an illness; recent iodine contrast.',
 			sources: [
 				'Pearce SHS et al. 2013 ETA Guideline: Management of subclinical hypothyroidism. Eur Thyroid J 2013;2:215-28',
@@ -403,7 +406,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh > tsh.high AND ft4 >= ft4.low AND ft4 <= ft4.high AND anti_tpo > anti_tpo.high',
 			windowDays: 365,
 			unlessMedication: ['thyroid_hormone'],
-			says: "A raised TSH with thyroid antibodies (anti-TPO) is often seen when the immune system is slowly affecting the thyroid (Hashimoto's). It makes a move to an underactive thyroid more likely over the years. Worth discussing with your doctor, especially if planning a pregnancy.",
+			says: "A raised TSH with thyroid antibodies (anti-TPO) is often seen when the immune system is slowly affecting the thyroid (Hashimoto's). It makes a move to an underactive thyroid more likely over the years. Guidelines give this combination particular attention around planning a pregnancy.",
 			unless:
 				'Antibody result older than a year (antibodies are fairly stable, so 365 days is allowed).',
 			sources: [
@@ -421,7 +424,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < tsh.low AND (ft4 > ft4.high OR ft3 > ft3.high)',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone', 'biotin'],
-			says: 'A low TSH with a high free T4 or free T3 is often seen when the thyroid is overactive. Worth contacting your doctor soon rather than waiting for a routine visit, particularly with a racing heart, weight loss or tremor.',
+			says: 'A low TSH with a high free T4 or free T3 is often seen when the thyroid is overactive. Doctors usually treat this pattern as one to look at promptly rather than at a routine visit, particularly alongside a racing heart, weight loss or tremor.',
 			unless:
 				'Taking too much levothyroxine (see levothyroxine_tsh_suppressed); biotin supplements (falsely low TSH / high FT4); first trimester of pregnancy.',
 			sources: [
@@ -438,7 +441,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < 0.1 AND ft4 <= ft4.high AND ft4 >= ft4.low',
 			windowDays: 30,
 			unlessMedication: ['thyroid_hormone', 'biotin'],
-			says: 'TSH is fully suppressed (below 0.1) while thyroid hormones are normal. When this lasts, it is linked to a higher chance of an irregular heartbeat and bone thinning, especially after 65. Guidance is to repeat the test after about 3 months. Worth asking your doctor.',
+			says: 'TSH is fully suppressed (below 0.1) while thyroid hormones are normal. When this lasts, it is linked to a higher chance of an irregular heartbeat and bone thinning, especially after 65. Guidance describes a repeat test after about 3 months as the usual way to confirm it.',
 			unless:
 				'Recent illness, high-dose steroids, first trimester of pregnancy; FT3 high (then thyroid_primary_hyper applies).',
 			sources: [
@@ -453,7 +456,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'ft4 < ft4.low AND tsh <= tsh.high',
 			windowDays: 0,
 			unlessMedication: ['thyroid_hormone', 'antithyroid'],
-			says: 'A low free T4 normally makes TSH rise. When TSH stays normal or low the signal may be coming from the pituitary gland rather than the thyroid. This pattern also appears after a serious illness or with some medicines. Worth discussing with your doctor.',
+			says: 'A low free T4 normally makes TSH rise. When TSH stays normal or low the signal may be coming from the pituitary gland rather than the thyroid. This pattern also appears after a serious illness or with some medicines.',
 			unless:
 				'Within weeks of a serious illness or hospital stay (non-thyroidal illness); recently treated overactive thyroid (TSH lags for months); taking liothyronine (T3) only.',
 			sources: [
@@ -468,7 +471,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['tsh', 'ft4'],
 			when: 'ft4 > ft4.high AND tsh >= tsh.low',
 			windowDays: 0,
-			says: 'Free T4 is high but TSH is not low, which is an unusual mix. It is most often a laboratory effect (biotin, interfering antibodies) or taking levothyroxine shortly before the blood test, and only rarely a pituitary cause. Worth asking your doctor whether to repeat it, ideally on a different lab method.',
+			says: 'Free T4 is high but TSH is not low, which is an unusual mix. It is most often a laboratory effect (biotin, interfering antibodies) or levothyroxine taken shortly before the blood test, and only rarely a pituitary cause. A repeat on a different lab method is the usual way this is sorted out.',
 			unless:
 				'Levothyroxine taken on the morning of the test; acute illness; amiodarone (raises FT4).',
 			sources: [
@@ -485,7 +488,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'tsh < tsh.low AND (ft4 > ft4.high OR ft3 > ft3.high) AND calcium_corrected > calcium.high',
 			windowDays: 30,
 			unlessMedication: ['biotin'],
-			says: 'Too much thyroid hormone speeds up bone turnover, and in some people with an overactive thyroid (about 1 in 5 in published case series) calcium rises a little. This is the main recognised link between thyroid results and calcium. If calcium stays high once the thyroid has settled, doctors usually check parathyroid hormone (PTH). Worth raising with your doctor.',
+			says: 'Too much thyroid hormone speeds up bone turnover, and in some people with an overactive thyroid (about 1 in 5 in published case series) calcium rises a little. This is the main recognised link between thyroid results and calcium. If calcium stays high once the thyroid has settled, doctors usually check parathyroid hormone (PTH).',
 			sources: [
 				'Bassett JHD, Williams GR. Role of thyroid hormones in skeletal development and bone maintenance. Endocr Rev 2016;37:135-87; hypercalcaemia in ~20% of hyperthyroid patients, usually < 3.0 mmol/L with suppressed PTH (case series reviewed in Cureus 2024 / PMC11492973)',
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
@@ -502,7 +505,7 @@ export const PATTERN_DATA: PatternData = {
 				allOf: ['thyroid_hormone'],
 				anyOf: ['calcium_supplement', 'iron_supplement', 'ppi']
 			},
-			says: 'You take levothyroxine together with calcium, iron or a stomach-acid medicine (PPI). These are known to reduce how much levothyroxine is absorbed, which can push TSH up. Taking levothyroxine several hours apart from calcium and iron (labels say at least 2 to 4 hours) often helps. Worth asking your doctor or pharmacist before changing anything.',
+			says: 'Levothyroxine is on the medicine list together with calcium, iron or a stomach-acid medicine (PPI). These are known to reduce how much levothyroxine is absorbed, which can push TSH up. Labels describe taking levothyroxine at least 2 to 4 hours apart from calcium and iron, and spacing them this way often brings TSH down. Dose and timing changes are normally made with the doctor or pharmacist.',
 			unless: 'Levothyroxine dose changed less than 6 weeks before the test.',
 			sources: [
 				'Singh N, Singh PN, Hershman JM. Effect of calcium carbonate on the absorption of levothyroxine. JAMA 2000;283:2822-5',
@@ -522,9 +525,9 @@ export const PATTERN_DATA: PatternData = {
 				allOf: ['thyroid_hormone']
 			},
 			unlessMedication: ['biotin'],
-			says: 'TSH is fully suppressed while you take levothyroxine, which can mean the dose is more than your body needs right now. Over time this is linked to bone thinning and an irregular heartbeat, especially after 65. Worth asking your doctor whether the dose is still right.',
+			says: 'TSH is fully suppressed while taking levothyroxine, which can reflect a dose above what the body currently needs. Over time this is linked to bone thinning and an irregular heartbeat, especially after 65. Doctors commonly review the dose when TSH stays this low.',
 			unless:
-				'TSH deliberately kept low after thyroid cancer treatment (your specialist will have said so); biotin.',
+				'TSH deliberately kept low after thyroid cancer treatment (a specialist decision that is usually recorded); biotin.',
 			sources: [
 				'Jonklaas J et al. Guidelines for the treatment of hypothyroidism (American Thyroid Association). Thyroid 2014;24:1670-751',
 				'Biondi B et al. 2015 ETA Guidelines for the management of endogenous subclinical hyperthyroidism. Eur Thyroid J 2015;4:149-63'
@@ -540,7 +543,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				allOf: ['thyroid_hormone']
 			},
-			says: 'Calcium is low. If you take levothyroxine because of thyroid surgery, the small parathyroid glands next to the thyroid, which control calcium, can sometimes be affected. Worth mentioning to your doctor, particularly with tingling or cramps.',
+			says: 'Calcium is low. When levothyroxine is taken because of thyroid surgery, the small parathyroid glands next to the thyroid, which control calcium, can sometimes be affected. Tingling or cramps are the symptoms most often linked with this.',
 			sources: [
 				'Bollerslev J et al. European Society of Endocrinology Clinical Guideline: treatment of chronic hypoparathyroidism in adults. Eur J Endocrinol 2015;173:G1-G20',
 				'Turner J et al. Society for Endocrinology Endocrine Emergency Guidance: emergency management of acute hypocalcaemia in adult patients. Endocr Connect 2016;5:G7-G8 (correct magnesium)'
@@ -556,7 +559,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['antithyroid']
 			},
-			says: 'You take an antithyroid medicine (such as thiamazole/Thyrozol or carbimazole) and your neutrophils, the white cells that fight infection, are low. This is a known rare side effect that needs prompt medical advice, and urgent care if you have a fever or sore throat.',
+			says: 'An antithyroid medicine (such as thiamazole/Thyrozol or carbimazole) is on the medicine list and neutrophils, the white cells that fight infection, are low. This is a known rare side effect that medicine labels describe as needing immediate medical review, particularly when there is a fever or sore throat.',
 			sources: [
 				'Ross DS et al. 2016 ATA Guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid 2016;26:1343-421',
 				'Thiamazole (Thyrozol) and carbimazole SmPC section 4.4/4.8 (agranulocytosis)'
@@ -573,7 +576,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['amiodarone']
 			},
-			says: 'You take amiodarone, which contains a lot of iodine and is well known to make the thyroid either underactive or overactive. Your TSH is out of range. Worth raising with the doctor who prescribes it.',
+			says: 'Amiodarone is on the medicine list. It contains a lot of iodine and is well known to make the thyroid either underactive or overactive, and TSH here is out of range. Thyroid tests are normally followed by the prescriber during amiodarone treatment.',
 			sources: [
 				'Bartalena L et al. 2018 ETA Guidelines for the management of amiodarone-associated thyroid dysfunction. Eur Thyroid J 2018;7:55-66; amiodarone SmPC 4.4 (thyroid tests before treatment and every 6 months)'
 			]
@@ -588,7 +591,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['lithium']
 			},
-			says: 'You take lithium, which commonly slows the thyroid. Your TSH is high. Worth raising at your next lithium review; it is usually manageable without stopping lithium.',
+			says: 'Lithium is on the medicine list, and it commonly slows the thyroid. TSH here is high. This is usually reviewed at the regular lithium check and is usually manageable without stopping lithium.',
 			sources: [
 				'NICE CG185 Bipolar disorder: assessment and management (lithium: renal and thyroid function and calcium every 6 months)',
 				'Ng F et al. ISBD consensus guidelines for the safety monitoring of bipolar disorder treatments. Bipolar Disord 2009;11:559-95; lithium-associated hyperparathyroidism review (PubMed 33263481)'
@@ -604,7 +607,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['lithium']
 			},
-			says: 'You take lithium, which can make the parathyroid glands overactive and raise calcium. Your calcium is high. Worth raising at your next lithium review (a PTH test is the usual next step).',
+			says: 'Lithium is on the medicine list, and it can make the parathyroid glands overactive and raise calcium. Calcium here is high. This is usually reviewed at the regular lithium check, where a PTH test is the usual next step.',
 			sources: [
 				'NICE CG185 Bipolar disorder: assessment and management (lithium: renal and thyroid function and calcium every 6 months)',
 				'Ng F et al. ISBD consensus guidelines for the safety monitoring of bipolar disorder treatments. Bipolar Disord 2009;11:559-95; lithium-associated hyperparathyroidism review (PubMed 33263481)',
@@ -622,7 +625,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['biotin']
 			},
-			says: 'You take biotin (common in hair, skin and nail supplements). On many lab machines biotin makes TSH read falsely low and free T4/T3 falsely high. Worth repeating the test after stopping biotin for at least 2 days (longer for high doses), and telling the lab or doctor.',
+			says: 'Biotin (common in hair, skin and nail supplements) is on the medicine list. On many lab machines biotin makes TSH read falsely low and free T4/T3 falsely high. Labs describe repeating the test after at least 2 days without biotin (longer for high doses) as the usual way to confirm, and they find it helpful to know biotin is being taken.',
 			sources: [
 				'US FDA Safety Communication: biotin (vitamin B7) can interfere with lab tests (2017, updated 2019); American Thyroid Association advice to stop biotin >= 2 days before thyroid tests',
 				'Koulouri O et al. Pitfalls in the measurement and interpretation of thyroid function tests. Best Pract Res Clin Endocrinol Metab 2013;27:745-62'
@@ -638,7 +641,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['oral_oestrogen']
 			},
-			says: 'You take an oestrogen-containing pill (contraceptive or HRT). Oestrogen raises the protein that carries cortisol in the blood, so total cortisol often reads high without the body actually making too much. Worth mentioning when the result is discussed.',
+			says: 'An oestrogen-containing pill (contraceptive or HRT) is on the medicine list. Oestrogen raises the protein that carries cortisol in the blood, so total cortisol often reads high without the body actually making too much. This is relevant context whenever the result is interpreted.',
 			sources: [
 				"Nieman LK et al. The diagnosis of Cushing's syndrome: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2008;93:1526-40 (oral oestrogens raise cortisol-binding globulin and total cortisol; stop 6 weeks before testing)"
 			]
@@ -650,9 +653,9 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin'],
 			when: 'calcium_corrected >= 3.0',
 			windowDays: 0,
-			says: 'Calcium (adjusted for albumin) is clearly high. At this level doctors want to see the result soon, and urgently with thirst, confusion, vomiting or constipation.',
+			says: 'Calcium (adjusted for albumin) is clearly high. Doctors regard this level as significant, and thirst, confusion, vomiting or constipation alongside it as a sign of a more serious picture.',
 			unless:
-				'Sample taken with a prolonged tourniquet or not fasting can raise calcium slightly; confirm with a repeat.',
+				'Sample taken with a prolonged tourniquet or not fasting can raise calcium slightly; a repeat test is the usual confirmation.',
 			sources: [
 				'Society for Endocrinology Endocrine Emergency Guidance: acute hypercalcaemia (Walsh J et al., Endocr Connect 2016;5:G9-G11)',
 				'NICE CKS Hypercalcaemia (adjusted calcium; admission thresholds 3.0 / 3.5 mmol/L)'
@@ -665,7 +668,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin'],
 			when: 'calcium_corrected >= 2.6 AND calcium_corrected < 3.0',
 			windowDays: 0,
-			says: 'Calcium (adjusted for albumin) is 2.6 or higher. UK guidance is to repeat the test; if it is this high on two occasions, a parathyroid hormone (PTH) test is the usual next step. Worth raising with your doctor.',
+			says: 'Calcium (adjusted for albumin) is 2.6 or higher. UK guidance describes a repeat test; if it is this high on two occasions, a parathyroid hormone (PTH) test is the usual next step.',
 			sources: [
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
 			]
@@ -677,7 +680,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin', 'phosphate'],
 			when: 'calcium_corrected > calcium.high AND phosphate < phosphate.low',
 			windowDays: 0,
-			says: 'High calcium together with low phosphate is the pattern often seen when the parathyroid glands make too much hormone. A PTH test usually sorts this out. Worth discussing with your doctor.',
+			says: 'High calcium together with low phosphate is the pattern often seen when the parathyroid glands make too much hormone. A PTH test usually sorts this out.',
 			sources: [
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions',
 				'Society for Endocrinology Endocrine Emergency Guidance: acute hypercalcaemia (Walsh J et al., Endocr Connect 2016;5:G9-G11)'
@@ -693,7 +696,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide']
 			},
-			says: "You take a thiazide-type water tablet (e.g. hydrochlorothiazide, indapamide), which reduces calcium loss in urine and can raise blood calcium. It can also unmask an overactive parathyroid. Worth raising with your doctor; don't stop it on your own.",
+			says: 'A thiazide-type water tablet (e.g. hydrochlorothiazide, indapamide) is on the medicine list. These reduce calcium loss in urine and can raise blood calcium, and they can also unmask an overactive parathyroid. Changes to this medicine are normally made by the prescriber rather than by stopping it alone.',
 			sources: [
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019) - measure PTH if adjusted Ca >= 2.6 once or >= 2.5 on two occasions'
@@ -709,7 +712,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['vitamin_d']
 			},
-			says: 'You take vitamin D (or calcifediol/calcitriol) and your calcium or vitamin D level is high. Too much vitamin D is a known cause of high calcium, especially with weekly or monthly high-dose products. Worth checking the dose with your doctor or pharmacist.',
+			says: 'Vitamin D (or calcifediol/calcitriol) is on the medicine list and the calcium or vitamin D level is high. Too much vitamin D is a known cause of high calcium, especially with weekly or monthly high-dose products. The dose is usually the first thing a doctor or pharmacist looks at here.',
 			sources: [
 				'Endocrine Society 2011 vitamin D guideline (toxicity > 375 nmol/L; upper safe ~250); Hidroferol (calcifediol) SmPC 4.4 and AEMPS safety communication on calcifediol overdose causing hypercalcaemia',
 				'Society for Endocrinology Endocrine Emergency Guidance: acute hypercalcaemia (Walsh J et al., Endocr Connect 2016;5:G9-G11)'
@@ -723,7 +726,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin', 'magnesium'],
 			when: 'calcium_corrected < calcium.low AND magnesium < 0.7',
 			windowDays: 0,
-			says: 'Calcium and magnesium are both low. A lack of magnesium stops the parathyroid glands from working properly, so calcium often only recovers once magnesium is corrected. Worth raising with your doctor.',
+			says: 'Calcium and magnesium are both low. A lack of magnesium stops the parathyroid glands from working properly, so calcium often only recovers once magnesium is corrected.',
 			sources: [
 				'Turner J et al. Society for Endocrinology Endocrine Emergency Guidance: emergency management of acute hypocalcaemia in adult patients. Endocr Connect 2016;5:G7-G8 (correct magnesium)',
 				'US FDA Drug Safety Communication (2011) and MHRA Drug Safety Update (April 2012): hypomagnesaemia with long-term PPI use (usually > 1 year), can cause hypocalcaemia and hypokalaemia; PPI SmPC section 4.4'
@@ -736,7 +739,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['potassium', 'magnesium'],
 			when: 'potassium < potassium.low AND magnesium < magnesium.low',
 			windowDays: 0,
-			says: 'Potassium and magnesium are both low. Low magnesium makes the kidneys lose potassium, so potassium is hard to correct until magnesium is. Water tablets and long-term stomach-acid medicines are common causes. Worth raising with your doctor.',
+			says: 'Potassium and magnesium are both low. Low magnesium makes the kidneys lose potassium, so potassium is hard to correct until magnesium is. Water tablets and long-term stomach-acid medicines are common causes.',
 			sources: [
 				'Huang CL, Kuo E. Mechanism of hypokalemia in magnesium deficiency. J Am Soc Nephrol 2007;18:2649-52',
 				'US FDA Drug Safety Communication (2011) and MHRA Drug Safety Update (April 2012): hypomagnesaemia with long-term PPI use (usually > 1 year), can cause hypocalcaemia and hypokalaemia; PPI SmPC section 4.4'
@@ -750,7 +753,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['egfr'],
 			when: 'calcium_corrected < calcium.low AND phosphate > phosphate.high',
 			windowDays: 0,
-			says: 'Low calcium with high phosphate is often seen when the parathyroid glands make too little hormone (for example after neck surgery), or with reduced kidney function. Worth discussing with your doctor.',
+			says: 'Low calcium with high phosphate is often seen when the parathyroid glands make too little hormone (for example after neck surgery), or with reduced kidney function.',
 			unless:
 				'Advanced kidney disease (egfr < 30), where this is expected and managed by the kidney team.',
 			sources: [
@@ -765,7 +768,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['vitamin_d', 'alp', 'ggt'],
 			when: 'vitamin_d < 25 AND alp > alp.high AND ggt <= ggt.high',
 			windowDays: 90,
-			says: 'Vitamin D is very low and alkaline phosphatase is raised while the liver marker GGT is normal, which points to bone as the source. Together this is often seen when bones are short of vitamin D (softening of bone). Worth discussing with your doctor.',
+			says: 'Vitamin D is very low and alkaline phosphatase is raised while the liver marker GGT is normal, which points to bone as the source. Together this is often seen when bones are short of vitamin D (softening of bone).',
 			sources: [
 				'Munns CF et al. Global consensus recommendations on prevention and management of nutritional rickets. J Clin Endocrinol Metab 2016;101:394-415 (25OHD < 30 nmol/L deficiency; osteomalacia: low Ca/phosphate, high ALP)',
 				'National Osteoporosis Society (Royal Osteoporosis Society). Vitamin D and bone health: a practical clinical guideline for patient management (2013, updated 2020): < 25 nmol/L deficient, 25-50 may be inadequate',
@@ -779,7 +782,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['vitamin_d', 'calcium', 'albumin'],
 			when: 'vitamin_d < 25 AND calcium_corrected < calcium.low',
 			windowDays: 90,
-			says: 'Vitamin D is very low and calcium is low. Vitamin D is needed to absorb calcium, so these often go together. Worth discussing with your doctor before starting high-dose supplements.',
+			says: 'Vitamin D is very low and calcium is low. Vitamin D is needed to absorb calcium, so these often go together. Doctors usually look at both before high-dose supplements are started.',
 			sources: [
 				'Munns CF et al. Global consensus recommendations on prevention and management of nutritional rickets. J Clin Endocrinol Metab 2016;101:394-415 (25OHD < 30 nmol/L deficiency; osteomalacia: low Ca/phosphate, high ALP)',
 				'National Osteoporosis Society (Royal Osteoporosis Society). Vitamin D and bone health: a practical clinical guideline for patient management (2013, updated 2020): < 25 nmol/L deficient, 25-50 may be inadequate'
@@ -792,7 +795,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['alp', 'ggt', 'alt'],
 			when: 'alp > alp.high AND ggt <= ggt.high AND alt <= alt.high',
 			windowDays: 0,
-			says: 'Alkaline phosphatase is raised but the liver markers GGT and ALT are normal, so the ALP is more likely coming from bone (growth, a healing fracture, low vitamin D, or other bone conditions) than from the liver. Worth mentioning to your doctor.',
+			says: 'Alkaline phosphatase is raised but the liver markers GGT and ALT are normal, so the ALP is more likely coming from bone (growth, a healing fracture, low vitamin D, or other bone conditions) than from the liver.',
 			unless: 'Children and teenagers (growth); pregnancy (placental ALP).',
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -808,7 +811,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['ppi']
 			},
-			says: 'You take a proton pump inhibitor (e.g. omeprazole, pantoprazole). Long-term use, usually over a year, is a known cause of low magnesium, which can also lower calcium and potassium. Worth asking your doctor whether you still need it or need magnesium checked.',
+			says: 'A proton pump inhibitor (e.g. omeprazole, pantoprazole) is on the medicine list. Long-term use, usually over a year, is a known cause of low magnesium, which can also lower calcium and potassium. Doctors commonly review whether the PPI is still needed and monitor magnesium in this situation.',
 			sources: [
 				'US FDA Drug Safety Communication (2011) and MHRA Drug Safety Update (April 2012): hypomagnesaemia with long-term PPI use (usually > 1 year), can cause hypocalcaemia and hypokalaemia; PPI SmPC section 4.4'
 			]
@@ -824,7 +827,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['antiresorptive']
 			},
-			says: 'You receive a bone-strengthening injection or infusion (denosumab/Prolia or zoledronic acid) and your calcium is low. These medicines are known to lower calcium, especially with low vitamin D or reduced kidney function. Worth raising with your doctor before the next dose.',
+			says: 'A bone-strengthening injection or infusion (denosumab/Prolia or zoledronic acid) is on the medicine list and calcium is low. These medicines are known to lower calcium, especially with low vitamin D or reduced kidney function. Calcium is normally checked before each further dose.',
 			sources: [
 				'Prolia (denosumab) SmPC 4.4: hypocalcaemia must be corrected before starting and calcium monitored, especially with severe CKD; EMA DHPC 2014 on severe symptomatic hypocalcaemia'
 			]
@@ -837,7 +840,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['mcv'],
 			when: 'hgb < hgb.low AND ferritin < 30',
 			windowDays: 30,
-			says: 'Haemoglobin and ferritin (iron stores) are both low, a combination often seen with iron deficiency. In men and in women after the menopause, doctors normally look for the reason, often in the gut. Worth discussing with your doctor.',
+			says: 'Haemoglobin and ferritin (iron stores) are both low, a combination often seen with iron deficiency. In men and in women after the menopause, doctors normally look for the reason, often in the gut.',
 			sources: [
 				'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51',
 				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
@@ -851,7 +854,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['ferritin', 'hgb'],
 			when: 'ferritin < 30 AND hgb >= hgb.low',
 			windowDays: 30,
-			says: 'Iron stores (ferritin) are low but haemoglobin is still normal. This is common, especially with periods, pregnancy or a plant-based diet, and can cause tiredness. Worth mentioning to your doctor.',
+			says: 'Iron stores (ferritin) are low but haemoglobin is still normal. This is common, especially with periods, pregnancy or a plant-based diet, and can cause tiredness.',
 			sources: [
 				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
 				'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51'
@@ -865,7 +868,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['tsat'],
 			when: 'crp > crp.high AND ferritin >= 30 AND ferritin < 70',
 			windowDays: 0,
-			says: 'CRP shows inflammation, which pushes ferritin up. With inflammation, a ferritin below about 70 can still mean low iron stores. Worth mentioning if tiredness or anaemia is being looked into.',
+			says: 'CRP shows inflammation, which pushes ferritin up. With inflammation, a ferritin below about 70 can still reflect low iron stores. This is relevant when tiredness or anaemia is being looked into.',
 			sources: [
 				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
 				'NICE CKS Anaemia - iron deficiency (ferritin < 30 ug/L confirms iron deficiency; a ferritin up to 100 ug/L does not exclude it with inflammation)'
@@ -878,7 +881,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['hgb', 'crp', 'ferritin', 'tsat'],
 			when: 'hgb < hgb.low AND crp > crp.high AND ferritin >= 100 AND tsat < 20',
 			windowDays: 0,
-			says: 'Low haemoglobin with raised CRP, normal or high ferritin and low transferrin saturation is the pattern often seen when long-standing inflammation or infection locks iron away (anaemia of inflammation). Worth discussing with your doctor.',
+			says: 'Low haemoglobin with raised CRP, normal or high ferritin and low transferrin saturation is the pattern often seen when long-standing inflammation or infection locks iron away (anaemia of inflammation).',
 			sources: [
 				'Weiss G, Ganz T, Goodnough LT. Anemia of inflammation. Blood 2019;133:40-50',
 				'2021 ESC Guidelines for heart failure (McDonagh TA et al., Eur Heart J 2021;42:3599-726): iron deficiency = ferritin < 100 ug/L, or 100-299 with TSAT < 20%'
@@ -892,7 +895,7 @@ export const PATTERN_DATA: PatternData = {
 			when: '(female == 1 AND tsat > 45 AND ferritin > 200) OR (male == 1 AND tsat > 50 AND ferritin > 300)',
 			windowDays: 30,
 			unlessMedication: ['iron_supplement'],
-			says: 'Transferrin saturation and ferritin are both high. Together this is the pattern used to look for iron overload, including the inherited condition haemochromatosis. Worth discussing with your doctor; a repeat fasting test and a gene test are usual next steps.',
+			says: 'Transferrin saturation and ferritin are both high. Together this is the pattern used to look for iron overload, including the inherited condition haemochromatosis. A repeat fasting test and a gene test are the usual next steps described in guidelines.',
 			unless:
 				'Iron tablets or an iron infusion in the past weeks; acute liver inflammation; non-fasting sample.',
 			sources: [
@@ -908,7 +911,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'ferritin > 1000 AND crp <= crp.high',
 			windowDays: 30,
 			unlessMedication: ['iron_supplement'],
-			says: 'Ferritin is above 1000 without a raised CRP. Levels this high deserve a look at the liver and at iron overload. Worth contacting your doctor.',
+			says: 'Ferritin is above 1000 without a raised CRP. At levels this high, doctors usually look at the liver and at iron overload.',
 			sources: [
 				'Cullis JO et al. Investigation and management of a raised serum ferritin. Br J Haematol 2018;181:331-40 (BSH)',
 				'EASL Clinical Practice Guidelines on haemochromatosis. J Hepatol 2022;77:479-502 (TSAT > 45% + ferritin > 200 women; TSAT > 50% + ferritin > 300 men and postmenopausal women)'
@@ -922,7 +925,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['alt', 'ggt', 'triglycerides'],
 			when: 'ferritin > ferritin.high AND tsat <= 45 AND (alt > alt.high OR ggt > ggt.high OR triglycerides >= 1.7)',
 			windowDays: 90,
-			says: 'Ferritin is high, transferrin saturation is normal, and liver enzymes or triglycerides are raised. This mix is most often linked to fatty liver, alcohol or insulin resistance rather than iron overload. Worth discussing with your doctor.',
+			says: 'Ferritin is high, transferrin saturation is normal, and liver enzymes or triglycerides are raised. This mix is most often linked to fatty liver, alcohol or insulin resistance rather than iron overload.',
 			sources: [
 				'Valenti L et al. Consensus statement on the definition and classification of metabolic hyperferritinaemia. Nat Rev Endocrinol 2023;19:299-310',
 				'Cullis JO et al. Investigation and management of a raised serum ferritin. Br J Haematol 2018;181:331-40 (BSH)'
@@ -936,7 +939,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['mcv', 'hgb'],
 			when: 'vitamin_b12 < 133 AND (mcv > mcv.high OR hgb < hgb.low)',
 			windowDays: 30,
-			says: 'Vitamin B12 is low and the blood count shows large red cells or anaemia. Together this is often seen with B12 deficiency, which is worth treating early to protect the nerves. Worth discussing with your doctor.',
+			says: 'Vitamin B12 is low and the blood count shows large red cells or anaemia. Together this is often seen with B12 deficiency, where early treatment is described as protecting the nerves.',
 			sources: [
 				'Devalia V, Hamilton MS, Molloy AM. Guidelines for the diagnosis and treatment of cobalamin and folate disorders (BSH). Br J Haematol 2014;166:496-513 (B12 < 148 pmol/L; folate < 7 nmol/L)',
 				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA',
@@ -951,7 +954,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['mcv', 'hgb'],
 			when: 'folate < 7 AND (mcv > mcv.high OR hgb < hgb.low)',
 			windowDays: 30,
-			says: 'Folate is low and the blood count shows large red cells or anaemia, a combination often seen with folate deficiency. B12 is usually checked too before treatment. Worth discussing with your doctor.',
+			says: 'Folate is low and the blood count shows large red cells or anaemia, a combination often seen with folate deficiency. B12 is usually checked too before treatment.',
 			sources: [
 				'Devalia V, Hamilton MS, Molloy AM. Guidelines for the diagnosis and treatment of cobalamin and folate disorders (BSH). Br J Haematol 2014;166:496-513 (B12 < 148 pmol/L; folate < 7 nmol/L)'
 			]
@@ -966,7 +969,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['metformin', 'ppi']
 			},
-			says: 'You take metformin or a stomach-acid medicine (PPI); both are known to lower vitamin B12 over time. Your B12 is low or borderline. Worth asking your doctor whether a follow-up test (active B12 or MMA) or a supplement makes sense.',
+			says: 'Metformin or a stomach-acid medicine (PPI) is on the medicine list; both are known to lower vitamin B12 over time. B12 here is low or borderline. A follow-up test (active B12 or MMA) or a supplement are the options doctors commonly consider.',
 			sources: [
 				'MHRA Drug Safety Update June 2022: metformin and reduced vitamin B12 levels - new advice for monitoring patients at risk (EU PRAC/CMDh SmPC update 2022)',
 				'PPI SmPCs section 4.4 (omeprazole, pantoprazole, esomeprazole): long-term use may reduce vitamin B12 absorption',
@@ -981,7 +984,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['vitamin_b12', 'folate'],
 			when: 'mcv > mcv.high AND ggt > ggt.high AND (vitamin_b12 >= 148 OR folate >= 7)',
 			windowDays: 30,
-			says: 'Red cells are larger than usual and GGT is raised while B12/folate are not low. This combination is often seen with regular alcohol intake or liver conditions, and with some medicines (e.g. methotrexate). Worth discussing with your doctor.',
+			says: 'Red cells are larger than usual and GGT is raised while B12/folate are not low. This combination is often seen with regular alcohol intake or liver conditions, and with some medicines (e.g. methotrexate).',
 			sources: [
 				'Kaferle J, Strzoda CE. Evaluation of macrocytosis. Am Fam Physician 2009;79:203-8',
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -994,7 +997,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['mcv', 'rbc', 'ferritin'],
 			when: 'mcv < mcv.low AND ferritin >= 30 AND mentzer_index < 13',
 			windowDays: 30,
-			says: 'Red cells are small even though iron stores are normal, and there are many of them. This pattern is often seen with thalassaemia trait, a common inherited and usually harmless trait that matters for family planning. Worth asking your doctor about a haemoglobin test (electrophoresis).',
+			says: 'Red cells are small even though iron stores are normal, and there are many of them. This pattern is often seen with thalassaemia trait, a common inherited and usually harmless trait that matters for family planning. A haemoglobin test (electrophoresis) is the usual way it is confirmed.',
 			sources: [
 				'Mentzer WC. Differentiation of iron deficiency from thalassaemia trait. Lancet 1973;1:882 (MCV/RBC < 13 favours thalassaemia trait)',
 				'Ryan K et al. Significant haemoglobinopathies: guidelines for screening and diagnosis (BSH). Br J Haematol 2010;149:35-49'
@@ -1008,7 +1011,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'hgb > hgb.high AND ((male == 1 AND hct > 52) OR (female == 1 AND hct > 48))',
 			windowDays: 0,
 			unlessMedication: ['testosterone'],
-			says: 'Haematocrit and haemoglobin are both high. If this persists, doctors look for a reason (smoking, sleep apnoea, testosterone, dehydration, or a bone-marrow cause). Worth raising with your doctor.',
+			says: 'Haematocrit and haemoglobin are both high. If this persists, doctors look for a reason (smoking, sleep apnoea, testosterone, dehydration, or a bone-marrow cause).',
 			sources: [
 				'McMullin MF et al. A guideline for the diagnosis and management of polycythaemia vera (BSH 2018 update) and BSH guideline on investigation of erythrocytosis (2019): investigate persistent Hct > 52% men / > 48% women'
 			]
@@ -1023,7 +1026,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['testosterone']
 			},
-			says: 'You use testosterone, which is well known to raise the red-cell count. Above 54% guidelines advise pausing or adjusting treatment because thick blood raises clot risk. Worth contacting your prescriber soon.',
+			says: 'Testosterone is on the medicine list, and it is well known to raise the red-cell count. Above 54% guidelines describe pausing or adjusting treatment because thick blood raises clot risk, and prescribers usually act on this promptly.',
 			sources: [
 				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44 (Hct > 54%: stop until it falls; urology referral if PSA > 4 ng/mL or rise > 1.4 ng/mL within 12 months)'
 			]
@@ -1035,7 +1038,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['hgb', 'wbc', 'plt'],
 			when: 'hgb < hgb.low AND wbc < wbc.low AND plt < plt.low',
 			windowDays: 0,
-			says: "Haemoglobin, white cells and platelets are all low at the same time. This needs a doctor's review soon to find out why.",
+			says: 'Haemoglobin, white cells and platelets are all low at the same time. Doctors treat this combination as one to review promptly to find out why.',
 			unless: 'Known cause already under care (chemotherapy, methotrexate monitoring).',
 			sources: [
 				'NICE NG12 Suspected cancer: recognition and referral (blood count findings; protein electrophoresis in people >= 60 with hypercalcaemia or leucopenia and a presentation consistent with myeloma)'
@@ -1048,7 +1051,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['hgb', 'egfr'],
 			when: 'hgb < hgb.low AND egfr < 60',
 			windowDays: 90,
-			says: 'Haemoglobin is low and kidney function is reduced. Kidneys make the hormone that drives red-cell production, so anaemia becomes more common as kidney function falls. Iron is usually checked as well. Worth discussing with your doctor.',
+			says: 'Haemoglobin is low and kidney function is reduced. Kidneys make the hormone that drives red-cell production, so anaemia becomes more common as kidney function falls. Iron is usually checked as well.',
 			sources: [
 				'KDIGO 2012 Clinical Practice Guideline for Anemia in CKD. Kidney Int Suppl 2012;2:279-335',
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
@@ -1062,7 +1065,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['neut_abs'],
 			when: 'wbc > wbc.high AND crp > 100',
 			windowDays: 0,
-			says: "White cells and CRP are both clearly raised. This combination is often seen with an active bacterial infection or strong inflammation. If you feel unwell and haven't been seen, contact your doctor.",
+			says: 'White cells and CRP are both clearly raised. This combination is often seen with an active bacterial infection or strong inflammation. Doctors usually read it alongside how unwell the person feels.',
 			unless: 'Corticosteroids raise white cells without raising CRP; recent surgery or injury.',
 			sources: [
 				'NICE NG138 Pneumonia (community-acquired): antimicrobial prescribing - CRP < 20 no antibiotic, 20-100 consider delayed, > 100 offer antibiotic'
@@ -1075,7 +1078,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['plt', 'crp', 'ferritin'],
 			when: 'plt > 450 AND crp <= crp.high AND ferritin >= 30',
 			windowDays: 30,
-			says: 'Platelets are above 450 with no sign of inflammation or low iron, the two common reasons. If this persists, doctors usually look further. Worth raising with your doctor.',
+			says: 'Platelets are above 450 with no sign of inflammation or low iron, the two common reasons. If this persists, doctors usually look further.',
 			unless: 'After spleen removal; recovery from bleeding or infection.',
 			sources: [
 				'Harrison CN et al. Guideline for investigation and management of adults and children presenting with a thrombocytosis (BSH). Br J Haematol 2010;149:352-75',
@@ -1090,7 +1093,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['hgb', 'calcium', 'egfr'],
 			when: 'globulin > 45 AND (hgb < hgb.low OR calcium_corrected > calcium.high OR egfr < 60)',
 			windowDays: 30,
-			says: 'Blood globulin (the antibody-protein fraction) is high together with anaemia, high calcium or reduced kidney function. Doctors usually check blood proteins (protein electrophoresis) when this mix appears. Worth discussing with your doctor.',
+			says: 'Blood globulin (the antibody-protein fraction) is high together with anaemia, high calcium or reduced kidney function. Doctors usually check blood proteins (protein electrophoresis) when this mix appears.',
 			sources: [
 				'NICE NG35 Myeloma: diagnosis and management (2016, updated 2018) - serum protein electrophoresis and serum free light chains',
 				'NICE NG12 Suspected cancer: recognition and referral (blood count findings; protein electrophoresis in people >= 60 with hypercalcaemia or leucopenia and a presentation consistent with myeloma)',
@@ -1105,7 +1108,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['plt', 'wbc'],
 			when: 'potassium >= 6.0',
 			windowDays: 0,
-			says: 'Potassium is high enough that doctors want to know quickly, because it can affect heart rhythm. Contact a doctor soon. Often it is a sample problem (delay or haemolysis), and a fast repeat test settles it.',
+			says: 'Potassium is high enough that doctors treat it as a result to act on quickly, because it can affect heart rhythm. Often it is a sample problem (delay or haemolysis), and a fast repeat test is the usual way this is settled.',
 			unless:
 				'Lab reports the sample haemolysed or delayed; very high platelets or white cells can falsely raise potassium (pseudohyperkalaemia).',
 			sources: [
@@ -1122,7 +1125,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['acei', 'arb', 'arni', 'mra']
 			},
-			says: 'You take a medicine that keeps potassium in the body (ACE inhibitor, ARB, sacubitril/valsartan, spironolactone or eplerenone). Potassium is mildly high, a known effect that usually leads to a dose or diet review. Worth raising with your doctor.',
+			says: 'A medicine that keeps potassium in the body (ACE inhibitor, ARB, sacubitril/valsartan, spironolactone or eplerenone) is on the medicine list. Potassium is mildly high, a known effect that usually leads to a dose or diet review.',
 			sources: [
 				'UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023, updated 2026): mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L',
 				'KDIGO 2024 CKD guideline, section 3.10 (hyperkalaemia in CKD; RASi and potassium monitoring)'
@@ -1135,7 +1138,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['potassium', 'egfr'],
 			when: 'potassium > potassium.high AND egfr < 30',
 			windowDays: 30,
-			says: 'Potassium is high and kidney function is considerably reduced. Kidneys remove potassium, so these often go together. Worth discussing with your doctor or kidney team.',
+			says: 'Potassium is high and kidney function is considerably reduced. Kidneys remove potassium, so these often go together. This combination is usually followed by the doctor or kidney team.',
 			sources: [
 				'KDIGO 2024 CKD guideline, section 3.10 (hyperkalaemia in CKD; RASi and potassium monitoring)',
 				'UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023, updated 2026): mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L'
@@ -1151,7 +1154,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide', 'loop_diuretic']
 			},
-			says: 'You take a water tablet (thiazide or loop diuretic), which is well known to lower potassium. Your potassium is low. Worth raising with your doctor.',
+			says: 'A water tablet (thiazide or loop diuretic) is on the medicine list, and these are well known to lower potassium. Potassium here is low.',
 			sources: [
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
 				'Loop diuretic SmPCs (furosemide, torasemide) section 4.4/4.8 (hypokalaemia, hyponatraemia, hypocalcaemia, hyperuricaemia)'
@@ -1167,7 +1170,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide', 'ssri_snri', 'carbamazepine_group']
 			},
-			says: 'You take a medicine known to lower sodium (thiazide water tablets, SSRI/SNRI antidepressants, carbamazepine or oxcarbazepine). Your sodium is clearly low. Worth contacting your doctor, sooner if you feel confused, unsteady or nauseous.',
+			says: 'A medicine known to lower sodium (thiazide water tablets, SSRI/SNRI antidepressants, carbamazepine or oxcarbazepine) is on the medicine list, and sodium is clearly low. Doctors give this more priority when it comes with confusion, unsteadiness or nausea.',
 			sources: [
 				'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESE/ESICM/ERBP). Eur J Endocrinol 2014;170:G1-G47 (mild 130-135, moderate 125-129, profound < 125 mmol/L)',
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
@@ -1182,7 +1185,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['glucose'],
 			when: 'sodium < 125',
 			windowDays: 0,
-			says: 'Sodium is very low. Doctors want to know about this soon, and urgently with confusion, vomiting, drowsiness or a fall.',
+			says: 'Sodium is very low. Doctors regard this level as significant, and confusion, vomiting, drowsiness or a fall alongside it as a sign of a more serious picture.',
 			unless: 'Very high glucose lowers measured sodium.',
 			sources: [
 				'Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESE/ESICM/ERBP). Eur J Endocrinol 2014;170:G1-G47 (mild 130-135, moderate 125-129, profound < 125 mmol/L)'
@@ -1196,7 +1199,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'cortisol < 140 AND sodium < sodium.low AND potassium > potassium.high',
 			windowDays: 0,
 			unlessMedication: ['corticosteroid'],
-			says: 'Low cortisol together with low sodium and high potassium is the pattern often seen when the adrenal glands are not making enough hormone. Contact a doctor soon, urgently if you feel faint, are vomiting or have belly pain.',
+			says: 'Low cortisol together with low sodium and high potassium is the pattern often seen when the adrenal glands are not making enough hormone. Doctors regard this pattern as significant, and faintness, vomiting or belly pain alongside it as a sign of a more serious picture.',
 			unless:
 				'Cortisol taken in the afternoon or evening (it is naturally lower); on steroid medicines (see steroid_low_cortisol).',
 			sources: [
@@ -1213,7 +1216,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['corticosteroid']
 			},
-			says: "You take a steroid medicine (e.g. prednisone, methylprednisolone, dexamethasone, or high-dose inhaled steroids). These can switch off the body's own cortisol, so a low result is expected. It also means the steroid should not be stopped suddenly without medical advice. Worth mentioning at your next review.",
+			says: "A steroid medicine (e.g. prednisone, methylprednisolone, dexamethasone, or high-dose inhaled steroids) is on the medicine list. These can switch off the body's own cortisol, so a low result is expected. It is also the reason steroid labels describe tapering under medical advice rather than a sudden stop. It is usually noted at the next routine review.",
 			sources: [
 				'Beuschlein F et al. ESE/Endocrine Society clinical practice guideline: diagnosis and therapy of glucocorticoid-induced adrenal insufficiency. Eur J Endocrinol 2024;190:G25-G51'
 			]
@@ -1225,7 +1228,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['urea', 'creatinine'],
 			when: 'urea > urea.high AND urea_creatinine_ratio > 100',
 			windowDays: 0,
-			says: 'Urea is raised out of proportion to creatinine. This is often seen with not drinking enough, a high-protein diet, steroid medicines or, less often, bleeding in the upper gut (black stools). Worth mentioning to your doctor.',
+			says: 'Urea is raised out of proportion to creatinine. This is often seen with not drinking enough, a high-protein diet, steroid medicines or, less often, bleeding in the upper gut (black stools).',
 			sources: [
 				'Higgins C. Urea and creatinine concentration, the urea:creatinine ratio. acutecaretesting.org 2016; and standard clinical chemistry teaching (Marshall WJ et al., Clinical Chemistry, 9th ed.)'
 			]
@@ -1240,7 +1243,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['thiazide', 'loop_diuretic']
 			},
-			says: 'You take a water tablet (thiazide or loop diuretic), which is known to raise uric acid; a high uric acid can lead to gout. Worth mentioning to your doctor, especially if you have had painful swollen joints.',
+			says: 'A water tablet (thiazide or loop diuretic) is on the medicine list, and these are known to raise uric acid; a high uric acid can lead to gout. It matters most when there have been painful swollen joints.',
 			sources: [
 				'Thiazide/thiazide-like diuretic SmPCs section 4.4/4.8 (hypokalaemia, hyponatraemia, hypercalcaemia, hyperuricaemia, hyperglycaemia)',
 				'Loop diuretic SmPCs (furosemide, torasemide) section 4.4/4.8 (hypokalaemia, hyponatraemia, hypocalcaemia, hyperuricaemia)',
@@ -1257,7 +1260,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['metformin']
 			},
-			says: "You take metformin and your kidney function (eGFR) is below 30. Metformin labels say it should not be used at this level, and the dose is reviewed between 30 and 45. Contact your doctor; don't stop diabetes medicines on your own.",
+			says: 'Metformin is on the medicine list and kidney function (eGFR) is below 30. Metformin labels list this level as one where it is not used, and the dose is reviewed between 30 and 45. Changes to diabetes medicines are normally made by the prescriber.',
 			sources: [
 				'Metformin SmPC (EU harmonised after EMA 2016 referral): contraindicated at eGFR < 30; review dose at 30-45'
 			]
@@ -1274,7 +1277,7 @@ export const PATTERN_DATA: PatternData = {
 				allOf: ['nsaid'],
 				anyOf: ['acei', 'arb', 'arni']
 			},
-			says: 'You take an anti-inflammatory painkiller (ibuprofen, diclofenac, naproxen and similar) together with an ACE inhibitor or ARB. This combination, especially with a water tablet, is known to strain the kidneys and raise potassium, and your creatinine or potassium is high. Worth asking your doctor or pharmacist about a different painkiller.',
+			says: 'An anti-inflammatory painkiller (ibuprofen, diclofenac, naproxen and similar) is on the medicine list together with an ACE inhibitor or ARB. This combination, especially with a water tablet, is known to strain the kidneys and raise potassium, and creatinine or potassium is high here. A different painkiller is the option doctors and pharmacists commonly consider.',
 			sources: [
 				'NICE NG203 Chronic kidney disease: assessment and management (2021) - NSAIDs and RAS inhibitors, monitoring',
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
@@ -1287,7 +1290,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['nt_probnp', 'egfr'],
 			when: 'nt_probnp > nt_probnp.high AND nt_probnp <= 2000 AND egfr >= 60',
 			windowDays: 90,
-			says: "NT-proBNP, a marker released when the heart is under strain, is raised while kidney function is normal (so the kidneys don't explain it). Depending on symptoms, doctors often arrange a heart scan (echocardiogram); UK guidance does so within 6 weeks when the level is 400-2000 ng/L. Worth discussing with your doctor.",
+			says: 'NT-proBNP, a marker released when the heart is under strain, is raised while kidney function is normal (so the kidneys are not the explanation). Depending on symptoms, doctors often arrange a heart scan (echocardiogram); UK guidance does so within 6 weeks when the level is 400-2000 ng/L.',
 			unless:
 				'Atrial fibrillation and lung conditions also raise it; with eGFR < 60 it rises from kidney function alone and is harder to read.',
 			sources: [
@@ -1303,7 +1306,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['egfr'],
 			when: 'nt_probnp > 2000',
 			windowDays: 0,
-			says: 'NT-proBNP is very high. UK guidance asks for a specialist assessment within 2 weeks at this level. Contact your doctor soon, and urgently with breathlessness or swollen legs.',
+			says: 'NT-proBNP is very high. UK guidance describes a specialist assessment within 2 weeks at this level. Breathlessness or swollen legs are the symptoms most often linked with it.',
 			sources: [
 				'NICE NG106 Chronic heart failure in adults (2018): NT-proBNP > 2000 ng/L specialist assessment within 2 weeks; 400-2000 within 6 weeks; renal dysfunction raises NT-proBNP, obesity lowers it'
 			]
@@ -1315,7 +1318,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['alt', 'alp'],
 			when: 'alt > 3 * alt.high AND r_factor >= 5',
 			windowDays: 0,
-			says: 'ALT is more than three times the upper limit and the pattern points to the liver cells themselves (for example viruses, fatty liver, alcohol or medicines). Worth contacting your doctor.',
+			says: 'ALT is more than three times the upper limit and the pattern points to the liver cells themselves (for example viruses, fatty liver, alcohol or medicines). Doctors usually look for the cause at this level.',
 			sources: [
 				'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol 2017;112:18-35 (R ratio >5 hepatocellular, <2 cholestatic; borderline <2x, mild 2-5x, moderate 5-15x, severe >15x ULN)',
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -1328,8 +1331,8 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['alt', 'ast'],
 			when: 'alt > 15 * alt.high OR ast > 15 * ast.high',
 			windowDays: 0,
-			says: 'Liver enzymes are very high. Doctors want to see this soon, and urgently with yellow skin or eyes, confusion or bleeding.',
-			unless: 'Very hard exercise or muscle injury raises AST (check CK).',
+			says: 'Liver enzymes are very high. Doctors regard this level as significant, and yellow skin or eyes, confusion or bleeding alongside it as a sign of a more serious picture.',
+			unless: 'Very hard exercise or muscle injury raises AST (CK shows this).',
 			sources: [
 				'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol 2017;112:18-35 (R ratio >5 hepatocellular, <2 cholestatic; borderline <2x, mild 2-5x, moderate 5-15x, severe >15x ULN)',
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -1343,7 +1346,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['alp', 'ggt', 'alt'],
 			when: 'alp > alp.high AND ggt > ggt.high AND r_factor <= 2',
 			windowDays: 0,
-			says: 'ALP and GGT are raised together and the pattern points to the bile ducts (bile flow) rather than the liver cells. Doctors usually arrange an ultrasound. Worth discussing with your doctor.',
+			says: 'ALP and GGT are raised together and the pattern points to the bile ducts (bile flow) rather than the liver cells. Doctors usually arrange an ultrasound.',
 			sources: [
 				'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol 2017;112:18-35 (R ratio >5 hepatocellular, <2 cholestatic; borderline <2x, mild 2-5x, moderate 5-15x, severe >15x ULN)',
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -1357,7 +1360,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['ck'],
 			when: 'ast > ast.high AND ast_alt_ratio > 2',
 			windowDays: 0,
-			says: 'AST is raised and more than twice ALT. This ratio is often seen with alcohol-related liver injury, and also with muscle injury. Worth discussing with your doctor.',
+			says: 'AST is raised and more than twice ALT. This ratio is often seen with alcohol-related liver injury, and also with muscle injury.',
 			unless: 'CK raised (muscle source, see muscle_source_ast).',
 			sources: [
 				'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol 2017;112:18-35 (R ratio >5 hepatocellular, <2 cholestatic; borderline <2x, mild 2-5x, moderate 5-15x, severe >15x ULN)',
@@ -1371,7 +1374,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['ast', 'alt', 'plt'],
 			when: 'fib4 > 2.67 AND age >= 35',
 			windowDays: 30,
-			says: 'The FIB-4 score, calculated from AST, ALT, platelets and age, is in the range where scarring of the liver is more likely. Guidelines suggest a liver stiffness scan or specialist review. Worth discussing with your doctor.',
+			says: 'The FIB-4 score, calculated from AST, ALT, platelets and age, is in the range where scarring of the liver is more likely. Guidelines describe a liver stiffness scan or specialist review as the usual next step.',
 			unless: 'Acute hepatitis; low platelets from another cause.',
 			sources: [
 				'EASL Clinical Practice Guidelines on non-invasive tests for evaluation of liver disease severity and prognosis - 2021 update. J Hepatol 2021;75:659-89 (FIB-4 <1.3 low, >2.67 high; <2.0 low if age >= 65)',
@@ -1386,7 +1389,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['ast', 'alt', 'plt'],
 			when: '(age >= 35 AND age < 65 AND fib4 >= 1.3 AND fib4 <= 2.67) OR (age >= 65 AND fib4 >= 2.0 AND fib4 <= 2.67)',
 			windowDays: 30,
-			says: "The FIB-4 liver score is in a grey zone that can't rule liver scarring in or out. Guidelines suggest a second test (liver stiffness scan or ELF blood test), particularly with diabetes, overweight or regular alcohol. Worth mentioning to your doctor.",
+			says: 'The FIB-4 liver score is in a grey zone that cannot rule liver scarring in or out. Guidelines describe a second test (liver stiffness scan or ELF blood test) as the usual next step, particularly with diabetes, overweight or regular alcohol.',
 			sources: [
 				'EASL Clinical Practice Guidelines on non-invasive tests for evaluation of liver disease severity and prognosis - 2021 update. J Hepatol 2021;75:659-89 (FIB-4 <1.3 low, >2.67 high; <2.0 low if age >= 65)',
 				'EASL-EASD-EASO Clinical Practice Guidelines on MASLD. J Hepatol 2024;81:492-542'
@@ -1399,7 +1402,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['ggt', 'alt', 'alp', 'bilirubin'],
 			when: 'ggt > ggt.high AND alt <= alt.high AND alp <= alp.high AND bilirubin <= bilirubin.high',
 			windowDays: 0,
-			says: 'Only GGT is raised. On its own this is most often linked to alcohol, being overweight or fatty liver, or medicines such as some epilepsy drugs. Worth mentioning to your doctor.',
+			says: 'Only GGT is raised. On its own this is most often linked to alcohol, being overweight or fatty liver, or medicines such as some epilepsy drugs.',
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
 			]
@@ -1412,7 +1415,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['ldh'],
 			when: 'bilirubin > bilirubin.high AND bilirubin < 100 AND bilirubin_direct_fraction < 0.2 AND alt <= alt.high AND alp <= alp.high AND hgb >= hgb.low',
 			windowDays: 0,
-			says: "Bilirubin is mildly raised, almost all of it the 'unconjugated' kind, while liver enzymes and haemoglobin are normal. This pattern is very often due to Gilbert's syndrome, a common harmless inherited trait that shows up more when fasting or ill. Worth mentioning to your doctor once so it is on record.",
+			says: "Bilirubin is mildly raised, almost all of it the 'unconjugated' kind, while liver enzymes and haemoglobin are normal. This pattern is very often due to Gilbert's syndrome, a common harmless inherited trait that shows up more when fasting or ill. It is commonly noted once in the medical record so that later results are read with it in mind.",
 			unless: 'LDH raised (possible red-cell breakdown, see haemolysis_pattern).',
 			sources: [
 				'Fretzayas A et al. Gilbert syndrome. Eur J Pediatr 2012;171:11-5; BSG 2018 abnormal liver blood tests guideline (isolated unconjugated hyperbilirubinaemia with normal liver enzymes and blood count)',
@@ -1426,7 +1429,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['bilirubin', 'bilirubin_direct'],
 			when: 'bilirubin > bilirubin.high AND bilirubin_direct > bilirubin_direct.high AND bilirubin_direct_fraction > 0.5',
 			windowDays: 0,
-			says: "Bilirubin is raised and most of it is the 'conjugated' kind, which points to the liver or bile ducts. Worth contacting your doctor, sooner with yellow eyes, dark urine or pale stools.",
+			says: "Bilirubin is raised and most of it is the 'conjugated' kind, which points to the liver or bile ducts. Doctors give it more priority with yellow eyes, dark urine or pale stools.",
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
 			]
@@ -1438,7 +1441,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['hgb', 'bilirubin', 'bilirubin_direct', 'ldh'],
 			when: 'hgb < hgb.low AND bilirubin > bilirubin.high AND bilirubin_direct_fraction < 0.2 AND ldh > ldh.high',
 			windowDays: 0,
-			says: 'Low haemoglobin with raised unconjugated bilirubin and high LDH is the pattern often seen when red cells break down faster than normal (haemolysis). Doctors usually add reticulocyte and haptoglobin tests. Worth discussing with your doctor soon.',
+			says: 'Low haemoglobin with raised unconjugated bilirubin and high LDH is the pattern often seen when red cells break down faster than normal (haemolysis). Doctors usually add reticulocyte and haptoglobin tests, and look at this pattern promptly.',
 			sources: [
 				'Hill QA et al. The diagnosis and management of primary autoimmune haemolytic anaemia (BSH). Br J Haematol 2017;176:395-411 (haemolysis markers: raised unconjugated bilirubin, LDH, reticulocytes; low haptoglobin)'
 			]
@@ -1451,7 +1454,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'albumin < albumin.low AND inr > 1.5 AND bilirubin > bilirubin.high',
 			windowDays: 30,
 			unlessMedication: ['vka', 'doac'],
-			says: 'Albumin is low, clotting time (INR) is prolonged and bilirubin is raised. These all depend on the liver, so together they can mean the liver is struggling. Contact a doctor soon.',
+			says: 'Albumin is low, clotting time (INR) is prolonged and bilirubin is raised. These all depend on the liver, so together they can reflect a liver that is struggling. Doctors treat this combination as one to assess promptly.',
 			unless: 'Taking warfarin or another anticoagulant (INR is raised on purpose).',
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
@@ -1464,7 +1467,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['ast', 'ck'],
 			when: 'ast > ast.high AND ck > 5 * ck.high',
 			windowDays: 0,
-			says: "AST (and sometimes ALT) is raised while CK, a muscle enzyme, is very high. These 'liver' enzymes also come from muscle, so hard exercise or a muscle injury is the likelier source. Worth mentioning if the liver results are being discussed.",
+			says: "AST (and sometimes ALT) is raised while CK, a muscle enzyme, is very high. These 'liver' enzymes also come from muscle, so hard exercise or a muscle injury is the likelier source. This is useful context whenever the liver results are interpreted.",
 			sources: [
 				'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol 2017;112:18-35 (R ratio >5 hepatocellular, <2 cholestatic; borderline <2x, mild 2-5x, moderate 5-15x, severe >15x ULN)',
 				'Stroes ES et al. Statin-associated muscle symptoms: impact on statin therapy - EAS Consensus Panel Statement. Eur Heart J 2015;36:1012-22 (CK < 4x, 4-10x, > 10x ULN)'
@@ -1480,7 +1483,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['statin']
 			},
-			says: "You take a statin and CK, a muscle enzyme, is more than four times the upper limit. Statins occasionally affect muscles. Worth contacting your doctor, especially with muscle pain or weakness; don't stop the statin without advice.",
+			says: 'A statin is on the medicine list and CK, a muscle enzyme, is more than four times the upper limit. Statins occasionally affect muscles, and this matters more with muscle pain or weakness. Statin changes are normally made with the prescriber rather than by stopping alone.',
 			unless: 'Hard exercise in the 2-3 days before the test.',
 			sources: [
 				'Stroes ES et al. Statin-associated muscle symptoms: impact on statin therapy - EAS Consensus Panel Statement. Eur Heart J 2015;36:1012-22 (CK < 4x, 4-10x, > 10x ULN)',
@@ -1497,7 +1500,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['statin']
 			},
-			says: 'You take a statin and CK is more than ten times the upper limit. Contact your doctor soon, urgently with muscle pain, weakness or dark urine.',
+			says: 'A statin is on the medicine list and CK is more than ten times the upper limit. Doctors regard this level as significant, and muscle pain, weakness or dark urine alongside it as a sign of a more serious picture.',
 			sources: [
 				'Stroes ES et al. Statin-associated muscle symptoms: impact on statin therapy - EAS Consensus Panel Statement. Eur Heart J 2015;36:1012-22 (CK < 4x, 4-10x, > 10x ULN)',
 				'Statin SmPCs section 4.4 (atorvastatin, rosuvastatin, simvastatin): discontinue if CK > 5x ULN or persistent transaminases > 3x ULN'
@@ -1513,7 +1516,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['statin']
 			},
-			says: 'You take a statin and ALT is more than three times the upper limit. Statin labels advise a review at this level, although statins are rarely the only cause. Worth raising with your doctor.',
+			says: 'A statin is on the medicine list and ALT is more than three times the upper limit. Statin labels describe a review at this level, although statins are rarely the only cause.',
 			sources: [
 				'Statin SmPCs section 4.4 (atorvastatin, rosuvastatin, simvastatin): discontinue if CK > 5x ULN or persistent transaminases > 3x ULN',
 				'2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach F et al., Eur Heart J 2020;41:111-88)'
@@ -1529,7 +1532,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['methotrexate']
 			},
-			says: 'You take methotrexate and a result is outside the limits used for methotrexate monitoring (liver enzymes, white cells or platelets). Guidelines say to contact the prescriber before the next dose.',
+			says: 'Methotrexate is on the medicine list and a result is outside the limits used for methotrexate monitoring (liver enzymes, white cells or platelets). Guidelines describe the prescriber reviewing such results before the next dose.',
 			sources: [
 				'Ledingham J et al. BSR and BHPR guideline for the prescription and monitoring of non-biologic DMARDs. Rheumatology 2017;56:865-8 (withhold/discuss if ALT/AST > 100 U/L, neutrophils < 1.6, platelets < 140, creatinine rise > 30% over 12 months)'
 			],
@@ -1543,7 +1546,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['triglycerides', 'glucose', 'hba1c', 'hdl'],
 			when: 'alt > alt.high AND (triglycerides >= 1.7 OR glucose >= 5.6 OR hba1c >= 39 OR (male == 1 AND hdl < 1.0) OR (female == 1 AND hdl < 1.3))',
 			windowDays: 90,
-			says: 'ALT is raised together with high triglycerides, low HDL or higher blood sugar. This combination is often seen with fatty liver linked to metabolism (MASLD). Worth discussing with your doctor, who may calculate a liver scarring score.',
+			says: 'ALT is raised together with high triglycerides, low HDL or higher blood sugar. This combination is often seen with fatty liver linked to metabolism (MASLD). Doctors commonly calculate a liver scarring score next.',
 			sources: ['EASL-EASD-EASO Clinical Practice Guidelines on MASLD. J Hepatol 2024;81:492-542']
 		},
 		{
@@ -1553,7 +1556,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['lipase', 'amylase', 'triglycerides'],
 			when: 'lipase > 3 * lipase.high OR amylase > 3 * amylase.high',
 			windowDays: 0,
-			says: 'Pancreas enzymes are more than three times the upper limit. With upper belly pain this needs urgent care; without pain, contact your doctor soon.',
+			says: 'Pancreas enzymes are more than three times the upper limit. Together with upper belly pain this is the usual laboratory sign of pancreatitis; without pain it is still a level doctors look into.',
 			sources: [
 				'Banks PA et al. Classification of acute pancreatitis - 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase/amylase > 3x ULN)'
 			],
@@ -1566,7 +1569,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['glucose', 'hba1c'],
 			when: 'glucose >= 7.0 AND hba1c >= 48',
 			windowDays: 0,
-			says: 'Fasting glucose and HbA1c from the same blood draw are both above the levels guidelines use for diabetes. Worth booking a visit with your doctor soon to talk it through.',
+			says: "Fasting glucose and HbA1c from the same blood draw are both above the levels guidelines use for diabetes. A doctor's visit to talk it through is the usual next step after results like these.",
 			unless: 'Glucose not fasting (a non-fasting value needs >= 11.1); acute illness or steroids.',
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
@@ -1579,7 +1582,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['glucose', 'hba1c'],
 			when: 'glucose >= 5.6 AND glucose < 7.0 AND hba1c >= 39 AND hba1c < 48',
 			windowDays: 30,
-			says: 'Fasting glucose and HbA1c are both raised but below the diabetes range, a picture often called prediabetes. At this stage lifestyle changes work well. Worth discussing with your doctor.',
+			says: 'Fasting glucose and HbA1c are both raised but below the diabetes range, a picture often called prediabetes. At this stage lifestyle changes work well.',
 			unless: 'Glucose not fasting.',
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions',
@@ -1594,7 +1597,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['hgb', 'ferritin', 'egfr'],
 			when: '(hba1c >= 48 AND glucose < 5.6) OR (hba1c < 39 AND glucose >= 7.0)',
 			windowDays: 0,
-			says: 'HbA1c and glucose point in different directions. HbA1c depends on how long red cells live, so anaemia, low iron, recent blood loss, kidney disease, pregnancy or haemoglobin variants can make it misleading. Worth asking your doctor which to trust.',
+			says: 'HbA1c and glucose point in different directions. HbA1c depends on how long red cells live, so anaemia, low iron, recent blood loss, kidney disease, pregnancy or haemoglobin variants can make it misleading. Which result is more reliable depends on these factors.',
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions',
 				'English E et al. The effect of anaemia and abnormalities of erythrocyte indices on HbA1c analysis: a systematic review. Diabetologia 2015;58:1409-21'
@@ -1611,7 +1614,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['corticosteroid']
 			},
-			says: 'You take a steroid medicine (e.g. prednisone, dexamethasone), which commonly raises blood sugar. Your glucose or HbA1c is high. Worth contacting your doctor, sooner if very thirsty or passing a lot of urine.',
+			says: 'A steroid medicine (e.g. prednisone, dexamethasone) is on the medicine list, and these commonly raise blood sugar. Glucose or HbA1c here is high. Doctors give it more priority with strong thirst or passing a lot of urine.',
 			sources: [
 				'JBDS-IP. Management of hyperglycaemia and steroid (glucocorticoid) therapy (2023 update)'
 			]
@@ -1626,7 +1629,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['insulin_secretagogue']
 			},
-			says: 'You use insulin or a sulfonylurea (e.g. gliclazide, glimepiride) and glucose was below 3.0. Glucose this low counts as significant hypoglycaemia. Contact your diabetes team soon about your doses.',
+			says: 'Insulin or a sulfonylurea (e.g. gliclazide, glimepiride) is on the medicine list and glucose was below 3.0. Glucose this low counts as significant hypoglycaemia. Diabetes teams usually review doses after a result like this.',
 			unless: 'Sample left unprocessed for hours (glucose falls in the tube).',
 			sources: [
 				'ADA Standards of Care 2026, Section 6 Glycemic Goals and Hypoglycemia (level 1 < 3.9 mmol/L, level 2 < 3.0 mmol/L)'
@@ -1639,7 +1642,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['triglycerides', 'hdl', 'glucose'],
 			when: 'triglycerides >= 1.7 AND glucose >= 5.6 AND ((male == 1 AND hdl < 1.0) OR (female == 1 AND hdl < 1.3))',
 			windowDays: 30,
-			says: "High triglycerides, low HDL and raised fasting glucose are three of the five features of 'metabolic syndrome' (waist size and blood pressure are the others). Together they raise heart and diabetes risk. Worth discussing with your doctor.",
+			says: "High triglycerides, low HDL and raised fasting glucose are three of the five features of 'metabolic syndrome' (waist size and blood pressure are the others). Together they raise heart and diabetes risk.",
 			sources: [
 				'Alberti KGMM et al. Harmonizing the metabolic syndrome. Circulation 2009;120:1640-5 (TG >= 1.7; HDL < 1.0 men / < 1.3 women; fasting glucose >= 5.6 mmol/L)'
 			]
@@ -1651,7 +1654,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['triglycerides'],
 			when: 'triglycerides > 20',
 			windowDays: 0,
-			says: 'Triglycerides are extremely high, which raises the risk of pancreatitis. UK guidance asks for urgent specialist referral at this level (unless due to alcohol or uncontrolled diabetes). Contact your doctor soon.',
+			says: 'Triglycerides are extremely high, which raises the risk of pancreatitis. UK guidance describes urgent specialist referral at this level (unless due to alcohol or uncontrolled diabetes).',
 			sources: [
 				'NICE CG181 (2014) / NG238 (2023) lipid modification: TG > 20 mmol/L (not due to alcohol or poor glucose control) refer urgently; TG 10-20 repeat fasting in 5-14 days and refer if still > 10',
 				'2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach F et al., Eur Heart J 2020;41:111-88)'
@@ -1664,8 +1667,8 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['triglycerides'],
 			when: 'triglycerides > 10 AND triglycerides <= 20',
 			windowDays: 0,
-			says: 'Triglycerides are above 10, the level linked to a higher risk of pancreatitis. UK guidance is to repeat a fasting test after 5 days to 2 weeks. Worth contacting your doctor.',
-			unless: 'Not fasting (still worth repeating fasting).',
+			says: 'Triglycerides are above 10, the level linked to a higher risk of pancreatitis. UK guidance describes a repeat fasting test after 5 days to 2 weeks.',
+			unless: 'Not fasting (a fasting repeat is still the usual step).',
 			sources: [
 				'NICE CG181 (2014) / NG238 (2023) lipid modification: TG > 20 mmol/L (not due to alcohol or poor glucose control) refer urgently; TG 10-20 repeat fasting in 5-14 days and refer if still > 10',
 				'2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach F et al., Eur Heart J 2020;41:111-88)'
@@ -1678,7 +1681,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['ldl', 'cholesterol', 'hdl', 'triglycerides', 'non_hdl'],
 			when: 'ldl >= 4.9 OR ldl_sampson >= 4.9 OR cholesterol > 9.0 OR non_hdl > 7.5 OR non_hdl_calc > 7.5',
 			windowDays: 0,
-			says: 'LDL, non-HDL or total cholesterol is high enough that guidelines suggest a specialist look and thinking about inherited high cholesterol (familial hypercholesterolaemia), especially if relatives had heart problems young. Worth discussing with your doctor; family members may also benefit from testing.',
+			says: 'LDL, non-HDL or total cholesterol is high enough that guidelines describe a specialist look and consideration of inherited high cholesterol (familial hypercholesterolaemia), especially if relatives had heart problems young. Because it can be inherited, guidelines also describe testing family members.',
 			unless:
 				'Untreated hypothyroidism, nephrotic syndrome or cholestasis can raise LDL (see ldl_high_tsh_high).',
 			sources: [
@@ -1695,7 +1698,7 @@ export const PATTERN_DATA: PatternData = {
 			optionalInputs: ['ldl', 'cholesterol'],
 			when: 'tsh > tsh.high AND (ldl > ldl.high OR cholesterol > cholesterol.high)',
 			windowDays: 90,
-			says: 'LDL cholesterol and TSH are both raised. An underactive thyroid is a well-known cause of higher cholesterol, and guidelines advise checking it before or alongside cholesterol treatment. Worth discussing together with your doctor.',
+			says: 'LDL cholesterol and TSH are both raised. An underactive thyroid is a well-known cause of higher cholesterol, and guidelines describe checking the thyroid before or alongside cholesterol treatment.',
 			sources: [
 				'2019 ESC/EAS Guidelines for the management of dyslipidaemias (Mach F et al., Eur Heart J 2020;41:111-88)'
 			]
@@ -1710,7 +1713,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['vka']
 			},
-			says: 'You take warfarin (or acenocoumarol/phenprocoumon) and INR is above 5, which raises bleeding risk. Contact your anticoagulation clinic or doctor today about your dose, and seek urgent care if you are bleeding.',
+			says: 'Warfarin (or acenocoumarol/phenprocoumon) is on the medicine list and INR is above 5, which raises bleeding risk. Anticoagulation services usually review the dose the same day at this level, and any bleeding alongside it is regarded as a more serious picture.',
 			sources: [
 				'Keeling D et al. Guidelines on oral anticoagulation with warfarin - fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses; target usually 2.5, range 2-3)'
 			]
@@ -1724,7 +1727,7 @@ export const PATTERN_DATA: PatternData = {
 			when: 'inr > 1.5',
 			windowDays: 0,
 			unlessMedication: ['vka', 'doac'],
-			says: 'Clotting time (INR) is prolonged and you have no anticoagulant recorded. This can come from the liver, low vitamin K (diet, antibiotics, poor absorption) or a sample issue. Worth contacting your doctor.',
+			says: 'Clotting time (INR) is prolonged and no anticoagulant is recorded. This can come from the liver, low vitamin K (diet, antibiotics, poor absorption) or a sample issue.',
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
 			]
@@ -1739,7 +1742,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['five_ari']
 			},
-			says: 'You take finasteride or dutasteride, which roughly halve PSA after 6 months. Doubled for comparison, your PSA is above the usual range for your age. Worth discussing with your doctor.',
+			says: 'Finasteride or dutasteride is on the medicine list, and these roughly halve PSA after 6 months. Doubled for comparison, this PSA is above the usual range for the age.',
 			unless: 'Started less than 6 months ago (PSA still falling).',
 			sources: [
 				'Proscar (finasteride) and Avodart (dutasteride) SmPC section 4.4: PSA falls ~50% within 6 months; double the value for comparison with normal ranges; any confirmed rise from the lowest value warrants evaluation'
@@ -1755,7 +1758,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['testosterone']
 			},
-			says: 'You use testosterone, and PSA is above 4. Guidelines for men on testosterone suggest a urology opinion at this level. Worth contacting your prescriber.',
+			says: 'Testosterone is on the medicine list, and PSA is above 4. Guidelines for men on testosterone describe a urology opinion at this level.',
 			sources: [
 				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44 (Hct > 54%: stop until it falls; urology referral if PSA > 4 ng/mL or rise > 1.4 ng/mL within 12 months)'
 			]
@@ -1767,7 +1770,7 @@ export const PATTERN_DATA: PatternData = {
 			inputs: ['calcium', 'albumin'],
 			when: 'calcium_corrected < 1.9',
 			windowDays: 0,
-			says: 'Calcium (adjusted for albumin) is very low. At this level doctors want to know soon, and urgently with tingling around the mouth or in the fingers, muscle cramps or spasms.',
+			says: 'Calcium (adjusted for albumin) is very low. Doctors regard this level as significant, and tingling around the mouth or in the fingers, muscle cramps or spasms alongside it as a sign of a more serious picture.',
 			unless:
 				'Very low albumin makes the adjusted value unreliable; a repeat or an ionised calcium settles it.',
 			sources: [
@@ -4343,7 +4346,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 3,
 			minSpanDays: 365,
 			maxSpanDays: 1095,
-			says: 'Kidney function (eGFR) has been falling by more than 5 points a year, which kidney guidelines call rapid decline. Worth discussing with your doctor.',
+			says: 'Kidney function (eGFR) has been falling by more than 5 points a year, which kidney guidelines describe as rapid decline.',
 			sources: [
 				'KDIGO 2012 CKD guideline, ch. 2.1 (progression: decline in G category with >=25% eGFR fall; rapid progression = sustained decline >5 mL/min/1.73m2/year)',
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
@@ -4360,7 +4363,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 90,
 			maxSpanDays: 365,
-			says: 'Kidney function (eGFR) has fallen by a quarter or more within a year. Guidelines treat a sustained fall this size as a real change rather than normal day-to-day variation, so it is usually re-checked. Worth discussing with your doctor.',
+			says: 'Kidney function (eGFR) has fallen by a quarter or more within a year. Guidelines treat a sustained fall this size as a real change rather than normal day-to-day variation, so it is usually re-checked.',
 			sources: [
 				'KDIGO 2012 CKD guideline, ch. 2.1 (progression: decline in G category with >=25% eGFR fall; rapid progression = sustained decline >5 mL/min/1.73m2/year)',
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
@@ -4380,7 +4383,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['acei', 'arb', 'arni']
 			},
-			says: "Creatinine rose by more than 30% within 4 weeks of starting or increasing an ACE inhibitor or ARB. A small rise is expected and fine, but above 30% guidelines advise the prescriber to review. Contact your doctor; don't stop it yourself.",
+			says: 'Creatinine rose by more than 30% within 4 weeks of starting or increasing an ACE inhibitor or ARB. A small rise is expected and harmless, but above 30% guidelines describe a review by the prescriber, who decides on any change rather than the medicine being stopped alone.',
 			sources: [
 				'KDIGO 2024 Practice Point 3.6.4: continue ACEi/ARB unless serum creatinine rises >30% within 4 weeks of starting or increasing dose; check creatinine and K within 2-4 weeks'
 			]
@@ -4399,7 +4402,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['methotrexate']
 			},
-			says: 'Creatinine has risen by more than 30% within a year while you take methotrexate, which the kidneys clear. Monitoring guidelines advise discussing this with your prescriber.',
+			says: 'Creatinine has risen by more than 30% within a year while taking methotrexate, which the kidneys clear. Monitoring guidelines describe the prescriber reviewing a rise like this.',
 			sources: [
 				'Ledingham J et al. BSR and BHPR guideline for the prescription and monitoring of non-biologic DMARDs. Rheumatology 2017;56:865-8 (withhold/discuss if ALT/AST > 100 U/L, neutrophils < 1.6, platelets < 140, creatinine rise > 30% over 12 months)'
 			]
@@ -4414,7 +4417,7 @@ export const PATTERN_DATA: PatternData = {
 			direction: 'up',
 			minReadings: 2,
 			minSpanDays: 90,
-			says: "HbA1c has moved from the normal range into the 'prediabetes' range. This is the stage where lifestyle changes help most. Worth mentioning to your doctor.",
+			says: "HbA1c has moved from the normal range into the 'prediabetes' range. This is the stage where lifestyle changes help most.",
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions',
 				'NICE PH38 Type 2 diabetes: prevention in people at high risk (HbA1c 42-47 mmol/mol or FPG 6.1-6.9 mmol/L = high risk)'
@@ -4430,7 +4433,7 @@ export const PATTERN_DATA: PatternData = {
 			below: -0.5,
 			minReadings: 2,
 			minSpanDays: 180,
-			says: 'Ferritin (iron stores) has fallen by half or more over several months. A steady fall usually has a reason (diet, periods, blood loss, poor absorption) worth looking into with your doctor, even while it is still in range.',
+			says: 'Ferritin (iron stores) has fallen by half or more over several months. A steady fall usually has a reason (diet, periods, blood loss, poor absorption), and doctors often look for it even while the value is still in range.',
 			sources: [
 				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): < 15 ug/L in apparently healthy individuals aged >= 5; < 70 ug/L adults with infection or inflammation',
 				'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51'
@@ -4447,7 +4450,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 1,
 			maxSpanDays: 90,
-			says: 'Haemoglobin has dropped by about 15% or more since the previous test, within 3 months. A fall this size is worth checking with your doctor.',
+			says: 'Haemoglobin has dropped by about 15% or more since the previous test, within 3 months. Doctors usually look into a fall this size.',
 			sources: [
 				'Schulman S, Kearon C (ISTH). Definition of major bleeding in clinical investigations of antihemostatic medicinal products. J Thromb Haemost 2005;3:692-4 (Hb fall >= 20 g/L)'
 			]
@@ -4466,7 +4469,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['vka', 'doac']
 			},
-			says: 'You take a blood thinner and haemoglobin has dropped by about 15% or more since the previous test, within 3 months, which can be a sign of hidden bleeding. Contact your doctor soon, urgently with black stools, vomiting blood or feeling faint.',
+			says: 'A blood thinner is on the medicine list and haemoglobin has dropped by about 15% or more since the previous test, within 3 months, which can be a sign of hidden bleeding. Doctors regard this drop as significant, and black stools, vomiting blood or feeling faint alongside it as a sign of a more serious picture.',
 			sources: [
 				'Schulman S, Kearon C (ISTH). Definition of major bleeding in clinical investigations of antihemostatic medicinal products. J Thromb Haemost 2005;3:692-4 (Hb fall >= 20 g/L)',
 				'Keeling D et al. Guidelines on oral anticoagulation with warfarin - fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses; target usually 2.5, range 2-3)'
@@ -4482,7 +4485,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 3,
 			minSpanDays: 540,
 			unlessMedication: ['five_ari', 'testosterone'],
-			says: 'PSA has been rising by more than 0.75 a year over several tests. PSA rises naturally with age and prostate size and after cycling or infection, and guidelines put limited weight on speed alone, but it is worth mentioning at your next visit.',
+			says: 'PSA has been rising by more than 0.75 a year over several tests. PSA rises naturally with age and prostate size and after cycling or infection, and guidelines put limited weight on speed alone, though it is usually noted at the next routine visit.',
 			sources: [
 				'Carter HB et al. Longitudinal evaluation of prostate-specific antigen levels in men with and without prostate disease. JAMA 1992;267:2215-20 (PSA velocity > 0.75 ug/L/year over >= 3 readings in ~18 months)',
 				'EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer (2024/2025): PSA velocity and doubling time add little to screening decisions; repeat a raised PSA after a few weeks before acting'
@@ -4501,7 +4504,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['five_ari']
 			},
-			says: 'You take finasteride or dutasteride, which keep PSA low, and PSA has gone up on two tests in a row. The labels advise checking any confirmed rise from the lowest value on treatment. Worth discussing with your doctor.',
+			says: 'Finasteride or dutasteride is on the medicine list; these keep PSA low, and PSA has gone up on two tests in a row. The labels describe looking into any confirmed rise from the lowest value on treatment.',
 			sources: [
 				'Proscar (finasteride) and Avodart (dutasteride) SmPC section 4.4: PSA falls ~50% within 6 months; double the value for comparison with normal ranges; any confirmed rise from the lowest value warrants evaluation'
 			]
@@ -4519,7 +4522,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['metformin']
 			},
-			says: 'B12 has been drifting down while you take metformin, a known effect. Worth asking your doctor whether to check further or supplement.',
+			says: 'B12 has been drifting down while taking metformin, a known effect. Further testing or a supplement are the options doctors commonly consider.',
 			sources: [
 				'MHRA Drug Safety Update June 2022: metformin and reduced vitamin B12 levels - new advice for monitoring patients at risk (EU PRAC/CMDh SmPC update 2022)',
 				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA'
@@ -4534,7 +4537,7 @@ export const PATTERN_DATA: PatternData = {
 			below: 60,
 			minReadings: 2,
 			minSpanDays: 90,
-			says: 'Kidney function (eGFR) has stayed below 60 for more than 3 months, the time point kidney guidelines use for long-term kidney disease. A urine albumin test usually comes next. Worth discussing with your doctor.',
+			says: 'Kidney function (eGFR) has stayed below 60 for more than 3 months, the time point kidney guidelines use for long-term kidney disease. A urine albumin test usually comes next.',
 			sources: [
 				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
 			]
@@ -4549,7 +4552,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 1,
 			maxSpanDays: 365,
-			says: 'HbA1c has been in the diabetes range on two separate tests. Guidelines look for two results like this, or two different tests that agree, before drawing a conclusion. Worth booking a visit with your doctor.',
+			says: "HbA1c has been in the diabetes range on two separate tests. Guidelines look for two results like this, or two different tests that agree, before drawing a conclusion. A doctor's visit is the usual next step after two results like these.",
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
 			]
@@ -4564,7 +4567,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 1,
 			maxSpanDays: 365,
-			says: "Glucose has been 7.0 or more on two separate days. If both were fasting samples, that is in the diabetes range by the guidelines' measure; a sample after eating reads higher. Worth booking a visit with your doctor.",
+			says: "Glucose has been 7.0 or more on two separate days. If both were fasting samples, that is in the diabetes range by the guidelines' measure; a sample after eating reads higher. A doctor's visit is the usual next step after results like these.",
 			sources: [
 				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
 			]
@@ -4583,7 +4586,7 @@ export const PATTERN_DATA: PatternData = {
 			medication: {
 				anyOf: ['testosterone']
 			},
-			says: 'PSA has risen by more than 1.4 since before testosterone treatment started, within its first year. Endocrine guidelines suggest a urology opinion at this point. Worth contacting your prescriber.',
+			says: 'PSA has risen by more than 1.4 since before testosterone treatment started, within its first year. Endocrine guidelines describe a urology opinion at this point.',
 			sources: [
 				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44 (Hct > 54%: stop until it falls; urology referral if PSA > 4 ng/mL or rise > 1.4 ng/mL within 12 months)'
 			]
@@ -4597,7 +4600,7 @@ export const PATTERN_DATA: PatternData = {
 			atLeast: 2.6,
 			minReadings: 2,
 			minSpanDays: 1,
-			says: 'Calcium (adjusted for albumin) has been 2.6 or more on two separate tests. UK guidance recommends a parathyroid hormone (PTH) test at this point. Worth raising with your doctor.',
+			says: 'Calcium (adjusted for albumin) has been 2.6 or more on two separate tests. UK guidance describes a parathyroid hormone (PTH) test as the usual next step at this point.',
 			sources: [
 				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019): measure PTH if albumin-adjusted calcium is 2.6 mmol/L or above on two occasions'
 			]
@@ -4612,7 +4615,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 90,
 			unlessMedication: ['thyroid_hormone'],
-			says: 'TSH has been 10 or more on tests at least 3 months apart. UK guidance suggests discussing levothyroxine treatment at this point. Worth booking a visit.',
+			says: 'TSH has been 10 or more on tests at least 3 months apart. UK guidance describes this as the point where levothyroxine treatment is usually discussed.',
 			sources: [
 				'NICE NG145 Thyroid disease: assessment and management (2019)',
 				'Pearce SHS et al. 2013 ETA Guideline: Management of subclinical hypothyroidism. Eur Thyroid J 2013;2:215-28'
@@ -4627,7 +4630,7 @@ export const PATTERN_DATA: PatternData = {
 			atLeast: 1.5,
 			minReadings: 2,
 			minSpanDays: 30,
-			says: 'Eosinophils (white cells involved in allergy and parasites) have been clearly raised on two tests a month or more apart. Doctors usually look for a cause at this level. Worth raising with your doctor.',
+			says: 'Eosinophils (white cells involved in allergy and parasites) have been clearly raised on two tests a month or more apart. Doctors usually look for a cause at this level.',
 			sources: [
 				'Valent P et al. Contemporary consensus proposal on criteria and classification of eosinophilic disorders (ICOG-EO). J Allergy Clin Immunol 2012;130:607-12; Butt NM et al. BSH guideline for the investigation and management of eosinophilia. Br J Haematol 2017;176:553-72 (hypereosinophilia >= 1.5 x10^9/L on two occasions >= 1 month apart)'
 			]
@@ -4642,7 +4645,7 @@ export const PATTERN_DATA: PatternData = {
 			minReadings: 2,
 			minSpanDays: 90,
 			ageFrom: 18,
-			says: 'Lymphocytes have stayed above 5 for three months or more. After an infection they usually settle, so a persistent rise is worth asking your doctor about (a blood film is the usual next step).',
+			says: 'Lymphocytes have stayed above 5 for three months or more. After an infection they usually settle, so doctors often look further at a persistent rise, with a blood film as the usual next step.',
 			sources: [
 				'Hallek M et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment and supportive management of CLL. Blood 2018;131:2745-60 (>= 5 x10^9/L clonal B lymphocytes); BSH CLL guideline 2018'
 			]
@@ -4656,7 +4659,7 @@ export const PATTERN_DATA: PatternData = {
 			outside: 'high',
 			minReadings: 2,
 			minSpanDays: 180,
-			says: 'ALT has stayed above range for more than 6 months. Liver guidelines recommend looking for a cause (fatty liver, alcohol, viruses, medicines, iron) whatever the level. Worth discussing with your doctor.',
+			says: 'ALT has stayed above range for more than 6 months. Liver guidelines describe looking for a cause (fatty liver, alcohol, viruses, medicines, iron) whatever the level.',
 			sources: [
 				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
 			]
@@ -4671,13 +4674,16 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 2.0,
-					to: 2.0
+					to: 1.0
 				},
 				sources: [
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			},
 			high: {
@@ -4686,12 +4692,15 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 30,
-					to: 30
+					to: 50
 				},
 				sources: [
 					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/',
 					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			}
 		},
@@ -4720,17 +4729,20 @@ export const PATTERN_DATA: PatternData = {
 			key: 'hgb',
 			low: {
 				title: 'Haemoglobin below range',
-				says: 'Low haemoglobin means anaemia, which can cause tiredness and breathlessness. The most common cause is iron deficiency (heavy periods, blood loss from the gut, diet); others include low B12 or folate, kidney disease and long-term inflammation. Pregnancy lowers haemoglobin a little. Doctors usually check ferritin, the red cell size (MCV), B12 and folate, and ask about blood loss.',
+				says: 'Low haemoglobin is known as anaemia, which can cause tiredness and breathlessness. The most common cause is iron deficiency (heavy periods, blood loss from the gut, diet); others include low B12 or folate, kidney disease and long-term inflammation. Pregnancy lowers haemoglobin a little. Doctors usually check ferritin, the red cell size (MCV), B12 and folate, and ask about blood loss.',
 				severity: 'attention',
 				critical: {
 					from: 70,
-					to: 70
+					to: 60
 				},
 				sources: [
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
 					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			},
 			high: {
@@ -4738,13 +4750,16 @@ export const PATTERN_DATA: PatternData = {
 				says: 'A raised haemoglobin is often due to dehydration (a concentrated sample), smoking, living at altitude, sleep apnoea, or testosterone treatment. Less often the bone marrow makes too many red cells on its own. Doctors usually repeat the test when well hydrated and look at haematocrit and the rest of the count.',
 				severity: 'attention',
 				critical: {
-					from: 200,
+					from: 199,
 					to: 200
 				},
 				sources: [
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			}
 		},
@@ -4752,17 +4767,19 @@ export const PATTERN_DATA: PatternData = {
 			key: 'hct',
 			low: {
 				title: 'Haematocrit below range',
-				says: 'Haematocrit is the share of the blood made up of red cells, so a low value usually means anaemia and moves together with haemoglobin. Pregnancy and a drip of fluids before the sample dilute the blood and lower it. Doctors read it with haemoglobin and the red cell indices and look for the cause of any anaemia.',
+				says: 'Haematocrit is the share of the blood made up of red cells, so a low value usually goes with anaemia and moves together with haemoglobin. Pregnancy and a drip of fluids before the sample dilute the blood and lower it. Doctors read it with haemoglobin and the red cell indices and look for the cause of any anaemia.',
 				severity: 'attention',
 				critical: {
 					from: 20,
-					to: 20
+					to: 18
 				},
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -4771,13 +4788,15 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 60,
-					to: 60
+					to: 61
 				},
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -4866,14 +4885,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'Mildly low platelets are common and often harmless: platelets can clump in the tube and be undercounted, and counts drop during viral infections, in pregnancy and with heavy alcohol use. Other causes include medicines, an enlarged spleen, liver disease and immune conditions. Doctors usually repeat the count (sometimes in a different tube) and look at the trend.',
 				severity: 'attention',
 				critical: {
-					from: 20,
+					from: 50,
 					to: 20
 				},
 				sources: [
 					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			},
 			high: {
@@ -4887,7 +4909,10 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Secondary Thrombocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560810/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
 				]
 			}
 		},
@@ -4946,7 +4971,8 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -4983,7 +5009,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'lymph_abs',
 			low: {
 				title: 'Lymphocytes below range',
-				says: 'A low lymphocyte count is common during acute illness, stress, after surgery and with steroid tablets, and it usually recovers. It is also seen with heavy alcohol use, malnutrition, some immune conditions and treatments that suppress the immune system. Doctors usually repeat the count once you are well.',
+				says: 'A low lymphocyte count is common during acute illness, stress, after surgery and with steroid tablets, and it usually recovers. It is also seen with heavy alcohol use, malnutrition, some immune conditions and treatments that suppress the immune system. Doctors usually repeat the count once the person is well.',
 				severity: 'info',
 				sources: [
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
@@ -5082,7 +5108,7 @@ export const PATTERN_DATA: PatternData = {
 			low: null,
 			high: {
 				title: 'Basophils above range',
-				says: 'Mildly raised basophils are seen with allergies and other hypersensitivity reactions, infections and long-standing inflammation. A persistent or unexplained rise, especially with other abnormal blood counts, is something doctors look into because it can come from the bone marrow. Worth asking your doctor whether to repeat it.',
+				says: 'Mildly raised basophils are seen with allergies and other hypersensitivity reactions, infections and long-standing inflammation. A persistent or unexplained rise, especially with other abnormal blood counts, is something doctors look into because it can come from the bone marrow. A repeat count is the usual first step.',
 				severity: 'attention',
 				sources: [
 					'StatPearls: Basophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535365/'
@@ -5096,14 +5122,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'A low glucose in a lab sample is often an artefact: if the blood stands for hours before it is spun, the cells keep using up sugar. Genuine low glucose is seen with long fasting, hard exercise, alcohol and, most often, diabetes medicines such as insulin or sulfonylureas (gliclazide, glimepiride). Doctors usually ask about symptoms at the time and how long the sample took to reach the lab.',
 				severity: 'attention',
 				critical: {
-					from: 2.5,
+					from: 2.8,
 					to: 2.5
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Hypoglycemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK534841/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5111,15 +5140,18 @@ export const PATTERN_DATA: PatternData = {
 				says: 'A raised glucose is common if the sample was not fasting, and stress, illness and steroid tablets push it up. A fasting value of 5.6 to 6.9 mmol/L is often called prediabetes, and 7.0 or more on two occasions is in the diabetes range. Doctors usually repeat a fasting test or check HbA1c.',
 				severity: 'attention',
 				critical: {
-					from: 25,
-					to: 25
+					from: 20.0,
+					to: 27.8
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Prediabetes. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459332/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5148,7 +5180,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'insulin',
 			low: {
 				title: 'Insulin below range',
-				says: 'A low fasting insulin is usually of little consequence when glucose is normal; it is common in lean, active people. With a high glucose, a low insulin can mean the pancreas is not making enough, as in type 1 diabetes. Doctors read insulin only together with a glucose taken at the same time.',
+				says: 'A low fasting insulin is usually of little consequence when glucose is normal; it is common in lean, active people. With a high glucose, a low insulin can reflect a pancreas that is not making enough, as in type 1 diabetes. Doctors read insulin only together with a glucose taken at the same time.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Inzulin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1470'
@@ -5168,7 +5200,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'creatinine',
 			low: {
 				title: 'Creatinine below range',
-				says: 'Creatinine comes from muscle, so a low value usually just means lower muscle mass, as in slim or older people, or a low-meat diet. Pregnancy also lowers it because the kidneys filter more. It is rarely a concern on its own.',
+				says: 'Creatinine comes from muscle, so a low value usually just reflects lower muscle mass, as in slim or older people, or a low-meat diet. Pregnancy also lowers it because the kidneys filter more. It is rarely a concern on its own.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
@@ -5177,11 +5209,11 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'Creatinine above range',
-				says: 'A raised creatinine can mean the kidneys are filtering less well. It also rises with high muscle mass, a large meat meal or creatine supplements before the test, dehydration, and some medicines (for example trimethoprim, or a small expected rise after starting ACE inhibitors or ARBs). Doctors usually repeat it, look at eGFR and compare with earlier results.',
+				says: 'A raised creatinine can reflect kidneys that are filtering less well. It also rises with high muscle mass, a large meat meal or creatine supplements before the test, dehydration, and some medicines (for example trimethoprim, or a small expected rise after starting ACE inhibitors or ARBs). Doctors usually repeat it, look at eGFR and compare with earlier results.',
 				severity: 'attention',
 				critical: {
-					from: 354,
-					to: 354
+					from: 300,
+					to: 663
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
@@ -5189,7 +5221,10 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Acute Kidney Injury. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441896/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					"UK NHS laboratory telephone limits derived from RCPath guidance 'The communication of critical and unexpected pathology results' (creatinine 354 µmol/L where no AKI stage is available; CK 5000 U/L), e.g. Manchester University NHS FT newsletter",
-					'KDIGO Clinical Practice Guideline for Acute Kidney Injury 2012 (stage 3 includes serum creatinine >= 4.0 mg/dL, i.e. >= 353.6 µmol/L)'
+					'KDIGO Clinical Practice Guideline for Acute Kidney Injury 2012 (stage 3 includes serum creatinine >= 4.0 mg/dL, i.e. >= 353.6 µmol/L)',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5210,13 +5245,16 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 30,
-					to: 30
+					to: 36.1
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Urea – močovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1229',
 					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5226,10 +5264,6 @@ export const PATTERN_DATA: PatternData = {
 				title: 'eGFR below range',
 				says: 'eGFR estimates how well the kidneys filter, calculated from creatinine, age and sex. It falls gently with age, and a value of 60 to 89 on its own, without protein in the urine, is common in older adults. A single low reading can be affected by dehydration, a meat meal or high muscle mass; below 60 for more than 3 months counts as chronic kidney disease. Doctors usually repeat it and check urine for protein.',
 				severity: 'attention',
-				critical: {
-					from: 15,
-					to: 15
-				},
 				sources: [
 					'StatPearls: Chronic Kidney Disease. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535404/',
 					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
@@ -5261,7 +5295,9 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Kyselina močová (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1443',
 					'StatPearls: Hyperuricemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459218/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5269,32 +5305,38 @@ export const PATTERN_DATA: PatternData = {
 			key: 'sodium',
 			low: {
 				title: 'Sodium below range',
-				says: 'Low sodium usually means relatively too much water in the body rather than too little salt. Common causes include water tablets (especially thiazides), some antidepressants (SSRIs) and anti-seizure drugs, drinking very large amounts of fluid, vomiting or diarrhoea, and heart, liver or kidney conditions. Very high blood fats or glucose can also make sodium read low. Doctors usually review medicines and repeat it.',
+				says: 'Low sodium usually reflects relatively too much water in the body rather than too little salt. Common causes include water tablets (especially thiazides), some antidepressants (SSRIs) and anti-seizure drugs, drinking very large amounts of fluid, vomiting or diarrhoea, and heart, liver or kidney conditions. Very high blood fats or glucose can also make sodium read low. Doctors usually review medicines and repeat it.',
 				severity: 'attention',
 				critical: {
 					from: 125,
-					to: 125
+					to: 120
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hyponatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470386/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Spasovski G et al. ESE/ESICM/ERBP clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-G47 (profound hyponatraemia < 125 mmol/L)'
+					'Spasovski G et al. ESE/ESICM/ERBP clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-G47 (profound hyponatraemia < 125 mmol/L)',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
 				title: 'Sodium above range',
-				says: 'High sodium almost always means the body is short of water: not drinking enough, fluid loss from fever, sweating, vomiting or diarrhoea, or passing large amounts of urine. It is more common in older people who feel less thirsty. Doctors usually check fluid intake and kidney function and repeat the test.',
+				says: 'High sodium almost always reflects a body that is short of water: not drinking enough, fluid loss from fever, sweating, vomiting or diarrhoea, or passing large amounts of urine. It is more common in older people who feel less thirsty. Doctors usually check fluid intake and kidney function and repeat the test.',
 				severity: 'attention',
 				critical: {
 					from: 155,
-					to: 155
+					to: 160
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hypernatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441960/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5313,7 +5355,10 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Hypokalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482465/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5330,7 +5375,10 @@ export const PATTERN_DATA: PatternData = {
 					'UK Kidney Association clinical practice guideline: Management of hyperkalaemia in adults (mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L)',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5348,7 +5396,9 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
 					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5363,7 +5413,9 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
 					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5374,14 +5426,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'Most calcium in the blood is carried by albumin, so a low albumin makes total calcium look low when the active part is normal; doctors often correct for this. A genuinely low calcium is seen with vitamin D deficiency, low magnesium, kidney disease, after neck surgery affecting the parathyroid glands, and with some bone medicines (denosumab, zoledronic acid). Doctors usually check albumin, vitamin D, magnesium and PTH.',
 				severity: 'attention',
 				critical: {
-					from: 1.75,
-					to: 1.75
+					from: 1.78,
+					to: 1.5
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypocalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430912/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5390,14 +5445,17 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 3.0,
-					to: 3.0
+					to: 3.5
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypercalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430714/',
 					'Walsh J et al. Society for Endocrinology Endocrine Emergency Guidance: emergency management of acute hypercalcaemia in adult patients. Endocr Connect 2016;5:G9-G11 (< 3.0 often asymptomatic; 3.0-3.5 prompt treatment usually indicated)',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5408,7 +5466,7 @@ export const PATTERN_DATA: PatternData = {
 				says: 'Low magnesium is common with long-term stomach-acid tablets (PPIs such as omeprazole), water tablets, alcohol, diarrhoea and poorly controlled diabetes. It can cause cramps and palpitations and makes low potassium and low calcium harder to correct. Doctors usually check potassium and calcium and review medicines.',
 				severity: 'attention',
 				critical: {
-					from: 0.4,
+					from: 0.41,
 					to: 0.4
 				},
 				sources: [
@@ -5416,7 +5474,10 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Hypomagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK500003/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5425,14 +5486,17 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'info',
 				critical: {
 					from: 2.0,
-					to: 2.0
+					to: 2.02
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Mg – hořčík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
 					'StatPearls: Hypermagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549811/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5443,14 +5507,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'A mildly low phosphate is common after a carbohydrate-rich meal or a sugary drink, and with heavy alcohol use, antacids or vitamin D deficiency. An overactive parathyroid gland and restarting eating after a long period of poor nutrition can lower it more. Doctors usually repeat a fasting sample and check calcium, vitamin D and PTH.',
 				severity: 'info',
 				critical: {
-					from: 0.32,
+					from: 0.4,
 					to: 0.32
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hypophosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK493172/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -5459,13 +5526,16 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 2.9,
-					to: 2.9
+					to: 3.0
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hyperphosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK551586/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5478,14 +5548,16 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 500,
-					to: 500
+					to: 1000
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: ALT (alaninaminotransferáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1833',
 					'StatPearls: Alanine Aminotransferase (ALT) Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559278/',
 					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
 			}
 		},
@@ -5497,7 +5569,7 @@ export const PATTERN_DATA: PatternData = {
 				says: 'AST is found in the liver but also in muscle and red cells, so it rises after hard exercise, muscle injury and with a haemolysed sample as well as with liver conditions. With liver causes it often moves with ALT; AST clearly higher than ALT is often seen with alcohol. Doctors usually read it with ALT, GGT and CK and repeat it.',
 				severity: 'attention',
 				critical: {
-					from: 1000,
+					from: 750,
 					to: 1000
 				},
 				sources: [
@@ -5505,7 +5577,9 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: evaluation of abnormal liver chemistries. Am J Gastroenterol 2017;112:18-35 (marked elevation > 15x ULN)'
+					'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: evaluation of abnormal liver chemistries. Am J Gastroenterol 2017;112:18-35 (marked elevation > 15x ULN)',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
 			}
 		},
@@ -5553,13 +5627,15 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'info',
 				critical: {
 					from: 100,
-					to: 100
+					to: 257
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Bilirubin celkový (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1698',
 					'StatPearls: Gilbert Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470200/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
 			}
 		},
@@ -5590,7 +5666,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'Albumin above range',
-				says: 'A high albumin almost always means the blood is more concentrated, from dehydration or a tourniquet left on too long during the draw. It is not a sign of illness in itself. Doctors usually look at it with sodium and urea and may repeat it.',
+				says: 'A high albumin almost always reflects more concentrated blood, from dehydration or a tourniquet left on too long during the draw. It is not a sign of illness in itself. Doctors usually look at it with sodium and urea and may repeat it.',
 				severity: 'info',
 				sources: [
 					'StatPearls: Hypoalbuminemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526080/',
@@ -5640,14 +5716,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'CK leaks from muscle, so it rises for several days after hard or unaccustomed exercise, falls, injections into muscle and heavy physical work. People of African ancestry and very muscular people often run higher. Statins, an underactive thyroid and low potassium can also raise it. Doctors usually repeat it after a week without strenuous exercise and ask about muscle pain or weakness.',
 				severity: 'info',
 				critical: {
-					from: 5000,
-					to: 5000
+					from: 1000,
+					to: 3100
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: CK – kreatinkináza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1633',
 					'StatPearls: Rhabdomyolysis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448168/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'UK NHS laboratory telephone limits citing RCPath guidance on critical and unexpected results (CK 5000 U/L)'
+					'UK NHS laboratory telephone limits citing RCPath guidance on critical and unexpected results (CK 5000 U/L)',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -5667,7 +5746,9 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Evaluation of Hyperamylasemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559273/',
 					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
 			}
 		},
@@ -5676,7 +5757,7 @@ export const PATTERN_DATA: PatternData = {
 			low: null,
 			high: {
 				title: 'Lipase above range',
-				says: 'Lipase comes mainly from the pancreas. Mild rises are seen with reduced kidney function, gallbladder trouble, alcohol and some medicines. A rise above three times the upper limit with upper belly pain is the usual laboratory sign of pancreatitis. Doctors read it with your symptoms and may arrange imaging.',
+				says: 'Lipase comes mainly from the pancreas. Mild rises are seen with reduced kidney function, gallbladder trouble, alcohol and some medicines. A rise above three times the upper limit with upper belly pain is the usual laboratory sign of pancreatitis. Doctors read it with symptoms and may arrange imaging.',
 				severity: 'attention',
 				critical: {
 					from: 700,
@@ -5686,7 +5767,8 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Lipáza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1426',
 					'StatPearls: Biochemistry, Lipase. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537346/',
 					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
 				]
 			}
 		},
@@ -5702,7 +5784,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'Total cholesterol above range',
-				says: 'A raised total cholesterol is very common and on its own does not say much; what matters is LDL, non-HDL and HDL cholesterol and your overall heart risk. Diet, excess weight, an underactive thyroid, pregnancy, some medicines and family history all raise it. Doctors usually estimate heart risk (in Europe often with SCORE2) and may check TSH.',
+				says: 'A raised total cholesterol is very common and on its own does not say much; what matters is LDL, non-HDL and HDL cholesterol and overall heart risk. Diet, excess weight, an underactive thyroid, pregnancy, some medicines and family history all raise it. Doctors usually estimate heart risk (in Europe often with SCORE2) and may check TSH.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Cholesterol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1643',
@@ -5724,7 +5806,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'HDL cholesterol above range',
-				says: 'A high HDL is usually seen in active people, women before menopause and those who drink some alcohol, and is generally not a concern. Very high values do not give extra protection. Doctors simply include it in the overall heart-risk assessment.',
+				says: 'A high HDL is usually seen in active people, women before menopause and those who drink some alcohol, and is generally not a concern. Very high values give no extra protection. Doctors simply include it in the overall heart-risk assessment.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Cholesterol HDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1642',
@@ -5745,7 +5827,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'LDL cholesterol above range',
-				says: 'LDL is the cholesterol most linked to heart disease and stroke. Diet, excess weight, an underactive thyroid and some medicines raise it; a very high level (around 4.9 mmol/L or more) can point to familial hypercholesterolaemia, which runs in families. The right target depends on your overall risk; doctors usually estimate heart risk, check TSH and ask about family history.',
+				says: 'LDL is the cholesterol most linked to heart disease and stroke. Diet, excess weight, an underactive thyroid and some medicines raise it; a very high level (around 4.9 mmol/L or more) can point to familial hypercholesterolaemia, which runs in families. The target used depends on overall risk; doctors usually estimate heart risk, check TSH and ask about family history.',
 				severity: 'attention',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Cholesterol LDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1641',
@@ -5788,7 +5870,8 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Triacylglyceroly (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1238',
 					'StatPearls: Hypertriglyceridemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459368/',
-					'NICE NG238 Cardiovascular disease: risk assessment and reduction, including lipid modification (2023), rec. 1.4.6-1.4.7 (TG > 20 mmol/L urgent specialist review; 10-20 repeat fasting)'
+					'NICE NG238 Cardiovascular disease: risk assessment and reduction, including lipid modification (2023), rec. 1.4.6-1.4.7 (TG > 20 mmol/L urgent specialist review; 10-20 repeat fasting)',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
 			}
 		},
@@ -5796,7 +5879,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'tsh',
 			low: {
 				title: 'TSH below range',
-				says: 'A low TSH often means the thyroid is making too much hormone, or that the levothyroxine dose is on the high side. It is also common during and after a serious illness, in early pregnancy, with steroid tablets, and some biotin (vitamin B7) supplements distort the test. Doctors read it with free T4 and free T3 and often repeat it after a few weeks.',
+				says: 'A low TSH is often seen when the thyroid is making too much hormone, or when the levothyroxine dose is on the high side. It is also common during and after a serious illness, in early pregnancy, with steroid tablets, and some biotin (vitamin B7) supplements distort the test. Doctors read it with free T4 and free T3 and often repeat it after a few weeks.',
 				severity: 'attention',
 				sources: [
 					'Synlab CZ, Laboratorní metody: TSH (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
@@ -5806,7 +5889,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'TSH above range',
-				says: "A raised TSH usually means the thyroid is underactive, most often from autoimmune thyroiditis (Hashimoto's), or that the levothyroxine dose is too low or tablets are taken with food, calcium or iron. Mild rises are common during recovery from illness and in older people, and the upper limit is higher with age. Doctors usually repeat it with free T4 and may check anti-TPO antibodies.",
+				says: "A raised TSH is most often seen when the thyroid is underactive, usually from autoimmune thyroiditis (Hashimoto's), or when the levothyroxine dose is too low or tablets are taken with food, calcium or iron. Mild rises are common during recovery from illness and in older people, and the upper limit is higher with age. Doctors usually repeat it with free T4 and may check anti-TPO antibodies.",
 				severity: 'attention',
 				critical: {
 					from: 100,
@@ -5815,7 +5898,8 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: TSH (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Hypothyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK519536/',
-					'StatPearls: Hashimoto Thyroiditis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459262/'
+					'StatPearls: Hashimoto Thyroiditis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459262/',
+					"Synlab Czech Republic, Laboratorní metody handbook pages ('KRITICKÁ HODNOTA'), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody"
 				]
 			}
 		},
@@ -5837,12 +5921,14 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 40,
-					to: 40
+					to: 45
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: FT4 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Hyperthyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537053/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					"Synlab Czech Republic, Laboratorní metody handbook pages ('KRITICKÁ HODNOTA'), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody"
 				]
 			}
 		},
@@ -6036,12 +6122,14 @@ export const PATTERN_DATA: PatternData = {
 				says: 'CRP rises within hours of infection, injury or inflammation and falls again over days as it settles. Mild rises (5 to 10 mg/L) are common with colds, excess weight, smoking, pregnancy or after hard exercise; values above 100 are often seen with bacterial infections. Doctors read it with symptoms and the white cell count and often repeat it.',
 				severity: 'attention',
 				critical: {
-					from: 150,
+					from: 100,
 					to: 150
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: C-reaktivní protein + hypersenzitivní CRP (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1685',
-					'StatPearls: C-Reactive Protein: Clinical Relevance and Interpretation. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441843/'
+					'StatPearls: C-Reactive Protein: Clinical Relevance and Interpretation. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441843/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					"Synlab Czech Republic, Laboratorní metody handbook pages ('KRITICKÁ HODNOTA'), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody"
 				]
 			}
 		},
@@ -6050,7 +6138,7 @@ export const PATTERN_DATA: PatternData = {
 			low: null,
 			high: {
 				title: 'ESR above range',
-				says: 'ESR (sedimentation) rises with infection and inflammation, but also with age, in women, in pregnancy, with anaemia and with high blood proteins, so mild rises are common and non-specific. Very high values deserve a closer look, especially in older adults. Doctors read it with CRP, the blood count and symptoms.',
+				says: 'ESR (sedimentation) rises with infection and inflammation, but also with age, in women, in pregnancy, with anaemia and with high blood proteins, so mild rises are common and non-specific. Very high values are usually looked at more closely, especially in older adults. Doctors read it with CRP, the blood count and symptoms.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Sedimentace erytrocytů – FW (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1288',
@@ -6074,7 +6162,9 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
 					'Keeling D et al. Guidelines on oral anticoagulation with warfarin, fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses)',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -6094,15 +6184,17 @@ export const PATTERN_DATA: PatternData = {
 				says: 'A prolonged aPTT is often explained by heparin or some other anticoagulants (for example dabigatran), or by a sample problem such as an under-filled tube. Other causes include liver disease, inherited factor deficiencies (haemophilia, von Willebrand disease) and lupus anticoagulant, an antibody that prolongs the test yet raises the risk of clots. Doctors usually repeat it and may do a mixing test.',
 				severity: 'attention',
 				critical: {
-					from: 80,
-					to: 80
+					from: 75,
+					to: 110
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/',
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			}
 		},
@@ -6136,13 +6228,15 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				critical: {
 					from: 1.0,
-					to: 1.0
+					to: 0.8
 				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: Fibrinogen (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
 			high: {
@@ -6160,7 +6254,7 @@ export const PATTERN_DATA: PatternData = {
 			low: null,
 			high: {
 				title: 'D-dimer above range',
-				says: 'D-dimer is a breakdown product of blood clots. A normal value helps rule out a clot, but a raised value is common and non-specific: it rises with age, pregnancy and after birth, after surgery or injury, with infection, inflammation, cancer and even after strenuous exercise. Doctors read it together with symptoms and, if a clot is possible, arrange a scan. If you have new leg swelling, chest pain or breathlessness, seek care the same day.',
+				says: 'D-dimer is a breakdown product of blood clots. A normal value helps rule out a clot, but a raised value is common and non-specific: it rises with age, pregnancy and after birth, after surgery or injury, with infection, inflammation, cancer and even after strenuous exercise. Doctors read it together with symptoms and, if a clot is possible, arrange a scan. New leg swelling, chest pain or breathlessness alongside it is treated as needing same-day assessment.',
 				severity: 'attention',
 				sources: [
 					'Synlab CZ, Laboratorní metody: D-dimery (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
@@ -6172,7 +6266,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'testosterone',
 			low: {
 				title: 'Testosterone below range',
-				says: 'In men, testosterone is highest in the morning and is lowered by excess weight, type 2 diabetes, acute illness, poor sleep, heavy alcohol and opioid medicines, so a single low value is often repeated as a fasting morning sample. Low values with symptoms such as low libido or fewer morning erections can mean hypogonadism. In women, a low value is usually of little consequence. Doctors often also check SHBG, LH and FSH.',
+				says: 'In men, testosterone is highest in the morning and is lowered by excess weight, type 2 diabetes, acute illness, poor sleep, heavy alcohol and opioid medicines, so a single low value is often repeated as a fasting morning sample. Low values with symptoms such as low libido or fewer morning erections are associated with hypogonadism. In women, a low value is usually of little consequence. Doctors often also check SHBG, LH and FSH.',
 				severity: 'info',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Testosteron (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
@@ -6181,7 +6275,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			high: {
 				title: 'Testosterone above range',
-				says: "In women, a raised testosterone is most often seen with polycystic ovary syndrome, and can also come from contact with a partner's testosterone gel; very high levels deserve a closer look. In men, a high value usually reflects testosterone or anabolic steroid use. Doctors usually repeat it and may check SHBG and related hormones.",
+				says: "In women, a raised testosterone is most often seen with polycystic ovary syndrome, and can also come from contact with a partner's testosterone gel; very high levels are usually looked at more closely. In men, a high value usually reflects testosterone or anabolic steroid use. Doctors usually repeat it and may check SHBG and related hormones.",
 				severity: 'attention',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Testosteron (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
@@ -6194,7 +6288,7 @@ export const PATTERN_DATA: PatternData = {
 			key: 'cortisol',
 			low: {
 				title: 'Cortisol below range',
-				says: "Cortisol follows a daily rhythm: highest early in the morning and low by the afternoon and evening, so a low value from a later sample is often normal. Steroid tablets, inhalers, injections or creams switch off the body's own cortisol production. A low morning cortisol, especially with tiredness, weight loss, dizziness or low sodium, can mean the adrenal glands are underactive; doctors usually repeat an early-morning sample or do a stimulation test.",
+				says: "Cortisol follows a daily rhythm: highest early in the morning and low by the afternoon and evening, so a low value from a later sample is often normal. Steroid tablets, inhalers, injections or creams switch off the body's own cortisol production. A low morning cortisol, especially with tiredness, weight loss, dizziness or low sodium, can reflect underactive adrenal glands; doctors usually repeat an early-morning sample or do a stimulation test.",
 				severity: 'attention',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Kortizol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
@@ -6232,10 +6326,6 @@ export const PATTERN_DATA: PatternData = {
 				title: 'NT-proBNP above range',
 				says: 'NT-proBNP is released when the heart muscle is stretched or strained. It is raised in heart failure but also with atrial fibrillation, reduced kidney function, lung conditions, older age and after intense exercise; excess weight lowers it. Doctors read it with symptoms such as breathlessness or ankle swelling, and higher values usually lead to a heart scan (echocardiogram).',
 				severity: 'attention',
-				critical: {
-					from: 2000,
-					to: 2000
-				},
 				sources: [
 					'Synlab CZ, Laboratorní metody: NT-proBNP (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Natriuretic Peptide B Type Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556136/',
@@ -6513,7 +6603,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'TSH and free T4 moved in opposite directions',
-				says: 'TSH and free T4 both changed clearly, in the opposite directions the thyroid feedback loop expects, and at least one is now outside its range. This is the usual way a thyroid that is becoming more or less active shows up, and it is also expected after starting or changing a levothyroxine dose. High-dose biotin (vitamin B7) supplements can mimic an overactive pattern on some lab methods. Worth going over with your doctor, who will look at the direction, any medicines and whether a repeat test or anti-TPO is needed.',
+				says: 'TSH and free T4 both changed clearly, in the opposite directions the thyroid feedback loop expects, and at least one is now outside its range. This is the usual way a thyroid that is becoming more or less active shows up, and it is also expected after starting or changing a levothyroxine dose. High-dose biotin (vitamin B7) supplements can mimic an overactive pattern on some lab methods. Doctors usually look at the direction of change, any medicines and whether a repeat test or anti-TPO is needed.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -6552,7 +6642,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Free T4 and free T3 moved together',
-				says: 'Free T4 and free T3 changed clearly in the same direction and at least one is outside its range. This is the usual pattern when thyroid activity truly changes, or after a change in thyroid medicine. Worth reviewing with your doctor alongside TSH.',
+				says: 'Free T4 and free T3 changed clearly in the same direction and at least one is outside its range. This is the usual pattern when thyroid activity truly changes, or after a change in thyroid medicine. Doctors usually read this alongside TSH.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -6578,7 +6668,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 30,
 			together: {
 				title: 'TSH and LDL cholesterol rose together',
-				says: 'TSH and LDL cholesterol both rose clearly and at least one is above range. An underactive thyroid is a well-known, reversible cause of higher cholesterol, so doctors usually check thyroid function before or alongside starting cholesterol medicine. Worth mentioning at your next visit.',
+				says: 'TSH and LDL cholesterol both rose clearly and at least one is above range. An underactive thyroid is a well-known, reversible cause of higher cholesterol, so doctors usually check thyroid function before or alongside starting cholesterol medicine. The two are usually looked at together at a routine visit.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -6598,7 +6688,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'ALT and AST moved together',
-				says: 'Both liver enzymes changed clearly in the same direction and at least one is outside its range. Rising together usually reflects irritated liver cells, commonly from fatty liver, alcohol, medicines or a virus; falling together usually means things are settling. Worth discussing with your doctor, who will usually ask about alcohol, medicines and weight and may arrange a liver screen.',
+				says: 'Both liver enzymes changed clearly in the same direction and at least one is outside its range. Rising together usually reflects irritated liver cells, commonly from fatty liver, alcohol, medicines or a virus; falling together usually indicates things are settling. Doctors usually ask about alcohol, medicines and weight and may arrange a liver screen.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -6625,7 +6715,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'ALT and GGT rose together',
-				says: 'ALT and GGT both rose clearly and at least one is above range. This combination is often seen with fatty liver linked to weight gain or blood sugar, with regular alcohol, or with certain medicines. Worth raising with your doctor; cutting down alcohol and losing weight usually bring both down over weeks to months.',
+				says: 'ALT and GGT both rose clearly and at least one is above range. This combination is often seen with fatty liver linked to weight gain or blood sugar, with regular alcohol, or with certain medicines. Cutting down alcohol and losing weight usually bring both down over weeks to months.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -6645,7 +6735,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'ALP and GGT rose together',
-				says: 'ALP and GGT both rose clearly, which usually means the extra ALP is coming from the liver or bile ducts rather than bone. This is often seen when bile flow is slowed, for example by gallstones, some medicines or fatty liver. Worth discussing with your doctor, who may arrange a liver ultrasound.',
+				says: 'ALP and GGT both rose clearly, which usually indicates the extra ALP is coming from the liver or bile ducts rather than bone. This is often seen when bile flow is slowed, for example by gallstones, some medicines or fatty liver. Doctors may arrange a liver ultrasound.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -6659,7 +6749,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			bAlone: {
 				title: 'GGT rose while ALP stayed steady',
-				says: 'GGT went up clearly while ALP did not, so a bile-duct problem is less likely. GGT on its own most often responds to alcohol, weight gain and fatty liver, or to medicines such as some epilepsy drugs. Worth mentioning to your doctor; GGT typically falls back over about a month after cutting out alcohol.',
+				says: 'GGT went up clearly while ALP did not, so a bile-duct problem is less likely. GGT on its own most often responds to alcohol, weight gain and fatty liver, or to medicines such as some epilepsy drugs. GGT typically falls back over about a month after alcohol is cut out.',
 				severity: 'info',
 				direction: 'up',
 				require: 'none'
@@ -6681,7 +6771,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Bilirubin and ALT rose together',
-				says: 'Bilirubin and ALT both rose clearly and both are above range. Irritated liver cells that are also struggling to clear bilirubin is a combination doctors take seriously, especially after starting a new medicine or supplement. Worth contacting your doctor soon, particularly if you notice yellow eyes, dark urine or feel unwell.',
+				says: 'Bilirubin and ALT both rose clearly and both are above range. Irritated liver cells that are also struggling to clear bilirubin is a combination doctors take seriously, especially after starting a new medicine or supplement. Doctors look at it promptly, particularly alongside yellow eyes, dark urine or feeling unwell.',
 				severity: 'prompt',
 				require: 'both_outside',
 				towards: 'up'
@@ -6709,7 +6799,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Bilirubin and ALP rose together',
-				says: 'Bilirubin and ALP both rose clearly and both are above range. Together they are often seen when the flow of bile is blocked or slowed, for example by a gallstone in the bile duct, and doctors usually want an ultrasound soon. Worth contacting your doctor promptly, especially with pain in the upper right abdomen, fever, itching, pale stools or dark urine.',
+				says: 'Bilirubin and ALP both rose clearly and both are above range. Together they are often seen when the flow of bile is blocked or slowed, for example by a gallstone in the bile duct, and doctors usually arrange an ultrasound promptly. They give it more priority with pain in the upper right abdomen, fever, itching, pale stools or dark urine.',
 				severity: 'prompt',
 				require: 'both_outside',
 				towards: 'up'
@@ -6729,7 +6819,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Total and direct bilirubin rose together',
-				says: 'Both total and direct (conjugated) bilirubin rose clearly. A rise in the direct part usually means bilirubin has been processed by the liver but is not draining well into the bile, which can come from the liver itself or from the bile ducts. Worth discussing with your doctor, who will usually look at the other liver tests and may arrange an ultrasound.',
+				says: 'Both total and direct (conjugated) bilirubin rose clearly. A rise in the direct part usually indicates bilirubin that has been processed by the liver but is not draining well into the bile, which can come from the liver itself or from the bile ducts. Doctors usually look at the other liver tests and may arrange an ultrasound.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -6757,7 +6847,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'LDH and bilirubin rose together',
-				says: 'LDH and bilirubin both rose clearly and both are above range. Together they can point to red blood cells breaking down faster than usual, especially if haemoglobin dropped at the same time; a sample damaged during collection can also raise LDH. Worth asking your doctor, who may check a blood count, reticulocytes and haptoglobin.',
+				says: 'LDH and bilirubin both rose clearly and both are above range. Together they can point to red blood cells breaking down faster than usual, especially if haemoglobin dropped at the same time; a sample damaged during collection can also raise LDH. Doctors may check a blood count, reticulocytes and haptoglobin.',
 				severity: 'attention',
 				require: 'both_outside',
 				towards: 'up'
@@ -6777,7 +6867,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'CK and AST rose together',
-				says: 'CK and AST both rose clearly, which usually means the AST is coming from muscle rather than the liver. Hard exercise, especially weight training, can raise both for up to a week, and so can a fall, an injection into muscle or some medicines such as statins. Doctors usually repeat the tests after a week without strenuous exercise and ask about muscle pain or weakness.',
+				says: 'CK and AST both rose clearly, which usually indicates the AST is coming from muscle rather than the liver. Hard exercise, especially weight training, can raise both for up to a week, and so can a fall, an injection into muscle or some medicines such as statins. Doctors usually repeat the tests after a week without strenuous exercise and ask about muscle pain or weakness.',
 				severity: 'info',
 				require: 'one_outside',
 				towards: 'up'
@@ -6798,7 +6888,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Albumin and calcium moved together',
-				says: 'Albumin and calcium changed clearly in the same direction. Because albumin carries calcium, this is often a change in the carrier rather than in calcium itself: both rise with dehydration or a long tourniquet, and both fall during illness or when protein levels are low. The albumin-adjusted calcium is usually the better guide; worth asking your doctor if that is also outside range.',
+				says: 'Albumin and calcium changed clearly in the same direction. Because albumin carries calcium, this is often a change in the carrier rather than in calcium itself: both rise with dehydration or a long tourniquet, and both fall during illness or when protein levels are low. The albumin-adjusted calcium is usually the better guide, and it is the value doctors look at if it is also outside range.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -6823,13 +6913,13 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Albumin and total protein moved together',
-				says: 'Albumin and total protein changed clearly in the same direction. This often reflects how concentrated the blood was: both rise with dehydration or standing for a long time before the test, and both fall with illness, low protein intake, or protein loss through the kidneys or gut. Worth asking your doctor if they are falling and outside range.',
+				says: 'Albumin and total protein changed clearly in the same direction. This often reflects how concentrated the blood was: both rise with dehydration or standing for a long time before the test, and both fall with illness, low protein intake, or protein loss through the kidneys or gut. Doctors usually look further when both are falling and outside range.',
 				severity: 'info',
 				require: 'one_outside'
 			},
 			bAlone: {
 				title: 'Total protein rose while albumin did not',
-				says: 'Total protein rose clearly while albumin stayed steady, which means the other proteins, the globulins, went up. This is often seen with ongoing inflammation, long-standing infection or liver conditions, and less commonly with an abnormal antibody protein. If it persists, doctors usually check a protein electrophoresis.',
+				says: 'Total protein rose clearly while albumin stayed steady, which indicates the other proteins, the globulins, went up. This is often seen with ongoing inflammation, long-standing infection or liver conditions, and less commonly with an abnormal antibody protein. If it persists, doctors usually check a protein electrophoresis.',
 				severity: 'attention',
 				direction: 'up',
 				require: 'none'
@@ -6849,7 +6939,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Albumin fell as CRP rose',
-				says: 'Albumin dropped clearly while CRP rose, the usual pattern when the body is fighting an infection or inflammation, because the liver switches from making albumin to making inflammation proteins. Albumin usually recovers over a few weeks once the inflammation settles. Worth discussing with your doctor if CRP stays high or albumin keeps falling.',
+				says: 'Albumin dropped clearly while CRP rose, the usual pattern when the body is fighting an infection or inflammation, because the liver switches from making albumin to making inflammation proteins. Albumin usually recovers over a few weeks once the inflammation settles. Doctors usually look further if CRP stays high or albumin keeps falling.',
 				severity: 'info',
 				require: 'one_outside',
 				towards: 'down'
@@ -6869,7 +6959,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Albumin and haemoglobin moved together',
-				says: 'Albumin and haemoglobin changed clearly in the same direction. When both shift together the usual explanation is a change in how concentrated the blood was, rather than in either one: both run higher when dehydrated or after standing, and lower after lying down for a while, with extra fluid, or in pregnancy. Worth repeating under similar conditions (well hydrated, seated, same time of day) before reading much into either value.',
+				says: 'Albumin and haemoglobin changed clearly in the same direction. When both shift together the usual explanation is a change in how concentrated the blood was, rather than in either one: both run higher with dehydration or after standing, and lower after lying down for a while, with extra fluid, or in pregnancy. A repeat under similar conditions (well hydrated, seated, same time of day) is the usual way to tell before reading much into either value.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -6917,7 +7007,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Ferritin and transferrin saturation moved together',
-				says: 'Ferritin and transferrin saturation changed clearly in the same direction. Both falling is the usual way iron stores run down, from blood loss such as heavy periods, low intake or poor absorption; both rising can follow iron treatment, and when both are high without treatment doctors think about iron overload. Worth discussing with your doctor if either is outside range.',
+				says: 'Ferritin and transferrin saturation changed clearly in the same direction. Both falling is the usual way iron stores run down, from blood loss such as heavy periods, low intake or poor absorption; both rising can follow iron treatment, and when both are high without treatment doctors think about iron overload. Doctors usually look further when either is outside range.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -6930,7 +7020,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			opposite: {
 				title: 'Ferritin and transferrin saturation moved apart',
-				says: 'Ferritin and transferrin saturation moved in opposite directions. Ferritin rising while saturation falls is typical of inflammation, when the body locks iron away in storage and less reaches the blood, and it is a common cause of mild anaemia during long-term illness; the reverse is less common and often follows an iron tablet taken shortly before the test. Worth discussing with your doctor, who will usually look at CRP and the blood count.',
+				says: 'Ferritin and transferrin saturation moved in opposite directions. Ferritin rising while saturation falls is typical of inflammation, when the body locks iron away in storage and less reaches the blood, and it is a common cause of mild anaemia during long-term illness; the reverse is less common and often follows an iron tablet taken shortly before the test. Doctors usually look at CRP and the blood count.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -6958,7 +7048,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			opposite: {
 				title: 'Iron and transferrin moved the same way',
-				says: 'Blood iron and transferrin changed in the same direction instead of opposite. Both falling together is common with infection, inflammation or long-term illness and with poor nutrition, rather than a simple shortage of iron; both rising is unusual and is often down to test timing. Worth reading together with ferritin and CRP rather than on its own.',
+				says: 'Blood iron and transferrin changed in the same direction instead of opposite. Both falling together is common with infection, inflammation or long-term illness and with poor nutrition, rather than a simple shortage of iron; both rising is unusual and is often down to test timing. This change is usually read together with ferritin and CRP rather than on its own.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -6997,7 +7087,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Haemoglobin and ferritin fell together',
-				says: 'Haemoglobin and ferritin both dropped clearly, the usual way iron-deficiency anaemia develops as stores run out and red cell production slows. Common causes include heavy periods, pregnancy, low intake and blood loss from the gut. Worth seeing your doctor, who will usually look for the cause as well as starting iron.',
+				says: 'Haemoglobin and ferritin both dropped clearly, the usual way iron-deficiency anaemia develops as stores run out and red cell production slows. Common causes include heavy periods, pregnancy, low intake and blood loss from the gut. Doctors usually look for the cause as well as starting iron.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'down'
@@ -7017,7 +7107,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Haemoglobin and haematocrit moved together',
-				says: 'Haemoglobin and haematocrit changed clearly in the same direction, so the amount of red cells per volume of blood really changed. Both rising is often due to dehydration, smoking, living at altitude or testosterone treatment; both falling is the usual pattern of anaemia or of extra fluid in the blood. Worth discussing with your doctor if they are outside range, along with the rest of the blood count.',
+				says: 'Haemoglobin and haematocrit changed clearly in the same direction, so the amount of red cells per volume of blood really changed. Both rising is often due to dehydration, smoking, living at altitude or testosterone treatment; both falling is the usual pattern of anaemia or of extra fluid in the blood. When they are outside range, doctors usually read them along with the rest of the blood count.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -7043,7 +7133,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			bAlone: {
 				title: 'Red cell count rose while haemoglobin did not',
-				says: 'The red cell count went up clearly but haemoglobin did not, which means the cells are smaller. A high count of small cells with a near-normal haemoglobin is typical of thalassaemia trait, a common inherited feature in people with Mediterranean, Middle Eastern, Asian or African ancestry that usually needs no treatment. Doctors usually compare MCV with ferritin and may test for thalassaemia trait if iron is normal.',
+				says: 'The red cell count went up clearly but haemoglobin did not, which indicates the cells are smaller. A high count of small cells with a near-normal haemoglobin is typical of thalassaemia trait, a common inherited feature in people with Mediterranean, Middle Eastern, Asian or African ancestry that usually needs no treatment. Doctors usually compare MCV with ferritin and may test for thalassaemia trait if iron is normal.',
 				severity: 'info',
 				direction: 'up',
 				require: 'one_outside'
@@ -7064,7 +7154,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Red cell size and haemoglobin content moved together',
-				says: 'MCV and MCH changed clearly in the same direction. Both falling is typical of low iron or thalassaemia trait; both rising is often seen with low vitamin B12 or folate, regular alcohol, liver conditions, an underactive thyroid or some medicines such as methotrexate. Worth discussing with your doctor if they are outside range; the usual next tests are ferritin, B12 and folate.',
+				says: 'MCV and MCH changed clearly in the same direction. Both falling is typical of low iron or thalassaemia trait; both rising is often seen with low vitamin B12 or folate, regular alcohol, liver conditions, an underactive thyroid or some medicines such as methotrexate. When they are outside range, the usual next tests are ferritin, B12 and folate.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -7082,7 +7172,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'GGT and red cell size rose together',
-				says: 'GGT and MCV both rose clearly. This combination is often linked with regular alcohol, and also with liver conditions or some medicines. Worth an honest look at drinking with your doctor; if alcohol is the reason, GGT usually settles within about a month and MCV over a few months.',
+				says: 'GGT and MCV both rose clearly. This combination is often linked with regular alcohol, and also with liver conditions or some medicines. Doctors usually ask about drinking; if alcohol is the reason, GGT usually settles within about a month and MCV over a few months.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7103,7 +7193,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'CRP and ESR moved together',
-				says: 'CRP and ESR changed clearly in the same direction and at least one is outside its range. Both rising usually reflects an infection or inflammation somewhere in the body, and both falling usually means it is settling, for example with treatment. Worth discussing with your doctor if they are rising without an obvious reason such as a recent cold.',
+				says: 'CRP and ESR changed clearly in the same direction and at least one is outside its range. Both rising usually reflects an infection or inflammation somewhere in the body, and both falling usually indicates it is settling, for example with treatment. Doctors usually look further if they are rising without an obvious reason such as a recent cold.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -7137,7 +7227,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'CRP and neutrophils rose together',
-				says: 'CRP and the neutrophil count both rose clearly, a pattern often seen with a bacterial infection or other active inflammation. With a fever or feeling unwell it is worth contacting your doctor; otherwise the values are usually repeated once any illness has passed.',
+				says: 'CRP and the neutrophil count both rose clearly, a pattern often seen with a bacterial infection or other active inflammation. Doctors usually assess it alongside any fever or feeling unwell; otherwise the values are usually repeated once any illness has passed.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7210,7 +7300,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Neutrophils up, lymphocytes down',
-				says: 'Neutrophils rose clearly while lymphocytes fell, a common stress pattern in the blood count. It is often seen with steroid medicines such as prednisone, after surgery, during an acute illness or infection, and after intense physical stress. It usually reverses within days once the trigger passes; worth mentioning to your doctor if it persists without a reason.',
+				says: 'Neutrophils rose clearly while lymphocytes fell, a common stress pattern in the blood count. It is often seen with steroid medicines such as prednisone, after surgery, during an acute illness or infection, and after intense physical stress. It usually reverses within days once the trigger passes; doctors look further only if it persists without a reason.',
 				severity: 'info',
 				require: 'one_outside',
 				towards: 'up'
@@ -7230,21 +7320,21 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Creatinine and urea rose together',
-				says: 'Creatinine and urea both rose clearly, which usually means the kidneys are filtering less, at least for now. Dehydration, a recent illness and some medicines (water tablets, blood pressure medicines such as ACE inhibitors, anti-inflammatory painkillers) are common reversible causes. Worth discussing with your doctor, who will usually repeat the test and review eGFR and medicines.',
+				says: 'Creatinine and urea both rose clearly, which usually reflects kidneys filtering less, at least for now. Dehydration, a recent illness and some medicines (water tablets, blood pressure medicines such as ACE inhibitors, anti-inflammatory painkillers) are common reversible causes. Doctors usually repeat the test and review eGFR and medicines.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
 			},
 			aAlone: {
 				title: 'Creatinine rose while urea stayed steady',
-				says: 'Creatinine went up clearly while urea did not. Apart from kidney function, creatinine rises with more muscle, creatine supplements, a large meat meal before the test, and some medicines such as trimethoprim that slow its removal without harming the kidneys. Worth mentioning these to your doctor, who may repeat it or check cystatin C.',
+				says: 'Creatinine went up clearly while urea did not. Apart from kidney function, creatinine rises with more muscle, creatine supplements, a large meat meal before the test, and some medicines such as trimethoprim that slow its removal without harming the kidneys. These are relevant context when the result is read, and doctors may repeat it or check cystatin C.',
 				severity: 'info',
 				direction: 'up',
 				require: 'one_outside'
 			},
 			bAlone: {
 				title: 'Urea rose while creatinine stayed steady',
-				says: 'Urea went up clearly while creatinine did not. This is often due to dehydration, a high-protein diet, steroid medicines or a recent illness, and less often bleeding in the stomach or upper gut, which shows as black, tarry stools. Worth discussing with your doctor, especially if you notice black stools or feel dizzy.',
+				says: 'Urea went up clearly while creatinine did not. This is often due to dehydration, a high-protein diet, steroid medicines or a recent illness, and less often bleeding in the stomach or upper gut, which shows as black, tarry stools. Doctors give it more priority alongside black stools or dizziness.',
 				severity: 'info',
 				direction: 'up',
 				require: 'one_outside'
@@ -7264,7 +7354,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Potassium and creatinine rose together',
-				says: 'Potassium and creatinine both rose clearly. Reduced clearance by the kidneys is the usual link, and medicines such as ACE inhibitors, ARBs, spironolactone and anti-inflammatory painkillers often play a part. Worth contacting your doctor, who will usually repeat the test and review medicines.',
+				says: 'Potassium and creatinine both rose clearly. Reduced clearance by the kidneys is the usual link, and medicines such as ACE inhibitors, ARBs, spironolactone and anti-inflammatory painkillers often play a part. Doctors usually repeat the test and review medicines.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7290,14 +7380,14 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Uric acid and creatinine rose together',
-				says: 'Uric acid and creatinine both rose clearly, which often happens when the kidneys clear less, for example with dehydration, water tablets or reduced kidney function. Worth raising with your doctor, especially with a history of gout or kidney stones.',
+				says: 'Uric acid and creatinine both rose clearly, which often happens when the kidneys clear less, for example with dehydration, water tablets or reduced kidney function. It is most relevant with a history of gout or kidney stones.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
 			},
 			aAlone: {
 				title: 'Uric acid rose while kidney function held steady',
-				says: 'Uric acid went up clearly while creatinine did not, so the change more likely comes from diet or metabolism. Common reasons are alcohol (especially beer), sugary drinks, red meat and seafood, weight gain, fasting and water tablets. Worth mentioning to your doctor if there is joint pain or a history of gout.',
+				says: 'Uric acid went up clearly while creatinine did not, so the change more likely comes from diet or metabolism. Common reasons are alcohol (especially beer), sugary drinks, red meat and seafood, weight gain, fasting and water tablets. It is most relevant when there is joint pain or a history of gout.',
 				severity: 'info',
 				direction: 'up',
 				require: 'one_outside'
@@ -7316,14 +7406,14 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'NT-proBNP and creatinine rose together',
-				says: 'NT-proBNP and creatinine both rose clearly. Part of the NT-proBNP rise can come from the kidneys clearing it less well, but heart and kidney strain often go together, for example with fluid build-up. Worth discussing with your doctor soon, particularly with breathlessness, ankle swelling or weight gain over a few days.',
+				says: 'NT-proBNP and creatinine both rose clearly. Part of the NT-proBNP rise can come from the kidneys clearing it less well, but heart and kidney strain often go together, for example with fluid build-up. Doctors usually look at this promptly, particularly alongside breathlessness, ankle swelling or weight gain over a few days.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
 			},
 			aAlone: {
 				title: 'NT-proBNP rose while kidney function held steady',
-				says: 'NT-proBNP went up clearly while creatinine stayed steady, so reduced kidney clearance is unlikely to explain it. It is often a sign that the heart is working harder, and it also rises with an irregular heartbeat such as atrial fibrillation, with lung conditions and with age. Worth contacting your doctor, who may arrange an ECG or a heart scan.',
+				says: 'NT-proBNP went up clearly while creatinine stayed steady, so reduced kidney clearance is unlikely to explain it. It is often a sign that the heart is working harder, and it also rises with an irregular heartbeat such as atrial fibrillation, with lung conditions and with age. Doctors may arrange an ECG or a heart scan.',
 				severity: 'attention',
 				direction: 'up',
 				require: 'one_outside'
@@ -7343,7 +7433,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Sodium and chloride moved together',
-				says: 'Sodium and chloride changed clearly in the same direction, which usually reflects water balance: both rise when the body is short of water and both fall with too much water or some medicines, such as thiazide water tablets or certain antidepressants. Worth discussing with your doctor if sodium is outside range.',
+				says: 'Sodium and chloride changed clearly in the same direction, which usually reflects water balance: both rise when the body is short of water and both fall with too much water or some medicines, such as thiazide water tablets or certain antidepressants. Doctors usually look further when sodium is outside range.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -7368,7 +7458,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Glucose up, sodium down',
-				says: 'Glucose rose clearly while sodium fell. High blood sugar pulls water into the bloodstream and dilutes sodium, so part or all of the low sodium may be from the sugar itself, and it usually corrects as glucose comes down. If glucose is very high, or you feel very thirsty, drowsy or are passing a lot of urine, contact your doctor soon.',
+				says: 'Glucose rose clearly while sodium fell. High blood sugar pulls water into the bloodstream and dilutes sodium, so part or all of the low sodium may be from the sugar itself, and it usually corrects as glucose comes down. A very high glucose, or strong thirst, drowsiness or passing a lot of urine, is something doctors treat as needing prompt review.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7394,7 +7484,7 @@ export const PATTERN_DATA: PatternData = {
 			},
 			opposite: {
 				title: 'Calcium and phosphate moved the same way',
-				says: 'Calcium and phosphate changed in the same direction. Both falling is often seen with low vitamin D or poor intake or absorption, while both rising can follow high-dose vitamin D, and phosphate tends to rise as kidney function falls. Phosphate also varies with meals and time of day, so a different sampling time can explain part of it; worth asking your doctor whether vitamin D and kidney function should be checked.',
+				says: 'Calcium and phosphate changed in the same direction. Both falling is often seen with low vitamin D or poor intake or absorption, while both rising can follow high-dose vitamin D, and phosphate tends to rise as kidney function falls. Phosphate also varies with meals and time of day, so a different sampling time can explain part of it. Vitamin D and kidney function are the tests doctors commonly look at next.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -7414,7 +7504,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Magnesium and calcium fell together',
-				says: 'Magnesium and calcium both dropped clearly. Low magnesium blunts the hormone that keeps calcium up, so calcium often follows it down; common causes include long-term stomach-acid medicines (PPIs), water tablets, diarrhoea and alcohol. Worth discussing with your doctor, who usually corrects magnesium first.',
+				says: 'Magnesium and calcium both dropped clearly. Low magnesium blunts the hormone that keeps calcium up, so calcium often follows it down; common causes include long-term stomach-acid medicines (PPIs), water tablets, diarrhoea and alcohol. Doctors usually correct magnesium first.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'down'
@@ -7433,7 +7523,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Magnesium and potassium fell together',
-				says: 'Magnesium and potassium both dropped clearly. They are often lost together through water tablets, diarrhoea or vomiting, alcohol or long-term PPIs, and low magnesium itself makes the kidneys waste potassium. Worth discussing with your doctor, as potassium supplements alone may not work until magnesium is corrected.',
+				says: 'Magnesium and potassium both dropped clearly. They are often lost together through water tablets, diarrhoea or vomiting, alcohol or long-term PPIs, and low magnesium itself makes the kidneys waste potassium. Potassium supplements alone may not work until magnesium is corrected.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'down'
@@ -7452,7 +7542,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 14,
 			together: {
 				title: 'Glucose and HbA1c moved together',
-				says: 'Fasting glucose and HbA1c changed clearly in the same direction, so the change in blood sugar control is likely real rather than a one-off reading. Rising together often follows weight gain, less activity, steroid medicines or the natural progression of diabetes; falling together usually reflects lifestyle changes or treatment working. Worth reviewing with your doctor if either is above range.',
+				says: 'Fasting glucose and HbA1c changed clearly in the same direction, so the change in blood sugar control is likely real rather than a one-off reading. Rising together often follows weight gain, less activity, steroid medicines or the natural progression of diabetes; falling together usually reflects lifestyle changes or treatment working. Doctors usually review the trend when either is above range.',
 				severity: 'attention',
 				require: 'one_outside'
 			},
@@ -7483,7 +7573,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Glucose and triglycerides rose together',
-				says: 'Glucose and triglycerides both rose clearly. The simplest explanation is a sample taken after eating, since both rise after a meal; if you were fasting, this pairing is often seen with insulin resistance, weight gain, alcohol or worsening diabetes control. Worth repeating fasting and discussing with your doctor if it persists.',
+				says: 'Glucose and triglycerides both rose clearly. The simplest explanation is a sample taken after eating, since both rise after a meal; if the sample was fasting, this pairing is often seen with insulin resistance, weight gain, alcohol or worsening diabetes control. A fasting repeat is the usual way to tell, and doctors look further if it persists.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7504,14 +7594,14 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Insulin and glucose rose together',
-				says: 'Fasting insulin and glucose both rose clearly, so blood sugar is creeping up even with more insulin being made. This pattern is often seen as insulin resistance progresses towards prediabetes. Worth discussing with your doctor, who will usually check HbA1c.',
+				says: 'Fasting insulin and glucose both rose clearly, so blood sugar is creeping up even with more insulin being made. This pattern is often seen as insulin resistance progresses towards prediabetes. Doctors usually check HbA1c.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
 			},
 			aAlone: {
 				title: 'Insulin rose while glucose stayed steady',
-				says: 'Fasting insulin went up clearly while glucose stayed about the same, which means the body needed more insulin to keep sugar normal. This is often seen with insulin resistance linked to weight gain, inactivity or fatty liver, and also when the sample was not fully fasting. Worth discussing with your doctor; HOMA-IR combines the two values.',
+				says: 'Fasting insulin went up clearly while glucose stayed about the same, which indicates the body needed more insulin to keep sugar normal. This is often seen with insulin resistance linked to weight gain, inactivity or fatty liver, and also when the sample was not fully fasting. HOMA-IR is a score that combines the two values.',
 				severity: 'info',
 				direction: 'up',
 				require: 'one_outside'
@@ -7530,14 +7620,14 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Triglycerides up, HDL down',
-				says: 'Triglycerides rose clearly while HDL fell, a pattern often linked with insulin resistance, weight gain around the waist, inactivity and a diet high in sugar and refined starch. It tends to reverse with weight loss and exercise. Worth discussing with your doctor along with blood sugar and blood pressure.',
+				says: 'Triglycerides rose clearly while HDL fell, a pattern often linked with insulin resistance, weight gain around the waist, inactivity and a diet high in sugar and refined starch. It tends to reverse with weight loss and exercise. Doctors usually read it along with blood sugar and blood pressure.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
 			},
 			opposite: {
 				title: 'Triglycerides and HDL moved the same way',
-				says: 'Triglycerides and HDL changed in the same direction instead of opposite. Both rising together is often seen with regular alcohol, and with oestrogen-containing tablets such as some contraceptive pills or HRT; both falling is less common. Worth mentioning any of these to your doctor when the results are reviewed.',
+				says: 'Triglycerides and HDL changed in the same direction instead of opposite. Both rising together is often seen with regular alcohol, and with oestrogen-containing tablets such as some contraceptive pills or HRT; both falling is less common. Any of these is relevant context when the results are reviewed.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -7557,7 +7647,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Total and LDL cholesterol moved together',
-				says: 'Total and LDL cholesterol changed clearly in the same direction. Rising together often follows diet changes, weight gain, stopping a cholesterol medicine, menopause or an underactive thyroid; falling together usually means treatment or lifestyle changes are working. Worth reviewing with your doctor if LDL is above your target.',
+				says: 'Total and LDL cholesterol changed clearly in the same direction. Rising together often follows diet changes, weight gain, stopping a cholesterol medicine, menopause or an underactive thyroid; falling together usually reflects treatment or lifestyle changes working. Doctors usually review it when LDL is above the target set for the person.',
 				severity: 'info',
 				require: 'one_outside'
 			},
@@ -7576,7 +7666,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Uric acid and triglycerides rose together',
-				says: 'Uric acid and triglycerides both rose clearly. This pairing is often linked with alcohol (beer in particular), sugary drinks, weight gain and insulin resistance. Worth discussing with your doctor, especially with a history of gout; the same lifestyle changes usually bring both down.',
+				says: 'Uric acid and triglycerides both rose clearly. This pairing is often linked with alcohol (beer in particular), sugary drinks, weight gain and insulin resistance. It is most relevant with a history of gout, and the same lifestyle changes usually bring both down.',
 				severity: 'info',
 				require: 'one_outside',
 				towards: 'up'
@@ -7596,7 +7686,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'ALT and triglycerides rose together',
-				says: 'ALT and triglycerides both rose clearly, a combination often seen as fat builds up in the liver with weight gain, alcohol or insulin resistance. Losing even a modest amount of weight usually brings both down. Worth discussing with your doctor, who may check blood sugar and a liver scan or fibrosis score.',
+				says: 'ALT and triglycerides both rose clearly, a combination often seen as fat builds up in the liver with weight gain, alcohol or insulin resistance. Losing even a modest amount of weight usually brings both down. Doctors may check blood sugar and a liver scan or fibrosis score.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'
@@ -7616,7 +7706,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Triglycerides and calcium rose together',
-				says: 'Triglycerides and calcium both rose clearly. There is no strong reason in the body for them to move together, but a very fatty (milky) sample, usually from eating before the test, can make calcium read falsely high on some lab methods. Worth repeating both on a fasting sample before acting on the calcium; if calcium stays high when fasting, raise it with your doctor.',
+				says: 'Triglycerides and calcium both rose clearly. There is no strong reason in the body for them to move together, but a very fatty (milky) sample, usually from eating before the test, can make calcium read falsely high on some lab methods. A repeat of both on a fasting sample is the usual way to sort this out before reading the calcium; a calcium that stays high when fasting is a real finding.',
 				severity: 'info',
 				require: 'one_outside',
 				towards: 'up'
@@ -7638,7 +7728,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 0,
 			together: {
 				title: 'Amylase and lipase rose together',
-				says: 'Amylase and lipase both rose clearly and both are above range, which points to the pancreas as the source. With tummy pain spreading to the back, vomiting or fever, contact your doctor soon; gallstones, alcohol and very high triglycerides are common triggers of pancreas inflammation.',
+				says: 'Amylase and lipase both rose clearly and both are above range, which points to the pancreas as the source. With tummy pain spreading to the back, vomiting or fever, doctors treat this as needing prompt review; gallstones, alcohol and very high triglycerides are common triggers of pancreas inflammation.',
 				severity: 'prompt',
 				require: 'both_outside',
 				towards: 'up'
@@ -7665,7 +7755,7 @@ export const PATTERN_DATA: PatternData = {
 			windowDays: 30,
 			together: {
 				title: 'Testosterone and haematocrit rose together',
-				says: 'Testosterone and haematocrit both rose clearly. Testosterone stimulates red cell production, so this is an expected effect of testosterone treatment, but a haematocrit that keeps climbing makes the blood thicker. Worth raising with your doctor, who may adjust the dose or how it is given if haematocrit goes above about 50 to 54%.',
+				says: 'Testosterone and haematocrit both rose clearly. Testosterone stimulates red cell production, so this is an expected effect of testosterone treatment, but a haematocrit that keeps climbing makes the blood thicker. Doctors may adjust the dose or how it is given if haematocrit goes above about 50 to 54%.',
 				severity: 'attention',
 				require: 'one_outside',
 				towards: 'up'

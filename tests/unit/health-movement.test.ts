@@ -179,3 +179,13 @@ describe('outside and pairs in findPatterns', () => {
 		).toThrow(/nope/);
 	});
 });
+
+describe('critical span text', () => {
+	it('names the span low to high, without padding a round limit', async () => {
+		const { criticalSpanText } = await import('$lib/server/health/patterns');
+		expect(criticalSpanText('high', 100, 100, 'mIU/L', 2)).toBe('above 100 mIU/L');
+		expect(criticalSpanText('low', 2.8, 2.5, 'mmol/L', 1)).toBe('below 2.5–2.8 mmol/L');
+		expect(criticalSpanText('high', 20, 27.8, 'mmol/L', 1)).toBe('above 20–27.8 mmol/L');
+		expect(criticalSpanText('high', 1.25, 1.25, '', 1)).toBe('above 1.3');
+	});
+});
