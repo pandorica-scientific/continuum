@@ -101,8 +101,9 @@
 				<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
 				<FindingList findings={data.findings} />
 				<p class="quiet">
-					Combinations of results that published guidelines single out, read from the latest
-					confirmed values. Not a diagnosis — a list of things to ask about.
+					What a value below or above its range usually means, combinations and trends that
+					published guidelines single out, and tests that usually move together moving apart, all
+					read from confirmed results. Not a diagnosis — a list of things to ask about.
 				</p>
 			</section>
 		{/if}

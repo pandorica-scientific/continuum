@@ -4671,7 +4671,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 2.0,
 				promptSays:
-					'A white cell count this low is one labs phone doctors about, because it can mean a higher risk of infection. Contact your doctor today, and urgently if you have a fever or feel unwell.',
+					'A white cell count this low is one labs phone doctors about, because it can mean a higher risk of infection. Contact your doctor today, and urgently if you have a fever or feel unwell. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
@@ -4685,7 +4685,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 30,
 				promptSays:
-					'A white cell count this high is one labs phone doctors about. Contact your doctor today, or emergency services if you feel very unwell.',
+					'A white cell count this high is one labs phone doctors about. Contact your doctor today, or emergency services if you feel very unwell. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/',
 					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/',
@@ -4722,7 +4722,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 70,
 				promptSays:
-					'Haemoglobin this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are breathless, have chest pain, feel faint or are bleeding.',
+					'Haemoglobin this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are breathless, have chest pain, feel faint or are bleeding. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
 					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
@@ -4736,7 +4736,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 200,
 				promptSays:
-					'Haemoglobin this high is one labs phone doctors about. Contact your doctor today.',
+					'Haemoglobin this high is one labs phone doctors about. Contact your doctor today. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
@@ -4752,7 +4752,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 20,
 				promptSays:
-					'A haematocrit this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you feel faint, breathless or are bleeding.',
+					'A haematocrit this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you feel faint, breathless or are bleeding. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
@@ -4766,7 +4766,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 60,
 				promptSays:
-					'A haematocrit this high is one labs phone doctors about, because the blood is thick enough to raise the risk of clots. Contact your doctor today.',
+					'A haematocrit this high is one labs phone doctors about, because the blood is thick enough to raise the risk of clots. Contact your doctor today. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
@@ -4861,7 +4861,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 20,
 				promptSays:
-					'Platelets this low is a level labs phone doctors about, because it raises the risk of bleeding. Contact your doctor today, and seek urgent care if you have unusual bleeding or bruising.',
+					'A platelet count this low is one labs phone doctors about, because it raises the risk of bleeding. Contact your doctor today, and seek urgent care if you have unusual bleeding or bruising. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
@@ -4875,7 +4875,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 1000,
 				promptSays:
-					'A platelet count this high is one labs phone doctors about. Contact your doctor today.',
+					'A platelet count this high is one labs phone doctors about. Contact your doctor today. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Secondary Thrombocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560810/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
@@ -4933,7 +4933,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 0.5,
 				promptSays:
-					'A neutrophil count this low is one labs phone doctors about, because infections can become serious quickly. Contact your doctor today, and urgently if you have a fever, sore throat or feel unwell.',
+					'A neutrophil count this low is one labs phone doctors about, because infections can become serious quickly. Contact your doctor today, and urgently if you have a fever, sore throat or feel unwell. This level is for adults, not newborn babies.',
 				sources: [
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
@@ -5088,7 +5088,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 2.5,
 				promptSays:
-					'Glucose this low is one labs phone doctors about. If you use insulin or a sulfonylurea, contact your doctor or diabetes team today; seek urgent care if you have confusion, sweating or shaking that does not settle with sugar.',
+					'Glucose this low is one labs phone doctors about. If you use insulin or a sulfonylurea, contact your doctor or diabetes team today; seek urgent care if you have confusion, sweating or shaking that does not settle with sugar. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Hypoglycemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK534841/',
@@ -5102,7 +5102,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 25,
 				promptSays:
-					'Glucose this high is in the range labs phone doctors about. Contact your doctor today, and seek urgent care if you are very thirsty, passing a lot of urine, vomiting, drowsy or breathing fast.',
+					'Glucose this high is in the range labs phone doctors about. Contact your doctor today, and seek urgent care if you are very thirsty, passing a lot of urine, vomiting, drowsy or breathing fast. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Prediabetes. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459332/',
@@ -5170,7 +5170,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 354,
 				promptSays:
-					'A creatinine this high is in the range labs phone doctors about, unless it is already known and followed. If it is new or much higher than your usual, contact your doctor today.',
+					'A creatinine this high is in the range labs phone doctors about, unless it is already known and followed. If it is new or much higher than your usual, contact your doctor today. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
 					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
@@ -5258,7 +5258,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 125,
 				promptSays:
-					'Sodium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused, very drowsy, vomiting or have had a fall or a seizure.',
+					'Sodium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused, very drowsy, vomiting or have had a fall or a seizure. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hyponatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470386/',
@@ -5272,7 +5272,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 155,
 				promptSays:
-					'Sodium this high is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused or very drowsy.',
+					'Sodium this high is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused or very drowsy. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hypernatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441960/',
@@ -5289,7 +5289,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 2.8,
 				promptSays:
-					'Potassium this low is one labs phone doctors about, because it can affect heart rhythm. Contact your doctor today, and seek urgent care with palpitations, chest pain or marked muscle weakness.',
+					'Potassium this low is one labs phone doctors about, because it can affect heart rhythm. Contact your doctor today, and seek urgent care with palpitations, chest pain or marked muscle weakness. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
 					'StatPearls: Hypokalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482465/',
@@ -5304,7 +5304,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 6.0,
 				promptSays:
-					'Potassium this high is one labs phone doctors about, because it can affect heart rhythm. Often it is a sample problem, but contact your doctor today for a repeat; seek urgent care with palpitations, chest pain or weakness.',
+					'Potassium this high is one labs phone doctors about, because it can affect heart rhythm. Often it is a sample problem, but contact your doctor today for a repeat; seek urgent care with palpitations, chest pain or weakness. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
 					'StatPearls: Hyperkalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470284/',
@@ -5354,7 +5354,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 1.75,
 				promptSays:
-					'Calcium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care with tingling around the mouth or fingers, muscle cramps or spasms.',
+					'Calcium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care with tingling around the mouth or fingers, muscle cramps or spasms. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypocalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430912/',
@@ -5368,7 +5368,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 3.0,
 				promptSays:
-					'Calcium this high is one labs phone doctors about. Contact your doctor today, and urgently if you are very thirsty, confused, vomiting or constipated.',
+					'Calcium this high is one labs phone doctors about. Contact your doctor today, and urgently if you are very thirsty, confused, vomiting or constipated. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypercalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430714/',
@@ -5419,7 +5419,7 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'info',
 				promptAt: 0.32,
 				promptSays:
-					'Phosphate this low is one labs phone doctors about. Contact your doctor today, especially if you feel weak or are recovering from poor eating or heavy drinking.',
+					'Phosphate this low is one labs phone doctors about. Contact your doctor today, especially if you feel weak or are recovering from poor eating or heavy drinking. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hypophosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK493172/',
@@ -5433,12 +5433,773 @@ export const PATTERN_DATA: PatternData = {
 				severity: 'attention',
 				promptAt: 2.9,
 				promptSays:
-					'Phosphate this high is one labs phone doctors about. Contact your doctor today.',
+					'Phosphate this high is one labs phone doctors about. Contact your doctor today. This level is for adults, not newborn babies.',
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hyperphosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK551586/',
 					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'alt',
+			low: null,
+			high: {
+				title: 'ALT above range',
+				says: 'ALT is a liver enzyme. Mild rises are very common and are most often linked to fatty liver (with excess weight or diabetes), alcohol, or medicines and supplements (for example statins, some antibiotics, paracetamol in large amounts, herbal products). Very hard exercise can raise it for a few days. Doctors usually repeat it with the other liver tests and, if it stays raised, look at alcohol, weight, hepatitis tests and an ultrasound.',
+				severity: 'attention',
+				promptAt: 500,
+				promptSays:
+					'An ALT this high is in the range labs phone doctors about. Contact your doctor today, and seek urgent care with yellow skin or eyes, confusion, or vomiting.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: ALT (alaninaminotransferáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1833',
+					'StatPearls: Alanine Aminotransferase (ALT) Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559278/',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+				]
+			}
+		},
+		{
+			key: 'ast',
+			low: null,
+			high: {
+				title: 'AST above range',
+				says: 'AST is found in the liver but also in muscle and red cells, so it rises after hard exercise, muscle injury and with a haemolysed sample as well as with liver conditions. With liver causes it often moves with ALT; AST clearly higher than ALT is often seen with alcohol. Doctors usually read it with ALT, GGT and CK and repeat it.',
+				severity: 'attention',
+				promptAt: 1000,
+				promptSays:
+					'An AST this high is one labs phone doctors about. Contact your doctor today, and seek urgent care with yellow skin or eyes, confusion, or vomiting.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: AST (Aspartátaminotransferáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1709',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: evaluation of abnormal liver chemistries. Am J Gastroenterol 2017;112:18-35 (marked elevation > 15x ULN)'
+				]
+			}
+		},
+		{
+			key: 'ggt',
+			low: null,
+			high: {
+				title: 'GGT above range',
+				says: 'GGT is a liver enzyme that rises easily: alcohol (even moderate amounts), fatty liver, excess weight and medicines such as anti-seizure drugs can all raise it. It also rises when bile flow is blocked, usually together with ALP. A raised GGT on its own with other liver tests normal is common; doctors usually ask about alcohol and medicines and repeat it.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: GGT (Gamaglutamyltransferáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1544',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
+				]
+			}
+		},
+		{
+			key: 'alp',
+			low: {
+				title: 'Alkaline phosphatase below range',
+				says: 'A low ALP is usually of little consequence. It can be seen with low zinc or magnesium, poor nutrition, an underactive thyroid, pernicious anaemia and, rarely, an inherited bone condition called hypophosphatasia. Doctors may repeat it and check thyroid tests if it stays low.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Serum Alkaline Phosphatase: Clinical and Laboratory Perspectives. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459201/'
+				]
+			},
+			high: {
+				title: 'Alkaline phosphatase above range',
+				says: "ALP comes from both the liver and bone. It is normally higher in growing children and teenagers, in pregnancy (from the placenta) and while a fracture heals. A raised ALP with a raised GGT points to the liver or bile ducts; with a normal GGT it more likely comes from bone, for example low vitamin D or Paget's disease. Doctors usually check GGT, vitamin D and calcium.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: ALP (Alkalická fosfatáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1770',
+					'StatPearls: Serum Alkaline Phosphatase: Clinical and Laboratory Perspectives. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459201/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
+				]
+			}
+		},
+		{
+			key: 'bilirubin',
+			low: null,
+			high: {
+				title: 'Bilirubin above range',
+				says: "A mildly raised bilirubin with otherwise normal liver tests is very often Gilbert's syndrome, a common harmless inherited trait that shows up more after fasting, illness or poor sleep. Bilirubin also rises when red cells break down faster, and with liver or bile duct problems, which usually also change the liver enzymes. Doctors usually ask for the direct (conjugated) fraction and a blood count.",
+				severity: 'info',
+				promptAt: 100,
+				promptSays:
+					'A bilirubin this high usually shows as yellow skin or eyes and is in the range labs phone doctors about. If this is new, contact your doctor today. This does not apply to newborn babies, who have different limits.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Bilirubin celkový (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1698',
+					'StatPearls: Gilbert Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470200/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+				]
+			}
+		},
+		{
+			key: 'bilirubin_direct',
+			low: null,
+			high: {
+				title: 'Direct (conjugated) bilirubin above range',
+				says: "Direct bilirubin has already been processed by the liver, so a raised level suggests the liver is not clearing it into the bile, for example from a gallstone or narrowing in the bile ducts, liver inflammation or some medicines. It is not raised in Gilbert's syndrome. Doctors usually look at ALP, GGT and the other liver tests and may arrange an ultrasound.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Bilirubin přímý (konjugovaný) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1697',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
+					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
+				]
+			}
+		},
+		{
+			key: 'albumin',
+			low: {
+				title: 'Albumin below range',
+				says: 'Albumin is the main blood protein made by the liver. It falls during any acute illness or inflammation, with poor nutrition, in pregnancy, after a lot of drip fluid, and with protein loss through the kidneys or gut or with liver disease. Doctors usually look at CRP, liver tests and a urine protein test.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Albumin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1776',
+					'StatPearls: Hypoalbuminemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526080/'
+				]
+			},
+			high: {
+				title: 'Albumin above range',
+				says: 'A high albumin almost always means the blood is more concentrated, from dehydration or a tourniquet left on too long during the draw. It is not a sign of illness in itself. Doctors usually look at it with sodium and urea and may repeat it.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Hypoalbuminemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526080/',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/'
+				]
+			}
+		},
+		{
+			key: 'total_protein',
+			low: {
+				title: 'Total protein below range',
+				says: 'Low total protein usually reflects low albumin: acute illness, poor nutrition, protein loss through the kidneys or gut, liver disease, pregnancy or a dilute sample. Doctors usually look at albumin, liver tests and urine protein.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Celková bílkovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1655',
+					'StatPearls: Hypoalbuminemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526080/'
+				]
+			},
+			high: {
+				title: 'Total protein above range',
+				says: 'A high total protein is often from dehydration or a long tourniquet. It can also reflect raised antibodies (globulins) from long-standing infection or inflammation, or, less often, a single overproduced antibody (paraprotein), which is more common in older adults. Doctors usually work out the globulin part and may order protein electrophoresis.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Celková bílkovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1655',
+					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/'
+				]
+			}
+		},
+		{
+			key: 'ldh',
+			low: null,
+			high: {
+				title: 'LDH above range',
+				says: 'LDH is an enzyme found in almost every tissue, so a raised level is a non-specific sign of cell damage. A very common cause is a haemolysed sample; real rises are seen with muscle injury or hard exercise, red cell breakdown, liver conditions, infections and some cancers. Doctors read it with the other tests and usually repeat it.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Laktátdehydrogenáza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1440',
+					'StatPearls: Biochemistry, Lactate Dehydrogenase. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK557536/'
+				]
+			}
+		},
+		{
+			key: 'ck',
+			low: null,
+			high: {
+				title: 'Creatine kinase above range',
+				says: 'CK leaks from muscle, so it rises for several days after hard or unaccustomed exercise, falls, injections into muscle and heavy physical work. People of African ancestry and very muscular people often run higher. Statins, an underactive thyroid and low potassium can also raise it. Doctors usually repeat it after a week without strenuous exercise and ask about muscle pain or weakness.',
+				severity: 'info',
+				promptAt: 5000,
+				promptSays:
+					'CK this high can mean significant muscle breakdown, which can strain the kidneys. Contact your doctor today, and seek urgent care with dark urine, severe muscle pain or weakness.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: CK – kreatinkináza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1633',
+					'StatPearls: Rhabdomyolysis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448168/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'UK NHS laboratory telephone limits citing RCPath guidance on critical and unexpected results (CK 5000 U/L)'
+				]
+			}
+		},
+		{
+			key: 'amylase',
+			low: null,
+			high: {
+				title: 'Amylase above range',
+				says: 'Amylase comes from the pancreas and the salivary glands. Mild rises are common with reduced kidney function, salivary gland swelling and a harmless condition called macroamylasaemia where amylase is bound to an antibody. A large rise with upper belly pain is often seen with pancreatitis. Doctors usually check lipase, which is more specific to the pancreas.',
+				severity: 'attention',
+				promptAt: 350,
+				promptSays:
+					'An amylase this high is in the range labs phone doctors about. With upper belly pain or vomiting seek urgent care; otherwise contact your doctor today.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Amyláza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1764',
+					'StatPearls: Evaluation of Hyperamylasemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559273/',
+					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+				]
+			}
+		},
+		{
+			key: 'lipase',
+			low: null,
+			high: {
+				title: 'Lipase above range',
+				says: 'Lipase comes mainly from the pancreas. Mild rises are seen with reduced kidney function, gallbladder trouble, alcohol and some medicines. A rise above three times the upper limit with upper belly pain is the usual laboratory sign of pancreatitis. Doctors read it with your symptoms and may arrange imaging.',
+				severity: 'attention',
+				promptAt: 700,
+				promptSays:
+					'A lipase this high is in the range labs phone doctors about. With upper belly pain or vomiting seek urgent care; otherwise contact your doctor today.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Lipáza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1426',
+					'StatPearls: Biochemistry, Lipase. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537346/',
+					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'cholesterol',
+			low: {
+				title: 'Total cholesterol below range',
+				says: 'A low cholesterol is usually of no concern, especially on cholesterol-lowering treatment. Less often it reflects poor nutrition, an overactive thyroid, liver disease or a recent serious illness. Doctors read it with the full lipid profile.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1643'
+				]
+			},
+			high: {
+				title: 'Total cholesterol above range',
+				says: 'A raised total cholesterol is very common and on its own does not say much; what matters is LDL, non-HDL and HDL cholesterol and your overall heart risk. Diet, excess weight, an underactive thyroid, pregnancy, some medicines and family history all raise it. Doctors usually estimate heart risk (in Europe often with SCORE2) and may check TSH.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1643',
+					'StatPearls: Hypercholesterolemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459188/',
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+				]
+			}
+		},
+		{
+			key: 'hdl',
+			low: {
+				title: 'HDL cholesterol below range',
+				says: "Low HDL ('good' cholesterol) is linked to a higher heart risk and often goes with high triglycerides, excess weight, inactivity, smoking and type 2 diabetes. Regular exercise, weight loss and stopping smoking raise it. Doctors read it as part of the overall heart-risk assessment.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol HDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1642',
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+				]
+			},
+			high: {
+				title: 'HDL cholesterol above range',
+				says: 'A high HDL is usually seen in active people, women before menopause and those who drink some alcohol, and is generally not a concern. Very high values do not give extra protection. Doctors simply include it in the overall heart-risk assessment.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol HDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1642',
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+				]
+			}
+		},
+		{
+			key: 'ldl',
+			low: {
+				title: 'LDL cholesterol below range',
+				says: 'A low LDL is usually good news and is often the goal of statin or similar treatment. Less often it reflects poor nutrition, an overactive thyroid or liver disease. Doctors rarely act on it alone.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol LDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1641',
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+				]
+			},
+			high: {
+				title: 'LDL cholesterol above range',
+				says: 'LDL is the cholesterol most linked to heart disease and stroke. Diet, excess weight, an underactive thyroid and some medicines raise it; a very high level (around 4.9 mmol/L or more) can point to familial hypercholesterolaemia, which runs in families. The right target depends on your overall risk; doctors usually estimate heart risk, check TSH and ask about family history.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cholesterol LDL (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1641',
+					'StatPearls: Hypercholesterolemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459188/',
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+				]
+			}
+		},
+		{
+			key: 'non_hdl',
+			low: null,
+			high: {
+				title: 'Non-HDL cholesterol above range',
+				says: 'Non-HDL cholesterol is total cholesterol minus HDL and counts all the cholesterol carried in particles that can clog arteries. It does not need a fasting sample. It rises for the same reasons as LDL and with high triglycerides; doctors use it alongside LDL to judge heart risk and treatment targets.',
+				severity: 'attention',
+				sources: [
+					'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88',
+					'NICE NG238 Cardiovascular disease: risk assessment and reduction, including lipid modification (2023), rec. 1.4.6-1.4.7 (TG > 20 mmol/L urgent specialist review; 10-20 repeat fasting)'
+				]
+			}
+		},
+		{
+			key: 'triglycerides',
+			low: {
+				title: 'Triglycerides below range',
+				says: 'A low triglyceride level is generally not a concern. It can be seen with a low-fat diet, weight loss, an overactive thyroid, or poor absorption of food. Doctors rarely act on it alone.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Triacylglyceroly (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1238'
+				]
+			},
+			high: {
+				title: 'Triglycerides above range',
+				says: 'Triglycerides rise sharply after a meal and after alcohol, so a non-fasting sample often reads high. Lasting rises are common with excess weight, type 2 diabetes, alcohol, an underactive thyroid, kidney disease and some medicines. Doctors usually repeat a fasting test; very high levels (above 10 mmol/L) raise the risk of pancreatitis.',
+				severity: 'attention',
+				promptAt: 20,
+				promptSays:
+					'Triglycerides this high raise the risk of pancreatitis, and UK guidance asks for urgent specialist review at this level. Contact your doctor soon, and seek urgent care with severe belly pain.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Triacylglyceroly (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1238',
+					'StatPearls: Hypertriglyceridemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459368/',
+					'NICE NG238 Cardiovascular disease: risk assessment and reduction, including lipid modification (2023), rec. 1.4.6-1.4.7 (TG > 20 mmol/L urgent specialist review; 10-20 repeat fasting)'
+				]
+			}
+		},
+		{
+			key: 'tsh',
+			low: {
+				title: 'TSH below range',
+				says: 'A low TSH often means the thyroid is making too much hormone, or that the levothyroxine dose is on the high side. It is also common during and after a serious illness, in early pregnancy, with steroid tablets, and some biotin (vitamin B7) supplements distort the test. Doctors read it with free T4 and free T3 and often repeat it after a few weeks.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: TSH (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hyperthyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537053/',
+					'StatPearls: Euthyroid Sick Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482219/'
+				]
+			},
+			high: {
+				title: 'TSH above range',
+				says: "A raised TSH usually means the thyroid is underactive, most often from autoimmune thyroiditis (Hashimoto's), or that the levothyroxine dose is too low or tablets are taken with food, calcium or iron. Mild rises are common during recovery from illness and in older people, and the upper limit is higher with age. Doctors usually repeat it with free T4 and may check anti-TPO antibodies.",
+				severity: 'attention',
+				promptAt: 100,
+				promptSays:
+					'A TSH this high is one labs phone doctors about. Contact your doctor soon, and seek urgent care if you feel very slowed down, cold, drowsy or confused.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: TSH (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hypothyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK519536/',
+					'StatPearls: Hashimoto Thyroiditis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459262/'
+				]
+			}
+		},
+		{
+			key: 'ft4',
+			low: {
+				title: 'Free T4 below range',
+				says: 'A low free T4 with a high TSH is the usual pattern of an underactive thyroid. With a TSH that is low or normal it can come from the pituitary gland, during a serious illness, or from some medicines. Doctors read it together with TSH and look at timing of levothyroxine doses.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: FT4 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hypothyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK519536/',
+					'StatPearls: Euthyroid Sick Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482219/'
+				]
+			},
+			high: {
+				title: 'Free T4 above range',
+				says: 'A high free T4 with a low TSH is the usual pattern of an overactive thyroid, or of taking more thyroid hormone than needed (levothyroxine taken shortly before the blood test raises it). Biotin supplements and some medicines such as amiodarone can also affect it. Doctors read it with TSH and may test thyroid antibodies.',
+				severity: 'attention',
+				promptAt: 40,
+				promptSays:
+					'A free T4 this high is one labs phone doctors about. Contact your doctor today, and seek urgent care with a racing heart, fever, agitation or confusion.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: FT4 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hyperthyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537053/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'ft3',
+			low: {
+				title: 'Free T3 below range',
+				says: 'A low free T3 is common during any significant illness, after surgery, with fasting or low calorie intake, and does not by itself mean thyroid disease. It can also be low in a longstanding underactive thyroid. Doctors read it with TSH and free T4.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: FT3 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Euthyroid Sick Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482219/'
+				]
+			},
+			high: {
+				title: 'Free T3 above range',
+				says: 'A high free T3 with a low TSH is seen with an overactive thyroid; occasionally only T3 is raised. Taking T3-containing tablets also raises it. Doctors read it with TSH and free T4.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: FT3 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hyperthyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537053/'
+				]
+			}
+		},
+		{
+			key: 'anti_tpo',
+			low: null,
+			high: {
+				title: 'Anti-TPO antibodies above range',
+				says: "Anti-TPO antibodies are a sign of autoimmune thyroid inflammation (Hashimoto's or Graves' disease). Raised levels are common, especially in women, and many people with them have normal thyroid function for years. Doctors usually check TSH and free T4 now and then, and before or during pregnancy.",
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Anti-TPO – protilátky proti tyreoperoxidáze (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hashimoto Thyroiditis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459262/'
+				]
+			}
+		},
+		{
+			key: 'iron',
+			low: {
+				title: 'Iron below range',
+				says: 'Blood iron swings widely through the day and from day to day, and it falls with any infection or inflammation, so a single low value says little. It is low in iron deficiency (periods, pregnancy, blood loss, diet) but ferritin is a better measure of iron stores. Doctors usually look at ferritin and transferrin saturation.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Fe - železo (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			},
+			high: {
+				title: 'Iron above range',
+				says: 'A high blood iron is often from an iron tablet or a meal rich in iron in the day before the test, or a morning sample. If transferrin saturation and ferritin are also high, it can point to iron overload such as hereditary haemochromatosis, or to liver damage. Doctors usually repeat it fasting, before any iron supplement, with saturation and ferritin.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Fe - železo (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hemochromatosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430862/'
+				]
+			}
+		},
+		{
+			key: 'ferritin',
+			low: {
+				title: 'Ferritin below range',
+				says: 'Low ferritin means iron stores are low, which is very common with heavy periods, pregnancy, frequent blood donation and plant-based diets. It can cause tiredness even before anaemia develops. In men and in women after menopause, doctors usually look for a cause such as bleeding from the gut or coeliac disease.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Ferritin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
+					'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020): deficiency < 15 µg/L in healthy adults, < 70 µg/L with infection or inflammation',
+					'Snook J et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51'
+				]
+			},
+			high: {
+				title: 'Ferritin above range',
+				says: 'Ferritin also rises with any inflammation or infection, with alcohol, fatty liver, excess weight and liver conditions, so a raised level often does not mean too much iron. Iron overload (for example hereditary haemochromatosis) is more likely when transferrin saturation is also high. Doctors usually check CRP, liver tests and transferrin saturation.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Ferritin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hemochromatosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430862/',
+					'Cullis JO et al. Investigation and management of a raised serum ferritin. Br J Haematol 2018;181:331-40 (BSH)'
+				]
+			}
+		},
+		{
+			key: 'transferrin',
+			low: {
+				title: 'Transferrin below range',
+				says: 'Transferrin, the iron-carrying protein, falls with inflammation and infection, poor nutrition, liver disease, protein loss through the kidneys, and when the body is overloaded with iron. Doctors read it with ferritin, iron and CRP.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Transferin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1239'
+				]
+			},
+			high: {
+				title: 'Transferrin above range',
+				says: 'A high transferrin is an early sign that the body is short of iron and is trying to capture more; it often rises before anaemia appears. It is also higher in pregnancy and with oestrogen-containing contraceptive pills or HRT. Doctors usually check ferritin.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Transferin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1239',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			}
+		},
+		{
+			key: 'tsat',
+			low: {
+				title: 'Transferrin saturation below range',
+				says: 'Low saturation means little iron is available for making red cells. It is seen with iron deficiency and also with inflammation, where iron is locked away even if stores are normal. Doctors read it with ferritin and CRP to tell these apart.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Saturace transferinu (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			},
+			high: {
+				title: 'Transferrin saturation above range',
+				says: 'High saturation is often temporary, after an iron tablet or iron-rich meal, or in a non-fasting sample. Repeated values above about 45 to 50% can point to iron overload such as hereditary haemochromatosis, which is common in people of northern European descent. Doctors usually repeat it fasting with ferritin and may arrange a genetic test.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Saturace transferinu (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Hemochromatosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430862/',
+					'Cullis JO et al. Investigation and management of a raised serum ferritin. Br J Haematol 2018;181:331-40 (BSH)'
+				]
+			}
+		},
+		{
+			key: 'vitamin_d',
+			low: {
+				title: 'Vitamin D below range',
+				says: 'Low vitamin D is very common in Central Europe, especially in late winter and spring, in people who spend little time outdoors, cover their skin, have darker skin or are overweight. Long-term deficiency can weaken bones. Doctors often advise a supplement and may check calcium and, when levels are very low, PTH and ALP.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Vitamin D total (25-OH) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Vitamin D Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532266/'
+				]
+			},
+			high: {
+				title: 'Vitamin D above range',
+				says: 'A high vitamin D is almost always from taking high-dose supplements, often several products at once. Very high levels can raise calcium and cause thirst, nausea and kidney problems. Doctors usually check calcium and review the dose.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Vitamin D total (25-OH) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Vitamin D Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532266/'
+				]
+			}
+		},
+		{
+			key: 'vitamin_b12',
+			low: {
+				title: 'Vitamin B12 below range',
+				says: 'Low B12 is common with vegan or vegetarian diets, in older adults, with long-term metformin or stomach-acid tablets (PPIs), after stomach or bowel surgery and with pernicious anaemia, an autoimmune condition. It can cause tiredness, numbness or tingling and anaemia with large red cells. Doctors may check active B12 or methylmalonic acid when the level is borderline and look for the cause.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Vitamin B12 (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Vitamin B12 Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441923/'
+				]
+			},
+			high: {
+				title: 'Vitamin B12 above range',
+				says: 'A high B12 is most often from supplements, B12 injections or fortified foods and is then harmless. Without supplements, a persistently high level is sometimes seen with liver or kidney disease or, rarely, blood disorders. Doctors usually ask about supplements and may repeat it.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Vitamin B12 (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody'
+				]
+			}
+		},
+		{
+			key: 'folate',
+			low: {
+				title: 'Folate below range',
+				says: 'Low folate reflects a diet low in leafy greens, legumes or fortified foods, alcohol, poor absorption (for example coeliac disease), pregnancy, and medicines such as methotrexate, some anti-seizure drugs, trimethoprim and sulfasalazine. It can cause anaemia with large red cells. Doctors usually also check B12 before starting folic acid.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Foláty – kyselina listová (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Folic Acid Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535377/'
+				]
+			},
+			high: {
+				title: 'Folate above range',
+				says: 'A high folate is almost always from folic acid supplements, pregnancy vitamins or fortified foods, and is not harmful in itself. Doctors mainly want to be sure that B12 is not low, since high folate can hide the blood signs of B12 deficiency.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Folic Acid Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535377/'
+				]
+			}
+		},
+		{
+			key: 'crp',
+			low: null,
+			high: {
+				title: 'CRP above range',
+				says: 'CRP rises within hours of infection, injury or inflammation and falls again over days as it settles. Mild rises (5 to 10 mg/L) are common with colds, excess weight, smoking, pregnancy or after hard exercise; values above 100 are often seen with bacterial infections. Doctors read it with symptoms and the white cell count and often repeat it.',
+				severity: 'attention',
+				promptAt: 150,
+				promptSays:
+					'A CRP this high is one Czech labs phone doctors about. If you have not been seen, contact your doctor today, or emergency services if you feel very unwell. This level is for adults, not newborn babies.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: C-reaktivní protein + hypersenzitivní CRP (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1685',
+					'StatPearls: C-Reactive Protein: Clinical Relevance and Interpretation. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441843/'
+				]
+			}
+		},
+		{
+			key: 'esr',
+			low: null,
+			high: {
+				title: 'ESR above range',
+				says: 'ESR (sedimentation) rises with infection and inflammation, but also with age, in women, in pregnancy, with anaemia and with high blood proteins, so mild rises are common and non-specific. Very high values deserve a closer look, especially in older adults. Doctors read it with CRP, the blood count and symptoms.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Sedimentace erytrocytů – FW (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1288',
+					'StatPearls: Erythrocyte Sedimentation Rate. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK557485/'
+				]
+			}
+		},
+		{
+			key: 'inr',
+			low: null,
+			high: {
+				title: 'INR above range',
+				says: 'INR measures how long blood takes to clot. On warfarin or acenocoumarol (Warfarin Orion, Lawarin) a raised INR is the aim, usually 2 to 3, and diet changes, antibiotics or other new medicines can push it higher. Without such a medicine a raised INR can come from low vitamin K (poor diet, antibiotics, poor absorption), liver disease, some newer anticoagulants, or an under-filled sample tube. Doctors usually repeat it and check liver tests.',
+				severity: 'attention',
+				promptAt: 5,
+				promptSays:
+					'An INR this high is one labs phone doctors about because it raises the risk of bleeding. Contact your doctor or anticoagulation clinic today, and seek urgent care if you are bleeding or have a bad headache.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Protrombinový test (QUICK) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
+					'Keeling D et al. Guidelines on oral anticoagulation with warfarin, fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses)',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'aptt',
+			low: {
+				title: 'aPTT shorter than range',
+				says: 'A short aPTT is most often due to how the sample was taken, for example a difficult draw that starts clotting in the tube. It is also seen when clotting factors are raised during inflammation, in pregnancy, and with oestrogen-containing pills or HRT. On its own it is usually of little consequence.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/'
+				]
+			},
+			high: {
+				title: 'aPTT longer than range',
+				says: 'A prolonged aPTT is often explained by heparin or some other anticoagulants (for example dabigatran), or by a sample problem such as an under-filled tube. Other causes include liver disease, inherited factor deficiencies (haemophilia, von Willebrand disease) and lupus anticoagulant, an antibody that prolongs the test yet raises the risk of clots. Doctors usually repeat it and may do a mixing test.',
+				severity: 'attention',
+				promptAt: 80,
+				promptSays:
+					'An aPTT this long is in the range labs phone doctors about. Contact your doctor today, and seek urgent care if you are bleeding.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/',
+					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'aptt_ratio',
+			low: {
+				title: 'aPTT ratio below range',
+				says: "A low aPTT ratio means the sample clotted a little faster than the lab's normal pool. This is most often due to how the sample was taken, or to raised clotting factors during inflammation, pregnancy or oestrogen treatment. On its own it is usually of little consequence.",
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/'
+				]
+			},
+			high: {
+				title: 'aPTT ratio above range',
+				says: "A raised aPTT ratio means clotting took longer than the lab's normal pool. Common explanations are heparin or some other anticoagulants, or a sample problem; other causes include liver disease, inherited factor deficiencies and lupus anticoagulant. Doctors usually repeat it and may do further clotting tests.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/',
+					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/'
+				]
+			}
+		},
+		{
+			key: 'fibrinogen',
+			low: {
+				title: 'Fibrinogen below range',
+				says: 'Fibrinogen is a clotting protein made by the liver. A low level is seen with significant liver disease, when clotting factors are being used up (for example after major bleeding or in severe illness), after clot-dissolving treatment, and rarely as an inherited condition. A partly clotted sample can also read low. Doctors usually repeat it with the other clotting tests.',
+				severity: 'attention',
+				promptAt: 1.0,
+				promptSays:
+					'A fibrinogen this low is one labs phone doctors about because it can affect clotting. Contact your doctor today, and seek urgent care if you are bleeding.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Fibrinogen (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			},
+			high: {
+				title: 'Fibrinogen above range',
+				says: "Fibrinogen rises as part of the body's response to infection, injury and inflammation, and also with age, pregnancy, smoking and oestrogen-containing medicines. Mild rises are common and non-specific. Doctors read it with CRP and the clinical picture.",
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Fibrinogen (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/'
+				]
+			}
+		},
+		{
+			key: 'd_dimer',
+			low: null,
+			high: {
+				title: 'D-dimer above range',
+				says: 'D-dimer is a breakdown product of blood clots. A normal value helps rule out a clot, but a raised value is common and non-specific: it rises with age, pregnancy and after birth, after surgery or injury, with infection, inflammation, cancer and even after strenuous exercise. Doctors read it together with symptoms and, if a clot is possible, arrange a scan. If you have new leg swelling, chest pain or breathlessness, seek care the same day.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: D-dimery (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: D-Dimer Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK431064/'
+				]
+			}
+		},
+		{
+			key: 'testosterone',
+			low: {
+				title: 'Testosterone below range',
+				says: 'In men, testosterone is highest in the morning and is lowered by excess weight, type 2 diabetes, acute illness, poor sleep, heavy alcohol and opioid medicines, so a single low value is often repeated as a fasting morning sample. Low values with symptoms such as low libido or fewer morning erections can mean hypogonadism. In women, a low value is usually of little consequence. Doctors often also check SHBG, LH and FSH.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Testosteron (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Male Hypogonadism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532933/'
+				]
+			},
+			high: {
+				title: 'Testosterone above range',
+				says: "In women, a raised testosterone is most often seen with polycystic ovary syndrome, and can also come from contact with a partner's testosterone gel; very high levels deserve a closer look. In men, a high value usually reflects testosterone or anabolic steroid use. Doctors usually repeat it and may check SHBG and related hormones.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Testosteron (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Polyendocrine Metabolic Ovarian Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459251/',
+					'StatPearls: Male Hypogonadism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532933/'
+				]
+			}
+		},
+		{
+			key: 'cortisol',
+			low: {
+				title: 'Cortisol below range',
+				says: "Cortisol follows a daily rhythm: highest early in the morning and low by the afternoon and evening, so a low value from a later sample is often normal. Steroid tablets, inhalers, injections or creams switch off the body's own cortisol production. A low morning cortisol, especially with tiredness, weight loss, dizziness or low sodium, can mean the adrenal glands are underactive; doctors usually repeat an early-morning sample or do a stimulation test.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kortizol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Adrenal Insufficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441832/'
+				]
+			},
+			high: {
+				title: 'Cortisol above range',
+				says: "A raised cortisol is common with stress, illness, poor sleep, heavy alcohol use and pregnancy, and the contraceptive pill or HRT raise it by increasing its carrier protein. Some steroid medicines (such as prednisolone) can also read as cortisol in the test. Persistently high levels with weight gain, high blood pressure or easy bruising can point to Cushing's syndrome; doctors then use special tests such as an overnight dexamethasone test.",
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kortizol (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Cushing Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470218/'
+				]
+			}
+		},
+		{
+			key: 'psa',
+			low: null,
+			high: {
+				title: 'PSA above range',
+				says: 'PSA rises with age and with an enlarged prostate, which is very common and benign. It also rises for a few days after ejaculation, vigorous cycling, a prostate examination, a urinary infection or prostatitis, and after a catheter. Finasteride and dutasteride roughly halve it, so a value on these tablets is effectively higher. Only a minority of raised PSA results are due to cancer; doctors usually repeat it after a few weeks and may arrange an MRI.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: PSA celkové (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Prostate-Specific Antigen. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK557495/',
+					'NICE NG12 Suspected cancer: recognition and referral (PSA above the age-specific threshold: suspected cancer pathway referral)'
+				]
+			}
+		},
+		{
+			key: 'nt_probnp',
+			low: null,
+			high: {
+				title: 'NT-proBNP above range',
+				says: 'NT-proBNP is released when the heart muscle is stretched or strained. It is raised in heart failure but also with atrial fibrillation, reduced kidney function, lung conditions, older age and after intense exercise; excess weight lowers it. Doctors read it with symptoms such as breathlessness or ankle swelling, and higher values usually lead to a heart scan (echocardiogram).',
+				severity: 'attention',
+				promptAt: 2000,
+				promptSays:
+					'An NT-proBNP this high is a level at which UK guidance asks for a specialist heart assessment within 2 weeks. Contact your doctor soon, and seek urgent care with breathlessness at rest, chest pain or rapidly swelling legs.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: NT-proBNP (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
+					'StatPearls: Natriuretic Peptide B Type Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556136/',
+					'NICE NG106 Chronic heart failure in adults: diagnosis and management (2018): NT-proBNP > 2000 ng/L refer urgently for specialist assessment within 2 weeks; 400-2000 within 6 weeks',
+					'McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-726 (NT-proBNP < 125 ng/L makes heart failure unlikely)'
 				]
 			}
 		}

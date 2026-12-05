@@ -145,6 +145,22 @@ The rules live in `src/lib/health/pattern-data.ts`, run by
   relative or absolute change, a crossing between the last two readings, a run
   of rises or falls, or the latest readings all past a limit, where one
   reading back in range starts the count again.
+- **Below and above range**: for every test, what a value on each side
+  usually means, its common harmless causes and what doctors check next.
+  Past a laboratory critical value, such as potassium of 6.0 or more, it asks
+  to be raised soon. A combination rule that already read the value speaks
+  instead. The critical limits come from published critical-value surveys
+  (Croatian, Australasian, US and ICSH lists) and Czech laboratory handbooks.
+- **Tests that move together**: 48 pairs that physiology ties together, such
+  as liver enzymes and bilirubin, glucose and triglycerides, TSH and free T4.
+  The app compares the two latest days both were measured. Partners moving
+  together are worth a look once one is outside its range; one moving while
+  its partner stays put, or the two moving against each other, is worth a
+  look where that split means something (bilirubin rising with the liver
+  enzymes flat, for example). Whether a test moved is its reference change
+  value, from published within-person biological variation (the EFLM
+  database, as quoted in open-access papers), so day-to-day noise never
+  counts.
 - **Medicines and what they move**: a medicine on the list is matched by its
   generic or Czech, German, Polish, Spanish or brand name, and a test's page
   says what it is known to do to that value.
