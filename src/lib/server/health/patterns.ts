@@ -116,6 +116,8 @@ export interface HealthPatterns {
 	effects: MedicineEffect[];
 	derived: ShownDerived[];
 	derivedSeries: Map<string, Reading[]>;
+	/** Every series the patterns read, measured and derived, oldest first. */
+	series: Map<string, Reading[]>;
 }
 
 export async function healthPatterns(
@@ -200,5 +202,11 @@ export async function healthPatterns(
 		};
 	});
 
-	return { findings, effects: result.effects, derived, derivedSeries: result.derived };
+	return {
+		findings,
+		effects: result.effects,
+		derived,
+		derivedSeries: result.derived,
+		series: new Map([...measured, ...result.derived])
+	};
 }

@@ -185,6 +185,17 @@ whose inputs are missing says nothing rather than guessing. Every rule is parsed
 by `tests/unit/health-pattern-data`, which fails on a name that is neither a
 test nor a derived value.
 
+### Reading a page without scrolling through it
+
+Each item under _Worth a look_ is one line: how marked it is, what it is, the
+values it rests on and the date. A line opens for the text, the medicines taken
+at the time and the sources, and the first few show with the rest behind a
+button. The Overview shows the latest of the History. A test's page puts the
+chart first and, on a wide screen, two columns below it: what is worth a look
+and the latest readings on the left; the tests it moves with, each with this
+person's latest value and opening for why, and where its range comes from on
+the right.
+
 ### Over time
 
 **Lab results** groups every test followed by category. Each row has a small

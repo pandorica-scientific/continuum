@@ -91,6 +91,11 @@
 	const anyTypical = $derived(data.series.some((p) => p.rangeSource === 'typical'));
 	const anyPrinted = $derived(data.series.some((p) => p.rangeSource === 'printed'));
 
+	// The newest few readings; the rest on asking.
+	const READINGS_SHOWN = 5;
+	let allReadings = $state(false);
+	const newestFirst = $derived([...data.series].reverse());
+
 	const otherNames = $derived(
 		[a.names.cs, a.names.de, a.names.pl, a.names.es, ...a.aliases]
 			.filter((n): n is string => Boolean(n) && n !== a.name)
@@ -139,125 +144,164 @@
 			<span class="key dot"></span> reading
 			<span class="key dot flagged"></span> outside its range
 			{#if markers.length}<span class="key marker"></span> medication started or stopped{/if}
-			{#if data.critical.length}
-				<span class="key limit"></span> where published critical-value lists begin, drawn when the readings
-				come near
-			{/if}
+			{#if data.critical.length}<span class="key limit"></span> critical-value span, when near{/if}
 		</p>
 		{#if data.critical.length}
-			<p class="names quiet critical-note">
-				Critical-value lists, the levels at which laboratories phone a doctor, put {a.name}
-				{data.critical.map((c) => c.text).join(' and ')}. Lists differ by country, by the patients a
-				lab serves and by method, so this is a span for orientation, not a line to act on.
+			<p class="critical-note">
+				Critical-value lists put {a.name}
+				{data.critical.map((c) => c.text).join(' and ')}
+				<span class="quiet"
+					>— the levels at which laboratories phone a doctor; lists differ by country, patients and
+					method, so this is for orientation.</span
+				>
 			</p>
 		{/if}
 	</section>
+{/if}
 
-	{#if data.findings.length || data.effects.length}
-		<section class="section card">
-			<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
-			{#if data.findings.length}<FindingList findings={data.findings} />{/if}
-			{#each data.effects as e (e.medicine + e.generic)}
-				<p class="effect">
-					<strong>{e.medicine}</strong>
-					{#if e.medicine.toLowerCase() !== e.generic}<span class="quiet">({e.generic})</span>{/if}
-					— {e.how}
+<div class="split">
+	<div class="column">
+		{#if data.findings.length || data.effects.length}
+			<section class="card">
+				<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
+				{#if data.findings.length}<FindingList findings={data.findings} limit={3} />{/if}
+				{#if data.effects.length}
+					<ul class="effects">
+						{#each data.effects as e (e.medicine + e.generic)}
+							<li>
+								<strong>{e.medicine}</strong>
+								{#if e.medicine.toLowerCase() !== e.generic}<span class="quiet">({e.generic})</span
+									>{/if}
+								— {e.how}
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				<p class="quiet">
+					Context from published sources, for orientation; not a medical device, a diagnosis or
+					advice on what to do.
 				</p>
-			{/each}
-			<p class="names quiet">
-				Context from published sources, for orientation; not a medical device, a diagnosis or advice
-				on what to do.
-			</p>
+			</section>
+		{/if}
+
+		{#if data.series.length}
+			<section class="card">
+				<Eyebrow icon="folders" hue="--purple" label="Readings" />
+				<ul class="readings">
+					{#each newestFirst.slice(0, allReadings ? undefined : READINGS_SHOWN) as p, i (i)}
+						<li>
+							<svelte:element
+								this={p.reportId ? 'a' : 'div'}
+								class="reading"
+								href={p.reportId ? `/health/labs/${p.reportId}` : undefined}
+							>
+								<span class="mono date">{p.collectedOn}</span>
+								<span class="mono value">
+									{printedValue(p.value, a.decimals, p.comparator)}
+									<span class="quiet">{a.unit}</span>
+								</span>
+								<span class="mono quiet range"
+									>{rangeLabel(p.low, p.high, a.decimals, p.rangeSource)}</span
+								>
+								{#if p.flag && p.flag !== 'normal'}
+									<Pill hue={FLAG_PILL[p.flag].hue}>{FLAG_PILL[p.flag].label}</Pill>
+								{/if}
+								<span class="quiet lab">{p.labName}</span>
+							</svelte:element>
+						</li>
+					{/each}
+				</ul>
+				{#if data.series.length > READINGS_SHOWN}
+					<button class="more" type="button" onclick={() => (allReadings = !allReadings)}>
+						{allReadings ? 'Show fewer' : `Show all ${data.series.length}`}
+					</button>
+				{/if}
+			</section>
+		{/if}
+	</div>
+
+	<div class="column">
+		{#if data.partners.length}
+			<section class="card">
+				<Eyebrow icon="pulse" hue="--teal" label="Moves with" />
+				<ul class="partners">
+					{#each data.partners as p (p.key)}
+						<li>
+							<details>
+								<summary>
+									<span class="partner">
+										<a href="/health/labs/analytes/{p.key}">{p.name}</a>
+										<span class="quiet"
+											>{p.relation === 'positive' ? 'same way' : 'opposite way'}</span
+										>
+									</span>
+									{#if p.latest}
+										<span class="mono latest">
+											{p.latest.text}
+											<span class="quiet">{p.latest.unit}</span>
+										</span>
+										{#if p.latest.side}<Pill hue={FLAG_PILL[p.latest.side].hue}
+												>{FLAG_PILL[p.latest.side].label}</Pill
+											>{/if}
+									{:else}
+										<span class="quiet">not measured</span>
+									{/if}
+									<span class="chevron" aria-hidden="true"
+										><Icon name="chevronDown" size={14} /></span
+									>
+								</summary>
+								<p class="why">{p.why}</p>
+							</details>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
+		<section class="card about">
+			<Eyebrow icon="flask" label="About this test" />
+			{#if a.derived}
+				<p class="quiet">
+					Formula <span class="mono">{a.derived.formula}</span>.
+					{#if a.derived.note}{a.derived.note}{/if}
+				</p>
+				<details class="basis">
+					<summary class="quiet">Where the formula comes from</summary>
+					<ul class="quiet">
+						{#each a.derived.sources as source (source)}<li>{source}</li>{/each}
+					</ul>
+				</details>
+			{/if}
+			{#if data.reference}
+				<details class="basis">
+					<summary class="quiet">
+						Where the typical range comes from
+						{#if data.reference.kind === 'decision'}— a clinical target, not the spread of healthy
+							people{:else if data.reference.kind === 'mixed'}— a population range at some ages, a
+							clinical target at others{/if}
+					</summary>
+					{#if data.reference.note}<p class="quiet">{data.reference.note}</p>{/if}
+					<ul class="quiet">
+						{#each data.reference.sources as source (source)}
+							<li>
+								{#if source.startsWith('http')}<a href={source} rel="noreferrer" target="_blank"
+										>{source}</a
+									>{:else}{source}{/if}
+							</li>
+						{/each}
+					</ul>
+				</details>
+			{/if}
+			{#if otherNames.length}
+				<details class="basis">
+					<summary class="quiet">Also printed as ({otherNames.length})</summary>
+					<p class="quiet">{otherNames.join(' · ')}</p>
+				</details>
+			{/if}
+			{#if a.loinc}<p class="quiet">LOINC <span class="mono">{a.loinc}</span></p>{/if}
 		</section>
-	{/if}
-
-	{#if data.partners.length}
-		<section class="section card">
-			<Eyebrow icon="pulse" hue="--teal" label="Moves with" />
-			<ul class="partners">
-				{#each data.partners as p (p.key)}
-					<li>
-						<a href="/health/labs/analytes/{p.key}">{p.name}</a>
-						<span class="quiet">
-							{p.relation === 'positive'
-								? 'usually moves the same way'
-								: 'usually moves the opposite way'}
-						</span>
-						<p class="quiet">{p.why}</p>
-					</li>
-				{/each}
-			</ul>
-		</section>
-	{/if}
-
-	<section class="section card">
-		<Eyebrow icon="folders" hue="--purple" label="Every reading" />
-		<ul class="readings">
-			{#each [...data.series].reverse() as p, i (i)}
-				<li>
-					<svelte:element
-						this={p.reportId ? 'a' : 'div'}
-						class="reading"
-						href={p.reportId ? `/health/labs/${p.reportId}` : undefined}
-					>
-						<span class="mono date">{p.collectedOn}</span>
-						<span class="mono value">
-							{printedValue(p.value, a.decimals, p.comparator)}
-							<span class="quiet">{a.unit}</span>
-						</span>
-						<span class="mono quiet range"
-							>{rangeLabel(p.low, p.high, a.decimals, p.rangeSource)}</span
-						>
-						{#if p.flag && p.flag !== 'normal'}
-							<Pill hue={FLAG_PILL[p.flag].hue}>{FLAG_PILL[p.flag].label}</Pill>
-						{/if}
-						<span class="quiet lab">{p.labName}</span>
-					</svelte:element>
-				</li>
-			{/each}
-		</ul>
-	</section>
-{/if}
-
-{#if a.derived}
-	<p class="names quiet">
-		Formula <span class="mono">{a.derived.formula}</span>.
-		{#if a.derived.note}{a.derived.note}{/if}
-	</p>
-	<details class="basis">
-		<summary class="quiet">Where the formula comes from</summary>
-		<ul class="quiet">
-			{#each a.derived.sources as source (source)}<li>{source}</li>{/each}
-		</ul>
-	</details>
-{/if}
-
-{#if data.reference}
-	<details class="basis">
-		<summary class="quiet">
-			Where the typical range comes from
-			{#if data.reference.kind === 'decision'}— a clinical target, not the spread of healthy people{:else if data.reference.kind === 'mixed'}—
-				a population range at some ages, a clinical target at others{/if}
-		</summary>
-		{#if data.reference.note}<p class="quiet">{data.reference.note}</p>{/if}
-		<ul class="quiet">
-			{#each data.reference.sources as source (source)}
-				<li>
-					{#if source.startsWith('http')}<a href={source} rel="noreferrer" target="_blank"
-							>{source}</a
-						>{:else}{source}{/if}
-				</li>
-			{/each}
-		</ul>
-	</details>
-{/if}
-
-{#if otherNames.length || a.loinc}
-	<p class="names quiet">
-		{#if otherNames.length}Also printed as {otherNames.join(' · ')}.{/if}
-		{#if a.loinc}LOINC <span class="mono">{a.loinc}</span>.{/if}
-	</p>
-{/if}
+	</div>
+</div>
 
 <style>
 	.section {
@@ -267,8 +311,7 @@
 		display: grid;
 		gap: var(--space-5);
 	}
-	.empty,
-	.names {
+	.empty {
 		margin: var(--space-8) 0 0;
 		color: var(--fg3);
 		font-size: var(--text-md);
@@ -312,22 +355,105 @@
 		border-top: 1px dashed color-mix(in srgb, var(--red) 70%, transparent);
 	}
 	.critical-note {
-		margin-top: var(--space-4);
+		margin: 0;
+		font-size: var(--text-sm);
+		color: color-mix(in srgb, var(--red) 70%, var(--fg));
+	}
+	/* Below the chart: what to read on the left, what it relates to on the right. */
+	.split {
+		display: grid;
+		gap: var(--space-8);
+		margin-top: var(--space-8);
+		align-items: start;
+	}
+	@media (min-width: 1180px) {
+		.split {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		}
+	}
+	.column {
+		display: grid;
+		gap: var(--space-8);
+		min-width: 0;
+	}
+	.effects {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+		font-size: var(--text-sm);
 	}
 	.partners {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: var(--space-4);
 	}
-	.partners a {
+	.partners > li {
+		border-top: 1px solid var(--bd);
+	}
+	.partners > li:first-child {
+		border-top: none;
+	}
+	.partners summary {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3) 0;
+		list-style: none;
+		cursor: pointer;
+	}
+	.partners summary::-webkit-details-marker {
+		display: none;
+	}
+	.partner {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0 var(--space-3);
+	}
+	.partner a {
 		font-weight: 500;
+		color: inherit;
 	}
-	.partners p {
-		margin: var(--space-1) 0 0;
+	.partner a:hover {
+		color: var(--blue);
+	}
+	.latest {
 		font-size: var(--text-sm);
+		white-space: nowrap;
+	}
+	.chevron {
+		display: inline-flex;
+		color: var(--fg3);
+		transition: transform 0.15s ease;
+	}
+	details[open] > summary .chevron {
+		transform: rotate(180deg);
+	}
+	.why {
+		margin: 0 0 var(--space-3);
+		font-size: var(--text-sm);
+		color: var(--fg3);
 		max-width: 72ch;
+	}
+	.about {
+		gap: var(--space-3);
+	}
+	.about p {
+		margin: 0;
+	}
+	.more {
+		justify-self: start;
+		background: none;
+		border: none;
+		padding: 0;
+		color: var(--blue);
+		font: inherit;
+		font-size: var(--text-sm);
+		cursor: pointer;
 	}
 	.readings {
 		list-style: none;
@@ -366,7 +492,6 @@
 		text-align: right;
 	}
 	.basis {
-		margin-top: var(--space-8);
 		max-width: 80ch;
 	}
 	.basis summary {
@@ -379,11 +504,6 @@
 	.basis a {
 		color: inherit;
 		word-break: break-all;
-	}
-	.effect {
-		margin: 0;
-		font-size: var(--text-md);
-		max-width: 72ch;
 	}
 	.quiet {
 		color: var(--fg3);

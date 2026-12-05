@@ -22,6 +22,9 @@
 	let { data, form } = $props();
 
 	let editingProfile = $state(false);
+	// The latest of what happened; the rest on asking, so the page stays short.
+	const HISTORY_SHOWN = 8;
+	let wholeHistory = $state(false);
 	$effect(() => {
 		if (form?.message) editingProfile = true;
 	});
@@ -101,10 +104,8 @@
 				<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
 				<FindingList findings={data.findings} />
 				<p class="quiet">
-					Context from published guidelines and laboratory sources: what a value below or above its
-					range is often seen with, combinations and trends they describe, and tests that usually
-					move together. It keeps results in one place and shows how they relate; it is not a
-					medical device, a diagnosis or advice on what to do.
+					Context from published sources, for orientation: not a medical device, a diagnosis or
+					advice on what to do. Open a line for the detail and its sources.
 				</p>
 			</section>
 		{/if}
@@ -227,7 +228,7 @@
 				<p class="quiet">Nothing has happened yet, as far as this record knows.</p>
 			{:else}
 				<ol class="timeline">
-					{#each o.timeline as entry, i (i)}
+					{#each wholeHistory ? o.timeline : o.timeline.slice(0, HISTORY_SHOWN) as entry, i (i)}
 						<li>
 							<a href={entry.href}>
 								<IconTile
@@ -244,6 +245,11 @@
 						</li>
 					{/each}
 				</ol>
+				{#if o.timeline.length > HISTORY_SHOWN}
+					<button class="more" type="button" onclick={() => (wholeHistory = !wholeHistory)}>
+						{wholeHistory ? 'Show fewer' : `Show all ${o.timeline.length}`}
+					</button>
+				{/if}
 			{/if}
 		</section>
 	</div>
@@ -301,6 +307,16 @@
 {/if}
 
 <style>
+	.more {
+		justify-self: start;
+		background: none;
+		border: none;
+		padding: 0;
+		color: var(--blue);
+		font: inherit;
+		font-size: var(--text-sm);
+		cursor: pointer;
+	}
 	.board {
 		display: grid;
 		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

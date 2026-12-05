@@ -17,6 +17,7 @@ import type { AnalyteNames } from '$lib/health/catalogue';
 import { REFERENCE } from '$lib/health/reference';
 import { localToday } from '$lib/dates';
 import { criticalSpanText } from '$lib/server/health/patterns';
+import { formatValue } from '$lib/health/canonical';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
@@ -64,10 +65,32 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 			? [{ side, ...span, text: criticalSpanText(side, span.from, span.to, unit, decimals) }]
 			: [];
 	});
-	const partners = partnersOf(params.key).map((p) => ({
-		...p,
-		name: registry.get(p.key)?.names.en ?? derivedDef(p.key)?.name ?? p.key
-	}));
+	const partners = partnersOf(params.key)
+		.map((p) => {
+			const known = registry.get(p.key);
+			const def = known ? undefined : derivedDef(p.key);
+			const last = patterns.series.get(p.key)?.at(-1) ?? null;
+			const side =
+				last && last.low !== null && last.value < last.low
+					? ('low' as const)
+					: last && last.high !== null && last.value > last.high
+						? ('high' as const)
+						: null;
+			return {
+				...p,
+				name: known?.names.en ?? def?.name ?? p.key,
+				latest: last
+					? {
+							text: formatValue(last.value, known?.decimals ?? def?.decimals ?? 2),
+							unit: known?.canonicalUnit ?? def?.unit ?? '',
+							on: last.on,
+							side
+						}
+					: null
+			};
+		})
+		// What this person has measured first; the rest is still worth knowing.
+		.sort((x, y) => Number(!x.latest) - Number(!y.latest));
 
 	const ranges = analyte?.ranges ?? derived?.ranges ?? [];
 	// The range a value would be read against today, for the caption.
