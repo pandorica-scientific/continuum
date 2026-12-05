@@ -31,6 +31,7 @@
 ### 🔧 Changed
 
 - 🌐 **Asking for a drive time sends the pin to a routing server** — the pin and a grid of points round it, through this server and never from the browser, with nothing that says whose they are, and only when Calculate is pressed. It is OSRM's public demo server unless `CONTINUUM_ROUTING_URL` names one of your own, and the dialog names the server it asks.
+- 🔒 **A medical record, a lab report among them, needs the Health area over the API, as a payslip needs Salary** — a token limited to Documents no longer reads medical records; give it Health as well where it should.
 
 ## 0.12.2 — Unreleased
 
