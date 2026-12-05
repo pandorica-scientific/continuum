@@ -74,6 +74,7 @@ One server on your network holds all of it, and every screen is the same ledger 
 | 📅 **Time**              | Renewals, expiries, due dates and tenancy ends become one calendar, with an ics feed and two-way sync to Google, iCloud or CalDAV                                                                              |
 | 🏠 **The house**         | Rooms, lights, blinds, radiators and sensors through Home Assistant — switched from the same screen, with the month's kWh landing on the lived-in flat's electricity bill                                      |
 | ✈️ **Life**              | Trips with bookings and passport readiness, a map of how far a car gets in a day, a world map that fills itself in as trips end, a cookbook that scales to the number eating, and shelves for what you collect |
+| 🩺 **Health**            | Lab reports read from a PDF or a photo into one unit per test, charted against each person's ranges, beside medication, conditions, visits, vaccinations and X-rays                                            |
 
 Every row is a module. Switch off what you do not want and it leaves the navigation with it.
 
@@ -247,6 +248,7 @@ network](docs/networking.md) · [Backups and restore](docs/backups.md)
 | ------------------------------------------------- | --------------------------------------------------------------- |
 | [Statement import](docs/statement-import.md)      | how the reader works, and what it refuses                       |
 | [Documents](docs/documents.md)                    | shelves, subjects, types, expiry, search inside files, scanning |
+| [Health](docs/health.md)                          | lab results over time, units and ranges, medication, imaging    |
 | [Install and configuration](docs/install.md)      | quick start, updating, every setting                            |
 | [Reaching it on your network](docs/networking.md) | the name, the router, Android, your own proxy                   |
 | [Accounts and roles](docs/accounts.md)            | enrollment links, administrators, recovery                      |

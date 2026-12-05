@@ -79,6 +79,11 @@ async function restore(dump: string): Promise<void> {
 	await flush();
 }
 
+// A restore streams one COPY per table, each a round trip of tens of
+// milliseconds whether it carries rows or not, so it takes longer than the
+// default five seconds once the schema has a hundred-odd tables.
+const RESTORE_TIMEOUT_MS = 30_000;
+
 describe('dumpDatabase', () => {
 	it('never names a generated column in a COPY header', async () => {
 		await makePerson(testDb, { id: PERSON, name: 'Person A', initials: 'PA' });
@@ -111,48 +116,56 @@ describe('dumpDatabase', () => {
 		expect(checked).toBeGreaterThan(0);
 	});
 
-	it('reloads every row it wrote out', async () => {
-		await testDb.insert(schema.subject).values({
-			id: SUBJECT,
-			name: 'Car',
-			emoji: '🚗',
-			shelfId: await shelfIdByKey('vehicles', testDb)
-		});
-		await makeDocument(testDb, {
-			id: DOCUMENT,
-			name: 'Passport · Person A',
-			shelfKey: 'identity',
-			type: 'id_document',
-			ext: 'PDF',
-			addedOn: '2026-08-23'
-		});
+	it(
+		'reloads every row it wrote out',
+		async () => {
+			await testDb.insert(schema.subject).values({
+				id: SUBJECT,
+				name: 'Car',
+				emoji: '🚗',
+				shelfId: await shelfIdByKey('vehicles', testDb)
+			});
+			await makeDocument(testDb, {
+				id: DOCUMENT,
+				name: 'Passport · Person A',
+				shelfKey: 'identity',
+				type: 'id_document',
+				ext: 'PDF',
+				addedOn: '2026-08-23'
+			});
 
-		const dump = await dumpDatabase();
+			const dump = await dumpDatabase();
 
-		// The dump truncates before it loads, so this is the real restore path,
-		// not an append onto rows that were already there.
-		await restore(dump);
+			// The dump truncates before it loads, so this is the real restore path,
+			// not an append onto rows that were already there.
+			await restore(dump);
 
-		const people = await testDb.select().from(schema.person);
-		const subjects = await testDb.select().from(schema.subject);
-		const documents = await testDb.select().from(schema.document);
+			const people = await testDb.select().from(schema.person);
+			const subjects = await testDb.select().from(schema.subject);
+			const documents = await testDb.select().from(schema.document);
 
-		expect(people.map((p) => p.name)).toEqual(['Person A']);
-		expect(subjects.map((s) => s.name).sort()).toEqual(['Car']);
-		expect(documents.map((d) => d.name)).toEqual(['Passport · Person A']);
-	});
+			expect(people.map((p) => p.name)).toEqual(['Person A']);
+			expect(subjects.map((s) => s.name).sort()).toEqual(['Car']);
+			expect(documents.map((d) => d.name)).toEqual(['Passport · Person A']);
+		},
+		RESTORE_TIMEOUT_MS
+	);
 
-	it('brings the entity rows back, so a restored record can still be linked', async () => {
-		// Restore runs under session_replication_role = replica, suppressing
-		// register triggers, so registration must come from the dumped entity
-		// table itself, or every restored record would be silently unlinkable.
-		const dump = await dumpDatabase();
-		await restore(dump);
+	it(
+		'brings the entity rows back, so a restored record can still be linked',
+		async () => {
+			// Restore runs under session_replication_role = replica, suppressing
+			// register triggers, so registration must come from the dumped entity
+			// table itself, or every restored record would be silently unlinkable.
+			const dump = await dumpDatabase();
+			await restore(dump);
 
-		const orphans = await harness.sql<{ n: number }[]>`
+			const orphans = await harness.sql<{ n: number }[]>`
 			select count(*)::int as n
 			from person p left join entity e on e.id = p.id
 			where e.id is null`;
-		expect(orphans[0].n).toBe(0);
-	});
+			expect(orphans[0].n).toBe(0);
+		},
+		RESTORE_TIMEOUT_MS
+	);
 });

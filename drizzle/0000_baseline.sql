@@ -956,6 +956,156 @@ CREATE TABLE "visit_member" (
 	CONSTRAINT "visit_member_visit_id_person_id_pk" PRIMARY KEY("visit_id","person_id")
 );
 --> statement-breakpoint
+CREATE TABLE "health_condition" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"name" text NOT NULL,
+	"code" text DEFAULT '' NOT NULL,
+	"status" text DEFAULT 'active' NOT NULL,
+	"onset_on" date,
+	"resolved_on" date,
+	"notes" text DEFAULT '' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "health_profile" (
+	"person_id" uuid PRIMARY KEY NOT NULL,
+	"sex" text,
+	"born_on" date,
+	"blood_type" text DEFAULT '' NOT NULL,
+	"allergies" text DEFAULT '' NOT NULL,
+	"notes" text DEFAULT '' NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "health_visit" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"visited_on" date NOT NULL,
+	"kind" text DEFAULT 'checkup' NOT NULL,
+	"provider" text DEFAULT '' NOT NULL,
+	"specialty" text DEFAULT '' NOT NULL,
+	"reason" text DEFAULT '' NOT NULL,
+	"notes" text DEFAULT '' NOT NULL,
+	"condition_id" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "imaging_image" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"study_id" uuid NOT NULL,
+	"stored_name" text NOT NULL,
+	"preview_name" text,
+	"original_name" text DEFAULT '' NOT NULL,
+	"caption" text DEFAULT '' NOT NULL,
+	"width" integer,
+	"height" integer,
+	"sort" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "imaging_study" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"taken_on" date,
+	"modality" text DEFAULT 'xray' NOT NULL,
+	"body_part" text DEFAULT '' NOT NULL,
+	"title" text NOT NULL,
+	"findings" text DEFAULT '' NOT NULL,
+	"visit_id" uuid,
+	"condition_id" uuid,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "lab_alias" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"raw_key" text NOT NULL,
+	"lab_key" text DEFAULT '' NOT NULL,
+	"analyte_key" text NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "lab_analyte" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"key" text NOT NULL,
+	"name" text NOT NULL,
+	"category" text DEFAULT 'other' NOT NULL,
+	"canonical_unit" text DEFAULT '' NOT NULL,
+	"decimals" integer DEFAULT 1 NOT NULL,
+	"aliases" text[] DEFAULT '{}' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "lab_analyte_key_unique" UNIQUE("key")
+);
+--> statement-breakpoint
+CREATE TABLE "lab_report" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"document_id" uuid,
+	"collected_on" date,
+	"lab_name" text DEFAULT '' NOT NULL,
+	"status" text DEFAULT 'draft' NOT NULL,
+	"source" text,
+	"confidence" double precision,
+	"note" text DEFAULT '' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"confirmed_at" timestamp with time zone
+);
+--> statement-breakpoint
+CREATE TABLE "lab_result" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"report_id" uuid NOT NULL,
+	"sort" integer DEFAULT 0 NOT NULL,
+	"page" integer,
+	"line" text DEFAULT '' NOT NULL,
+	"raw_name" text NOT NULL,
+	"raw_value" text DEFAULT '' NOT NULL,
+	"raw_unit" text,
+	"raw_range" text,
+	"analyte_key" text,
+	"matched_by" text,
+	"value" double precision,
+	"comparator" text,
+	"value_text" text,
+	"unit" text,
+	"range_low" double precision,
+	"range_high" double precision,
+	"canonical_value" double precision,
+	"canonical_low" double precision,
+	"canonical_high" double precision,
+	"flag" text,
+	"warnings" text[] DEFAULT '{}' NOT NULL,
+	"included" boolean DEFAULT true NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "medication" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"name" text NOT NULL,
+	"strength" text DEFAULT '' NOT NULL,
+	"dose" text DEFAULT '' NOT NULL,
+	"as_needed" boolean DEFAULT false NOT NULL,
+	"reason" text DEFAULT '' NOT NULL,
+	"condition_id" uuid,
+	"prescriber" text DEFAULT '' NOT NULL,
+	"started_on" date,
+	"stopped_on" date,
+	"notes" text DEFAULT '' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "vaccination" (
+	"id" uuid PRIMARY KEY NOT NULL,
+	"person_id" uuid NOT NULL,
+	"vaccine" text NOT NULL,
+	"dose_label" text DEFAULT '' NOT NULL,
+	"given_on" date NOT NULL,
+	"next_due_on" date,
+	"lot" text DEFAULT '' NOT NULL,
+	"given_by" text DEFAULT '' NOT NULL,
+	"notes" text DEFAULT '' NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 ALTER TABLE "currency_rate" ADD CONSTRAINT "currency_rate_code_currency_code_fk" FOREIGN KEY ("code") REFERENCES "public"."currency"("code") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "enrollment_token" ADD CONSTRAINT "enrollment_token_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "session" ADD CONSTRAINT "session_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
@@ -1074,6 +1224,20 @@ ALTER TABLE "trip_place" ADD CONSTRAINT "trip_place_place_id_place_id_fk" FOREIG
 ALTER TABLE "visit" ADD CONSTRAINT "visit_trip_id_trip_id_fk" FOREIGN KEY ("trip_id") REFERENCES "public"."trip"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "visit_member" ADD CONSTRAINT "visit_member_visit_id_visit_id_fk" FOREIGN KEY ("visit_id") REFERENCES "public"."visit"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "visit_member" ADD CONSTRAINT "visit_member_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "health_condition" ADD CONSTRAINT "health_condition_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "health_profile" ADD CONSTRAINT "health_profile_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "health_visit" ADD CONSTRAINT "health_visit_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "health_visit" ADD CONSTRAINT "health_visit_condition_id_health_condition_id_fk" FOREIGN KEY ("condition_id") REFERENCES "public"."health_condition"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "imaging_image" ADD CONSTRAINT "imaging_image_study_id_imaging_study_id_fk" FOREIGN KEY ("study_id") REFERENCES "public"."imaging_study"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "imaging_study" ADD CONSTRAINT "imaging_study_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "imaging_study" ADD CONSTRAINT "imaging_study_visit_id_health_visit_id_fk" FOREIGN KEY ("visit_id") REFERENCES "public"."health_visit"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "imaging_study" ADD CONSTRAINT "imaging_study_condition_id_health_condition_id_fk" FOREIGN KEY ("condition_id") REFERENCES "public"."health_condition"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "lab_report" ADD CONSTRAINT "lab_report_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "lab_report" ADD CONSTRAINT "lab_report_document_id_document_id_fk" FOREIGN KEY ("document_id") REFERENCES "public"."document"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "lab_result" ADD CONSTRAINT "lab_result_report_id_lab_report_id_fk" FOREIGN KEY ("report_id") REFERENCES "public"."lab_report"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "medication" ADD CONSTRAINT "medication_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "medication" ADD CONSTRAINT "medication_condition_id_health_condition_id_fk" FOREIGN KEY ("condition_id") REFERENCES "public"."health_condition"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "vaccination" ADD CONSTRAINT "vaccination_person_id_person_id_fk" FOREIGN KEY ("person_id") REFERENCES "public"."person"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "session_person_idx" ON "session" USING btree ("person_id");--> statement-breakpoint
 CREATE INDEX "session_expires_idx" ON "session" USING btree ("expires_at");--> statement-breakpoint
 CREATE INDEX "document_shelf_id_idx" ON "document" USING btree ("shelf_id");--> statement-breakpoint
@@ -1196,7 +1360,22 @@ CREATE INDEX "trip_place_place_idx" ON "trip_place" USING btree ("place_id");-->
 CREATE INDEX "visit_country_idx" ON "visit" USING btree ("country");--> statement-breakpoint
 CREATE INDEX "visit_country_region_idx" ON "visit" USING btree ("country","region");--> statement-breakpoint
 CREATE INDEX "visit_trip_idx" ON "visit" USING btree ("trip_id");--> statement-breakpoint
-CREATE INDEX "visit_member_person_idx" ON "visit_member" USING btree ("person_id");
+CREATE INDEX "visit_member_person_idx" ON "visit_member" USING btree ("person_id");--> statement-breakpoint
+CREATE INDEX "health_condition_person_idx" ON "health_condition" USING btree ("person_id");--> statement-breakpoint
+CREATE INDEX "health_visit_person_idx" ON "health_visit" USING btree ("person_id","visited_on");--> statement-breakpoint
+CREATE INDEX "health_visit_condition_idx" ON "health_visit" USING btree ("condition_id");--> statement-breakpoint
+CREATE INDEX "imaging_image_study_idx" ON "imaging_image" USING btree ("study_id","sort");--> statement-breakpoint
+CREATE INDEX "imaging_study_person_idx" ON "imaging_study" USING btree ("person_id","taken_on");--> statement-breakpoint
+CREATE INDEX "imaging_study_visit_idx" ON "imaging_study" USING btree ("visit_id");--> statement-breakpoint
+CREATE INDEX "imaging_study_condition_idx" ON "imaging_study" USING btree ("condition_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "lab_alias_unique" ON "lab_alias" USING btree ("raw_key","lab_key");--> statement-breakpoint
+CREATE INDEX "lab_report_person_idx" ON "lab_report" USING btree ("person_id","collected_on");--> statement-breakpoint
+CREATE INDEX "lab_report_document_idx" ON "lab_report" USING btree ("document_id");--> statement-breakpoint
+CREATE INDEX "lab_result_report_idx" ON "lab_result" USING btree ("report_id","sort");--> statement-breakpoint
+CREATE INDEX "lab_result_analyte_idx" ON "lab_result" USING btree ("analyte_key");--> statement-breakpoint
+CREATE INDEX "medication_person_idx" ON "medication" USING btree ("person_id");--> statement-breakpoint
+CREATE INDEX "medication_condition_idx" ON "medication" USING btree ("condition_id");--> statement-breakpoint
+CREATE INDEX "vaccination_person_idx" ON "vaccination" USING btree ("person_id","given_on");
 --> statement-breakpoint
 
 -- =========================================================================
@@ -1389,8 +1568,32 @@ ALTER TABLE bottle ADD CONSTRAINT bottle_type_check
 ALTER TABLE tax_statement ADD CONSTRAINT tax_statement_role_check
 	CHECK (role in ('residence', 'source'));
 --> statement-breakpoint
+ALTER TABLE health_profile ADD CONSTRAINT health_profile_sex_check
+	CHECK (sex in ('female', 'male'));
+--> statement-breakpoint
+ALTER TABLE lab_report ADD CONSTRAINT lab_report_status_check
+	CHECK (status in ('reading', 'draft', 'confirmed', 'failed'));
+--> statement-breakpoint
+ALTER TABLE lab_report ADD CONSTRAINT lab_report_source_check
+	CHECK (source in ('text_layer', 'ocr', 'manual'));
+--> statement-breakpoint
+ALTER TABLE lab_result ADD CONSTRAINT lab_result_comparator_check
+	CHECK (comparator in ('<', '<=', '>', '>='));
+--> statement-breakpoint
+ALTER TABLE lab_result ADD CONSTRAINT lab_result_flag_check
+	CHECK (flag in ('low', 'high', 'normal', 'abnormal'));
+--> statement-breakpoint
+ALTER TABLE health_condition ADD CONSTRAINT health_condition_status_check
+	CHECK (status in ('active', 'chronic', 'resolved'));
+--> statement-breakpoint
+ALTER TABLE health_visit ADD CONSTRAINT health_visit_kind_check
+	CHECK (kind in ('checkup', 'specialist', 'emergency', 'hospital', 'dental', 'other'));
+--> statement-breakpoint
+ALTER TABLE imaging_study ADD CONSTRAINT imaging_study_modality_check
+	CHECK (modality in ('xray', 'ct', 'mri', 'ultrasound', 'photo', 'other'));
+--> statement-breakpoint
 ALTER TABLE entity ADD CONSTRAINT entity_kind_check
-	CHECK (kind in ('person', 'account', 'transaction', 'transaction_split', 'property', 'tenancy', 'loan', 'document', 'contact', 'tag', 'subject', 'tax_statement', 'organisation', 'trip', 'bottle', 'recipe', 'trip_idea'));
+	CHECK (kind in ('person', 'account', 'transaction', 'transaction_split', 'property', 'tenancy', 'loan', 'document', 'contact', 'tag', 'subject', 'tax_statement', 'organisation', 'trip', 'bottle', 'recipe', 'trip_idea', 'health_visit', 'health_condition', 'imaging_study'));
 --> statement-breakpoint
 
 -- ---- Singletons and shapes ----
@@ -1406,7 +1609,7 @@ ALTER TABLE person ADD CONSTRAINT person_citizenship_check
 -- An array, so the generated enum CHECKs (one value per column) cannot cover
 -- it; written from the same list instead.
 ALTER TABLE api_token ADD CONSTRAINT api_token_areas_check
-	CHECK (areas IS NULL OR areas <@ ARRAY['ledger', 'household', 'import', 'property', 'investments', 'loans', 'retirement', 'salary', 'home', 'calendar', 'tax', 'documents', 'contacts', 'trips', 'cookbook', 'collections']::text[]);
+	CHECK (areas IS NULL OR areas <@ ARRAY['ledger', 'household', 'import', 'property', 'investments', 'loans', 'retirement', 'salary', 'home', 'calendar', 'tax', 'documents', 'contacts', 'trips', 'cookbook', 'collections', 'health']::text[]);
 --> statement-breakpoint
 ALTER TABLE broker_import_state ADD CONSTRAINT broker_import_state_singleton
 	CHECK (id = 'global');
@@ -1541,6 +1744,26 @@ ALTER TABLE tax_residence ADD CONSTRAINT tax_residence_period_check
 CREATE UNIQUE INDEX tax_filing_override_unique_idx
 	ON tax_filing_override (year, country, person_id) NULLS NOT DISTINCT;
 --> statement-breakpoint
+ALTER TABLE health_condition ADD CONSTRAINT health_condition_dates_check
+	CHECK (resolved_on IS NULL OR onset_on IS NULL OR resolved_on >= onset_on);
+--> statement-breakpoint
+ALTER TABLE medication ADD CONSTRAINT medication_dates_check
+	CHECK (stopped_on IS NULL OR started_on IS NULL OR stopped_on >= started_on);
+--> statement-breakpoint
+ALTER TABLE vaccination ADD CONSTRAINT vaccination_due_check
+	CHECK (next_due_on IS NULL OR next_due_on >= given_on);
+--> statement-breakpoint
+-- "<0.5" is a figure with a bound; a bound alone says nothing.
+ALTER TABLE lab_result ADD CONSTRAINT lab_result_bound_check
+	CHECK (comparator IS NULL OR value IS NOT NULL);
+--> statement-breakpoint
+-- A household's own test can never be mistaken for one the catalogue ships.
+ALTER TABLE lab_analyte ADD CONSTRAINT lab_analyte_key_check
+	CHECK (key ~ '^custom_[a-z0-9_]+$');
+--> statement-breakpoint
+ALTER TABLE health_profile ADD CONSTRAINT health_profile_blood_type_check
+	CHECK (blood_type IN ('', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', '0+', '0-'));
+--> statement-breakpoint
 
 -- ---- One visit per trip destination ----
 CREATE UNIQUE INDEX visit_from_trip_unique
@@ -1554,7 +1777,7 @@ DECLARE
 	t text;
 	has_created_at boolean;
 BEGIN
-	FOREACH t IN ARRAY ARRAY['person', 'account', 'transaction', 'transaction_split', 'property', 'tenancy', 'loan', 'document', 'contact', 'tag', 'subject', 'tax_statement', 'organisation', 'trip', 'bottle', 'recipe', 'trip_idea']
+	FOREACH t IN ARRAY ARRAY['person', 'account', 'transaction', 'transaction_split', 'property', 'tenancy', 'loan', 'document', 'contact', 'tag', 'subject', 'tax_statement', 'organisation', 'trip', 'bottle', 'recipe', 'trip_idea', 'health_visit', 'health_condition', 'imaging_study']
 	LOOP
 		EXECUTE format(
 			'ALTER TABLE %I ADD COLUMN entity_kind text GENERATED ALWAYS AS (%L) STORED', t, t);

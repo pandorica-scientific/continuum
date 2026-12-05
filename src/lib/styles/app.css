@@ -230,6 +230,13 @@
 	--scan-plate-edge: rgba(14, 17, 23, 0.86);
 	--scan-ink: #e6e9ef;
 
+	/* The ground behind a radiograph in Health's image viewer. Black in both
+	 * themes, like `--scan-plate`, and for a reason of its own: an X-ray is
+	 * read on black, and its contrast is judged against the ground around it,
+	 * so a light ground would make every film look underexposed. Do NOT add a
+	 * light override. */
+	--viewer-scrim: rgba(0, 0, 0, 0.94);
+
 	/* Detection state. The primary signal is stroke WEIGHT and DASH; colour only
 	 * reinforces it, so the four states stay separable in greyscale and over an
 	 * unpredictable backdrop. Rejected dashes TIGHTER than searching — a

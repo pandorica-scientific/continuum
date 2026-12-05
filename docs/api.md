@@ -48,7 +48,8 @@ included. A token without Salary finds no payslip anywhere: not the document, it
 text, its links or any other row naming one, under `/api/v1/tables` or
 `/api/v1/files`. It cannot write a payslip, retype a document as one or link one
 to anything either; those answer `403`. Changing or deleting a payslip answers
-`404`, as a row that is not there does.
+`404`, as a row that is not there does. A medical record, a lab report among
+them, works the same way with **Health**.
 
 The endpoints below read accounts, transactions (accepting the register's filter
 params, `group=<category group>` among them), categories, tags, net worth and

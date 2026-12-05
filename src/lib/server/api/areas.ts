@@ -36,11 +36,14 @@ export function reaches(grant: ApiGrant, where: Reach): boolean {
  * Kinds of paper that belong to an area as well as to the archive. A token
  * reaches one only when it also reaches that area, whatever else it reaches: a
  * payslip states somebody's pay, which is Salary's to hand out, not the
- * archive's.
+ * archive's; a medical record, a lab report among them, is Health's.
  */
 type BuiltinDocumentType = EnumValue<'document.type'>;
 
-const DOCUMENT_TYPE_REACH: Partial<Record<BuiltinDocumentType, ApiArea>> = { payslip: 'salary' };
+const DOCUMENT_TYPE_REACH: Partial<Record<BuiltinDocumentType, ApiArea>> = {
+	payslip: 'salary',
+	medical_record: 'health'
+};
 
 /** The kinds of paper this grant does not reach, each with the area it would need. */
 export function documentTypesOutOfReach(

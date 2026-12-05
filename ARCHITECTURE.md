@@ -409,6 +409,24 @@ only the session.
   minute is what undo restores from, so undo brings back the same row rather
   than a copy. A payslip, or a document another record cites (a salary month,
   an import, a bill), is never deleted with it: it only loses the link
+- `src/lib/health/` — the health record's pure half: the test catalogue
+  (`catalogue.ts`, names in five languages, canonical units), typical ranges by
+  sex and age with their sources (`reference.ts`), unit conversion (`units.ts`), name matching (`names.ts`), reading a
+  report's lines into rows (`parse.ts`) and putting a row into its test's unit
+  against a range (`canonical.ts`). `trend.ts` is the chart's geometry.
+  `patterns.ts` runs the rules in `pattern-data.ts` (derived values,
+  combinations of results, medicines and what they move) over a person's
+  readings, written in the small expression language of `expr.ts`. None of
+  it touches the database, so a reading can be tested from a string
+- `src/lib/server/health/` — the same server-side. `labs.ts` reads a filed
+  report — its text layer, or the archive's OCR chunks once that job finishes —
+  and holds every row as a draft until a person confirms it; only confirmed
+  rows reach a chart. Confirming is also where a name chosen by hand becomes a
+  learned alias for that lab. The paper itself is an ordinary document on the
+  Health shelf; `imaging.ts` keeps pictures beside it, with a PNG preview for
+  the formats a browser cannot draw. `patterns.ts` feeds a person's confirmed
+  readings, medicines and profile to the pattern rules on every load; nothing
+  it finds is stored
 - `tests/unit` — pure logic; `tests/acceptance` — the committed synthetic
   statement corpus; `tests/integration` — isolated embedded-PostgreSQL rollback
   and concurrency cases. A handful of unit tests live beside the module they

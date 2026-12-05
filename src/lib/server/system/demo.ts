@@ -63,6 +63,7 @@ import { setTransactionTags } from '$lib/server/tags';
 import { hashPassword } from '$lib/server/auth';
 import { isSetUp, setSetting } from '$lib/server/settings';
 import { seedDemoLife } from './demo-life';
+import { seedDemoHealth } from './demo-health';
 
 const DEMO_PASSWORD = 'demo-demo-demo';
 
@@ -1585,4 +1586,5 @@ export async function seedDemo(): Promise<void> {
 	// is already the longest in the project, and last because every row in it
 	// hangs off the two people above.
 	await seedDemoLife({ jana, petr });
+	await seedDemoHealth({ jana, petr });
 }
