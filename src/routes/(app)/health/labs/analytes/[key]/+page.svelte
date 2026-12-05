@@ -96,7 +96,9 @@
 	title={a.name}
 	caption={a.derived
 		? `Worked out from ${a.derived.inputs.join(', ')} measured the same day.`
-		: `In ${a.unit}, whatever unit each lab printed it in.`}
+		: a.unit
+			? `In ${a.unit}, whatever unit each lab printed it in.`
+			: 'A ratio, with no unit.'}
 />
 
 {#if tiles.length}<SummaryBand {tiles} />{/if}

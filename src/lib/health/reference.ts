@@ -293,7 +293,6 @@ export const REFERENCE: Record<string, Reference> = {
 			'https://www.synlab.cz/fileadmin/user_upload/VD.Plz_02_P2_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_hematologick%C3%BDch_hodnot_01.pdf',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1455',
 			'https://iris.who.int/handle/10665/376196',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7403759/',
 			'ČHS ČLS JEP (Czech Haematology Society, laboratory section): Referenční meze KO, RET, NRBC a DIF u dětí, v3 (2018, rev. 2023/2025), as reproduced by Czech hospital lab handbooks',
 			'https://ceskalaboratorni.cz/laboratorni-prirucka/hemoglobin',
 			"Nathan & Oski's Hematology of Infancy and Childhood / Harriet Lane Handbook paediatric CBC tables (the ČHS paediatric red-cell table reproduces these)",
@@ -478,7 +477,6 @@ export const REFERENCE: Record<string, Reference> = {
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P2_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_hematologick%C3%BDch_hodnot__v10.pdf',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.Plz_02_P2_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_hematologick%C3%BDch_hodnot_01.pdf',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1455',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7403759/',
 			'ČHS ČLS JEP (Czech Haematology Society, laboratory section): Referenční meze KO, RET, NRBC a DIF u dětí, v3 (2018, rev. 2023/2025), as reproduced by Czech hospital lab handbooks',
 			'https://ceskalaboratorni.cz/laboratorni-prirucka/mcv-mean-cell-volume',
 			'https://www.nemlib.cz/vysetreni/str-obj-erytr-mcv/',
@@ -1078,7 +1076,6 @@ export const REFERENCE: Record<string, Reference> = {
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P2_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_hematologick%C3%BDch_hodnot__v10.pdf',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.Plz_02_P2_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_hematologick%C3%BDch_hodnot_01.pdf',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1455',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7403759/',
 			'ČHS via LabMet: https://www.labweb.cz/labmet/ctl/inf03590.htm',
 			'https://www.nemlib.cz/vysetreni/lymfocyty-abs-poc/',
 			'ČHS ČLS JEP: Referenční meze KO, RET, NRBC a DIF dospělých, v2 rev2 (valid from 18.6.2021), adults 15–120 y',
@@ -1563,7 +1560,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Children's bands follow CALIPER, adults 19–60 UK Pathology Harmony 2.5–7.8, and from 60 Tietz 2.9–8.2, reflecting the rise with age; none of these could be checked against the primary source. Czech labs print different bands (Synlab CZ, for example, 19–50 years women 2.6–6.7, men 3.2–7.3, and men over 50 up to 9.2). Urea depends heavily on protein intake and hydration: a high-protein diet, dehydration, gut bleeding and steroids raise it; pregnancy, a low-protein diet and liver disease lower it. A high urea alone does not mean kidney disease; read it with creatinine and eGFR. From BUN in mg/dL: × 0.357.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1229',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'CALIPER paediatric urea as implemented by Shared Health Manitoba (reporting change 11 March 2024): https://apps.sbgh.mb.ca/labmanual/test/loadDocumentPdf?documentId=3361',
 			'Friščić et al., CALIPER verification in Croatian newborns, Biochem Med 2024;34:020705 (CALIPER newborn urea 1.1-8.0 adopted): https://www.biochemia-medica.com/en/journal/34/2/10.11613/BM.2024.020705/fullArticle',
@@ -1603,7 +1599,6 @@ export const REFERENCE: Record<string, Reference> = {
 		note: "Lower limit only. From 40 years the limit is 60, the KDIGO kidney-disease threshold, because GFR falls slowly with age and 60–89 is normal for many older adults. From 2 to 40 it is 90 (KDIGO G1); 60–89 is 'mildly decreased' and counts as kidney disease only with other signs, such as protein in the urine. Under 2 years the bands are measured-GFR averages minus 2 SD and could not be checked against a primary source; labs rarely report eGFR at this age. Czech labs mostly use CKD-EPI 2009, and equations differ by up to about 10. eGFR is unreliable in pregnancy, at extremes of muscle mass and in acute kidney injury.",
 		sources: [
 			'https://www.cskb.cz/wp-content/uploads/2023/03/KBM-2021-2-dop-nefrol.pdf',
-			'https://pubmed.ncbi.nlm.nih.gov/31506289/',
 			'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (G1 >= 90, G2 60-89, CKD if < 60 for > 3 months or markers of damage; children > 2 y use adult categories): https://kdigo.org/guidelines/ckd-evaluation-and-management/',
 			'Normal measured GFR by age (Heilbron/Schwartz data as tabulated by Hogg et al., Pediatrics 2003): term 1 week 40.6 ± 14.8, 2-8 weeks 65.8 ± 24.8, > 8 weeks 95.7 ± 21.7, 2-12 y 133 ± 27 mL/min/1.73m²',
 			'Delanaye P et al. CKD: a call for an age-adapted definition. J Am Soc Nephrol 2019;30:1785-1805 (proposed thresholds < 75 under 40 y, < 60 at 40-65 y, < 45 over 65 y): https://pubmed.ncbi.nlm.nih.gov/31506289/'
@@ -1663,7 +1658,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'One range for all ages: UK Pathology Harmony 133–146, the widest European interval, because sodium barely changes with age or sex. Synlab CZ prints narrower bands (adults 136–145, children from 1 month 138–145 or 139–146, over 90 years 132–146), so a Czech report may flag a value that is inside this range. Values below 130 or above 150 matter at any age. Very high fats or protein in the blood, or a sample taken from an arm with a drip, can make sodium read falsely low.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'Pathology Harmony (UK) agreed adult intervals, 2011: https://labmed.org.uk/asset/EEA82309-7E93-417D-9B8991B0C65C52FB',
 			'synlab czech, laboratorní metody (parameter 1395): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395 (< 1 month 133-146; 1 month-1 y 139-146; adults 136-145)',
@@ -1698,7 +1692,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Child bands are what Synlab CZ prints. The adult band uses the wider UK Pathology Harmony upper limit 5.3; Czech labs print 3.5–5.1, so a Czech report flags 5.2–5.3 as high. Newborns run higher, but heel-prick and difficult draws often damage red cells and give a falsely high result. Serum reads about 0.1–0.4 higher than plasma, and delayed or chilled samples, fist clenching and high platelet or white cell counts raise it falsely. In adults, values below 3.0 or above 6.0 need urgent attention.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'synlab czech, laboratorní metody (parameter 1466): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466 (< 1 m 3.6-6.1; 1 m-1 y 3.6-5.8; 1-15 y 3.1-5.1; > 15 y 3.5-5.1)',
 			'Pathology Harmony (UK) agreed adult intervals, 2011: https://labmed.org.uk/asset/EEA82309-7E93-417D-9B8991B0C65C52FB (adult 3.5-5.3)',
@@ -1722,7 +1715,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'The newborn band is what Synlab CZ prints; from 1 month the wider UK Pathology Harmony range 95–108 is used, while Czech labs often print 98–107 (one Synlab table uses 97–108 for adults). Chloride follows sodium and acid-base balance and rarely matters on its own. Some bromide-containing medicines make it read falsely high on some analysers.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'synlab czech, laboratorní metody (parameter 1631): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631 (< 1 month 98-113; 1 month-90 y 98-107)',
 			'Pathology Harmony (UK) agreed adult intervals, 2011: https://labmed.org.uk/asset/EEA82309-7E93-417D-9B8991B0C65C52FB (adult 95-108)'
@@ -1762,7 +1754,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Total calcium. All bands are what Synlab CZ prints; another Synlab table is wider (2.00–2.75 from 2 years). Newborns have a normal dip in the first days, and growing children run higher than adults because of bone growth. UK Pathology Harmony uses 2.2–2.6 for albumin-adjusted calcium. Total calcium falls when albumin is low (illness, liver disease, pregnancy); 'adjusted' or ionised calcium (ionised about 1.15–1.30) is a different result and is not comparable. A tight tourniquet raises it slightly.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 			'synlab czech, laboratorní metody (parameter 1679): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679 (total Ca: 0-10 d 1.90-2.60; 10 d-2 y 2.25-2.75; 2-12 y 2.20-2.70; 12-18 y 2.10-2.55; > 18 y 2.15-2.55; Tietz-derived bands)',
 			'Pathology Harmony (UK) agreed adult intervals, 2011: https://labmed.org.uk/asset/EEA82309-7E93-417D-9B8991B0C65C52FB (adult adjusted calcium 2.2-2.6)',
 			'UK paediatric ranges (Maidstone & Tunbridge Wells NHS): < 1 month 2.00-2.70; 1 month-1 y 2.20-2.70; > 1 y 2.20-2.60: https://www.mtw.nhs.uk/wp-content/uploads/2025/07/Biochemistry-Paediatric-Reference-Ranges.pdf',
@@ -1803,7 +1794,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "All bands are what Synlab CZ prints (based on Tietz); a Croatian newborn study (0.65–0.92) supports the infant band. The adult band 0.66–1.07 is wider than UK Pathology Harmony 0.7–1.0. Serum magnesium is a poor marker of the body's stores, so a normal value does not exclude a deficiency. A damaged (haemolysed) sample raises it; proton-pump inhibitors, diuretics and alcohol lower it.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'synlab czech, laboratorní metody (parameter 1416): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416 (< 5 months 0.62-0.91; 5 m-6 y 0.70-0.95; 6-12 y 0.70-0.86; 12-20 y 0.70-0.91; > 20 y 0.66-1.07; Tietz bands)',
 			'Pathology Harmony (UK) agreed adult intervals, 2011: https://labmed.org.uk/asset/EEA82309-7E93-417D-9B8991B0C65C52FB (adult 0.7-1.0)',
@@ -1868,7 +1858,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'All bands are what Synlab CZ prints (FN Plzeň matches); the adult 0.74–1.52 is a little wider than UK Pathology Harmony 0.8–1.5. Phosphate is much higher in infants and children because of bone growth and falls to adult levels by the end of puberty. Newborn values are disputed: CALIPER reports up to about 3.4 in the first 2 weeks and UK labs use 1.30–2.60, so a newborn reading just above 2.5 is not necessarily abnormal. It is lower in the fasting morning and higher after meals and in the evening; a damaged or late-separated sample raises it. mg/dL × 0.323 = mmol/L.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 			'https://www.synlab.cz/fileadmin/user_upload/VD.PJ_02_P1_Referen%C4%8Dn%C3%AD_rozmez%C3%AD_biochemick%C3%BDch_hodnot__v9.pdf',
 			'synlab czech, laboratorní metody (parameter 1357): https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357 (inorganic phosphate, serum, all bands as listed)',
 			'FN Plzeň ÚKBH, Fosfor anorganický (0-31 d 1.25-2.50; 1 m-1 y 1.15-2.15; 1-13 y 1.00-2.00; 13-16 y 1.00-1.80; 16-18 y 1.00-1.60): http://old.fnplzen.cz/pracoviste/ukbh/detail.asp?id=117',
@@ -2640,10 +2629,7 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Bands follow the Roche Elecsys insert (Roche is the most common platform in Czech and German labs) and match what Synlab CZ prints from birth to adulthood; the adult band is 0.27–4.2. Older adults have higher upper limits: 7.0 from 80 (European Thyroid Association) and 5.9 at 70–79 from US NHANES data; the 70–79 limit could not be checked against the primary source, and a UK study found a lower 5.34 above 60. Other platforms differ by about 10–20 % (Abbott adults about 0.35–4.9). TSH surges in the first 1–2 days of life; heel-prick screening uses other cut-offs. Pregnancy has its own, lower ranges. TSH is highest at night and rises during recovery from acute illness.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=T&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=26d02506d1e7e06edd653a4366b21c1d',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC9325840/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC3923601/',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13550734/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13823626/',
 			'Roche Elecsys TSH package insert, paediatric intervals (0-6 d, 6 d-3 mo, 3-12 mo, 1-6, 6-11, 11-20 y; adult 0.27-4.2), as published by London Health Sciences Centre: https://www.lhsc.on.ca/media/10106/download',
 			'ETA 2013 guideline on subclinical hypothyroidism, Pearce SHS et al., Eur Thyroid J 2013;2:215-228: TSH 4.0-7.0 in people >80 y is a physiological adaptation to ageing. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3923601/',
@@ -2699,8 +2685,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'These are Roche (ECLIA) values. FT4 depends strongly on the method, so a reading should be judged against the range of the same platform: Abbott adults are about 9–19 pmol/L and Siemens about 10–23, and Synlab CZ uses an Abbott-style 9–19 from 1 year, so a Czech report may flag differently. The adult 12–22 is the Roche manufacturer interval and the infant upper limits match Synlab CZ; the infant lower limits and the 1–20 year bands could not be checked against a primary source. Late pregnancy lowers FT4. Biotin supplements interfere with Roche assays (falsely high FT4, falsely low TSH). ng/dL × 12.87 = pmol/L.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC9325840/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7222281/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13823626/',
 			'https://ltd.aruplab.com/Tests/Pub/0070138',
@@ -2755,8 +2739,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Children and teenagers have clearly higher FT3 than adults. The infant bands match what Synlab CZ prints and the adult 3.1–6.8 is the Roche Elecsys interval; the 1–20 year bands could not be checked against a primary source, though a Polish Roche study agrees with their upper limits. Like FT4, results depend on the method; one UK Roche lab uses 3.9–6.8 for adults. FT3 falls during acute illness and slightly in older people. pg/mL × 1.536 = pmol/L.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7222281/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13550734/',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13823626/',
 			'Roche Elecsys FT3 III package insert paediatric intervals; LHSC (Roche ECLIA) lists 0-6 d 2.7-9.7, 1-6 y 3.7-8.5, 11-20 y 3.9-7.7, adult 3.1-6.8 pmol/L: https://lhsc.on.ca/media/9945/download',
@@ -2773,8 +2755,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Upper limit only: 34 IU/mL is the Roche cut-off. The cut-off depends heavily on the manufacturer (Roche 34, Abbott 5.6, Siemens 60 IU/mL); Synlab CZ uses Abbott and prints 0–5.61. A value cannot be compared with another platform's cut-off, so the lab's own cut-off matters most. The same cut-off applies at all ages and to both sexes, although positive results become more common with age and in women. Raised levels in pregnancy carry a risk of thyroid inflammation after the birth.",
 		sources: [
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC13550734/',
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=A&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=f0574737a559d36e88c99b17cb1d12fc',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC2645400/',
 			'Roche Elecsys Anti-TPO package insert: upper reference limit 34 IU/mL (adults; applied to all ages)',
 			'Roche Elecsys Anti-TPO manufacturer cut-off >34 IU/mL, as applied in PMC13550734: https://pmc.ncbi.nlm.nih.gov/articles/PMC13550734/',
@@ -2909,9 +2889,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Children's bands are the sex-split ranges Synlab CZ prints, from birth to 18 years; a US lab (ARUP) gives much higher child limits, especially for newborns. Adults use the European Roche ranges (women 9–30, men 11–30); Synlab CZ prints women 6.6–26.0, men 10.6–28.3. Serum iron swings a lot during the day (higher in the morning, lower after meals and during infection) and on its own is a poor guide to iron stores; ferritin and transferrin saturation say more. Oral iron in the previous 24 hours raises it falsely.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
-			'https://ltd.aruplab.com/Tests/Pub/0020037',
-			'https://ltd.aruplab.com/Tests/Pub/0020420',
 			'ARUP Laboratories, Iron, Plasma or Serum (0020037), intervals effective 2022-02-22: 0-6 wk 100-250, 7 wk-11 mo 40-100, 1-10 y 50-120 µg/dL; 11 y+ male 45-182, female 28-170 µg/dL. https://ltd.aruplab.com/Tests/Pub/0020037',
 			'Roche cobas Iron Gen.2 (FE2) package insert, adults: men 11.6-31.3, women 9.0-30.4 µmol/L (current catalogue values rounded)',
 			'Synlab CZ laboratory handbook, Fe (serum iron), age- and sex-specific: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
@@ -3045,9 +3022,7 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'The bands are population intervals, but their lower limits are poor at catching iron deficiency. From 6 months they follow the Roche-based ranges the US lab ARUP lists, with adult women 13–150 and men 30–400 and separate bands from 60. The two bands under 6 months come from Mayo Clinic and could not be checked against a primary source. WHO 2020 uses below 12 µg/L (under 5 years) or 15 (from 5 years) for iron deficiency, and below 30 or 70 with inflammation; many clinicians use below 30 in adults. Infection, inflammation, liver disease, alcohol and obesity raise ferritin, so a normal value can hide iron deficiency; it falls in pregnancy. Synlab CZ (Abbott) prints men 21.8–274.7, women 4.6–204.',
 		sources: [
-			'https://ltd.aruplab.com/Tests/Pub/0070065',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
-			'https://iris.who.int/server/api/core/bitstreams/ccf25949-dfa7-4409-8b86-ade1a48dbd8f/content',
 			'Mayo Clinic Laboratories FERR1 (Roche Elecsys; Snozek CMH et al., Updated ferritin reference intervals for the Roche Elecsys immunoassay, Clin Biochem 2021;87:100-103): 0-4 wk 150-973, 5 wk-5 mo 9-580, male 6 mo-9 y 6-111, 10-17 y 15-201, >=18 y 31-409; female 6 mo-17 y 8-115, 18-50 y 6-175, >=51 y 11-328 µg/L. https://www.mayocliniclabs.com/test-catalog/overview/619953',
 			'Roche Elecsys Ferritin package insert, adults: men 30-400, women 13-150 µg/L (the range used by most Czech/German labs)',
 			'WHO 2020 guideline on use of ferritin concentrations to assess iron status: iron deficiency if ferritin <12 µg/L (children <5 y) or <15 µg/L (>=5 y) in apparently healthy people; <30 and <70 µg/L respectively with infection/inflammation. https://www.who.int/publications/i/item/9789240000124',
@@ -3083,7 +3058,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Adults use the European Roche range 2.0–3.6 g/L, which Synlab CZ also prints; other labs use about 1.74–3.82. Children's bands are converted from a US children's hospital table (Children's Minnesota) that does not name its platform, and could not be checked against the primary source. Transferrin rises in iron deficiency, in pregnancy and with the pill or HRT, and falls in inflammation, liver disease and malnutrition.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=T&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=26d02506d1e7e06edd653a4366b21c1d',
 			"Children's Minnesota laboratory manual, Transferrin (immunoturbidimetric): 0-<9 wk 104-224, 9 wk-<1 y 107-324, 1-<19 y 220-337 mg/dL. https://www.childrensmn.org/Manuals/Lab/chemistry/transferrin.pdf",
 			'Roche Tina-quant Transferrin ver.2 package insert, adults 2.0-3.6 g/L (current catalogue value)',
 			'Synlab CZ laboratory handbook, Transferin 2.0-3.6 g/L: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=T&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=26d02506d1e7e06edd653a4366b21c1d'
@@ -3132,9 +3106,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Children's bands are CALIPER (Abbott Architect), with lower values in girls from 14; the adult band starts at 19 to join them. The adult 20–50 % for both sexes is what Synlab CZ and ARUP print. TSAT is calculated from serum iron and transferrin (or TIBC), so it swings with serum iron (time of day, meals). Common decision limits: below 16–20 % is commonly read as a sign of iron deficiency, and fasting values above 45 % (women) or 50 % (men) should prompt testing for haemochromatosis (EASL 2022).",
 		sources: [
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC5387701/',
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=S&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=a0d17951dff22807cda1d87075b97f2b',
-			'https://ltd.aruplab.com/Tests/Pub/0020420',
 			'Higgins V, Chan MK, Adeli K. Pediatric reference intervals for transferrin saturation in the CALIPER cohort of healthy children and adolescents. EJIFCC 2017;28(1):77-84 (3 age partitions plus a sex partition; numeric limits not obtained)',
 			'Higgins V, Chan MK, Adeli K. EJIFCC 2017;28:77-84 (CALIPER TSAT), full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5387701/',
 			'Synlab CZ laboratory handbook, Saturace transferinu 20-50%: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=S&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=a0d17951dff22807cda1d87075b97f2b',
@@ -3151,8 +3122,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'This is a decision limit, not a population interval. The lower limit 50 nmol/L is the European (EFSA) and IOM threshold, at which practically everyone has enough; below 30 is deficiency by all sources. Czech labs still print 75 as the lower limit (Synlab CZ 75–250), from an older Endocrine Society guideline whose 2024 update dropped it, so a value of 50–75 may be flagged on the report but not here. The upper limit 250 is a common lab toxicity warning; IOM notes possible harm above 125. Levels are lowest in late winter in Central Europe, and immunoassays differ by up to about 20 % from LC-MS/MS. ng/mL × 2.496 = nmol/L.',
 		sources: [
-			'https://www.ncbi.nlm.nih.gov/books/NBK56050/',
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=V&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=a2492ff16b52477d86d4ee9d2088edb6',
 			'https://ltd.aruplab.com/Tests/Pub/0080379',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC12103718/',
 			'Institute of Medicine (US) 2011, Dietary Reference Intakes for Calcium and Vitamin D: >=50 nmol/L covers needs of 97.5% of the population; <30 nmol/L risk of deficiency; >125 nmol/L possible adverse effects',
@@ -3191,7 +3160,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Children have much higher B12 than adults, so children's bands use CALIPER values as a UK NHS trust prints them; they could not be checked against the primary source. The adult 145–569 is the Roche manufacturer interval; Synlab CZ (Abbott) prints 138–652. NICE (2024) treats adult values of 133–258 as indeterminate and below 133 as confirmed deficiency, so a value just above the lower limit does not exclude deficiency. Values fall in pregnancy and with metformin or PPIs; recent supplements or injections push them above the upper limit. People of Black ethnicity may have higher B12. pg/mL × 0.738 = pmol/L.",
 		sources: [
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC11838714/',
 			'https://www.nice.org.uk/guidance/ng239/chapter/Recommendations',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=V&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=a2492ff16b52477d86d4ee9d2088edb6',
 			'https://ltd.aruplab.com/Tests/Pub/0070160',
@@ -3211,8 +3179,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Lower limit only: 8.8 nmol/L is the re-standardised Roche limit used by German labs, which give no upper limit because high folate from supplements or fortified food is not toxic. This limit could not be checked against the primary source. Older reports often use 10, and Synlab CZ (Abbott) prints 7.0–46.4. WHO treats below 10 as possible and below 6.8 as definite deficiency. Children have higher folate that falls with age, so the adult limit is conservative for them. Serum folate reflects recent intake, so a sample taken after a folate-rich meal or supplement reads high.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC11838714/',
 			'https://ltd.aruplab.com/Tests/Pub/0070070',
 			'Roche Elecsys Folate III (re-standardised 2016) package insert: European lower reference limit 8.83 nmol/L (3.89 µg/L), previously 10.4 nmol/L (4.6 µg/L); cited in CCLM 2025, https://www.degruyterbrill.com/document/doi/10.1515/cclm-2025-0723/html',
 			'Universitätsklinikum Ulm, Folsäure (Roche cobas): >8.8 nmol/L, no upper reference limit needed. https://www.uniklinik-ulm.de/fileadmin/default/09_Sonstige/Klinische-Chemie/Seiteninhalte/Seiteninhalte_F/Folsaeure_FB-PAE_6_FOLS_OE.pdf',
@@ -3231,8 +3197,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Upper limit only: below 5 mg/L, the limit Roche, Synlab CZ and ARUP use, for children as well as adults. Some labs, especially with older methods, use 10. High-sensitivity CRP categories for heart risk (below 1, 1–3, above 3) use the same test but apply only when someone is not acutely ill. Healthy newborns have a natural CRP rise in the first 2–3 days, so a mild rise then is expected. CRP also rises slightly with age, obesity, smoking, the pill and pregnancy.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=C&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=bcb2002bba8150c9a0391c3be49bc43f',
-			'https://ltd.aruplab.com/Tests/Pub/0050180',
 			'Roche cobas CRP4 (Tina-quant C-Reactive Protein IV) package insert: adults <5 mg/L; the common Czech/German lab limit',
 			'Pearson TA et al. AHA/CDC scientific statement on markers of inflammation and cardiovascular disease. Circulation 2003;107:499-511 (hs-CRP <1 low, 1-3 average, >3 mg/L high cardiovascular risk)',
 			'Synlab CZ laboratory handbook, CRP <5.0 mg/L: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=C&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=bcb2002bba8150c9a0391c3be49bc43f',
@@ -3284,7 +3248,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Upper limit only, for the Westergren method and automated methods calibrated to it. The adult bands up to 70 match what Synlab CZ prints. The 70+ band uses the UK Miller age formula at 70 (men 35, women 40); the formula keeps rising with age, while a Norwegian population study gives much lower limits, so treat 70+ as generous. The child limit of 10 is common practice (some labs use 13); it and the 70+ band could not be checked against a primary source. No band is given for the first 4 weeks. Some automated methods use quite different limits. Anaemia, pregnancy and menstruation raise ESR.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=S&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=a0d17951dff22807cda1d87075b97f2b',
 			'https://pmc.ncbi.nlm.nih.gov/articles/PMC1546487/',
 			'ICSH review of the measurement of the ESR, Jou JM et al., Int J Lab Hematol 2011;33:125-132 (Westergren reference method; upper limits <50 y men 15 / women 20, >50 y men 20 / women 30 mm/h); same table in Brigden ML, Am Fam Physician 1999;60:1443. https://www.aafp.org/afp/1999/1001/p1443',
 			'Miller A, Green M, Robinson D. Simple rule for calculating normal erythrocyte sedimentation rate. BMJ 1983;286:266: upper limit about age/2 (men), (age+10)/2 (women)',
@@ -3315,7 +3278,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "All bands are the Czech Haematology Society (ČHS ČLS JEP) intervals as Synlab CZ prints them: newborns and young infants run slightly higher, and from 6 months the adult 0.8–1.2 applies. People taking warfarin or another vitamin K antagonist have a target of 2.0–3.0 (2.5–3.5 for some mechanical valves), so their results will show as out of range. INR depends on the reagent, so the lab's printed range comes first.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=P&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=4ba26c85d92118bbb7b94b0acac9f832',
 			'North Bristol NHS Trust (Severn Pathology), Reference Ranges for Coagulation Tests: INR 0.8-1.2 for all ages, paediatric bands adapted from Toulon et al. 2016 Thromb Haemost (European multicentre): https://www.nbt.nhs.uk/sites/default/files/document/Reference%20Ranges%20for%20Coagulation%20Tests.pdf',
 			'Monagle P et al. Developmental haemostasis. Thromb Haemost 2006;95:362-72 (neonatal INR day 1-3 about 1.05-1.35, 1 month-1 year up to about 1.22): https://doi.org/10.1160/TH05-01-0047',
 			'Capillary point-of-care INR in 488 healthy term neonates, 95% interval 0.90-1.30 (BMC Pediatr 2014;14:179): https://link.springer.com/doi/10.1186/1471-2431-14-179',
@@ -3356,7 +3318,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Results depend heavily on the reagent and analyser, so seconds from one lab do not carry over to another and the lab's printed range comes first. The bands follow a UK table (North Bristol NHS, based on Toulon), adults 25–37 s, with the newborn upper limit raised to 55 s because aPTT is longest in the first week (Andrew; Williams); they could not be checked against the primary sources. Children often run a few seconds longer than adults. Czech labs report aPTT as a ratio instead of seconds; a ratio cannot be converted to seconds, so those readings are kept as the separate aPTT ratio test. Heparin prolongs aPTT on purpose.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=A&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=f0574737a559d36e88c99b17cb1d12fc',
 			'North Bristol NHS Trust (Severn Pathology), Reference Ranges for Coagulation Tests (0-28 d 28-46 s, 1-11 mo 25-41 s, 1-5 y 24-39 s, 6-10 y 27-39 s, adult 25-37 s): https://www.nbt.nhs.uk/sites/default/files/document/Reference%20Ranges%20for%20Coagulation%20Tests.pdf',
 			'Toulon P et al. Age dependency for coagulation parameters in paediatric populations. Thromb Haemost 2016;116:9-16',
 			'Andrew M et al. Development of the human coagulation system in the full-term infant. Blood 1987;70:165-72 (aPTT day 1 mean 42.9 s, adult values reached by about 6 months): https://ashpublications.org/blood/article/70/1/165/165732',
@@ -3442,7 +3403,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Clauss method. All bands are the Czech Haematology Society (ČHS ČLS JEP) intervals as Synlab CZ prints them; the adult 1.8–4.2 g/L is wider than some UK labs (2.0–4.0) and narrower than others (1.7–4.5). In the first week newborns can reach about 4.6 g/L, above the Czech infant band (Andrew). Fibrinogen is an acute-phase protein, so infection or inflammation raises it. It also rises by about 0.1 g/L per decade in older adults and in pregnancy, up to 4–6 g/L in the third trimester; smoking and oral oestrogen raise it too.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=F&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=38e197e486ec84755ad4f57ba0f8ba8d',
 			'Andrew M et al. Blood 1987;70:165-72 (term infants: day 1 2.83 g/L, range 1.67-3.99; day 5 1.62-4.62; day 30 1.62-3.78; day 90 1.50-3.79; day 180 1.50-3.87): https://ashpublications.org/blood/article/70/1/165/165732',
 			'Andrew M et al. Maturation of the hemostatic system during childhood. Blood 1992;80:1998-2005 (1-5 y 1.70-4.05; 6-10 y 1.57-4.00; 11-16 y 1.54-4.48): https://doi.org/10.1182/blood.V80.8.1998.1998',
 			'Monagle P et al. Thromb Haemost 2006;95:362-72 (1-5 y 1.62-4.01; 6-10 y 1.99-4.09; 11-16 y 2.12-4.33; adult 1.9-4.3): https://doi.org/10.1160/TH05-01-0047',
@@ -3479,7 +3439,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Assumes mg/L FEU; DDU results are about half the FEU value, and ng/mL or µg/L must be divided by 1000. The bands follow the Czech Haematology Society (ČHS ČLS JEP) scheme as Synlab CZ prints it: up to 2.5 in the first month, then 0.5, and after 50 an age-adjusted cut-off of age × 0.01, stepped here by decade (so slightly stricter within each decade) and stopping at 0.8 from 80. For adults this is a decision cut-off used to help exclude a blood clot when clinical probability is not high, not a population interval. D-dimer rises in pregnancy (often above 1 by the third trimester), after surgery, and with infection, cancer and age. Results are assay-specific.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=D&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=5fa3754624019214421ad4cee0383885',
 			'Righini M et al. Age-adjusted D-dimer cutoff levels to rule out pulmonary embolism: the ADJUST-PE study. JAMA 2014;311:1117-24: https://cris.maastrichtuniversity.nl/en/publications/age-adjusted-d-dimer-cutoff-levels-to-rule-out-pulmonary-embolism/',
 			'Douma RA et al. BMJ 2010;340:c1475 (derivation of age x 10 ug/L): https://www.bmj.com/content/340/bmj.c1475.abstract',
 			'Konstantinides SV et al. 2019 ESC Guidelines on acute pulmonary embolism, Eur Heart J 2020;41:543-603 (age-adjusted cut-off, class IIa)',
@@ -3670,8 +3629,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Children's bands are US ARUP LC-MS/MS age bands, converted from ng/dL (× 0.0347). They are age bands, not puberty stages, and puberty timing varies widely, so a 12–14-year-old can sit anywhere from child to adult values; boys also have a short peak at 1–3 months. Adult bands are the Roche Elecsys immunoassay ranges Synlab CZ prints. In men, below about 8–9 nmol/L is low and 8–12 is borderline (EAU and Endocrine Society decision levels, read alongside symptoms). Sample in the morning (7–11 am), fasting: levels can be 20–30 % lower later in the day. Immunoassays are inaccurate at the low levels in women and children. Oral contraceptives lower women's levels and PCOS raises them.",
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=T&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=26d02506d1e7e06edd653a4366b21c1d',
-			'https://ltd.aruplab.com/Tests/Pub/0081058',
 			'Roche Elecsys Testosterone II package insert, quoted by York and Scarborough Teaching Hospitals NHS (men 20-49 y 8.64-29.0, men >=50 y 6.68-25.7, women 20-49 y up to 1.67, women >=50 y up to 1.42 nmol/L): https://www.yorkhospitals.nhs.uk/our-services/organdonation/a-z-of-services/laboratory-medicine/test-directory/clinical-biochemistry/testosterone/',
 			'Konforte D et al. Complex biological pattern of fertility hormones in children and adolescents (CALIPER). Clin Chem 2013;59:1215-27: https://doi.org/10.1373/clinchem.2013.204123',
 			'Bhasin S et al. Testosterone therapy in men with hypogonadism: Endocrine Society guideline. J Clin Endocrinol Metab 2018;103:1715-44 (harmonised adult male range 264-916 ng/dL = 9.2-31.8 nmol/L, Travison 2017)',
@@ -3714,9 +3671,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: "Cortisol depends strongly on time of day. The adult 133–537 is the Roche Cortisol II range for a morning sample (6–10 am, central 95 %); an afternoon or evening sample is normally much lower (4–8 pm about 68–327), so comparing it with this range is misleading. Children's bands are CALIPER (not strictly morning samples), and 1–12 months uses a US (ARUP) LC-MS/MS morning range. There is no band for the first month: newborns have low cortisol and no day-night rhythm yet. Other assays differ (Synlab CZ, on Abbott, prints 102–536). Pregnancy and oral oestrogen (the pill, HRT) can raise total cortisol 2–3 times; prednisolone interferes with immunoassays and dexamethasone suppresses cortisol.",
 		sources: [
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC7271758/',
-			'https://ltd.aruplab.com/Tests/Pub/0070030',
-			'https://ltd.aruplab.com/Tests/Pub/2003250',
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=K&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=df50e5bddd843267af20b7f60e9b7dff',
 			'Roche Elecsys Cortisol II, FDA 510(k) K152227 decision summary and package insert: morning 6-10 am 133-537 nmol/L (2.5th-97.5th percentile, n=296), afternoon 4-8 pm 68.2-327 nmol/L; 5th-95th percentile 166-507 / 73.8-291: https://www.accessdata.fda.gov/cdrh_docs/reviews/K152227.pdf',
 			'Vogeser M et al. Multicenter performance evaluation of a second generation cortisol assay. Clin Chem Lab Med 2017;55:826-35: https://dx.doi.org/10.1515/cclm-2016-0400',
@@ -3755,7 +3709,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Men only; PSA is near zero in women and children. The bands are age-specific upper limits from Oesterling (healthy US men), the values Synlab CZ prints. European guidance for early detection is stricter: the EAU treats a PSA of 3 or more from age 50 as worth a urology assessment. A value inside these bands does not prove there is no cancer; the trend over time and free/total PSA say more. Ejaculation, cycling, prostate or urinary infection and catheterisation raise PSA for days to weeks. Finasteride and dutasteride roughly halve it, so double the value before comparing. 1 ng/mL = 1 µg/L.',
 		sources: [
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=P&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=4ba26c85d92118bbb7b94b0acac9f832',
 			'https://ltd.aruplab.com/Tests/Pub/0070121',
 			'Oesterling JE et al. Serum prostate-specific antigen in a community-based population of healthy men: establishment of age-specific reference ranges. JAMA 1993;270:860-4 (40-49: 0-2.5; 50-59: 0-3.5; 60-69: 0-4.5; 70-79: 0-6.5 ng/mL)',
 			'Mayo Clinic Laboratories PSAFT (age-specific upper limits incl. <40 y <=2.0 and >=80 y <=7.2 ng/mL): https://www.mayocliniclabs.com/test-catalog/overview/81944/prostate-specific-antigen-psa-total-and-free-serum',
@@ -3833,9 +3786,6 @@ export const REFERENCE: Record<string, Reference> = {
 		],
 		note: 'Children: population upper limits (97.5th percentiles) on the Roche assay, from the LIFE Child study (Leipzig) from 3 months and from Nir under 3 months; values are very high in the first days of life and fall steeply over the first year. The bands under 3 months could not be checked against a primary source. Adults: decision limits, the manufacturer limits Synlab CZ prints. Below 125 makes heart failure unlikely outside an emergency (ESC 2021); from 75 years 450 is used so that healthy older people are not routinely flagged. Values are higher in women, with age, kidney disease and atrial fibrillation, and lower in obesity. BNP is a different test with different numbers. 1 pg/mL = 1 ng/L.',
 		sources: [
-			'https://pmc.ncbi.nlm.nih.gov/articles/PMC8916935/',
-			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=N&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=c3fc94bda36649f45e8b0d7804213170',
-			'https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Acute-and-Chronic-Heart-Failure',
 			'McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-726 (non-acute rule-out <125 pg/mL; acute rule-out <300 pg/mL)',
 			'Bayes-Genis A et al. Practical algorithms for early diagnosis of heart failure and heart stress using NT-proBNP: HFA/ESC clinical consensus statement. Eur J Heart Fail 2023;25:1891-8 (non-acute rule-in <50 y 125, 50-75 y 250, >75 y 500 pg/mL; acute rule-in 450/900/1800): https://onlinelibrary.wiley.com/doi/10.1002/ejhf.3036',
 			'Nir A et al. NT-pro-B-type natriuretic peptide in infants and children: reference values based on combined data from four studies. Pediatr Cardiol 2009;30:3-8 (Roche Elecsys; 97.5th percentiles as tabulated by University of Iowa: 0-30 d 263-6500, 1-11 mo 37-1000, 12-35 mo 39-675, 3-6 y 23-327, 7-14 y 10-242, 15-18 y 6-207 pg/mL): https://healthcare.uiowa.edu/Path_Handbook/Appendix/Heme/ex_peds_normals.html',

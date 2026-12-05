@@ -154,16 +154,28 @@ const PETR_REPORTS: DemoReport[] = [
 		]
 	},
 	{
+		daysAgo: 300,
+		lab: 'Synlab Praha',
+		lines: [
+			['alt', 'S-ALT', 0.86, 'µkat/l', 0.1, 0.78],
+			['ast', 'S-AST', 0.62, 'µkat/l', 0.1, 0.72]
+		]
+	},
+	{
 		daysAgo: 60,
 		lab: 'Synlab Praha',
 		lines: [
+			// A Czech lab's aPTT: a ratio, no seconds anywhere on the paper.
+			['aptt_ratio', 'APTT', 1.04, 'R', 0.8, 1.2],
 			['cholesterol', 'S-Cholesterol', 4.4, 'mmol/l', 2.9, 5.0],
 			['ldl', 'S-LDL cholesterol', 2.3, 'mmol/l', 1.2, 3.0],
 			['hdl', 'S-HDL cholesterol', 1.2, 'mmol/l', 1.0, 2.1],
 			['triglycerides', 'S-Triacylglyceroly', 1.5, 'mmol/l', 0.45, 1.7],
 			['glucose', 'S-Glukóza', 5.5, 'mmol/l', 3.9, 5.6],
 			['hba1c', 'B-HbA1c', 40, 'mmol/mol', 20, 42],
-			['alt', 'S-ALT', 0.64, 'µkat/l', 0.1, 0.78]
+			// Still a little above range a year on from the first: the
+			// persistent-ALT trend, on a statin whose label asks for liver tests.
+			['alt', 'S-ALT', 0.91, 'µkat/l', 0.1, 0.78]
 		]
 	}
 ];
