@@ -40,6 +40,12 @@ export interface TrendMarker {
 	kind: 'start' | 'stop';
 }
 
+/** A level drawn across the chart, such as where a critical zone begins. */
+export interface TrendLimit {
+	value: number;
+	label: string;
+}
+
 export interface PlacedTrendPoint extends TrendPoint {
 	x: number;
 	y: number;
@@ -62,6 +68,12 @@ export interface TrendGeometry {
 	xTicks: { x: number; label: string }[];
 	/** `lane` is the label's row, so labels of markers close together do not overprint. */
 	markers: (TrendMarker & { x: number; lane: number })[];
+	/**
+	 * The limits that fall inside the value axis. One outside it is left off
+	 * rather than stretching the axis to reach it, which would flatten the
+	 * readings into a line along the bottom.
+	 */
+	limits: (TrendLimit & { y: number })[];
 }
 
 const PAD = { left: 56, right: 24, top: 16, bottom: 34 };
@@ -147,7 +159,8 @@ export function trendGeometry(
 	markers: readonly TrendMarker[],
 	width: number,
 	height: number,
-	format: (value: number) => string = (v) => String(v)
+	format: (value: number) => string = (v) => String(v),
+	limits: readonly TrendLimit[] = []
 ): TrendGeometry {
 	const plot = {
 		x: PAD.left,
@@ -157,7 +170,16 @@ export function trendGeometry(
 	};
 	const sorted = [...points].sort((a, b) => a.on.localeCompare(b.on));
 	if (sorted.length === 0 || plot.w === 0) {
-		return { plot, points: [], path: '', bands: [], yTicks: [], xTicks: [], markers: [] };
+		return {
+			plot,
+			points: [],
+			path: '',
+			bands: [],
+			yTicks: [],
+			xTicks: [],
+			markers: [],
+			limits: []
+		};
 	}
 
 	// Time: the points' span, padded, and at least two months wide so a single
@@ -245,7 +267,20 @@ export function trendGeometry(
 			return { ...marker, lane };
 		});
 
-	return { plot, points: placed, path, bands, yTicks, xTicks, markers: placedMarkers };
+	const placedLimits = limits
+		.filter((limit) => limit.value >= axis.min && limit.value <= axis.max)
+		.map((limit) => ({ ...limit, y: yFor(limit.value) }));
+
+	return {
+		plot,
+		points: placed,
+		path,
+		bands,
+		yTicks,
+		xTicks,
+		markers: placedMarkers,
+		limits: placedLimits
+	};
 }
 
 /** Which point the pointer is nearest, by x alone. */

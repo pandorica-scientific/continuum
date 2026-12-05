@@ -69,15 +69,17 @@ describe('the pattern data', () => {
 		expect(sides.filter((t) => t.sources.length === 0).map((t) => t.title)).toEqual([]);
 	});
 
-	it('asks soon only past the typical adult range, on the right side', () => {
+	it('puts critical spans past the typical adult range, on the right side, nearest first', () => {
 		const wrong = (PATTERN_DATA.outside ?? []).flatMap((d) => {
 			const analyte = CATALOGUE.find((a) => a.key === d.key)!;
 			const adult = typicalRange(analyte.ranges, { sex: 'male', age: 40 });
 			const bad: string[] = [];
-			const below = d.low?.promptAt;
-			const above = d.high?.promptAt;
-			if (below != null && adult?.low != null && below >= adult.low) bad.push(`${d.key} low`);
-			if (above != null && adult?.high != null && above <= adult.high) bad.push(`${d.key} high`);
+			const below = d.low?.critical;
+			const above = d.high?.critical;
+			if (below && adult?.low != null && below.from >= adult.low) bad.push(`${d.key} low`);
+			if (above && adult?.high != null && above.from <= adult.high) bad.push(`${d.key} high`);
+			if (below && below.to > below.from) bad.push(`${d.key} low order`);
+			if (above && above.to < above.from) bad.push(`${d.key} high order`);
 			return bad;
 		});
 		expect(wrong).toEqual([]);

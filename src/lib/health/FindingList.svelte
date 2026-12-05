@@ -21,6 +21,7 @@
 				<span class="mono quiet">{f.on}</span>
 			</div>
 			<p class="says">{f.says}</p>
+			{#if f.criticalText}<p class="critical">{f.criticalText}</p>{/if}
 			<p class="values">
 				{#each f.values as v, i (i)}
 					<a href={v.href}>
@@ -92,6 +93,10 @@
 	}
 	.values a:hover {
 		color: var(--blue);
+	}
+	.critical {
+		color: color-mix(in srgb, var(--red) 70%, var(--fg));
+		font-size: var(--text-sm);
 	}
 	.quiet {
 		color: var(--fg3);

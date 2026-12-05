@@ -4,11 +4,18 @@
 	// One analyte over time: markup over `trend.ts`, which holds every decision.
 	// Measures its own box and draws at real pixels, like `LineChart`, so the
 	// stroke and type are the same size on a phone and a monitor.
-	import { nearestPoint, trendGeometry, type TrendMarker, type TrendPoint } from './trend';
+	import {
+		nearestPoint,
+		trendGeometry,
+		type TrendLimit,
+		type TrendMarker,
+		type TrendPoint
+	} from './trend';
 
 	let {
 		points,
 		markers = [],
+		limits = [],
 		unit,
 		decimals,
 		title,
@@ -16,6 +23,7 @@
 	}: {
 		points: TrendPoint[];
 		markers?: TrendMarker[];
+		limits?: TrendLimit[];
 		unit: string;
 		decimals: number;
 		title: string;
@@ -39,7 +47,7 @@
 
 	const g = $derived(
 		// A tick is a round number already; printing it as one drops the noise.
-		trendGeometry(points, markers, width, height, (v) => String(Number(v.toFixed(4))))
+		trendGeometry(points, markers, width, height, (v) => String(Number(v.toFixed(4))), limits)
 	);
 	const active = $derived(hover === null ? null : g.points[hover]);
 	const flip = $derived(active !== null && active.x > g.plot.x + g.plot.w / 2);
@@ -74,6 +82,13 @@
 				<text x={tick.x} y={g.plot.y + g.plot.h + 22} class="axis mono" text-anchor="middle">
 					{tick.label}
 				</text>
+			{/each}
+
+			{#each g.limits as limit, i (i)}
+				<line x1={g.plot.x} x2={g.plot.x + g.plot.w} y1={limit.y} y2={limit.y} class="limit" />
+				<text x={g.plot.x + g.plot.w} y={limit.y - 5} class="limit-label" text-anchor="end"
+					>{limit.label}</text
+				>
 			{/each}
 
 			{#each g.markers as marker, i (i)}
@@ -146,6 +161,15 @@
 	.band.typical {
 		fill: color-mix(in srgb, var(--fg3) 12%, transparent);
 		stroke: color-mix(in srgb, var(--fg3) 45%, transparent);
+	}
+	.limit {
+		stroke: color-mix(in srgb, var(--red) 55%, transparent);
+		stroke-width: 1;
+		stroke-dasharray: 2 4;
+	}
+	.limit-label {
+		fill: color-mix(in srgb, var(--red) 75%, var(--fg3));
+		font-size: 11px;
 	}
 	.grid {
 		stroke: var(--bd);

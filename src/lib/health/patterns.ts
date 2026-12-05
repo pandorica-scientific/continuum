@@ -176,6 +176,8 @@ export interface Finding {
 	/** The newest reading the finding rests on. */
 	on: string;
 	values: FindingValue[];
+	/** For a value past where critical-value lists begin: the side and their span. */
+	critical?: { side: 'low' | 'high'; from: number; to: number };
 	/** The medicines, as the household typed them, the finding depends on. */
 	medicines: string[];
 	sources: readonly string[];

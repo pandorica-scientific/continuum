@@ -18,9 +18,10 @@ export const FLAG_PILL: Record<LabFlag, { hue: Hue; label: string }> = {
 
 /** How soon a pattern is worth raising, as a pill. */
 export const SEVERITY_PILL: Record<'info' | 'attention' | 'prompt', { hue: Hue; label: string }> = {
-	prompt: { hue: 'red', label: 'ask soon' },
-	attention: { hue: 'yellow', label: 'next visit' },
-	info: { hue: 'blue', label: 'good to know' }
+	// Descriptive, not instructions: how far the picture is from the usual one.
+	prompt: { hue: 'red', label: 'marked' },
+	attention: { hue: 'yellow', label: 'notable' },
+	info: { hue: 'blue', label: 'context' }
 };
 
 export const REPORT_STATUS: Record<EnumValue<'lab_report.status'>, { hue: Hue; label: string }> = {

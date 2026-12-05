@@ -82,6 +82,12 @@
 			: []
 	);
 
+	const limits = $derived(
+		data.critical.map((c) => ({
+			value: c.from,
+			label: `critical lists: ${c.text}`
+		}))
+	);
 	const anyTypical = $derived(data.series.some((p) => p.rangeSource === 'typical'));
 	const anyPrinted = $derived(data.series.some((p) => p.rangeSource === 'printed'));
 
@@ -119,6 +125,7 @@
 		<TrendChart
 			{points}
 			{markers}
+			{limits}
 			unit={a.unit}
 			decimals={a.decimals}
 			title="{a.name} for {data.healthPerson.name}, {data.series.length} readings"
@@ -132,7 +139,18 @@
 			<span class="key dot"></span> reading
 			<span class="key dot flagged"></span> outside its range
 			{#if markers.length}<span class="key marker"></span> medication started or stopped{/if}
+			{#if data.critical.length}
+				<span class="key limit"></span> where published critical-value lists begin, drawn when the readings
+				come near
+			{/if}
 		</p>
+		{#if data.critical.length}
+			<p class="names quiet critical-note">
+				Critical-value lists, the levels at which laboratories phone a doctor, put {a.name}
+				{data.critical.map((c) => c.text).join(' and ')}. Lists differ by country, by the patients a
+				lab serves and by method, so this is a span for orientation, not a line to act on.
+			</p>
+		{/if}
 	</section>
 
 	{#if data.findings.length || data.effects.length}
@@ -146,6 +164,29 @@
 					— {e.how}
 				</p>
 			{/each}
+			<p class="names quiet">
+				Context from published sources, for orientation; not a medical device, a diagnosis or advice
+				on what to do.
+			</p>
+		</section>
+	{/if}
+
+	{#if data.partners.length}
+		<section class="section card">
+			<Eyebrow icon="pulse" hue="--teal" label="Moves with" />
+			<ul class="partners">
+				{#each data.partners as p (p.key)}
+					<li>
+						<a href="/health/labs/analytes/{p.key}">{p.name}</a>
+						<span class="quiet">
+							{p.relation === 'positive'
+								? 'usually moves the same way'
+								: 'usually moves the opposite way'}
+						</span>
+						<p class="quiet">{p.why}</p>
+					</li>
+				{/each}
+			</ul>
 		</section>
 	{/if}
 
@@ -265,6 +306,28 @@
 	.key.marker {
 		width: 2px;
 		background: var(--orange);
+	}
+	.key.limit {
+		height: 0;
+		border-top: 1px dashed color-mix(in srgb, var(--red) 70%, transparent);
+	}
+	.critical-note {
+		margin-top: var(--space-4);
+	}
+	.partners {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-4);
+	}
+	.partners a {
+		font-weight: 500;
+	}
+	.partners p {
+		margin: var(--space-1) 0 0;
+		font-size: var(--text-sm);
+		max-width: 72ch;
 	}
 	.readings {
 		list-style: none;

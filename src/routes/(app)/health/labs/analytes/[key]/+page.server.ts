@@ -2,7 +2,9 @@
 import { error } from '@sveltejs/kit';
 import {
 	analyteSeries,
+	criticalOf,
 	derivedDef,
+	partnersOf,
 	healthPatterns,
 	loadProfile,
 	loadRegistry,
@@ -14,6 +16,7 @@ import { typicalRange } from '$lib/health/ranges';
 import type { AnalyteNames } from '$lib/health/catalogue';
 import { REFERENCE } from '$lib/health/reference';
 import { localToday } from '$lib/dates';
+import { criticalSpanText } from '$lib/server/health/patterns';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, parent }) => {
@@ -52,6 +55,20 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 				labName: 'calculated'
 			}));
 
+	const unit = analyte?.canonicalUnit ?? derived!.unit;
+	const decimals = analyte?.decimals ?? derived!.decimals;
+	const spans = criticalOf(params.key);
+	const critical = (['low', 'high'] as const).flatMap((side) => {
+		const span = spans[side];
+		return span
+			? [{ side, ...span, text: criticalSpanText(side, span.from, span.to, unit, decimals) }]
+			: [];
+	});
+	const partners = partnersOf(params.key).map((p) => ({
+		...p,
+		name: registry.get(p.key)?.names.en ?? derivedDef(p.key)?.name ?? p.key
+	}));
+
 	const ranges = analyte?.ranges ?? derived?.ranges ?? [];
 	// The range a value would be read against today, for the caption.
 	const today = typicalRange(ranges, rangeSubjectOn(profile, localToday()));
@@ -87,6 +104,8 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 		typical: today && (today.low !== null || today.high !== null) ? today : null,
 		reference: analyte && REFERENCE[analyte.key] ? REFERENCE[analyte.key] : null,
 		series,
+		critical,
+		partners,
 		medications,
 		findings: patterns.findings.filter((f) => f.keys.includes(params.key)),
 		effects: patterns.effects.filter((e) => e.analyte === params.key)

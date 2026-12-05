@@ -20,19 +20,20 @@ const potassium: OutsideDef = {
 		title: 'Potassium above range',
 		says: 'High.',
 		severity: 'attention',
-		promptAt: 6.0,
-		promptSays: 'Call today.',
+		critical: { from: 6.0, to: 6.5 },
 		sources: ['t']
 	}
 };
 
 describe('outside', () => {
-	it('says what the side of the range means, and asks soon past a critical value', () => {
+	it('says what the side of the range means, and marks a value past where critical lists begin', () => {
 		expect(outsideFinding(potassium, r('2025-01-01', 4.2, 3.5, 5.1))).toBeNull();
 		const high = outsideFinding(potassium, r('2025-01-01', 5.5, 3.5, 5.1))!;
 		expect([high.id, high.severity, high.says]).toEqual(['potassium_high', 'attention', 'High.']);
 		const critical = outsideFinding(potassium, r('2025-01-01', 6.3, 3.5, 5.1))!;
-		expect([critical.severity, critical.says]).toEqual(['prompt', 'Call today. High.']);
+		expect([critical.severity, critical.says]).toEqual(['prompt', 'High.']);
+		expect(critical.critical).toEqual({ side: 'high', from: 6.0, to: 6.5 });
+		expect(high.critical).toBeUndefined();
 		expect(outsideFinding(potassium, r('2025-01-01', 3.1, 3.5, 5.1))?.id).toBe('potassium_low');
 	});
 

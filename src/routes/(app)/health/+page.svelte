@@ -101,9 +101,10 @@
 				<Eyebrow icon="pulse" hue="--orange" label="Worth a look" />
 				<FindingList findings={data.findings} />
 				<p class="quiet">
-					What a value below or above its range usually means, combinations and trends that
-					published guidelines single out, and tests that usually move together moving apart, all
-					read from confirmed results. Not a diagnosis — a list of things to ask about.
+					Context from published guidelines and laboratory sources: what a value below or above its
+					range is often seen with, combinations and trends they describe, and tests that usually
+					move together. It keeps results in one place and shows how they relate; it is not a
+					medical device, a diagnosis or advice on what to do.
 				</p>
 			</section>
 		{/if}

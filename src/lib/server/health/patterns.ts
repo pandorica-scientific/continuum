@@ -23,6 +23,7 @@ import {
 } from '$lib/health/patterns';
 import { ageOn } from '$lib/health/ranges';
 import { formatValue } from '$lib/health/canonical';
+import type { CriticalSpan } from '$lib/health/movement';
 import { allSeries } from './labs';
 import { listMedications } from './records';
 import { loadProfile } from './profile';
@@ -40,6 +41,26 @@ export function derivedDef(key: string): DerivedDef | undefined {
 	return PATTERN_DATA.derived.find((def) => def.key === key);
 }
 
+/** Where published critical-value lists put a test's limits, either side. */
+export function criticalOf(key: string): { low: CriticalSpan | null; high: CriticalSpan | null } {
+	const def = PATTERN_DATA.outside?.find((d) => d.key === key);
+	return { low: def?.low?.critical ?? null, high: def?.high?.critical ?? null };
+}
+
+/** The tests a test usually moves with, and why. */
+export function partnersOf(
+	key: string
+): { key: string; relation: 'positive' | 'negative'; why: string; strength: string }[] {
+	return (PATTERN_DATA.pairs ?? [])
+		.filter((pair) => pair.a === key || pair.b === key)
+		.map((pair) => ({
+			key: pair.a === key ? pair.b : pair.a,
+			relation: pair.relation,
+			why: pair.why,
+			strength: pair.strength
+		}));
+}
+
 /** A value in a finding, named and formatted for the screen. */
 export interface ShownValue {
 	key: string;
@@ -55,6 +76,24 @@ export interface ShownValue {
 export interface ShownFinding extends Omit<Finding, 'values'> {
 	values: ShownValue[];
 	keys: string[];
+	/** For a value past where critical-value lists begin, their span in words. */
+	criticalText: string | null;
+}
+
+/** "below 2.5–2.8 mmol/L", "above 6.0 mmol/L": low to high, whichever side. */
+export function criticalSpanText(
+	side: 'low' | 'high',
+	from: number,
+	to: number,
+	unit: string,
+	decimals: number
+): string {
+	const [lo, hi] = from < to ? [from, to] : [to, from];
+	const span =
+		lo === hi
+			? formatValue(lo, decimals)
+			: `${formatValue(lo, decimals)}–${formatValue(hi, decimals)}`;
+	return `${side === 'low' ? 'below' : 'above'} ${span}${unit ? ` ${unit}` : ''}`;
 }
 
 export interface ShownDerived {
@@ -117,8 +156,13 @@ export async function healthPatterns(
 			finding.kind === 'trend' && finding.values.length > 2
 				? [finding.values[0], finding.values[finding.values.length - 1]]
 				: finding.values;
+		const c = finding.critical;
+		const first = describe(finding.values[0]?.key ?? '');
 		return {
 			...finding,
+			criticalText: c
+				? `Published critical-value lists, the levels at which laboratories phone a doctor, put this ${criticalSpanText(c.side, c.from, c.to, first.unit, first.decimals)}.`
+				: null,
 			keys: [...new Set(finding.values.map((v) => v.key))],
 			values: values.map((v) => {
 				const d = describe(v.key);

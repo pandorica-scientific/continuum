@@ -143,6 +143,27 @@ describe('trendGeometry', () => {
 	});
 });
 
+describe('trend limits', () => {
+	it('draws a limit only where it falls inside the value axis', () => {
+		const g = trendGeometry(
+			[point('2024-01-01', 5.0), point('2024-06-01', 6.2)],
+			[],
+			600,
+			300,
+			String,
+			[
+				{ value: 6.0, label: 'near' },
+				{ value: 25, label: 'far' }
+			]
+		);
+		expect(g.limits.map((l) => l.label)).toEqual(['near']);
+		expect(g.limits[0].y).toBeGreaterThan(g.plot.y);
+		expect(g.limits[0].y).toBeLessThan(g.plot.y + g.plot.h);
+		// The far one did not stretch the axis to reach it.
+		expect(Math.max(...g.yTicks.map((t) => t.value))).toBeLessThan(25);
+	});
+});
+
 describe('nearestPoint', () => {
 	it('finds the closest by x', () => {
 		expect(nearestPoint([{ x: 10 }, { x: 50 }, { x: 90 }], 60)).toBe(1);

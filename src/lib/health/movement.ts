@@ -19,13 +19,22 @@
  */
 import type { Finding, Reading, Severity } from './patterns';
 
+/**
+ * Where published critical-value lists put a limit, in the canonical unit:
+ * `from` is the one nearest the reference range, `to` the farthest. Lists
+ * differ by country, by the patients a lab serves and by method, so this is a
+ * span to show, not a single line to act on.
+ */
+export interface CriticalSpan {
+	from: number;
+	to: number;
+}
+
 export interface OutsideText {
 	title: string;
 	says: string;
 	severity: 'info' | 'attention';
-	/** At or past this (in the canonical unit) the finding asks to be raised soon. */
-	promptAt?: number | null;
-	promptSays?: string | null;
+	critical?: CriticalSpan | null;
 	sources: readonly string[];
 }
 
@@ -89,16 +98,15 @@ export function outsideFinding(def: OutsideDef, latest: Reading | undefined): Fi
 	const side = sideOf(latest);
 	const text = side ? def[side] : null;
 	if (!side || !text) return null;
-	const prompt =
-		text.promptAt !== null &&
-		text.promptAt !== undefined &&
-		(side === 'low' ? latest.value <= text.promptAt : latest.value >= text.promptAt);
+	const span = text.critical;
+	const critical = span && (side === 'low' ? latest.value <= span.from : latest.value >= span.from);
 	return {
 		id: `${def.key}_${side}`,
 		kind: 'outside',
 		title: text.title,
-		severity: prompt ? 'prompt' : text.severity,
-		says: prompt && text.promptSays ? `${text.promptSays} ${text.says}` : text.says,
+		severity: critical ? 'prompt' : text.severity,
+		says: text.says,
+		critical: critical ? { side, ...span } : undefined,
 		on: latest.on,
 		values: [{ key: def.key, value: latest.value, on: latest.on }],
 		medicines: [],

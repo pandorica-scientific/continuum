@@ -8,6 +8,12 @@ off with the **Health** module like any other.
 Everything stays on the instance. A lab report is read on the server, by the same
 reader that searches the archive. No page or value is sent anywhere to be read.
 
+It is a place to keep results together and see them over time and against each
+other, **not a medical device**. Ranges, critical-value spans and the texts
+under _Worth a look_ are context from published sources, for orientation: they
+describe what a result is often seen with and what guidelines describe, and
+never say what to do. A lab's own range and a doctor's judgement come first.
+
 ## Whose record it is
 
 Every screen shows one person at a time, picked with the switch under the
@@ -147,10 +153,15 @@ The rules live in `src/lib/health/pattern-data.ts`, run by
   reading back in range starts the count again.
 - **Below and above range**: for every test, what a value on each side
   usually means, its common harmless causes and what doctors check next.
-  Past a laboratory critical value, such as potassium of 6.0 or more, it asks
-  to be raised soon. A combination rule that already read the value speaks
-  instead. The critical limits come from published critical-value surveys
-  (Croatian, Australasian, US and ICSH lists) and Czech laboratory handbooks.
+  A combination rule that already read the value speaks instead.
+- **Critical-value spans**: where published critical-value lists, the levels
+  at which laboratories phone a doctor, put a test's limits. Lists differ by
+  country, by the patients a lab serves and by method (glucose from 20 to
+  27.8 mmol/L, for example), so the app keeps the span from the list nearest
+  the range to the farthest: the Croatian harmonised list, the Australasian
+  and US surveys, the ICSH haematology survey and Synlab CZ. A test's chart
+  draws where the span begins when the readings come near it, its page names
+  the span, and a value past it is marked rather than acted on.
 - **Tests that move together**: 48 pairs that physiology ties together, such
   as liver enzymes and bilirubin, glucose and triglycerides, TSH and free T4.
   The app compares the two latest days both were measured. Partners moving
@@ -161,6 +172,8 @@ The rules live in `src/lib/health/pattern-data.ts`, run by
   value, from published within-person biological variation (the EFLM
   database, as quoted in open-access papers), so day-to-day noise never
   counts.
+- **Moves with**: each test's page lists the tests it usually moves with,
+  the same way or the opposite way, and why, linked to their own pages.
 - **Medicines and what they move**: a medicine on the list is matched by its
   generic or Czech, German, Polish, Spanish or brand name, and a test's page
   says what it is known to do to that value.
