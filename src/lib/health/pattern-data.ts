@@ -4679,8 +4679,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4697,7 +4695,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/',
 					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4738,8 +4735,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
 					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4755,8 +4750,6 @@ export const PATTERN_DATA: PatternData = {
 				},
 				sources: [
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4776,8 +4769,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -4793,8 +4784,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
 					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -4891,8 +4880,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4908,8 +4895,6 @@ export const PATTERN_DATA: PatternData = {
 				},
 				sources: [
 					'StatPearls: Secondary Thrombocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560810/',
-					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2, row ICSH-2016 (n=384 labs, most common threshold; from Keng TB et al. Int J Lab Hematol 2016;38:457-71), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
@@ -4971,7 +4956,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
 					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
 			},
@@ -5128,8 +5112,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Hypoglycemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK534841/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5146,9 +5128,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
 					'StatPearls: Prediabetes. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459332/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5219,8 +5198,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
 					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
 					'StatPearls: Acute Kidney Injury. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441896/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					"UK NHS laboratory telephone limits derived from RCPath guidance 'The communication of critical and unexpected pathology results' (creatinine 354 µmol/L where no AKI stage is available; CK 5000 U/L), e.g. Manchester University NHS FT newsletter",
 					'KDIGO Clinical Practice Guideline for Acute Kidney Injury 2012 (stage 3 includes serum creatinine >= 4.0 mg/dL, i.e. >= 353.6 µmol/L)',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
@@ -5250,8 +5227,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Urea – močovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1229',
 					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5294,8 +5269,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Kyselina močová (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1443',
 					'StatPearls: Hyperuricemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459218/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -5314,7 +5287,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hyponatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470386/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Spasovski G et al. ESE/ESICM/ERBP clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-G47 (profound hyponatraemia < 125 mmol/L)',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
@@ -5332,8 +5304,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
 					'StatPearls: Hypernatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441960/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5353,9 +5323,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
 					'StatPearls: Hypokalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482465/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5373,9 +5340,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
 					'StatPearls: Hyperkalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470284/',
 					'UK Kidney Association clinical practice guideline: Management of hyperkalaemia in adults (mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L)',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5395,8 +5359,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
 					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -5412,8 +5374,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
 					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -5432,8 +5392,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypocalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430912/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5451,8 +5409,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
 					'StatPearls: Hypercalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430714/',
 					'Walsh J et al. Society for Endocrinology Endocrine Emergency Guidance: emergency management of acute hypercalcaemia in adult patients. Endocr Connect 2016;5:G9-G11 (< 3.0 often asymptomatic; 3.0-3.5 prompt treatment usually indicated)',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5472,9 +5428,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Mg – hořčík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
 					'StatPearls: Hypomagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK500003/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5491,9 +5444,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Mg – hořčík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
 					'StatPearls: Hypermagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549811/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5513,8 +5463,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hypophosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK493172/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5531,8 +5479,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
 					'StatPearls: Hyperphosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK551586/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5555,7 +5501,6 @@ export const PATTERN_DATA: PatternData = {
 					'StatPearls: Alanine Aminotransferase (ALT) Test. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559278/',
 					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
@@ -5576,7 +5521,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: AST (Aspartátaminotransferáza) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1709',
 					'StatPearls: Liver Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482489/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: evaluation of abnormal liver chemistries. Am J Gastroenterol 2017;112:18-35 (marked elevation > 15x ULN)',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
@@ -5633,7 +5577,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Bilirubin celkový (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1698',
 					'StatPearls: Gilbert Syndrome. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470200/',
 					'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
@@ -5722,8 +5665,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: CK – kreatinkináza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1633',
 					'StatPearls: Rhabdomyolysis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448168/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'UK NHS laboratory telephone limits citing RCPath guidance on critical and unexpected results (CK 5000 U/L)',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
@@ -5745,8 +5686,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Amyláza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1764',
 					'StatPearls: Evaluation of Hyperamylasemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559273/',
 					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, median and range of 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
 				]
@@ -5767,7 +5706,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Lipáza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1426',
 					'StatPearls: Biochemistry, Lipase. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537346/',
 					'Banks PA et al. Classification of acute pancreatitis 2012: revision of the Atlanta classification. Gut 2013;62:102-11 (lipase or amylase > 3x ULN)',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
 				]
 			}
@@ -5926,7 +5864,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: FT4 volný (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Hyperthyroidism. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537053/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					"Synlab Czech Republic, Laboratorní metody handbook pages ('KRITICKÁ HODNOTA'), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody"
 				]
@@ -6161,8 +6098,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Protrombinový test (QUICK) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
 					'Keeling D et al. Guidelines on oral anticoagulation with warfarin, fourth edition (BSH). Br J Haematol 2011;154:311-24 (INR >= 5 without bleeding: withhold 1-2 doses)',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -6191,8 +6126,6 @@ export const PATTERN_DATA: PatternData = {
 					'Synlab CZ, Laboratorní metody: Aktivovaný parciální tromboplastinový test (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Partial Thromboplastin Time. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507772/',
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]
@@ -6233,8 +6166,6 @@ export const PATTERN_DATA: PatternData = {
 				sources: [
 					'Synlab CZ, Laboratorní metody: Fibrinogen (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody',
 					'StatPearls: Laboratory Evaluation of Coagulopathies. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK606118/',
-					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
-					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Croatian Chamber of Medical Biochemists (CCMB) critical risk results, as listed in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
 					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1, 3 and 5 (US adult critical limits, 2024 median of 50 hospital lists), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
 				]

@@ -85,6 +85,32 @@ describe('the pattern data', () => {
 		expect(wrong).toEqual([]);
 	});
 
+	it('cites a critical-value list once, and only beside a span it gave', () => {
+		const lists = [
+			/Šonjić|Croatian Chamber/,
+			/Campbell CA, Horvath/,
+			/Shah A, Dohner/,
+			/Yang D et al|ICSH/
+		];
+		const wrong = (PATTERN_DATA.outside ?? []).flatMap((d) =>
+			(['low', 'high'] as const).flatMap((side) => {
+				const t = d[side];
+				if (!t) return [];
+				return lists.flatMap((list) => {
+					const n = t.sources.filter((s) => list.test(s)).length;
+					if (n > 1) return [`${d.key}.${side} cites ${list.source} ${n} times`];
+					if (n === 1 && !t.critical) return [`${d.key}.${side} cites ${list.source} with no span`];
+					return [];
+				});
+			})
+		);
+		expect(wrong).toEqual([]);
+		const stale = (PATTERN_DATA.outside ?? []).flatMap((d) =>
+			[d.low, d.high].flatMap((t) => t?.sources.filter((s) => /telephone limits/i.test(s)) ?? [])
+		);
+		expect(stale).toEqual([]);
+	});
+
 	it('pairs two different tests once each, with a source and something to say', () => {
 		const pairs = PATTERN_DATA.pairs ?? [];
 		const seen = pairs.map((p) => [p.a, p.b].sort().join('+'));
