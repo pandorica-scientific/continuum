@@ -118,6 +118,9 @@ describe('the pattern data', () => {
 				[p.together, p.aAlone, p.bAlone, p.opposite]
 					.filter((t) => t != null)
 					.map((t) => [p.id, t.says] as const)
+			),
+			...PATTERN_DATA.medications.flatMap((m) =>
+				m.affects.map((a) => [`${m.generic} → ${a.analyte}`, a.how] as const)
 			)
 		];
 		expect(texts.filter(([, says]) => directive.test(says)).map(([id]) => id)).toEqual([]);

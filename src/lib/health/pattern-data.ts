@@ -1811,7 +1811,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'tsh',
-					how: 'Lowers TSH (intended); TSH < 0.1 suggests over-replacement, high TSH under-replacement or poor absorption. Check 6-8 weeks after a dose change.'
+					how: 'Lowers TSH (intended). TSH < 0.1 is often seen with a dose above need, high TSH with a dose below need or poor absorption. Guidelines describe re-testing 6-8 weeks after a dose change.'
 				},
 				{
 					analyte: 'ft4',
@@ -1845,7 +1845,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'neut_abs',
-					how: 'Rare agranulocytosis (usually first 3 months). Neutrophils < 1.0 needs prompt review; fever or sore throat needs urgent review.'
+					how: 'Rare agranulocytosis (usually first 3 months). Guidelines and labels describe neutrophils < 1.0 as a reason for prompt review, and fever or sore throat as a reason for urgent review.'
 				},
 				{
 					analyte: 'alt',
@@ -1910,7 +1910,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'tsh',
-					how: 'Causes hypothyroidism or thyrotoxicosis (iodine load, destructive thyroiditis). Monitor TSH before starting and every 6 months, and for up to a year after stopping.'
+					how: 'Causes hypothyroidism or thyrotoxicosis (iodine load, destructive thyroiditis). Product information and guidelines describe TSH testing before starting, every 6 months, and for up to a year after stopping.'
 				},
 				{
 					analyte: 'ft4',
@@ -1952,7 +1952,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'egfr',
-					how: 'Long-term use can reduce kidney function; monitor every 6 months.'
+					how: 'Long-term use can reduce kidney function; guidelines describe kidney-function tests every 6 months.'
 				},
 				{
 					analyte: 'sodium',
@@ -2286,11 +2286,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'vitamin_b12',
-					how: 'Commonly lowers B12; risk rises with dose and duration. Consider periodic B12, and test it with anaemia or neuropathy.'
+					how: 'Commonly lowers B12; risk rises with dose and duration. Product information describes periodic B12 tests, and testing when anaemia or neuropathy is present.'
 				},
 				{
 					analyte: 'egfr',
-					how: 'No direct effect, but contraindicated at eGFR < 30 and dose reviewed at 30-45.'
+					how: 'No direct effect, but product information lists eGFR < 30 as a contraindication and describes a dose review at 30-45.'
 				}
 			],
 			sources: [
@@ -2322,11 +2322,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'ck',
-					how: 'Muscle symptoms with or without CK rise. CK > 4x ULN needs review, > 10x ULN prompt review (myopathy). SmPCs: stop if > 5x ULN.'
+					how: 'Muscle symptoms with or without CK rise. Guidelines describe CK > 4x ULN as a reason for review and > 10x ULN (myopathy) for prompt review; product information describes stopping above 5x ULN.'
 				},
 				{
 					analyte: 'alt',
-					how: 'Mild transaminase rise common; persistent > 3x ULN warrants dose review.'
+					how: 'Mild transaminase rise common; product information describes a persistent rise > 3x ULN as a reason for dose review.'
 				},
 				{
 					analyte: 'ldl',
@@ -2362,11 +2362,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'ck',
-					how: 'Muscle symptoms with or without CK rise. CK > 4x ULN needs review, > 10x ULN prompt review (myopathy). SmPCs: stop if > 5x ULN.'
+					how: 'Muscle symptoms with or without CK rise. Guidelines describe CK > 4x ULN as a reason for review and > 10x ULN (myopathy) for prompt review; product information describes stopping above 5x ULN.'
 				},
 				{
 					analyte: 'alt',
-					how: 'Mild transaminase rise common; persistent > 3x ULN warrants dose review.'
+					how: 'Mild transaminase rise common; product information describes a persistent rise > 3x ULN as a reason for dose review.'
 				},
 				{
 					analyte: 'ldl',
@@ -2401,11 +2401,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'ck',
-					how: 'Muscle symptoms with or without CK rise. CK > 4x ULN needs review, > 10x ULN prompt review (myopathy). SmPCs: stop if > 5x ULN.'
+					how: 'Muscle symptoms with or without CK rise. Guidelines describe CK > 4x ULN as a reason for review and > 10x ULN (myopathy) for prompt review; product information describes stopping above 5x ULN.'
 				},
 				{
 					analyte: 'alt',
-					how: 'Mild transaminase rise common; persistent > 3x ULN warrants dose review.'
+					how: 'Mild transaminase rise common; product information describes a persistent rise > 3x ULN as a reason for dose review.'
 				},
 				{
 					analyte: 'ldl',
@@ -2429,11 +2429,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'ck',
-					how: 'Muscle symptoms with or without CK rise. CK > 4x ULN needs review, > 10x ULN prompt review (myopathy). SmPCs: stop if > 5x ULN.'
+					how: 'Muscle symptoms with or without CK rise. Guidelines describe CK > 4x ULN as a reason for review and > 10x ULN (myopathy) for prompt review; product information describes stopping above 5x ULN.'
 				},
 				{
 					analyte: 'alt',
-					how: 'Mild transaminase rise common; persistent > 3x ULN warrants dose review.'
+					how: 'Mild transaminase rise common; product information describes a persistent rise > 3x ULN as a reason for dose review.'
 				},
 				{
 					analyte: 'ldl',
@@ -2912,11 +2912,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -2949,11 +2949,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -2981,11 +2981,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3013,11 +3013,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3045,11 +3045,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3079,11 +3079,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3110,11 +3110,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3144,11 +3144,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3167,11 +3167,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3190,11 +3190,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3224,11 +3224,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'potassium',
-					how: 'Raises potassium. Check 2-4 weeks after starting or increasing the dose. 5.5-5.9 review, >= 6.0 usually stop or reduce.'
+					how: 'Raises potassium. Guidelines describe re-testing 2-4 weeks after starting or increasing the dose, a review at 5.5-5.9, and usually stopping or reducing at >= 6.0.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Expected small creatinine rise (eGFR dip) after starting. A rise > 30% within 4 weeks needs review.'
+					how: 'Expected small creatinine rise (eGFR dip) after starting. Guidelines describe a rise > 30% within 4 weeks as a reason for review.'
 				},
 				{
 					analyte: 'egfr',
@@ -3616,7 +3616,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'hct',
-					how: 'Raises haematocrit (erythrocytosis). > 54% pause or adjust.'
+					how: 'Raises haematocrit (erythrocytosis). Guidelines describe pausing or adjusting treatment above 54%.'
 				},
 				{
 					analyte: 'hgb',
@@ -3624,7 +3624,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'psa',
-					how: 'PSA may rise. > 1.4 ug/L rise in the first year, or PSA > 4, needs urology referral.'
+					how: 'PSA may rise. Guidelines describe a rise > 1.4 ug/L in the first year, or PSA > 4, as a reason for urology referral.'
 				},
 				{
 					analyte: 'hdl',
@@ -3653,7 +3653,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'psa',
-					how: 'Lowers PSA by about 50% after 6 months (also the 1 mg hair-loss dose). Double the value for comparison; any confirmed rise from the lowest value needs evaluation.'
+					how: 'Lowers PSA by about 50% after 6 months (also the 1 mg hair-loss dose). Labels describe doubling the value for comparison, and any confirmed rise from the lowest value as a reason for evaluation.'
 				}
 			],
 			sources: [
@@ -3676,7 +3676,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'psa',
-					how: 'Lowers PSA by about 50% after 6 months (also the 1 mg hair-loss dose). Double the value for comparison; any confirmed rise from the lowest value needs evaluation.'
+					how: 'Lowers PSA by about 50% after 6 months (also the 1 mg hair-loss dose). Labels describe doubling the value for comparison, and any confirmed rise from the lowest value as a reason for evaluation.'
 				}
 			],
 			sources: [
@@ -3698,7 +3698,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'inr',
-					how: 'Prolongs INR (intended; usual target 2-3). INR > 5 needs same-day advice.'
+					how: 'Prolongs INR (intended; usual target 2-3). Guidelines describe INR > 5 as a reason for same-day advice.'
 				},
 				{
 					analyte: 'hgb',
@@ -3831,23 +3831,23 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'alt',
-					how: 'Transaminase rise; > 100 U/L withhold and discuss.'
+					how: 'Transaminase rise; guidelines describe withholding and discussing treatment above 100 U/L.'
 				},
 				{
 					analyte: 'neut_abs',
-					how: 'Bone-marrow suppression; neutrophils < 1.6 withhold and discuss.'
+					how: 'Bone-marrow suppression; guidelines describe withholding and discussing treatment at neutrophils < 1.6.'
 				},
 				{
 					analyte: 'plt',
-					how: 'Platelets < 140 withhold and discuss.'
+					how: 'Guidelines describe withholding and discussing treatment at platelets < 140.'
 				},
 				{
 					analyte: 'mcv',
-					how: 'MCV rises (folate antagonism); > 105 review.'
+					how: 'MCV rises (folate antagonism); guidelines describe MCV > 105 as a reason for review.'
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Rise > 30% over 12 months needs review (methotrexate is cleared by the kidneys).'
+					how: 'Guidelines describe a rise > 30% over 12 months as a reason for review (methotrexate is cleared by the kidneys).'
 				}
 			],
 			sources: [
@@ -3882,11 +3882,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'cortisol',
-					how: "Raises cortisol-binding globulin, so total cortisol reads high. Stop 6 weeks before Cushing's testing if clinically possible."
+					how: "Raises cortisol-binding globulin, so total cortisol reads high. Guidelines describe stopping it 6 weeks before Cushing's testing where clinically possible."
 				},
 				{
 					analyte: 'tsh',
-					how: 'Raises thyroxine-binding globulin. In people on levothyroxine the dose need often rises, so TSH climbs; recheck TSH ~6-8 weeks after starting oral oestrogen.'
+					how: 'Raises thyroxine-binding globulin. In people on levothyroxine the dose need often rises, so TSH climbs; guidelines describe re-testing TSH ~6-8 weeks after starting oral oestrogen.'
 				},
 				{
 					analyte: 'triglycerides',
@@ -3930,7 +3930,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'calcium',
-					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol need calcium monitoring.'
+					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol are usually given with calcium monitoring.'
 				}
 			],
 			sources: [
@@ -3948,7 +3948,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'calcium',
-					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol need calcium monitoring.'
+					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol are usually given with calcium monitoring.'
 				}
 			],
 			sources: [
@@ -3975,7 +3975,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'calcium',
-					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol need calcium monitoring.'
+					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol are usually given with calcium monitoring.'
 				}
 			],
 			sources: [
@@ -3993,7 +3993,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'calcium',
-					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol need calcium monitoring.'
+					how: 'Excess raises calcium. Weekly/monthly high-dose products and calcifediol carry the highest risk; calcitriol/alfacalcidol are usually given with calcium monitoring.'
 				}
 			],
 			sources: [
@@ -4007,7 +4007,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'calcium',
-					how: 'Hypocalcaemia, highest risk with CKD and low vitamin D. Correct before each dose.'
+					how: 'Hypocalcaemia, highest risk with CKD and low vitamin D. Product information describes correcting low calcium before starting and checking calcium before each dose.'
 				}
 			],
 			sources: [
@@ -4033,7 +4033,7 @@ export const PATTERN_DATA: PatternData = {
 				},
 				{
 					analyte: 'creatinine',
-					how: 'Can raise creatinine; dose by kidney function.'
+					how: 'Can raise creatinine; product information describes a kidney-function cut-off (not given when creatinine clearance is below 35 mL/min).'
 				}
 			],
 			sources: ['Aclasta SmPC section 4.4']
@@ -4061,11 +4061,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'creatinine',
-					how: "Reduce kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
+					how: "Reduces kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
 				},
 				{
 					analyte: 'potassium',
-					how: 'Raise potassium.'
+					how: 'Raises potassium.'
 				},
 				{
 					analyte: 'hgb',
@@ -4093,11 +4093,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'creatinine',
-					how: "Reduce kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
+					how: "Reduces kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
 				},
 				{
 					analyte: 'potassium',
-					how: 'Raise potassium.'
+					how: 'Raises potassium.'
 				},
 				{
 					analyte: 'hgb',
@@ -4115,11 +4115,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'creatinine',
-					how: "Reduce kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
+					how: "Reduces kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
 				},
 				{
 					analyte: 'potassium',
-					how: 'Raise potassium.'
+					how: 'Raises potassium.'
 				},
 				{
 					analyte: 'hgb',
@@ -4147,11 +4147,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'creatinine',
-					how: "Reduce kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
+					how: "Reduces kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
 				},
 				{
 					analyte: 'potassium',
-					how: 'Raise potassium.'
+					how: 'Raises potassium.'
 				},
 				{
 					analyte: 'hgb',
@@ -4179,11 +4179,11 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'creatinine',
-					how: "Reduce kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
+					how: "Reduces kidney blood flow, especially with ACEi/ARB plus a diuretic ('triple whammy') or dehydration."
 				},
 				{
 					analyte: 'potassium',
-					how: 'Raise potassium.'
+					how: 'Raises potassium.'
 				},
 				{
 					analyte: 'hgb',
@@ -4295,7 +4295,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'egfr',
-					how: 'Expected initial eGFR dip (often 3-5 mL/min, sometimes up to ~30%) in the first weeks. This protects the kidneys and should not by itself be flagged as decline.'
+					how: 'Expected initial eGFR dip (often 3-5 mL/min, sometimes up to ~30%) in the first weeks. This protects the kidneys and is not by itself a sign of decline.'
 				},
 				{
 					analyte: 'hct',
@@ -4318,7 +4318,7 @@ export const PATTERN_DATA: PatternData = {
 			affects: [
 				{
 					analyte: 'egfr',
-					how: 'Expected initial eGFR dip (often 3-5 mL/min, sometimes up to ~30%) in the first weeks. This protects the kidneys and should not by itself be flagged as decline.'
+					how: 'Expected initial eGFR dip (often 3-5 mL/min, sometimes up to ~30%) in the first weeks. This protects the kidneys and is not by itself a sign of decline.'
 				},
 				{
 					analyte: 'hct',
