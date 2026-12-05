@@ -42,6 +42,15 @@ describe('the pattern data', () => {
 		).toEqual([]);
 	});
 
+	it('gives every persistent trend a limit to stay past', () => {
+		const limitless = PATTERN_DATA.trends.filter(
+			(t) =>
+				t.shape === 'persistent' &&
+				[t.above, t.atLeast, t.below, t.atMost, t.outside].every((v) => v === undefined)
+		);
+		expect(limitless.map((t) => t.id)).toEqual([]);
+	});
+
 	it('gives every item a source', () => {
 		const unsourced = [
 			...PATTERN_DATA.derived.filter((d) => d.sources.length === 0).map((d) => d.key),

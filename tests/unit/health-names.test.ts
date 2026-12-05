@@ -101,6 +101,22 @@ describe('matchName', () => {
 		expect(match('Neutrofily')?.ambiguous).toBe(true);
 	});
 
+	it('tells aPTT in seconds from aPTT as a ratio by the unit, or the lack of one', () => {
+		expect(key('APTT', 's')).toBe('aptt');
+		expect(key('aPTT', 'sec')).toBe('aptt');
+		expect(key('APTT', 'R')).toBe('aptt_ratio');
+		expect(key('APTT', 'ratio')).toBe('aptt_ratio');
+		expect(key('APTT', '1')).toBe('aptt_ratio');
+		// Read off a report with nothing printed beside the figure.
+		expect(matchName('APTT', index, { unit: null })?.key).toBe('aptt_ratio');
+		expect(matchName('APTT', index, { unit: '' })?.ambiguous).toBe(false);
+		expect(key('APTT-R')).toBe('aptt_ratio');
+		// No unit known at all, as when searching: still undecided.
+		expect(match('APTT')?.ambiguous).toBe(true);
+		// A blood count with its unit missing is not pushed either way.
+		expect(matchName('Neutrofily', index, { unit: null })?.ambiguous).toBe(true);
+	});
+
 	it('prefers what the household confirmed last time', () => {
 		const learned = new Map([[learnedKey('Spec. glyk. index'), 'hba1c']]);
 		expect(matchName('Spec. glyk. index', index, { learned })).toEqual({

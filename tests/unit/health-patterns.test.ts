@@ -6,6 +6,7 @@ import {
 	matchMedicine,
 	medicineKey,
 	type PatternData,
+	type PatternSubject,
 	type Reading,
 	type TakenMedicine
 } from '$lib/health/patterns';
@@ -317,6 +318,147 @@ describe('health patterns', () => {
 			).findings.map((f) => f.id);
 		expect(ids([5, 3, 4.5])).toEqual(['tsh_crossed']);
 		expect(ids([3, 5, 6])).toEqual([]);
+	});
+
+	it('needs every latest reading past a limit for a persistent trend', () => {
+		const trend = (shape: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
+			compile(
+				{
+					...DATA,
+					trends: [
+						{
+							id: 'stays',
+							analyte: 'egfr',
+							title: 'Stays',
+							severity: 'attention',
+							shape: 'persistent',
+							...shape,
+							minReadings: 2,
+							minSpanDays: 90,
+							says: 'Stays.',
+							sources: ['test'],
+							...extra
+						} as PatternData['trends'][number]
+					]
+				},
+				KNOWN
+			);
+		const ids = (
+			compiled: ReturnType<typeof compile>,
+			values: [string, number, number?][],
+			subject: PatternSubject = woman
+		) =>
+			findPatterns(
+				compiled,
+				new Map([['egfr', values.map(([on, v, high]) => r(on, v, null, high ?? null))]]),
+				subject,
+				[]
+			).findings.map((f) => f.id);
+		const below60 = trend({ below: 60 });
+		expect(
+			ids(below60, [
+				['2024-01-01', 70],
+				['2024-03-01', 55],
+				['2024-07-01', 52]
+			])
+		).toEqual(['stays']);
+		// One back above 60 starts the run again: 52 alone is not 90 days.
+		expect(
+			ids(below60, [
+				['2024-01-01', 55],
+				['2024-03-01', 65],
+				['2024-07-01', 52]
+			])
+		).toEqual([]);
+		// Latest back above 60: not persistent now.
+		expect(
+			ids(below60, [
+				['2024-01-01', 55],
+				['2024-07-01', 58],
+				['2024-09-01', 61]
+			])
+		).toEqual([]);
+		// Too close together.
+		expect(
+			ids(below60, [
+				['2024-06-01', 55],
+				['2024-07-01', 52]
+			])
+		).toEqual([]);
+
+		const atLeast = trend({ atLeast: 60 });
+		expect(
+			ids(atLeast, [
+				['2024-01-01', 60],
+				['2024-07-01', 60]
+			])
+		).toEqual(['stays']);
+
+		// Against each reading's own range, not a figure.
+		const outside = trend({ outside: 'high' });
+		expect(
+			ids(outside, [
+				['2024-01-01', 50, 45],
+				['2024-07-01', 40, 35]
+			])
+		).toEqual(['stays']);
+		expect(
+			ids(outside, [
+				['2024-01-01', 50, 45],
+				['2024-07-01', 40, 45]
+			])
+		).toEqual([]);
+
+		// Only from an age.
+		const adults = trend({ below: 60 }, { ageFrom: 18 });
+		const values: [string, number][] = [
+			['2024-01-01', 55],
+			['2024-07-01', 52]
+		];
+		expect(ids(adults, values)).toEqual(['stays']);
+		expect(ids(adults, values, { sex: 'female', ageOn: () => 12 })).toEqual([]);
+		expect(ids(adults, values, { sex: 'female', ageOn: () => null })).toEqual([]);
+	});
+
+	it('measures an absolute change from before a medicine started', () => {
+		const rise = compile(
+			{
+				...DATA,
+				trends: [
+					{
+						id: 'up_on_calcium',
+						analyte: 'creatinine',
+						title: 'Up',
+						severity: 'attention',
+						shape: 'change',
+						from: 'baseline',
+						above: 14,
+						minReadings: 2,
+						minSpanDays: 0,
+						medication: { anyOf: ['calcium_supplement'] },
+						says: 'Up.',
+						sources: ['test']
+					}
+				]
+			},
+			KNOWN
+		);
+		const ids = (values: [string, number][]) =>
+			findPatterns(rise, new Map([['creatinine', values.map(([on, v]) => r(on, v))]]), woman, [
+				{ name: 'Vitacalcin', startedOn: '2025-01-01', stoppedOn: null }
+			]).findings.map((f) => f.id);
+		expect(
+			ids([
+				['2024-12-01', 70],
+				['2025-06-01', 85]
+			])
+		).toEqual(['up_on_calcium']);
+		expect(
+			ids([
+				['2024-12-01', 72],
+				['2025-06-01', 85]
+			])
+		).toEqual([]);
 	});
 
 	it('says which results a medicine taken at the time is known to move', () => {

@@ -164,7 +164,14 @@ export function parseUnit(raw: string | null | undefined): ParsedUnit | null {
 	if (/^T\/[lL]$/.test(trimmed)) return { dim: 'count_conc', scale: 1e12 };
 
 	const key = unitKey(raw);
-	if (key === '' || key === '-' || key === 'ratio' || key === 'index' || key === 'inr') {
+	if (
+		key === '' ||
+		key === '-' ||
+		key === 'ratio' ||
+		key === 'r' ||
+		key === 'index' ||
+		key === 'inr'
+	) {
 		return { dim: 'unitless', scale: 1 };
 	}
 	if (key === '%') return { dim: 'fraction', scale: 0.01 };
@@ -252,6 +259,8 @@ export function toCanonical(
 	const target = parseUnit(facts.canonicalUnit);
 	let from = parseUnit(unit);
 	if (!target || !from) return null;
+	// A ratio printed with the unit "1" is a ratio all the same.
+	if (target.dim === 'unitless' && from.dim === 'fraction' && from.scale === 1) return value;
 
 	// OCR, or a lab with a lower-case habit, turned G/l into g/l. A blood count
 	// in grams is not a thing, so read it as the count it was.

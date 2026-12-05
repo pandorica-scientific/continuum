@@ -56,9 +56,9 @@ results** starts an empty report for values from a paper that was never scanned.
 
 ### Names in any language
 
-The catalogue knows 71 common tests across blood count, metabolism, kidney,
+The catalogue knows 72 common tests across blood count, metabolism, kidney,
 liver, lipids, thyroid, iron, vitamins, inflammation, clotting, hormones and
-cardiac markers. It knows them by 913 names in English, Czech, German, Polish
+cardiac markers. It knows them by 933 names in English, Czech, German, Polish
 and Spanish, with their usual abbreviations:
 
 - haemoglobin is also `Hb`, `HGB`, `Hämoglobin` and `Hemoglobina`
@@ -81,6 +81,13 @@ printed is converted to that unit:
 
 The value and unit as printed are kept beside the converted one. A unit that
 cannot be converted for that test is shown at review and never charted.
+
+Some labs print one test in two ways that cannot be converted. White cells
+come as a percentage or a count, and aPTT as seconds or, in Czech labs, as a
+ratio to the lab's normal plasma. Each way is a test of its own, sharing its
+names, and the printed unit decides which a line belongs to: `%` or `10^9/l`,
+`s` or `ratio`, `R` or `1`. A line read with no unit beside the figure is the
+ratio.
 
 ### Ranges for this person
 
@@ -132,8 +139,12 @@ The rules live in `src/lib/health/pattern-data.ts`, run by
   creatinine up by more than 30 % since starting an ACE inhibitor or ARB
   (measured from the last reading before the medicine), HbA1c crossing into
   the prediabetes range, haemoglobin down 15 % since the previous test, and
-  others. Each is one of four shapes: a slope per year, a relative change, a
-  crossing between the last two readings, or a run of rises or falls.
+  results that stay off: eGFR below 60 for more than 3 months, TSH 10 or more
+  on tests 3 months apart, HbA1c in the diabetes range on two tests, ALT above
+  range for more than 6 months. Each is one of six shapes: a slope per year, a
+  relative or absolute change, a crossing between the last two readings, a run
+  of rises or falls, or the latest readings all past a limit, where one
+  reading back in range starts the count again.
 - **Medicines and what they move**: a medicine on the list is matched by its
   generic or Czech, German, Polish, Spanish or brand name, and a test's page
   says what it is known to do to that value.

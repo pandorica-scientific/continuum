@@ -82,7 +82,23 @@ export type TrendShape =
 	| { shape: 'slope_per_year'; below?: number; above?: number }
 	| { shape: 'relative_change'; from: 'baseline' | 'previous'; below?: number; above?: number }
 	| { shape: 'crosses'; threshold: number; direction: 'up' | 'down' }
-	| { shape: 'consecutive'; count: number; direction: 'up' | 'down' };
+	| { shape: 'consecutive'; count: number; direction: 'up' | 'down' }
+	/** Like `relative_change`, in the test's own unit rather than a fraction. */
+	| { shape: 'change'; from: 'baseline' | 'previous'; below?: number; above?: number }
+	/**
+	 * The latest readings, unbroken, all past a limit: above or below a figure
+	 * (`above` and `below` strict, `atLeast` and `atMost` not), or outside the
+	 * range each was held against (`outside`). `minReadings` and `minSpanDays`
+	 * then count that run alone, so one reading back in range starts it again.
+	 */
+	| {
+			shape: 'persistent';
+			above?: number;
+			atLeast?: number;
+			below?: number;
+			atMost?: number;
+			outside?: 'high' | 'low';
+	  };
 
 export type TrendDef = TrendShape & {
 	id: string;
@@ -93,6 +109,8 @@ export type TrendDef = TrendShape & {
 	minSpanDays: number;
 	/** Only readings this recent count; the trend is about now, not a decade ago. */
 	maxSpanDays?: number;
+	/** Only from this age, in years, on the latest reading's day. */
+	ageFrom?: number;
 	medication?: MedicationCondition | null;
 	unlessMedication?: readonly string[];
 	says: string;
@@ -410,6 +428,28 @@ function beyond(value: number, limits: { below?: number; above?: number }): bool
 	);
 }
 
+/** The reading a change is measured from. */
+function changeFrom(
+	from: 'baseline' | 'previous',
+	readings: readonly Reading[],
+	startedOn: string | null
+): Reading | undefined {
+	if (from === 'previous') return readings[readings.length - 2];
+	if (!startedOn) return readings[0];
+	return readings.findLast((r) => r.on <= startedOn) ?? readings.find((r) => r.on > startedOn);
+}
+
+/** Whether one reading is past a `persistent` trend's limit. */
+function pastLimit(def: Extract<TrendShape, { shape: 'persistent' }>, r: Reading): boolean {
+	if (def.above !== undefined && !(r.value > def.above)) return false;
+	if (def.atLeast !== undefined && !(r.value >= def.atLeast)) return false;
+	if (def.below !== undefined && !(r.value < def.below)) return false;
+	if (def.atMost !== undefined && !(r.value <= def.atMost)) return false;
+	if (def.outside === 'high' && !(r.high !== null && r.value > r.high)) return false;
+	if (def.outside === 'low' && !(r.low !== null && r.value < r.low)) return false;
+	return true;
+}
+
 /**
  * `startedOn` is when the medicine a trend is about began, if it is about one:
  * a change is then measured from the last reading before it, or failing that
@@ -425,16 +465,18 @@ function trendHolds(
 		case 'slope_per_year':
 			return beyond(slopePerYear(readings), def);
 		case 'relative_change': {
-			const from =
-				def.from === 'previous'
-					? readings[readings.length - 2]
-					: startedOn
-						? (readings.findLast((r) => r.on <= startedOn) ??
-							readings.find((r) => r.on > startedOn))
-						: readings[0];
+			const from = changeFrom(def.from, readings, startedOn);
 			if (!from || from === last || from.value === 0) return false;
 			return beyond((last.value - from.value) / from.value, def);
 		}
+		case 'change': {
+			const from = changeFrom(def.from, readings, startedOn);
+			if (!from || from === last) return false;
+			return beyond(last.value - from.value, def);
+		}
+		case 'persistent':
+			// The run was cut to the readings that hold before this was called.
+			return readings.length > 0;
 		case 'crosses': {
 			const previous = readings[readings.length - 2];
 			if (!previous) return false;
@@ -457,15 +499,25 @@ function trendHolds(
 function evaluateTrend(
 	def: TrendDef,
 	series: (key: string) => readonly Reading[] | undefined,
-	taken: readonly { medicine: TakenMedicine; classes: Set<string> }[]
+	taken: readonly { medicine: TakenMedicine; classes: Set<string> }[],
+	subject: PatternSubject
 ): Finding | null {
 	const all = series(def.analyte);
 	if (!all?.length) return null;
 	const last = all[all.length - 1];
-	const readings = def.maxSpanDays
+	if (def.ageFrom !== undefined) {
+		const age = subject.ageOn(last.on);
+		if (age === null || age < def.ageFrom) return null;
+	}
+	let readings = def.maxSpanDays
 		? all.filter((r) => daysBetween(r.on, last.on) <= def.maxSpanDays!)
 		: [...all];
-	if (readings.length < def.minReadings) return null;
+	if (def.shape === 'persistent') {
+		let start = readings.length;
+		while (start > 0 && pastLimit(def, readings[start - 1])) start--;
+		readings = readings.slice(start);
+	}
+	if (readings.length === 0 || readings.length < def.minReadings) return null;
 	if (daysBetween(readings[0].on, last.on) < def.minSpanDays) return null;
 	const gate = medicineGate(def.medication, def.unlessMedication, taken, last.on);
 	if (!gate.pass || !trendHolds(def, readings, gate.startedOn)) return null;
@@ -507,7 +559,7 @@ export function findPatterns(
 		if (finding) findings.push(finding);
 	}
 	for (const trend of compiled.trends) {
-		const finding = evaluateTrend(trend, series, taken);
+		const finding = evaluateTrend(trend, series, taken, subject);
 		if (finding) findings.push(finding);
 	}
 	findings.sort(

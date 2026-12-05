@@ -3354,7 +3354,7 @@ export const REFERENCE: Record<string, Reference> = {
 				high: 37
 			}
 		],
-		note: "Results depend heavily on the reagent and analyser, so seconds from one lab do not carry over to another and the lab's printed range comes first. The bands follow a UK table (North Bristol NHS, based on Toulon), adults 25–37 s, with the newborn upper limit raised to 55 s because aPTT is longest in the first week (Andrew; Williams); they could not be checked against the primary sources. Children often run a few seconds longer than adults. Czech labs report aPTT as a ratio (for example 0.8–1.2), not seconds; a ratio cannot be converted and must not be compared with these bands. Heparin prolongs aPTT on purpose.",
+		note: "Results depend heavily on the reagent and analyser, so seconds from one lab do not carry over to another and the lab's printed range comes first. The bands follow a UK table (North Bristol NHS, based on Toulon), adults 25–37 s, with the newborn upper limit raised to 55 s because aPTT is longest in the first week (Andrew; Williams); they could not be checked against the primary sources. Children often run a few seconds longer than adults. Czech labs report aPTT as a ratio instead of seconds; a ratio cannot be converted to seconds, so those readings are kept as the separate aPTT ratio test. Heparin prolongs aPTT on purpose.",
 		sources: [
 			'https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=A&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=f0574737a559d36e88c99b17cb1d12fc',
 			'North Bristol NHS Trust (Severn Pathology), Reference Ranges for Coagulation Tests (0-28 d 28-46 s, 1-11 mo 25-41 s, 1-5 y 24-39 s, 6-10 y 27-39 s, adult 25-37 s): https://www.nbt.nhs.uk/sites/default/files/document/Reference%20Ranges%20for%20Coagulation%20Tests.pdf',
@@ -3363,6 +3363,43 @@ export const REFERENCE: Record<string, Reference> = {
 			'Peterborough Pathology coagulation screen (citing Williams et al.): full term birth-5 days 33-55 s: http://www.pch-pathlab.com/cms/?q=node%2F449',
 			'Monagle P et al. Thromb Haemost 2006;95:362-72: https://doi.org/10.1160/TH05-01-0047',
 			'Czech Society of Haematology (ČHS ČLS JEP) aPTT ratio intervals, Synlab CZ handbook: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody?tx_ajlvz_parameter%5Babc%5D=A&tx_ajlvz_parameter%5Baction%5D=list&tx_ajlvz_parameter%5Bcontroller%5D=Parameter&cHash=f0574737a559d36e88c99b17cb1d12fc'
+		]
+	},
+	aptt_ratio: {
+		kind: 'population',
+		ranges: [
+			{
+				ageTo: 0.077,
+				low: 0.8,
+				high: 1.5
+			},
+			{
+				ageFrom: 0.077,
+				ageTo: 1,
+				low: 0.8,
+				high: 1.3
+			},
+			{
+				ageFrom: 1,
+				ageTo: 11,
+				low: 0.8,
+				high: 1.2
+			},
+			{
+				ageFrom: 11,
+				ageTo: 16,
+				low: 0.8,
+				high: 1.3
+			},
+			{
+				ageFrom: 16,
+				low: 0.8,
+				high: 1.2
+			}
+		],
+		note: "The patient's clotting time divided by that of the lab's normal plasma, so it carries over between labs better than seconds do. Bands are the Czech Haematology Society's, as Synlab CZ prints them: 0.8–1.5 in the first 4 weeks, 0.8–1.3 to age 1 and again from 11 to 16, and 0.8–1.2 otherwise. Heparin and direct thrombin inhibitors lengthen it on purpose, as do missing clotting factors, liver disease and vitamin K deficiency; the contraceptive pill and oestrogen can shorten it. It is not used to monitor low-molecular-weight heparin.",
+		sources: [
+			'Synlab CZ laboratory handbook, Aktivovaný parciální tromboplastinový test APTT, reference limits per the current Czech Society of Haematology (ČHS ČLS JEP) recommendation: https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody'
 		]
 	},
 	fibrinogen: {

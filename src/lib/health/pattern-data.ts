@@ -4524,6 +4524,142 @@ export const PATTERN_DATA: PatternData = {
 				'MHRA Drug Safety Update June 2022: metformin and reduced vitamin B12 levels - new advice for monitoring patients at risk (EU PRAC/CMDh SmPC update 2022)',
 				'NICE NG239 Vitamin B12 deficiency in over 16s: diagnosis and management (2024): total B12 in the indeterminate zone (about 180-350 ng/L, ~133-258 pmol/L) needs active B12 or MMA'
 			]
+		},
+		{
+			id: 'egfr_below_60_persistent',
+			analyte: 'egfr',
+			title: 'Kidney function (eGFR) below 60 for over 3 months',
+			severity: 'attention',
+			shape: 'persistent',
+			below: 60,
+			minReadings: 2,
+			minSpanDays: 90,
+			says: 'Kidney function (eGFR) has stayed below 60 for more than 3 months, the time point kidney guidelines use for long-term kidney disease. A urine albumin test usually comes next. Worth discussing with your doctor.',
+			sources: [
+				'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314'
+			]
+		},
+		{
+			id: 'hba1c_diabetes_confirmed',
+			analyte: 'hba1c',
+			title: 'HbA1c in the diabetes range on two tests',
+			severity: 'attention',
+			shape: 'persistent',
+			atLeast: 48,
+			minReadings: 2,
+			minSpanDays: 1,
+			maxSpanDays: 365,
+			says: 'HbA1c has been in the diabetes range on two separate tests. Guidelines look for two results like this, or two different tests that agree, before drawing a conclusion. Worth booking a visit with your doctor.',
+			sources: [
+				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
+			]
+		},
+		{
+			id: 'fasting_glucose_confirmed',
+			analyte: 'glucose',
+			title: 'Glucose 7.0 or more on two days',
+			severity: 'attention',
+			shape: 'persistent',
+			atLeast: 7.0,
+			minReadings: 2,
+			minSpanDays: 1,
+			maxSpanDays: 365,
+			says: "Glucose has been 7.0 or more on two separate days. If both were fasting samples, that is in the diabetes range by the guidelines' measure; a sample after eating reads higher. Worth booking a visit with your doctor.",
+			sources: [
+				'American Diabetes Association. Standards of Care in Diabetes-2026, Section 2 Diagnosis and Classification (Diabetes Care 2026;49 Suppl 1; doi 10.2337/dc26-S002): diabetes A1C >= 48 mmol/mol or FPG >= 7.0; prediabetes A1C 39-47 or FPG 5.6-6.9; two abnormal results from different tests at the same time, or the same test on two occasions'
+			]
+		},
+		{
+			id: 'psa_rise_on_testosterone',
+			analyte: 'psa',
+			title: 'PSA up by more than 1.4 on testosterone',
+			severity: 'attention',
+			shape: 'change',
+			from: 'baseline',
+			above: 1.4,
+			minReadings: 2,
+			minSpanDays: 30,
+			maxSpanDays: 365,
+			medication: {
+				anyOf: ['testosterone']
+			},
+			says: 'PSA has risen by more than 1.4 since before testosterone treatment started, within its first year. Endocrine guidelines suggest a urology opinion at this point. Worth contacting your prescriber.',
+			sources: [
+				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44 (Hct > 54%: stop until it falls; urology referral if PSA > 4 ng/mL or rise > 1.4 ng/mL within 12 months)'
+			]
+		},
+		{
+			id: 'calcium_repeatedly_high',
+			analyte: 'calcium_corrected',
+			title: 'Adjusted calcium 2.6 or more on two tests',
+			severity: 'attention',
+			shape: 'persistent',
+			atLeast: 2.6,
+			minReadings: 2,
+			minSpanDays: 1,
+			says: 'Calcium (adjusted for albumin) has been 2.6 or more on two separate tests. UK guidance recommends a parathyroid hormone (PTH) test at this point. Worth raising with your doctor.',
+			sources: [
+				'NICE NG132 Hyperparathyroidism (primary): diagnosis, assessment and initial management (2019): measure PTH if albumin-adjusted calcium is 2.6 mmol/L or above on two occasions'
+			]
+		},
+		{
+			id: 'tsh_above_10_repeated',
+			analyte: 'tsh',
+			title: 'TSH 10 or more, 3 months apart',
+			severity: 'attention',
+			shape: 'persistent',
+			atLeast: 10,
+			minReadings: 2,
+			minSpanDays: 90,
+			unlessMedication: ['thyroid_hormone'],
+			says: 'TSH has been 10 or more on tests at least 3 months apart. UK guidance suggests discussing levothyroxine treatment at this point. Worth booking a visit.',
+			sources: [
+				'NICE NG145 Thyroid disease: assessment and management (2019)',
+				'Pearce SHS et al. 2013 ETA Guideline: Management of subclinical hypothyroidism. Eur Thyroid J 2013;2:215-28'
+			]
+		},
+		{
+			id: 'eosinophils_persistently_high',
+			analyte: 'eos_abs',
+			title: 'Eosinophils clearly raised a month apart',
+			severity: 'attention',
+			shape: 'persistent',
+			atLeast: 1.5,
+			minReadings: 2,
+			minSpanDays: 30,
+			says: 'Eosinophils (white cells involved in allergy and parasites) have been clearly raised on two tests a month or more apart. Doctors usually look for a cause at this level. Worth raising with your doctor.',
+			sources: [
+				'Valent P et al. Contemporary consensus proposal on criteria and classification of eosinophilic disorders (ICOG-EO). J Allergy Clin Immunol 2012;130:607-12; Butt NM et al. BSH guideline for the investigation and management of eosinophilia. Br J Haematol 2017;176:553-72 (hypereosinophilia >= 1.5 x10^9/L on two occasions >= 1 month apart)'
+			]
+		},
+		{
+			id: 'lymphocytes_persistently_high',
+			analyte: 'lymph_abs',
+			title: 'Lymphocytes above 5 for over 3 months',
+			severity: 'attention',
+			shape: 'persistent',
+			above: 5.0,
+			minReadings: 2,
+			minSpanDays: 90,
+			ageFrom: 18,
+			says: 'Lymphocytes have stayed above 5 for three months or more. After an infection they usually settle, so a persistent rise is worth asking your doctor about (a blood film is the usual next step).',
+			sources: [
+				'Hallek M et al. iwCLL guidelines for diagnosis, indications for treatment, response assessment and supportive management of CLL. Blood 2018;131:2745-60 (>= 5 x10^9/L clonal B lymphocytes); BSH CLL guideline 2018'
+			]
+		},
+		{
+			id: 'alt_persistently_high',
+			analyte: 'alt',
+			title: 'ALT above range for over 6 months',
+			severity: 'attention',
+			shape: 'persistent',
+			outside: 'high',
+			minReadings: 2,
+			minSpanDays: 180,
+			says: 'ALT has stayed above range for more than 6 months. Liver guidelines recommend looking for a cause (fatty liver, alcohol, viruses, medicines, iron) whatever the level. Worth discussing with your doctor.',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (BSG). Gut 2018;67:6-19'
+			]
 		}
 	]
 };

@@ -1280,6 +1280,41 @@ const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 		plausible: [10, 250]
 	},
 	{
+		// The same test as a ratio to the lab's normal plasma, as Czech labs
+		// report it. Seconds cannot be turned into a ratio without that normal,
+		// so it is a test of its own; the two share their names and the printed
+		// unit decides, a line with no unit at all being the ratio.
+		key: 'aptt_ratio',
+		category: 'coagulation',
+		names: {
+			en: 'aPTT ratio',
+			cs: 'Aktivovaný parciální tromboplastinový test',
+			pl: 'Czas kaolinowo-kefalinowy',
+			de: 'Partielle Thromboplastinzeit',
+			es: 'Tiempo de tromboplastina parcial activada'
+		},
+		aliases: [
+			'aPTT',
+			'APTT',
+			'PTT',
+			'TTPA',
+			'TTPa',
+			'Activated partial thromboplastin time',
+			'Aktivovaný parciální tromboplastinový čas',
+			'APTT-R',
+			'APTT R',
+			'aPTT ratio',
+			'APTT ratio',
+			'Ratio APTT',
+			'APTT poměr',
+			'aPTT-Ratio',
+			'Ratio TTPA'
+		],
+		canonicalUnit: '',
+		decimals: 2,
+		plausible: [0.3, 10]
+	},
+	{
 		key: 'fibrinogen',
 		category: 'coagulation',
 		names: {

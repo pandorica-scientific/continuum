@@ -257,7 +257,9 @@ function choose(
 ): NameMatch | null {
 	let candidates = [...keys];
 	if (candidates.length === 0) return null;
-	if (candidates.length > 1 && unit) {
+	// A unit left out (undefined) says nothing; a line read with none printed
+	// (null or empty) fits only a test that has none, such as aPTT as a ratio.
+	if (candidates.length > 1 && unit !== undefined) {
 		const fitting = candidates.filter((key) => {
 			const analyte = index.analytes.get(key);
 			return analyte ? convertible(unit, analyte) : false;
