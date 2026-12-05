@@ -102,11 +102,18 @@ describe('pairs', () => {
 		expect(ids(liver, alt, up)).toBe('alt_bilirubin_bilirubin_alone');
 		const down = [r('2025-01-01', 20, 0, 21), r('2025-06-01', 8, 0, 21)];
 		expect(ids(liver, alt, down)).toBeNull();
+		// Moved clearly but still inside its range: drift, unless the split is the point.
+		const within = [r('2025-01-01', 8, 0, 21), r('2025-06-01', 15, 0, 21)];
+		expect(ids(liver, alt, within)).toBeNull();
+		const anyway = { ...liver, bAlone: { ...liver.bAlone!, require: 'none' as const } };
+		expect(ids(anyway, alt, within)).toBe('alt_bilirubin_bilirubin_alone');
 	});
 
 	it('flags partners moving against their relation', () => {
 		const tsh = [r('2025-01-01', 2, 0.27, 4.2), r('2025-06-01', 5, 0.27, 4.2)];
 		const ft4 = [r('2025-01-03', 14, 12, 22), r('2025-06-02', 19, 12, 22)];
+		const tshIn = [r('2025-01-01', 1, 0.27, 4.2), r('2025-06-01', 2.5, 0.27, 4.2)];
+		expect(ids(thyroid, tshIn, ft4)).toBeNull();
 		const found = pairFinding(thyroid, tsh, ft4, (key) => variation[key])!;
 		expect(found.id).toBe('tsh_ft4_opposite');
 		expect(found.values[0]).toMatchObject({ key: 'tsh', change: 1.5, since: '2025-01-01' });

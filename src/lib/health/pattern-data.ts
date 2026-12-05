@@ -4662,7 +4662,2217 @@ export const PATTERN_DATA: PatternData = {
 			]
 		}
 	],
-	outside: [],
-	variation: {},
-	pairs: []
+	outside: [
+		{
+			key: 'wbc',
+			low: {
+				title: 'White cells below range',
+				says: 'A mildly low white cell count is common after a viral infection and in some healthy people, including many of African or Middle Eastern ancestry, who simply run lower. Some medicines (for example antithyroid drugs, some antibiotics, chemotherapy and immune-suppressing drugs) and low B12 or folate can also lower it. Doctors usually look at which type of white cell is low, especially neutrophils, and repeat the count.',
+				severity: 'attention',
+				promptAt: 2.0,
+				promptSays:
+					'A white cell count this low is one labs phone doctors about, because it can mean a higher risk of infection. Contact your doctor today, and urgently if you have a fever or feel unwell.',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
+				]
+			},
+			high: {
+				title: 'White cells above range',
+				says: 'A raised white cell count is most often the body reacting to an infection or inflammation. Smoking, stress, hard exercise, pregnancy, obesity and steroid tablets (such as prednisone) also push it up. Doctors usually look at which type of white cell is raised and repeat the count once any illness has passed.',
+				severity: 'attention',
+				promptAt: 30,
+				promptSays:
+					'A white cell count this high is one labs phone doctors about. Contact your doctor today, or emergency services if you feel very unwell.',
+				sources: [
+					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/',
+					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/'
+				]
+			}
+		},
+		{
+			key: 'rbc',
+			low: {
+				title: 'Red cell count below range',
+				says: 'A low red cell count usually goes with low haemoglobin and points the same way: possible anaemia, for example from iron loss, low B12 or folate, kidney disease or long-term inflammation. Pregnancy lowers it naturally because the blood is more diluted. Doctors read it together with haemoglobin and the red cell size (MCV) and often check iron stores.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/'
+				]
+			},
+			high: {
+				title: 'Red cell count above range',
+				says: 'A high red cell count often comes with dehydration, smoking or living at altitude. A high count with small red cells (low MCV) and normal iron can be a harmless inherited trait such as thalassaemia carrier status. If haemoglobin and haematocrit are high too, doctors usually repeat the test and may look for causes of extra red cell production.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/'
+				]
+			}
+		},
+		{
+			key: 'hgb',
+			low: {
+				title: 'Haemoglobin below range',
+				says: 'Low haemoglobin means anaemia, which can cause tiredness and breathlessness. The most common cause is iron deficiency (heavy periods, blood loss from the gut, diet); others include low B12 or folate, kidney disease and long-term inflammation. Pregnancy lowers haemoglobin a little. Doctors usually check ferritin, the red cell size (MCV), B12 and folate, and ask about blood loss.',
+				severity: 'attention',
+				promptAt: 70,
+				promptSays:
+					'Haemoglobin this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are breathless, have chest pain, feel faint or are bleeding.',
+				sources: [
+					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Haemoglobin above range',
+				says: 'A raised haemoglobin is often due to dehydration (a concentrated sample), smoking, living at altitude, sleep apnoea, or testosterone treatment. Less often the bone marrow makes too many red cells on its own. Doctors usually repeat the test when well hydrated and look at haematocrit and the rest of the count.',
+				severity: 'attention',
+				promptAt: 200,
+				promptSays:
+					'Haemoglobin this high is one labs phone doctors about. Contact your doctor today.',
+				sources: [
+					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'hct',
+			low: {
+				title: 'Haematocrit below range',
+				says: 'Haematocrit is the share of the blood made up of red cells, so a low value usually means anaemia and moves together with haemoglobin. Pregnancy and a drip of fluids before the sample dilute the blood and lower it. Doctors read it with haemoglobin and the red cell indices and look for the cause of any anaemia.',
+				severity: 'attention',
+				promptAt: 20,
+				promptSays:
+					'A haematocrit this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you feel faint, breathless or are bleeding.',
+				sources: [
+					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
+					'StatPearls: Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499994/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			},
+			high: {
+				title: 'Haematocrit above range',
+				says: 'A high haematocrit is often from dehydration, smoking, altitude or testosterone treatment, and a repeat test when well hydrated is often normal. If it stays high, doctors look for conditions that make the body produce more red cells, or that the marrow overproduces them.',
+				severity: 'attention',
+				promptAt: 60,
+				promptSays:
+					'A haematocrit this high is one labs phone doctors about, because the blood is thick enough to raise the risk of clots. Contact your doctor today.',
+				sources: [
+					'StatPearls: Hematocrit. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542276/',
+					'StatPearls: Polycythemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK526081/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'mcv',
+			low: {
+				title: 'Red cells smaller than usual (MCV low)',
+				says: 'Small red cells are most often a sign of iron deficiency, even before haemoglobin falls. A common harmless alternative is an inherited thalassaemia trait, where the red cell count is often high and iron is normal. Doctors usually check ferritin and, if iron is normal, may test for thalassaemia.',
+				severity: 'attention',
+				sources: [
+					'StatPearls: Mean Corpuscular Volume. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545275/',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			},
+			high: {
+				title: 'Red cells larger than usual (MCV high)',
+				says: 'Large red cells are often linked to alcohol, low vitamin B12 or folate, an underactive thyroid, liver disease, or medicines such as methotrexate, hydroxyurea and some HIV and seizure drugs. Pregnancy and a recent bleed (young red cells are larger) can raise it a little. Doctors usually check B12, folate, liver tests and TSH.',
+				severity: 'attention',
+				sources: [
+					'StatPearls: Mean Corpuscular Volume. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545275/',
+					'StatPearls: Vitamin B12 Deficiency. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441923/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'mch',
+			low: {
+				title: 'Haemoglobin per red cell below range (MCH low)',
+				says: 'A low MCH means each red cell carries less haemoglobin, and it usually goes with small red cells (low MCV). The common causes are iron deficiency and inherited thalassaemia trait. Doctors read it alongside MCV and ferritin.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Mean Corpuscular Volume. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545275/',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			},
+			high: {
+				title: 'Haemoglobin per red cell above range (MCH high)',
+				says: 'A high MCH usually goes with large red cells (high MCV) and has the same causes: alcohol, low B12 or folate, thyroid or liver problems, or some medicines. On its own and only slightly raised it rarely matters. Doctors read it alongside MCV.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Mean Corpuscular Volume. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545275/'
+				]
+			}
+		},
+		{
+			key: 'mchc',
+			low: {
+				title: 'Haemoglobin concentration in red cells below range (MCHC low)',
+				says: 'A slightly low MCHC on its own is common and usually of little consequence. A clearly low MCHC (pale red cells) is most often seen with iron deficiency or thalassaemia trait. Doctors read it alongside MCV and ferritin.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			},
+			high: {
+				title: 'Haemoglobin concentration in red cells above range (MCHC high)',
+				says: 'A high MCHC is most often a measuring artefact, for example from fatty (lipaemic) blood after a meal, a damaged (haemolysed) sample or clumping of red cells in the cold. Less often it reflects red cells that are rounder than usual, as in hereditary spherocytosis. Doctors usually repeat the count before reading much into it.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'rdw',
+			low: null,
+			high: {
+				title: 'Red cell sizes vary more than usual (RDW high)',
+				says: 'A high RDW means the red cells are of mixed sizes. It is often seen early in iron, B12 or folate deficiency, after a bleed or recent treatment when new cells are being made, and in mixed anaemias. On its own with normal haemoglobin it is usually of little consequence; doctors read it with MCV and ferritin.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Iron-Deficiency Anemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448065/'
+				]
+			}
+		},
+		{
+			key: 'plt',
+			low: {
+				title: 'Platelets below range',
+				says: 'Mildly low platelets are common and often harmless: platelets can clump in the tube and be undercounted, and counts drop during viral infections, in pregnancy and with heavy alcohol use. Other causes include medicines, an enlarged spleen, liver disease and immune conditions. Doctors usually repeat the count (sometimes in a different tube) and look at the trend.',
+				severity: 'attention',
+				promptAt: 20,
+				promptSays:
+					'Platelets this low is a level labs phone doctors about, because it raises the risk of bleeding. Contact your doctor today, and seek urgent care if you have unusual bleeding or bruising.',
+				sources: [
+					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Platelets above range',
+				says: 'Raised platelets are usually a reaction to something else: infection, inflammation, iron deficiency, recent bleeding or surgery, or after the spleen has been removed. Less often the bone marrow makes too many on its own. Doctors usually check iron and CRP and repeat the count after a few weeks.',
+				severity: 'attention',
+				promptAt: 1000,
+				promptSays:
+					'A platelet count this high is one labs phone doctors about. Contact your doctor today.',
+				sources: [
+					'StatPearls: Secondary Thrombocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560810/',
+					'Yang D et al. An evaluation of adult critical result policies in haematology. Ann Transl Med 2019;7:47, Table 2 (incl. ICSH 2016 survey modes, CAP, Croatia), https://pmc.ncbi.nlm.nih.gov/articles/PMC6389582/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'mpv',
+			low: {
+				title: 'Platelets smaller than usual (MPV low)',
+				says: 'A low mean platelet volume on its own is rarely meaningful. It is sometimes seen when the bone marrow is making fewer platelets, and the value varies with the analyser and how long the sample stood. Doctors usually only read it together with the platelet count.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/'
+				]
+			},
+			high: {
+				title: 'Platelets larger than usual (MPV high)',
+				says: 'Larger platelets are usually young platelets, seen when the body is replacing platelets quickly, for example when they are used up or destroyed. The value also rises the longer a sample stands before testing. It mainly matters if the platelet count is also abnormal; doctors read the two together.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Thrombocytopenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542208/'
+				]
+			}
+		},
+		{
+			key: 'neut_pct',
+			low: {
+				title: 'Neutrophil share below range',
+				says: 'The percentage only shows the mix of white cells, so a low neutrophil share often just means another type (usually lymphocytes, for example during a viral infection) makes up more. What matters is the absolute neutrophil count. Doctors look at the absolute numbers rather than the percentages.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/'
+				]
+			},
+			high: {
+				title: 'Neutrophil share above range',
+				says: 'A high neutrophil share is common with bacterial infections, inflammation, stress, hard exercise and steroid tablets. The percentage alone says little; the absolute neutrophil count and the total white cell count matter more. Doctors look at the absolute numbers.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/'
+				]
+			}
+		},
+		{
+			key: 'neut_abs',
+			low: {
+				title: 'Neutrophils below range',
+				says: 'Neutrophils are the white cells that fight bacteria. A mildly low count is common after viral infections and in some healthy people, especially of African or Middle Eastern ancestry, who normally run lower. Medicines (for example antithyroid drugs, some antibiotics, clozapine, chemotherapy) and low B12 or folate can lower it. Doctors usually repeat the count and review medicines.',
+				severity: 'attention',
+				promptAt: 0.5,
+				promptSays:
+					'A neutrophil count this low is one labs phone doctors about, because infections can become serious quickly. Contact your doctor today, and urgently if you have a fever, sore throat or feel unwell.',
+				sources: [
+					'StatPearls: Neutropenia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507702/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Neutrophils above range',
+				says: 'A raised neutrophil count is most often a reaction to bacterial infection or inflammation. Smoking, stress, hard exercise, pregnancy, obesity and steroid tablets also raise it. Doctors usually repeat the count once any illness has passed and check CRP.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Neutrophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570571/',
+					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/'
+				]
+			}
+		},
+		{
+			key: 'lymph_pct',
+			low: {
+				title: 'Lymphocyte share below range',
+				says: 'A low lymphocyte share often just reflects more neutrophils, as during a bacterial infection or stress. The absolute lymphocyte count matters more than the percentage. Doctors look at the absolute numbers.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			},
+			high: {
+				title: 'Lymphocyte share above range',
+				says: 'A high lymphocyte share is common during and after viral infections, and it can also simply reflect a low neutrophil count. The absolute lymphocyte count matters more than the percentage. Doctors look at the absolute numbers.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Lymphocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549819/'
+				]
+			}
+		},
+		{
+			key: 'lymph_abs',
+			low: {
+				title: 'Lymphocytes below range',
+				says: 'A low lymphocyte count is common during acute illness, stress, after surgery and with steroid tablets, and it usually recovers. It is also seen with heavy alcohol use, malnutrition, some immune conditions and treatments that suppress the immune system. Doctors usually repeat the count once you are well.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/',
+					'StatPearls: Leukocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560882/'
+				]
+			},
+			high: {
+				title: 'Lymphocytes above range',
+				says: 'A raised lymphocyte count is most often a reaction to a viral infection (for example glandular fever or a cold) and settles within weeks. Smokers and people after spleen removal can run higher. If it stays raised for months, especially in older adults, doctors usually look at a blood film.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Lymphocytosis. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549819/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'mono_pct',
+			low: {
+				title: 'Monocyte share below range',
+				says: 'A low monocyte share on its own is usually of little consequence and often follows steroid tablets or acute stress. The absolute count matters more. Doctors look at the absolute numbers.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			},
+			high: {
+				title: 'Monocyte share above range',
+				says: 'A high monocyte share is common while recovering from an infection and with long-standing inflammation. The absolute count matters more than the percentage. Doctors look at the absolute numbers.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'mono_abs',
+			low: {
+				title: 'Monocytes below range',
+				says: 'A low monocyte count is uncommon and often follows steroid tablets, acute stress or infection. Rarely it is seen with bone marrow problems or some immune conditions. Doctors usually repeat the count and read it with the rest of the differential.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			},
+			high: {
+				title: 'Monocytes above range',
+				says: 'Raised monocytes are often seen while recovering from an infection, with long-standing infections such as tuberculosis, inflammatory bowel disease or other autoimmune conditions, and in smokers. If they stay raised without explanation, especially in older adults, doctors usually look at a blood film.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'eos_pct',
+			low: null,
+			high: {
+				title: 'Eosinophil share above range',
+				says: 'Eosinophils rise with allergies, hay fever, asthma and eczema, with some medicines, and with parasitic infections such as worms. A mildly raised share is common and often harmless. Doctors look at the absolute count and ask about allergies, travel and medicines.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Eosinophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560929/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'eos_abs',
+			low: null,
+			high: {
+				title: 'Eosinophils above range',
+				says: 'Raised eosinophils are most often linked to allergies, asthma, eczema or hay fever, to medicines, or to parasitic infections (worms), especially after travel. Mild rises are common. If the count is clearly raised (above about 1.5) or stays up, doctors look for the cause and may check organs that eosinophils can affect.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Eosinophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560929/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'baso_pct',
+			low: null,
+			high: {
+				title: 'Basophil share above range',
+				says: 'Basophils are the rarest white cells, so small shifts in the percentage are common and usually of little consequence. Mild rises are seen with allergies, infections and long-standing inflammation. Doctors look at the absolute count and the rest of the blood count.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Basophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535365/',
+					'StatPearls: Normal and Abnormal Complete Blood Count With Differential. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK604207/'
+				]
+			}
+		},
+		{
+			key: 'baso_abs',
+			low: null,
+			high: {
+				title: 'Basophils above range',
+				says: 'Mildly raised basophils are seen with allergies and other hypersensitivity reactions, infections and long-standing inflammation. A persistent or unexplained rise, especially with other abnormal blood counts, is something doctors look into because it can come from the bone marrow. Worth asking your doctor whether to repeat it.',
+				severity: 'attention',
+				sources: [
+					'StatPearls: Basophilia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535365/'
+				]
+			}
+		},
+		{
+			key: 'glucose',
+			low: {
+				title: 'Glucose below range',
+				says: 'A low glucose in a lab sample is often an artefact: if the blood stands for hours before it is spun, the cells keep using up sugar. Genuine low glucose is seen with long fasting, hard exercise, alcohol and, most often, diabetes medicines such as insulin or sulfonylureas (gliclazide, glimepiride). Doctors usually ask about symptoms at the time and how long the sample took to reach the lab.',
+				severity: 'attention',
+				promptAt: 2.5,
+				promptSays:
+					'Glucose this low is one labs phone doctors about. If you use insulin or a sulfonylurea, contact your doctor or diabetes team today; seek urgent care if you have confusion, sweating or shaking that does not settle with sugar.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
+					'StatPearls: Hypoglycemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK534841/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/'
+				]
+			},
+			high: {
+				title: 'Glucose above range',
+				says: 'A raised glucose is common if the sample was not fasting, and stress, illness and steroid tablets push it up. A fasting value of 5.6 to 6.9 mmol/L is often called prediabetes, and 7.0 or more on two occasions is in the diabetes range. Doctors usually repeat a fasting test or check HbA1c.',
+				severity: 'attention',
+				promptAt: 25,
+				promptSays:
+					'Glucose this high is in the range labs phone doctors about. Contact your doctor today, and seek urgent care if you are very thirsty, passing a lot of urine, vomiting, drowsy or breathing fast.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Glukóza (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1542',
+					'StatPearls: Prediabetes. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459332/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'hba1c',
+			low: {
+				title: 'HbA1c below range',
+				says: 'HbA1c reflects average blood sugar over 2 to 3 months, but it also depends on how long red cells live. Anything that shortens red cell life or adds new red cells gives a falsely low value: recent bleeding or transfusion, haemolysis, iron or B12 treatment, pregnancy, kidney or liver disease. Doctors usually read a low value together with the blood count.',
+				severity: 'info',
+				sources: [
+					'StatPearls: Hemoglobin A1C. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549816/'
+				]
+			},
+			high: {
+				title: 'HbA1c above range',
+				says: 'HbA1c of 42 to 47 mmol/mol is usually called prediabetes and 48 or more is in the diabetes range, often confirmed with a second test. Iron deficiency anaemia and some haemoglobin variants can push the value up without any change in blood sugar. Doctors usually repeat it or check fasting glucose.',
+				severity: 'attention',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Glykovaný hemoglobin HbA1c (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1541',
+					'StatPearls: Hemoglobin A1C. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549816/',
+					'StatPearls: Prediabetes. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459332/'
+				]
+			}
+		},
+		{
+			key: 'insulin',
+			low: {
+				title: 'Insulin below range',
+				says: 'A low fasting insulin is usually of little consequence when glucose is normal; it is common in lean, active people. With a high glucose, a low insulin can mean the pancreas is not making enough, as in type 1 diabetes. Doctors read insulin only together with a glucose taken at the same time.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Inzulin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1470'
+				]
+			},
+			high: {
+				title: 'Insulin above range',
+				says: 'A high fasting insulin, especially with normal glucose, is often a sign of insulin resistance, which is common with excess weight, inactivity and early type 2 diabetes. A sample that was not truly fasting also raises it. Doctors may calculate HOMA-IR from glucose and insulin and look at weight, blood pressure and lipids.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Inzulin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1470',
+					'StatPearls: Insulin Resistance. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507839/'
+				]
+			}
+		},
+		{
+			key: 'creatinine',
+			low: {
+				title: 'Creatinine below range',
+				says: 'Creatinine comes from muscle, so a low value usually just means lower muscle mass, as in slim or older people, or a low-meat diet. Pregnancy also lowers it because the kidneys filter more. It is rarely a concern on its own.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
+					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/'
+				]
+			},
+			high: {
+				title: 'Creatinine above range',
+				says: 'A raised creatinine can mean the kidneys are filtering less well. It also rises with high muscle mass, a large meat meal or creatine supplements before the test, dehydration, and some medicines (for example trimethoprim, or a small expected rise after starting ACE inhibitors or ARBs). Doctors usually repeat it, look at eGFR and compare with earlier results.',
+				severity: 'attention',
+				promptAt: 354,
+				promptSays:
+					'A creatinine this high is in the range labs phone doctors about, unless it is already known and followed. If it is new or much higher than your usual, contact your doctor today.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kreatinin (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1458',
+					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
+					'StatPearls: Acute Kidney Injury. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441896/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					"UK NHS laboratory telephone limits derived from RCPath guidance 'The communication of critical and unexpected pathology results' (creatinine 354 µmol/L where no AKI stage is available; CK 5000 U/L), e.g. Manchester University NHS FT newsletter",
+					'KDIGO Clinical Practice Guideline for Acute Kidney Injury 2012 (stage 3 includes serum creatinine >= 4.0 mg/dL, i.e. >= 353.6 µmol/L)'
+				]
+			}
+		},
+		{
+			key: 'urea',
+			low: {
+				title: 'Urea below range',
+				says: 'A low urea is usually harmless and reflects a low-protein diet, drinking a lot of fluid, or pregnancy. Rarely it is seen with severe liver disease. Doctors seldom act on it alone.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Urea – močovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1229',
+					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/'
+				]
+			},
+			high: {
+				title: 'Urea above range',
+				says: 'A raised urea is often from dehydration, a high-protein diet or recent heavy exercise. It also rises when the kidneys filter less well, with bleeding into the stomach or gut, and with steroid tablets. Doctors read it with creatinine and eGFR; urea rising much more than creatinine points to dehydration or bleeding.',
+				severity: 'attention',
+				promptAt: 30,
+				promptSays:
+					'A urea this high is in the range labs phone doctors about. Contact your doctor today, sooner if you are vomiting, passing little urine or have black stools.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Urea – močovina (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1229',
+					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'egfr',
+			low: {
+				title: 'eGFR below range',
+				says: 'eGFR estimates how well the kidneys filter, calculated from creatinine, age and sex. It falls gently with age, and a value of 60 to 89 on its own, without protein in the urine, is common in older adults. A single low reading can be affected by dehydration, a meat meal or high muscle mass; below 60 for more than 3 months counts as chronic kidney disease. Doctors usually repeat it and check urine for protein.',
+				severity: 'attention',
+				promptAt: 15,
+				promptSays:
+					'An eGFR this low means the kidneys are working at less than a sixth of normal. If this is new or you are not already under a kidney clinic, contact your doctor today.',
+				sources: [
+					'StatPearls: Chronic Kidney Disease. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK535404/',
+					'StatPearls: Renal Function Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK507821/',
+					'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD. Kidney Int 2024;105(4S):S117-S314 (G5 = GFR < 15, kidney failure)'
+				]
+			},
+			high: null
+		},
+		{
+			key: 'uric_acid',
+			low: {
+				title: 'Uric acid below range',
+				says: 'A low uric acid is usually harmless. It is seen in pregnancy, with a low-purine diet, and with medicines that lower it or make the kidneys pass more of it (for example allopurinol, febuxostat, losartan or fenofibrate). Doctors rarely act on it alone.',
+				severity: 'info',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kyselina močová (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1443',
+					'StatPearls: Hyperuricemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459218/'
+				]
+			},
+			high: {
+				title: 'Uric acid above range',
+				says: 'Raised uric acid is common with a diet rich in meat, seafood, beer or sugary drinks, with excess weight, after fasting or hard exercise, and with water tablets (diuretics) or reduced kidney function. Most people with a high level never get gout. Doctors usually look at kidney function, blood pressure and whether there have been joint attacks or kidney stones.',
+				severity: 'info',
+				promptAt: 773,
+				promptSays:
+					'A uric acid level this high is one some labs phone doctors about. Contact your doctor soon, especially if you are on cancer treatment, have kidney problems or are passing little urine.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Kyselina močová (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1443',
+					'StatPearls: Hyperuricemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK459218/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'sodium',
+			low: {
+				title: 'Sodium below range',
+				says: 'Low sodium usually means relatively too much water in the body rather than too little salt. Common causes include water tablets (especially thiazides), some antidepressants (SSRIs) and anti-seizure drugs, drinking very large amounts of fluid, vomiting or diarrhoea, and heart, liver or kidney conditions. Very high blood fats or glucose can also make sodium read low. Doctors usually review medicines and repeat it.',
+				severity: 'attention',
+				promptAt: 125,
+				promptSays:
+					'Sodium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused, very drowsy, vomiting or have had a fall or a seizure.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
+					'StatPearls: Hyponatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470386/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Spasovski G et al. ESE/ESICM/ERBP clinical practice guideline on diagnosis and treatment of hyponatraemia. Eur J Endocrinol 2014;170:G1-G47 (profound hyponatraemia < 125 mmol/L)'
+				]
+			},
+			high: {
+				title: 'Sodium above range',
+				says: 'High sodium almost always means the body is short of water: not drinking enough, fluid loss from fever, sweating, vomiting or diarrhoea, or passing large amounts of urine. It is more common in older people who feel less thirsty. Doctors usually check fluid intake and kidney function and repeat the test.',
+				severity: 'attention',
+				promptAt: 155,
+				promptSays:
+					'Sodium this high is one labs phone doctors about. Contact your doctor today, and seek urgent care if you are confused or very drowsy.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Na – sodík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1395',
+					'StatPearls: Hypernatremia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441960/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			}
+		},
+		{
+			key: 'potassium',
+			low: {
+				title: 'Potassium below range',
+				says: 'Low potassium is most often caused by water tablets (diuretics), vomiting or diarrhoea, and laxative use. Less often it comes from hormone conditions such as excess aldosterone, or from low magnesium. Mild lows can cause cramps and weakness; doctors usually check magnesium, review medicines and repeat the test.',
+				severity: 'attention',
+				promptAt: 2.8,
+				promptSays:
+					'Potassium this low is one labs phone doctors about, because it can affect heart rhythm. Contact your doctor today, and seek urgent care with palpitations, chest pain or marked muscle weakness.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
+					'StatPearls: Hypokalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK482465/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Potassium above range',
+				says: 'A high potassium is often a sample problem: blood cells that break (haemolysis) or a sample that stood too long or got cold release potassium, and fist clenching during the draw adds to it. Genuine high potassium is seen with reduced kidney function and medicines such as ACE inhibitors, ARBs, spironolactone, potassium supplements and some painkillers (NSAIDs). Doctors usually repeat the test quickly.',
+				severity: 'attention',
+				promptAt: 6.0,
+				promptSays:
+					'Potassium this high is one labs phone doctors about, because it can affect heart rhythm. Often it is a sample problem, but contact your doctor today for a repeat; seek urgent care with palpitations, chest pain or weakness.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: K – draslík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1466',
+					'StatPearls: Hyperkalemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK470284/',
+					'UK Kidney Association clinical practice guideline: Management of hyperkalaemia in adults (mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L)',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'chloride',
+			low: {
+				title: 'Chloride below range',
+				says: 'Low chloride usually moves together with low sodium, or follows repeated vomiting, water tablets or heavy sweating. On its own a small drop is of little consequence. Doctors read it with sodium and bicarbonate (acid-base balance).',
+				severity: 'info',
+				promptAt: 75,
+				promptSays:
+					'Chloride this low is one labs phone doctors about. Contact your doctor today, sooner if you have been vomiting a lot.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
+					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Chloride above range',
+				says: 'High chloride usually moves with high sodium from dehydration, or follows a lot of saline drip, diarrhoea or some kidney conditions that make the blood more acidic. A small rise on its own is usually of little consequence. Doctors read it with sodium and bicarbonate.',
+				severity: 'info',
+				promptAt: 125,
+				promptSays:
+					'Chloride this high is one labs phone doctors about. Contact your doctor today.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Cl – chloridy (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1631',
+					'StatPearls: Overview on Ordering and Evaluation of Laboratory Tests. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK570615/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'calcium',
+			low: {
+				title: 'Calcium below range',
+				says: 'Most calcium in the blood is carried by albumin, so a low albumin makes total calcium look low when the active part is normal; doctors often correct for this. A genuinely low calcium is seen with vitamin D deficiency, low magnesium, kidney disease, after neck surgery affecting the parathyroid glands, and with some bone medicines (denosumab, zoledronic acid). Doctors usually check albumin, vitamin D, magnesium and PTH.',
+				severity: 'attention',
+				promptAt: 1.75,
+				promptSays:
+					'Calcium this low is one labs phone doctors about. Contact your doctor today, and seek urgent care with tingling around the mouth or fingers, muscle cramps or spasms.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
+					'StatPearls: Hypocalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430912/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/'
+				]
+			},
+			high: {
+				title: 'Calcium above range',
+				says: 'A slightly high calcium can come from a tourniquet left on too long, dehydration or high albumin. The commonest real causes are an overactive parathyroid gland and, less often, cancer; too much vitamin D, thiazide water tablets and lithium can also raise it. Doctors usually repeat it with albumin and check PTH.',
+				severity: 'attention',
+				promptAt: 3.0,
+				promptSays:
+					'Calcium this high is one labs phone doctors about. Contact your doctor today, and urgently if you are very thirsty, confused, vomiting or constipated.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Ca – vápník (celkový) (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1679',
+					'StatPearls: Hypercalcemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430714/',
+					'Walsh J et al. Society for Endocrinology Endocrine Emergency Guidance: emergency management of acute hypercalcaemia in adult patients. Endocr Connect 2016;5:G9-G11 (< 3.0 often asymptomatic; 3.0-3.5 prompt treatment usually indicated)',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'magnesium',
+			low: {
+				title: 'Magnesium below range',
+				says: 'Low magnesium is common with long-term stomach-acid tablets (PPIs such as omeprazole), water tablets, alcohol, diarrhoea and poorly controlled diabetes. It can cause cramps and palpitations and makes low potassium and low calcium harder to correct. Doctors usually check potassium and calcium and review medicines.',
+				severity: 'attention',
+				promptAt: 0.4,
+				promptSays:
+					'Magnesium this low is one labs phone doctors about. Contact your doctor today, sooner with palpitations, muscle spasms or marked weakness.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Mg – hořčík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
+					'StatPearls: Hypomagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK500003/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Magnesium above range',
+				says: 'A raised magnesium is uncommon and is usually linked to reduced kidney function combined with magnesium-containing products such as antacids, laxatives or supplements. A haemolysed sample can also read high. Doctors usually check kidney function and ask about supplements.',
+				severity: 'info',
+				promptAt: 2.0,
+				promptSays:
+					'Magnesium this high is one labs phone doctors about. Contact your doctor today, and seek urgent care if you feel very weak, drowsy or faint.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: Mg – hořčík (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1416',
+					'StatPearls: Hypermagnesemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK549811/',
+					'Campbell CA, Horvath AR. Towards harmonisation of critical laboratory result management. Clin Biochem Rev 2012;33:149-60, Table 3 (adult critical limits, 36 Australasian labs), https://pmc.ncbi.nlm.nih.gov/articles/PMC3529552/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		},
+		{
+			key: 'phosphate',
+			low: {
+				title: 'Phosphate below range',
+				says: 'A mildly low phosphate is common after a carbohydrate-rich meal or a sugary drink, and with heavy alcohol use, antacids or vitamin D deficiency. An overactive parathyroid gland and restarting eating after a long period of poor nutrition can lower it more. Doctors usually repeat a fasting sample and check calcium, vitamin D and PTH.',
+				severity: 'info',
+				promptAt: 0.32,
+				promptSays:
+					'Phosphate this low is one labs phone doctors about. Contact your doctor today, especially if you feel weak or are recovering from poor eating or heavy drinking.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
+					'StatPearls: Hypophosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK493172/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			},
+			high: {
+				title: 'Phosphate above range',
+				says: 'A high phosphate is often a sample effect: a haemolysed sample or one that stood too long reads high. Genuine high phosphate is mostly seen with reduced kidney function, and less often with a low parathyroid hormone level or too much vitamin D. Children and teenagers normally run higher. Doctors usually check kidney function and calcium.',
+				severity: 'attention',
+				promptAt: 2.9,
+				promptSays:
+					'Phosphate this high is one labs phone doctors about. Contact your doctor today.',
+				sources: [
+					'Synlab CZ, Laboratorní metody: P – fosfor anorganický (interpretace výsledku), https://www.synlab.cz/pro-lekare/humanni-medicina/laboratorni-metody/parametru/1357',
+					'StatPearls: Hyperphosphatemia. NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK551586/',
+					'Croatian Chamber of Medical Biochemists critical risk results (adults), as tabulated in Šonjić P et al. Biochem Med (Zagreb) 2019;29(3):030711, Table 3, https://pmc.ncbi.nlm.nih.gov/articles/PMC6784420/',
+					'Shah A, Dohner J, Cheng K, Garcia M, Kost GJ. Visualization of critical limits and critical values facilitates interpretation. Diagnostics 2025;15:604, Tables 1 and 3 (US median adult critical limits, 1990 vs 2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11899349/'
+				]
+			}
+		}
+	],
+	variation: {
+		wbc: {
+			rcvUp: 36.9,
+			rcvDown: 26.9
+		},
+		rbc: {
+			rcvUp: 8.4,
+			rcvDown: 7.8
+		},
+		hgb: {
+			rcvUp: 8.7,
+			rcvDown: 8.0
+		},
+		hct: {
+			rcvUp: 8.9,
+			rcvDown: 8.2
+		},
+		mcv: {
+			rcvUp: 3.2,
+			rcvDown: 3.1
+		},
+		mch: {
+			rcvUp: 3.8,
+			rcvDown: 3.7
+		},
+		mchc: {
+			rcvUp: 4.0,
+			rcvDown: 3.8
+		},
+		rdw: {
+			rcvUp: 7.5,
+			rcvDown: 7.0
+		},
+		plt: {
+			rcvUp: 21.0,
+			rcvDown: 17.3
+		},
+		mpv: {
+			rcvUp: 7.7,
+			rcvDown: 7.1
+		},
+		neut_abs: {
+			rcvUp: 47.8,
+			rcvDown: 32.3
+		},
+		lymph_abs: {
+			rcvUp: 37.5,
+			rcvDown: 27.3
+		},
+		mono_abs: {
+			rcvUp: 48.8,
+			rcvDown: 32.8
+		},
+		eos_abs: {
+			rcvUp: 95.5,
+			rcvDown: 48.8
+		},
+		baso_abs: {
+			rcvUp: 79.0,
+			rcvDown: 44.1
+		},
+		glucose: {
+			rcvUp: 14.9,
+			rcvDown: 12.9
+		},
+		hba1c: {
+			rcvUp: 7.5,
+			rcvDown: 7.0
+		},
+		insulin: {
+			rcvUp: 100.7,
+			rcvDown: 50.2
+		},
+		creatinine: {
+			rcvUp: 16.1,
+			rcvDown: 13.9
+		},
+		egfr: {
+			rcvUp: 19.6,
+			rcvDown: 16.4
+		},
+		uric_acid: {
+			rcvUp: 27.0,
+			rcvDown: 21.3
+		},
+		urea: {
+			rcvUp: 49.1,
+			rcvDown: 32.9
+		},
+		sodium: {
+			rcvUp: 4.8,
+			rcvDown: 4.6
+		},
+		potassium: {
+			rcvUp: 12.7,
+			rcvDown: 11.3
+		},
+		chloride: {
+			rcvUp: 5.6,
+			rcvDown: 5.3
+		},
+		calcium: {
+			rcvUp: 10.7,
+			rcvDown: 9.7
+		},
+		magnesium: {
+			rcvUp: 11.1,
+			rcvDown: 10.0
+		},
+		phosphate: {
+			rcvUp: 24.1,
+			rcvDown: 19.4
+		},
+		alt: {
+			rcvUp: 43.2,
+			rcvDown: 30.2
+		},
+		ast: {
+			rcvUp: 31.4,
+			rcvDown: 23.9
+		},
+		ggt: {
+			rcvUp: 29.5,
+			rcvDown: 22.8
+		},
+		alp: {
+			rcvUp: 20.0,
+			rcvDown: 16.7
+		},
+		ldh: {
+			rcvUp: 19.0,
+			rcvDown: 15.9
+		},
+		ck: {
+			rcvUp: 56.4,
+			rcvDown: 36.1
+		},
+		amylase: {
+			rcvUp: 21.9,
+			rcvDown: 18.0
+		},
+		lipase: {
+			rcvUp: 26.9,
+			rcvDown: 21.2
+		},
+		bilirubin: {
+			rcvUp: 79.1,
+			rcvDown: 44.2
+		},
+		bilirubin_direct: {
+			rcvUp: 78.7,
+			rcvDown: 44.0
+		},
+		albumin: {
+			rcvUp: 10.3,
+			rcvDown: 9.3
+		},
+		total_protein: {
+			rcvUp: 10.7,
+			rcvDown: 9.7
+		},
+		cholesterol: {
+			rcvUp: 17.1,
+			rcvDown: 14.6
+		},
+		hdl: {
+			rcvUp: 18.9,
+			rcvDown: 15.9
+		},
+		ldl: {
+			rcvUp: 26.7,
+			rcvDown: 21.1
+		},
+		non_hdl: {
+			rcvUp: 25.7,
+			rcvDown: 20.4
+		},
+		triglycerides: {
+			rcvUp: 72.6,
+			rcvDown: 42.1
+		},
+		tsh: {
+			rcvUp: 63.9,
+			rcvDown: 39.0
+		},
+		ft4: {
+			rcvUp: 16.3,
+			rcvDown: 14.0
+		},
+		ft3: {
+			rcvUp: 15.6,
+			rcvDown: 13.5
+		},
+		iron: {
+			rcvUp: 112.4,
+			rcvDown: 52.9
+		},
+		ferritin: {
+			rcvUp: 45.4,
+			rcvDown: 31.2
+		},
+		transferrin: {
+			rcvUp: 9.7,
+			rcvDown: 8.9
+		},
+		tsat: {
+			rcvUp: 113.8,
+			rcvDown: 53.2
+		},
+		vitamin_d: {
+			rcvUp: 22.5,
+			rcvDown: 18.3
+		},
+		vitamin_b12: {
+			rcvUp: 61.6,
+			rcvDown: 38.1
+		},
+		folate: {
+			rcvUp: 98.0,
+			rcvDown: 49.5
+		},
+		crp: {
+			rcvUp: 151.5,
+			rcvDown: 60.2
+		},
+		inr: {
+			rcvUp: 11.4,
+			rcvDown: 10.3
+		},
+		aptt: {
+			rcvUp: 9.5,
+			rcvDown: 8.7
+		},
+		aptt_ratio: {
+			rcvUp: 9.5,
+			rcvDown: 8.7
+		},
+		fibrinogen: {
+			rcvUp: 40.5,
+			rcvDown: 28.8
+		},
+		testosterone: {
+			rcvUp: 50.0,
+			rcvDown: 33.3
+		},
+		cortisol: {
+			rcvUp: 56.4,
+			rcvDown: 36.1
+		},
+		psa: {
+			rcvUp: 23.4,
+			rcvDown: 19.0
+		},
+		nt_probnp: {
+			rcvUp: 153.7,
+			rcvDown: 60.6
+		}
+	},
+	pairs: [
+		{
+			id: 'tsh_ft4',
+			a: 'tsh',
+			b: 'ft4',
+			relation: 'negative',
+			why: 'TSH from the pituitary tells the thyroid to make T4, and T4 in turn switches TSH off, so the two normally move in opposite directions. TSH reacts strongly to small changes in free T4, so it usually moves first and further.',
+			windowDays: 0,
+			together: {
+				title: 'TSH and free T4 moved in opposite directions',
+				says: 'TSH and free T4 both changed clearly, in the opposite directions the thyroid feedback loop expects, and at least one is now outside its range. This is the usual way a thyroid that is becoming more or less active shows up, and it is also expected after starting or changing a levothyroxine dose. High-dose biotin (vitamin B7) supplements can mimic an overactive pattern on some lab methods. Worth going over with your doctor, who will look at the direction, any medicines and whether a repeat test or anti-TPO is needed.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			aAlone: {
+				title: 'TSH changed while free T4 stayed steady',
+				says: 'TSH moved clearly while free T4 stayed about the same. TSH is very sensitive, so this is often the earliest sign of a thyroid drifting, but it also shifts during recovery from an illness and in the weeks after a levothyroxine dose change. Doctors usually repeat TSH with free T4 after 6 to 12 weeks before drawing conclusions.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Free T4 changed while TSH stayed steady',
+				says: 'Free T4 moved clearly but TSH did not follow. Common harmless reasons are taking levothyroxine shortly before the blood test, a different lab method, high-dose biotin supplements, or the first months after treatment for an overactive thyroid, when TSH can stay low while free T4 falls. If it persists, doctors may repeat the test on another method and, less often, look at the pituitary.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			opposite: {
+				title: 'TSH and free T4 moved the same way',
+				says: 'TSH and free T4 both rose, or both fell, which goes against the usual feedback loop. Both rising is most often a test or timing effect, such as antibodies that interfere with the TSH test, or levothyroxine taken irregularly and then just before the test; both falling is common during or soon after a serious illness or with steroid medicines. Doctors usually repeat the test, sometimes on a different method, and only rarely look further at the pituitary.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Koulouri O, Moran C, Halsall D, Chatterjee K, Gurnell M. Pitfalls in the measurement and interpretation of thyroid function tests. Best Pract Res Clin Endocrinol Metab 2013;27:745-62. PMC3857600',
+				'Pirahanchi Y et al. Physiology, Thyroid Stimulating Hormone (archived). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated May 2023. NBK499850',
+				'2026 ETA guideline on interference in immunoassay measurements used in assessment of thyroid function. PMC13482799',
+				'NICE NG145 Thyroid disease: assessment and management (2019)'
+			]
+		},
+		{
+			id: 'ft4_ft3',
+			a: 'ft4',
+			b: 'ft3',
+			relation: 'positive',
+			why: "Most T3, the active hormone, is made from T4 in the body's tissues, so when thyroid activity changes the two usually rise or fall together.",
+			windowDays: 0,
+			together: {
+				title: 'Free T4 and free T3 moved together',
+				says: 'Free T4 and free T3 changed clearly in the same direction and at least one is outside its range. This is the usual pattern when thyroid activity truly changes, or after a change in thyroid medicine. Worth reviewing with your doctor alongside TSH.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Free T3 fell while free T4 held steady',
+				says: 'Free T3 dropped clearly while free T4 did not. The body converts less T4 into T3 during illness, after surgery, and with strict dieting or fasting, so this is often the body saving energy rather than a thyroid problem. Doctors usually recheck thyroid tests once the person is well again.',
+				severity: 'info',
+				direction: 'down',
+				require: 'none'
+			},
+			strength: 'moderate',
+			sources: [
+				'Ganesan K et al. Euthyroid Sick Syndrome. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated December 2022. NBK482219',
+				'Koulouri O, Moran C, Halsall D, Chatterjee K, Gurnell M. Pitfalls in the measurement and interpretation of thyroid function tests. Best Pract Res Clin Endocrinol Metab 2013;27:745-62. PMC3857600'
+			]
+		},
+		{
+			id: 'tsh_ldl',
+			a: 'tsh',
+			b: 'ldl',
+			relation: 'positive',
+			why: 'Thyroid hormone helps the liver clear LDL cholesterol from the blood, so when the thyroid slows down (TSH rising) LDL tends to rise, and it usually falls again once thyroid levels are corrected.',
+			windowDays: 30,
+			together: {
+				title: 'TSH and LDL cholesterol rose together',
+				says: 'TSH and LDL cholesterol both rose clearly and at least one is above range. An underactive thyroid is a well-known, reversible cause of higher cholesterol, so doctors usually check thyroid function before or alongside starting cholesterol medicine. Worth mentioning at your next visit.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Patil N et al. Hypothyroidism. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2024. NBK519536',
+				'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88'
+			]
+		},
+		{
+			id: 'alt_ast',
+			a: 'alt',
+			b: 'ast',
+			relation: 'positive',
+			why: 'ALT and AST are both enzymes released when liver cells are irritated, so in most liver conditions they rise and fall together. AST is also found in muscle, heart and red blood cells, while ALT is mostly in the liver.',
+			windowDays: 0,
+			together: {
+				title: 'ALT and AST moved together',
+				says: 'Both liver enzymes changed clearly in the same direction and at least one is outside its range. Rising together usually reflects irritated liver cells, commonly from fatty liver, alcohol, medicines or a virus; falling together usually means things are settling. Worth discussing with your doctor, who will usually ask about alcohol, medicines and weight and may arrange a liver screen.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'AST rose while ALT stayed steady',
+				says: 'AST went up clearly but ALT, the more liver-specific enzyme, did not. This often points to a source outside the liver, especially muscle after hard exercise or an injury, and sometimes to a sample damaged (haemolysed) during collection or to alcohol. Doctors often check CK, a muscle enzyme, and repeat the test after a few days without strenuous exercise.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489',
+				'Pettersson J et al. Muscular exercise can cause highly pathological liver function tests in healthy men. Br J Clin Pharmacol 2008;65:253-9. PMID 17764474'
+			]
+		},
+		{
+			id: 'alt_ggt',
+			a: 'alt',
+			b: 'ggt',
+			relation: 'positive',
+			why: 'Both enzymes rise when the liver is under strain from fat build-up or alcohol, so they often move together. GGT also responds to alcohol and some medicines on its own.',
+			windowDays: 0,
+			together: {
+				title: 'ALT and GGT rose together',
+				says: 'ALT and GGT both rose clearly and at least one is above range. This combination is often seen with fatty liver linked to weight gain or blood sugar, with regular alcohol, or with certain medicines. Worth raising with your doctor; cutting down alcohol and losing weight usually bring both down over weeks to months.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489'
+			]
+		},
+		{
+			id: 'alp_ggt',
+			a: 'alp',
+			b: 'ggt',
+			relation: 'positive',
+			why: 'ALP comes from both the liver (bile ducts) and bone, while GGT comes from the liver but not from bone. When both rise, the liver or bile ducts are the likely source; when only ALP rises, bone is more likely.',
+			windowDays: 0,
+			together: {
+				title: 'ALP and GGT rose together',
+				says: 'ALP and GGT both rose clearly, which usually means the extra ALP is coming from the liver or bile ducts rather than bone. This is often seen when bile flow is slowed, for example by gallstones, some medicines or fatty liver. Worth discussing with your doctor, who may arrange a liver ultrasound.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'ALP rose while GGT stayed steady',
+				says: 'ALP went up clearly while GGT did not, which suggests the extra ALP is from bone rather than the liver. Normal reasons include growth in teenagers, a healing fracture and late pregnancy; low vitamin D is a common, treatable cause in adults. Doctors usually check vitamin D, calcium and phosphate, and sometimes a bone-specific ALP.',
+				severity: 'info',
+				direction: 'up',
+				require: 'none'
+			},
+			bAlone: {
+				title: 'GGT rose while ALP stayed steady',
+				says: 'GGT went up clearly while ALP did not, so a bile-duct problem is less likely. GGT on its own most often responds to alcohol, weight gain and fatty liver, or to medicines such as some epilepsy drugs. Worth mentioning to your doctor; GGT typically falls back over about a month after cutting out alcohol.',
+				severity: 'info',
+				direction: 'up',
+				require: 'none'
+			},
+			strength: 'strong',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Lowe D et al. Serum Alkaline Phosphatase: Clinical and Laboratory Perspectives. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated March 2026. NBK459201',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489',
+				'Old and new biomarkers of alcohol abuse: narrative review (GGT half-life about 2-3 weeks, normalises in about 4-6 weeks of abstinence; MCV normalises over 2-4 months). PMC10054673; Protein biomarkers of alcohol abuse, PMC3535006'
+			]
+		},
+		{
+			id: 'bilirubin_alt',
+			a: 'bilirubin',
+			b: 'alt',
+			relation: 'positive',
+			why: 'When liver cells are injured they handle bilirubin less well, so in hepatitis bilirubin rises along with ALT. Bilirubin can also rise on its own, without liver damage, because of how it is made and processed.',
+			windowDays: 0,
+			together: {
+				title: 'Bilirubin and ALT rose together',
+				says: 'Bilirubin and ALT both rose clearly and both are above range. Irritated liver cells that are also struggling to clear bilirubin is a combination doctors take seriously, especially after starting a new medicine or supplement. Worth contacting your doctor soon, particularly if you notice yellow eyes, dark urine or feel unwell.',
+				severity: 'prompt',
+				require: 'both_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Bilirubin rose while liver enzymes stayed steady',
+				says: "Bilirubin went up clearly while ALT stayed about the same. With otherwise normal liver tests this is most often Gilbert's syndrome, a common, harmless inherited trait in which bilirubin rises with fasting, illness, dehydration, hard exercise or menstruation. Doctors usually repeat the test on a fasting sample with a direct (conjugated) bilirubin and a blood count to rule out faster red cell breakdown.",
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Grant LM et al. Gilbert Syndrome. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2024. NBK470200',
+				"Hy's law (ALT/AST >= 3x ULN with bilirubin >= 2x ULN) as a marker of severe drug-induced liver injury; Risk of acute liver failure in patients with drug-induced liver injury: evaluation of Hy's law and a new prognostic model. PMC4655161"
+			]
+		},
+		{
+			id: 'bilirubin_alp',
+			a: 'bilirubin',
+			b: 'alp',
+			relation: 'positive',
+			why: 'When bile cannot drain properly, both ALP (made in the bile duct lining) and bilirubin (normally passed out in bile) build up in the blood.',
+			windowDays: 0,
+			together: {
+				title: 'Bilirubin and ALP rose together',
+				says: 'Bilirubin and ALP both rose clearly and both are above range. Together they are often seen when the flow of bile is blocked or slowed, for example by a gallstone in the bile duct, and doctors usually want an ultrasound soon. Worth contacting your doctor promptly, especially with pain in the upper right abdomen, fever, itching, pale stools or dark urine.',
+				severity: 'prompt',
+				require: 'both_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489',
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852'
+			]
+		},
+		{
+			id: 'bilirubin_direct_split',
+			a: 'bilirubin',
+			b: 'bilirubin_direct',
+			relation: 'positive',
+			why: 'Total bilirubin is the sum of unconjugated bilirubin (made when old red cells are broken down) and direct, conjugated bilirubin (processed by the liver and passed into bile). Which part rises tells doctors where the problem lies.',
+			windowDays: 0,
+			together: {
+				title: 'Total and direct bilirubin rose together',
+				says: 'Both total and direct (conjugated) bilirubin rose clearly. A rise in the direct part usually means bilirubin has been processed by the liver but is not draining well into the bile, which can come from the liver itself or from the bile ducts. Worth discussing with your doctor, who will usually look at the other liver tests and may arrange an ultrasound.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Bilirubin rose but the direct part did not',
+				says: "Total bilirubin went up clearly while the direct (conjugated) part stayed steady, so the increase is in unconjugated bilirubin. This is typical of Gilbert's syndrome, which is common and harmless and is often brought out by fasting or illness; less often it comes from faster breakdown of red blood cells. Doctors usually check a blood count and sometimes LDH or reticulocytes to rule that out.",
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Grant LM et al. Gilbert Syndrome. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2024. NBK470200',
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489'
+			]
+		},
+		{
+			id: 'ldh_bilirubin',
+			a: 'ldh',
+			b: 'bilirubin',
+			relation: 'positive',
+			why: 'When red blood cells break down faster than normal (haemolysis) they release LDH, and the freed haemoglobin is turned into unconjugated bilirubin, so the two rise together.',
+			windowDays: 0,
+			together: {
+				title: 'LDH and bilirubin rose together',
+				says: 'LDH and bilirubin both rose clearly and both are above range. Together they can point to red blood cells breaking down faster than usual, especially if haemoglobin dropped at the same time; a sample damaged during collection can also raise LDH. Worth asking your doctor, who may check a blood count, reticulocytes and haptoglobin.',
+				severity: 'attention',
+				require: 'both_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Grant LM et al. Gilbert Syndrome. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2024. NBK470200'
+			]
+		},
+		{
+			id: 'ck_ast',
+			a: 'ck',
+			b: 'ast',
+			relation: 'positive',
+			why: 'CK is a muscle enzyme, and AST is also present in muscle, so muscle strain or injury raises both. This is why a raised AST is not always from the liver.',
+			windowDays: 0,
+			together: {
+				title: 'CK and AST rose together',
+				says: 'CK and AST both rose clearly, which usually means the AST is coming from muscle rather than the liver. Hard exercise, especially weight training, can raise both for up to a week, and so can a fall, an injection into muscle or some medicines such as statins. Doctors usually repeat the tests after a week without strenuous exercise and ask about muscle pain or weakness.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'strong',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Pettersson J et al. Muscular exercise can cause highly pathological liver function tests in healthy men. Br J Clin Pharmacol 2008;65:253-9. PMID 17764474',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489'
+			]
+		},
+		{
+			id: 'albumin_calcium',
+			a: 'albumin',
+			b: 'calcium',
+			relation: 'positive',
+			why: 'About 40% of the calcium in blood is carried on albumin, so when albumin goes up or down the measured total calcium follows, even if the active (free) calcium has not changed.',
+			windowDays: 0,
+			together: {
+				title: 'Albumin and calcium moved together',
+				says: 'Albumin and calcium changed clearly in the same direction. Because albumin carries calcium, this is often a change in the carrier rather than in calcium itself: both rise with dehydration or a long tourniquet, and both fall during illness or when protein levels are low. The albumin-adjusted calcium is usually the better guide; worth asking your doctor if that is also outside range.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Calcium changed while albumin stayed steady',
+				says: 'Calcium moved clearly while albumin, its main carrier, stayed about the same, so this is more likely a real change in calcium. Doctors usually repeat the test and, if calcium is high or low, check parathyroid hormone (PTH), vitamin D, magnesium and kidney function, and review medicines such as thiazide water tablets, lithium or vitamin D.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Gounden V et al. Hypoalbuminemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2026. NBK526080',
+				'Tides within ourselves: how posture can affect blood volume, blood cells and clinical reasoning. PMC5457476'
+			]
+		},
+		{
+			id: 'albumin_total_protein',
+			a: 'albumin',
+			b: 'total_protein',
+			relation: 'positive',
+			why: 'Total protein is albumin plus the globulins (mainly antibodies and inflammation proteins), so the two move together when blood is more or less concentrated. When total protein changes without albumin, the globulins are what changed.',
+			windowDays: 0,
+			together: {
+				title: 'Albumin and total protein moved together',
+				says: 'Albumin and total protein changed clearly in the same direction. This often reflects how concentrated the blood was: both rise with dehydration or standing for a long time before the test, and both fall with illness, low protein intake, or protein loss through the kidneys or gut. Worth asking your doctor if they are falling and outside range.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Total protein rose while albumin did not',
+				says: 'Total protein rose clearly while albumin stayed steady, which means the other proteins, the globulins, went up. This is often seen with ongoing inflammation, long-standing infection or liver conditions, and less commonly with an abnormal antibody protein. If it persists, doctors usually check a protein electrophoresis.',
+				severity: 'attention',
+				direction: 'up',
+				require: 'none'
+			},
+			strength: 'strong',
+			sources: [
+				'Gounden V et al. Hypoalbuminemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2026. NBK526080',
+				'Tishkowski K, Zubair M. Erythrocyte Sedimentation Rate. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2025. NBK557485'
+			]
+		},
+		{
+			id: 'albumin_crp',
+			a: 'albumin',
+			b: 'crp',
+			relation: 'negative',
+			why: 'During inflammation the liver makes more CRP and less albumin, so CRP rises as albumin falls.',
+			windowDays: 0,
+			together: {
+				title: 'Albumin fell as CRP rose',
+				says: 'Albumin dropped clearly while CRP rose, the usual pattern when the body is fighting an infection or inflammation, because the liver switches from making albumin to making inflammation proteins. Albumin usually recovers over a few weeks once the inflammation settles. Worth discussing with your doctor if CRP stays high or albumin keeps falling.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'down'
+			},
+			strength: 'moderate',
+			sources: [
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570',
+				'Gounden V et al. Hypoalbuminemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2026. NBK526080'
+			]
+		},
+		{
+			id: 'albumin_hgb',
+			a: 'albumin',
+			b: 'hgb',
+			relation: 'positive',
+			why: 'Neither albumin nor red cells pass easily out of the blood vessels, so a change in the watery part of the blood (plasma) moves both up or down together, for example with dehydration, posture or fluid retention.',
+			windowDays: 0,
+			together: {
+				title: 'Albumin and haemoglobin moved together',
+				says: 'Albumin and haemoglobin changed clearly in the same direction. When both shift together the usual explanation is a change in how concentrated the blood was, rather than in either one: both run higher when dehydrated or after standing, and lower after lying down for a while, with extra fluid, or in pregnancy. Worth repeating under similar conditions (well hydrated, seated, same time of day) before reading much into either value.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Tides within ourselves: how posture can affect blood volume, blood cells and clinical reasoning. PMC5457476',
+				'Experimental basis of standardized specimen collection: effect of posture on blood picture (albumin, haemoglobin, haematocrit rise when upright). PMID 3356238'
+			]
+		},
+		{
+			id: 'ferritin_crp',
+			a: 'ferritin',
+			b: 'crp',
+			relation: 'positive',
+			why: "Ferritin is the body's iron-store protein, but it is also an acute-phase protein that rises with infection and inflammation, together with CRP. So a ferritin rise alongside CRP does not by itself mean more stored iron.",
+			windowDays: 0,
+			together: {
+				title: 'Ferritin rose together with CRP',
+				says: 'Ferritin and CRP both rose clearly. Ferritin goes up during infection or inflammation, so this rise most likely reflects the inflammation rather than extra iron, and it can also hide low iron stores. Doctors usually recheck ferritin a few weeks after recovery, together with transferrin saturation.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Ferritin rose without a rise in CRP',
+				says: 'Ferritin went up clearly while CRP stayed steady, so short-term inflammation is a less likely explanation. Common reasons include fatty liver, regular alcohol, weight gain and diabetes; recent iron tablets or infusions and, less often, inherited iron overload (haemochromatosis) are others. Doctors usually check transferrin saturation and liver tests next.',
+				severity: 'attention',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570',
+				'WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations (2020)',
+				'Associations between metabolic hyperferritinemia, fibrosis-promoting alleles, and clinical outcomes in steatotic liver disease. PMC10872664',
+				'HFE-Related Hemochromatosis. GeneReviews, NCBI Bookshelf NBK1440'
+			]
+		},
+		{
+			id: 'ferritin_tsat',
+			a: 'ferritin',
+			b: 'tsat',
+			relation: 'positive',
+			why: 'Ferritin shows how much iron is stored and transferrin saturation shows how much iron is in transit in the blood. They fall together as iron runs low and rise together when iron builds up.',
+			windowDays: 0,
+			together: {
+				title: 'Ferritin and transferrin saturation moved together',
+				says: 'Ferritin and transferrin saturation changed clearly in the same direction. Both falling is the usual way iron stores run down, from blood loss such as heavy periods, low intake or poor absorption; both rising can follow iron treatment, and when both are high without treatment doctors think about iron overload. Worth discussing with your doctor if either is outside range.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Transferrin saturation rose while ferritin stayed steady',
+				says: 'Transferrin saturation rose clearly while ferritin did not. An iron tablet or iron-rich meal shortly before the test is a common reason, since blood iron swings a lot from hour to hour; in inherited haemochromatosis, raised saturation is often the first change before ferritin climbs. Doctors usually repeat it, ideally without iron supplements beforehand.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			opposite: {
+				title: 'Ferritin and transferrin saturation moved apart',
+				says: 'Ferritin and transferrin saturation moved in opposite directions. Ferritin rising while saturation falls is typical of inflammation, when the body locks iron away in storage and less reaches the blood, and it is a common cause of mild anaemia during long-term illness; the reverse is less common and often follows an iron tablet taken shortly before the test. Worth discussing with your doctor, who will usually look at CRP and the blood count.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Jogu P et al. Iron-Deficiency Anemia (archived). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2026. NBK448065',
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570',
+				'The Diagnosis and Management of Hereditary Haemochromatosis (raised transferrin saturation is the earliest biochemical abnormality). PMC2826266; Haemochromatosis revisited, PMC9724105',
+				'EASL Clinical Practice Guidelines on haemochromatosis. J Hepatol 2022. PMC11138169'
+			]
+		},
+		{
+			id: 'iron_transferrin',
+			a: 'iron',
+			b: 'transferrin',
+			relation: 'negative',
+			why: 'When iron runs low the liver makes more transferrin to capture what iron there is, so blood iron falls as transferrin rises. Inflammation is different: transferrin is a negative acute-phase protein, so inflammation lowers both.',
+			windowDays: 0,
+			together: {
+				title: 'Iron fell as transferrin rose',
+				says: 'Blood iron fell clearly while transferrin rose, the pattern usually seen as the body runs short of iron. Doctors usually check ferritin and the blood count, and look for causes such as heavy periods, diet or blood loss from the gut.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'down'
+			},
+			opposite: {
+				title: 'Iron and transferrin moved the same way',
+				says: 'Blood iron and transferrin changed in the same direction instead of opposite. Both falling together is common with infection, inflammation or long-term illness and with poor nutrition, rather than a simple shortage of iron; both rising is unusual and is often down to test timing. Worth reading together with ferritin and CRP rather than on its own.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Jogu P et al. Iron-Deficiency Anemia (archived). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2026. NBK448065',
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570'
+			]
+		},
+		{
+			id: 'ferritin_alt',
+			a: 'ferritin',
+			b: 'alt',
+			relation: 'positive',
+			why: 'Liver cells contain a lot of ferritin and release it when irritated, and fatty liver raises ferritin through low-grade inflammation, so ferritin and ALT often rise together without any iron overload.',
+			windowDays: 0,
+			together: {
+				title: 'Ferritin rose together with ALT',
+				says: 'Ferritin and ALT both rose clearly. This pairing is often seen with fatty liver and regular alcohol, where ferritin reflects liver irritation rather than too much iron. Doctors usually check transferrin saturation: if it is normal, iron overload is unlikely and the focus is on the liver, weight and alcohol.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Associations between metabolic hyperferritinemia, fibrosis-promoting alleles, and clinical outcomes in steatotic liver disease. PMC10872664',
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570'
+			]
+		},
+		{
+			id: 'hgb_ferritin',
+			a: 'hgb',
+			b: 'ferritin',
+			relation: 'positive',
+			why: 'Ferritin falls first as iron stores empty; once they run out the bone marrow cannot make enough haemoglobin, so haemoglobin follows ferritin down.',
+			windowDays: 0,
+			together: {
+				title: 'Haemoglobin and ferritin fell together',
+				says: 'Haemoglobin and ferritin both dropped clearly, the usual way iron-deficiency anaemia develops as stores run out and red cell production slows. Common causes include heavy periods, pregnancy, low intake and blood loss from the gut. Worth seeing your doctor, who will usually look for the cause as well as starting iron.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'down'
+			},
+			strength: 'moderate',
+			sources: [
+				'Jogu P et al. Iron-Deficiency Anemia (archived). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2026. NBK448065',
+				'Snook J et al. BSG guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030-51. PMC8515119'
+			]
+		},
+		{
+			id: 'hgb_hct',
+			a: 'hgb',
+			b: 'hct',
+			relation: 'positive',
+			why: 'Haematocrit is the share of blood volume taken up by red cells and haemoglobin is the oxygen-carrying protein inside them, so both reflect the amount of red cells in a given volume of blood.',
+			windowDays: 0,
+			together: {
+				title: 'Haemoglobin and haematocrit moved together',
+				says: 'Haemoglobin and haematocrit changed clearly in the same direction, so the amount of red cells per volume of blood really changed. Both rising is often due to dehydration, smoking, living at altitude or testosterone treatment; both falling is the usual pattern of anaemia or of extra fluid in the blood. Worth discussing with your doctor if they are outside range, along with the rest of the blood count.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Mondal H et al. Hematocrit. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2024. NBK542276',
+				'Tides within ourselves: how posture can affect blood volume, blood cells and clinical reasoning. PMC5457476'
+			]
+		},
+		{
+			id: 'hgb_rbc',
+			a: 'hgb',
+			b: 'rbc',
+			relation: 'positive',
+			why: 'Haemoglobin depends on both the number of red cells and how much haemoglobin each one holds, so the two usually move together; when they separate, the size or filling of the cells has changed.',
+			windowDays: 0,
+			aAlone: {
+				title: 'Haemoglobin fell while the red cell count held',
+				says: 'Haemoglobin dropped clearly while the number of red cells stayed about the same, so each cell is carrying less haemoglobin. This is often an early sign of low iron, when new cells come out smaller and paler. Doctors usually look at MCV, MCH and ferritin next.',
+				severity: 'info',
+				direction: 'down',
+				require: 'none'
+			},
+			bAlone: {
+				title: 'Red cell count rose while haemoglobin did not',
+				says: 'The red cell count went up clearly but haemoglobin did not, which means the cells are smaller. A high count of small cells with a near-normal haemoglobin is typical of thalassaemia trait, a common inherited feature in people with Mediterranean, Middle Eastern, Asian or African ancestry that usually needs no treatment. Doctors usually compare MCV with ferritin and may test for thalassaemia trait if iron is normal.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Maner BS et al. Mean Corpuscular Volume. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2024. NBK545275',
+				'Mondal H et al. Hematocrit. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2024. NBK542276',
+				'Jogu P et al. Iron-Deficiency Anemia (archived). StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2026. NBK448065'
+			]
+		},
+		{
+			id: 'mcv_mch',
+			a: 'mcv',
+			b: 'mch',
+			relation: 'positive',
+			why: 'MCV is the average size of a red cell and MCH the average amount of haemoglobin in it; bigger cells hold more haemoglobin, so the two nearly always move together.',
+			windowDays: 0,
+			together: {
+				title: 'Red cell size and haemoglobin content moved together',
+				says: 'MCV and MCH changed clearly in the same direction. Both falling is typical of low iron or thalassaemia trait; both rising is often seen with low vitamin B12 or folate, regular alcohol, liver conditions, an underactive thyroid or some medicines such as methotrexate. Worth discussing with your doctor if they are outside range; the usual next tests are ferritin, B12 and folate.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Maner BS et al. Mean Corpuscular Volume. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2024. NBK545275'
+			]
+		},
+		{
+			id: 'ggt_mcv',
+			a: 'ggt',
+			b: 'mcv',
+			relation: 'positive',
+			why: 'Regular alcohol raises GGT by stimulating liver enzymes and also enlarges red cells, so both rise with drinking. GGT falls within weeks of stopping, MCV more slowly over two to four months because red cells live about 120 days.',
+			windowDays: 0,
+			together: {
+				title: 'GGT and red cell size rose together',
+				says: 'GGT and MCV both rose clearly. This combination is often linked with regular alcohol, and also with liver conditions or some medicines. Worth an honest look at drinking with your doctor; if alcohol is the reason, GGT usually settles within about a month and MCV over a few months.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Newsome PN et al. Guidelines on the management of abnormal liver blood tests (British Society of Gastroenterology). Gut 2018;67:6-19. PMC5754852',
+				'Maner BS et al. Mean Corpuscular Volume. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2024. NBK545275',
+				'Old and new biomarkers of alcohol abuse: narrative review (GGT half-life about 2-3 weeks, normalises in about 4-6 weeks of abstinence; MCV normalises over 2-4 months). PMC10054673; Protein biomarkers of alcohol abuse, PMC3535006'
+			]
+		},
+		{
+			id: 'crp_esr',
+			a: 'crp',
+			b: 'esr',
+			relation: 'positive',
+			why: 'Both rise with inflammation. CRP changes within hours to days, while ESR depends on slower-moving blood proteins and on the red cells themselves, so it rises and falls more slowly and is affected by other things.',
+			windowDays: 0,
+			together: {
+				title: 'CRP and ESR moved together',
+				says: 'CRP and ESR changed clearly in the same direction and at least one is outside its range. Both rising usually reflects an infection or inflammation somewhere in the body, and both falling usually means it is settling, for example with treatment. Worth discussing with your doctor if they are rising without an obvious reason such as a recent cold.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			aAlone: {
+				title: 'CRP rose while ESR stayed steady',
+				says: 'CRP went up clearly while ESR did not. CRP reacts within hours, while ESR takes days to catch up, so this is common early in an infection or after a short-lived one; a recent minor illness is a frequent reason. Doctors usually repeat both if there is no clear cause.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'ESR rose while CRP stayed steady',
+				says: 'ESR went up clearly while CRP did not. ESR is raised by things other than active inflammation, including anaemia, pregnancy, older age, kidney disease and higher levels of antibody proteins, and it lags behind as inflammation settles. If it stays high, doctors usually check the blood count, kidney function and sometimes a protein electrophoresis.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Tishkowski K, Zubair M. Erythrocyte Sedimentation Rate. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2025. NBK557485',
+				'Singh B et al. C-Reactive Protein: Clinical Relevance and Interpretation. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated May 2025. NBK441843',
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570'
+			]
+		},
+		{
+			id: 'crp_neutrophils',
+			a: 'crp',
+			b: 'neut_abs',
+			relation: 'positive',
+			why: 'Bacterial infections push both up: the bone marrow releases more neutrophils and the liver makes more CRP. Viral infections often raise CRP less and may not raise neutrophils at all.',
+			windowDays: 0,
+			together: {
+				title: 'CRP and neutrophils rose together',
+				says: 'CRP and the neutrophil count both rose clearly, a pattern often seen with a bacterial infection or other active inflammation. With a fever or feeling unwell it is worth contacting your doctor; otherwise the values are usually repeated once any illness has passed.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			bAlone: {
+				title: 'Neutrophils rose while CRP stayed steady',
+				says: 'Neutrophils went up clearly while CRP did not, so infection is a less likely cause. Common reasons include steroid medicines, smoking, hard exercise, stress and pregnancy. Doctors usually repeat the count and look at the rest of the blood count if it stays high.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Tahir N et al. Neutrophilia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK570571',
+				'Singh B et al. C-Reactive Protein: Clinical Relevance and Interpretation. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated May 2025. NBK441843'
+			]
+		},
+		{
+			id: 'crp_fibrinogen',
+			a: 'crp',
+			b: 'fibrinogen',
+			relation: 'positive',
+			why: 'Fibrinogen, the main clotting protein, is also an acute-phase protein, so infection and inflammation raise it together with CRP, though more slowly.',
+			windowDays: 0,
+			together: {
+				title: 'CRP and fibrinogen rose together',
+				says: 'CRP and fibrinogen both rose clearly. The liver makes more fibrinogen during inflammation, so this usually reflects an infection, injury, surgery or an inflammatory condition rather than a clotting problem in itself. It is usually rechecked once the cause has settled.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570'
+			]
+		},
+		{
+			id: 'crp_platelets',
+			a: 'crp',
+			b: 'plt',
+			relation: 'positive',
+			why: 'Inflammation signals, especially IL-6, stimulate the bone marrow to make more platelets, so platelets often climb during and shortly after a rise in CRP.',
+			windowDays: 0,
+			together: {
+				title: 'CRP and platelets rose together',
+				says: 'CRP and platelets both rose clearly. Platelets often climb during and after an infection or inflammation and usually return to normal once it settles, so this is most often a reaction rather than a blood disorder. Doctors usually recheck the count a few weeks after recovery.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			bAlone: {
+				title: 'Platelets rose while CRP stayed steady',
+				says: 'Platelets went up clearly without a rise in CRP. Low iron is a common reason, as are recent bleeding, recovery from an infection, or not having a spleen. If the count stays above range, doctors usually check ferritin and repeat the blood count, and refer on only if no cause is found.',
+				severity: 'attention',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Rokkam VR et al. Secondary Thrombocytosis. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2026. NBK560810',
+				'Gulhar R et al. Physiology, Acute Phase Reactants. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK519570'
+			]
+		},
+		{
+			id: 'neutrophils_lymphocytes',
+			a: 'neut_abs',
+			b: 'lymph_abs',
+			relation: 'negative',
+			why: "Stress hormones, including steroid medicines and the body's own cortisol during an acute illness, push neutrophils up and lymphocytes down at the same time.",
+			windowDays: 0,
+			together: {
+				title: 'Neutrophils up, lymphocytes down',
+				says: 'Neutrophils rose clearly while lymphocytes fell, a common stress pattern in the blood count. It is often seen with steroid medicines such as prednisone, after surgery, during an acute illness or infection, and after intense physical stress. It usually reverses within days once the trigger passes; worth mentioning to your doctor if it persists without a reason.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Tahir N et al. Neutrophilia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated April 2023. NBK570571',
+				'Ronchetti S et al. How glucocorticoids affect the neutrophil life. Int J Mol Sci 2018. PMC6321245'
+			]
+		},
+		{
+			id: 'creatinine_urea',
+			a: 'creatinine',
+			b: 'urea',
+			relation: 'positive',
+			why: 'Both are waste products cleared by the kidneys, so when kidney filtration falls both rise. Urea is also affected by protein intake, hydration and bleeding into the gut, and creatinine by muscle mass.',
+			windowDays: 0,
+			together: {
+				title: 'Creatinine and urea rose together',
+				says: 'Creatinine and urea both rose clearly, which usually means the kidneys are filtering less, at least for now. Dehydration, a recent illness and some medicines (water tablets, blood pressure medicines such as ACE inhibitors, anti-inflammatory painkillers) are common reversible causes. Worth discussing with your doctor, who will usually repeat the test and review eGFR and medicines.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Creatinine rose while urea stayed steady',
+				says: 'Creatinine went up clearly while urea did not. Apart from kidney function, creatinine rises with more muscle, creatine supplements, a large meat meal before the test, and some medicines such as trimethoprim that slow its removal without harming the kidneys. Worth mentioning these to your doctor, who may repeat it or check cystatin C.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Urea rose while creatinine stayed steady',
+				says: 'Urea went up clearly while creatinine did not. This is often due to dehydration, a high-protein diet, steroid medicines or a recent illness, and less often bleeding in the stomach or upper gut, which shows as black, tarry stools. Worth discussing with your doctor, especially if you notice black stools or feel dizzy.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Gounden V et al. Renal Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2024. NBK507821',
+				'Hosten AO. BUN and Creatinine. In: Clinical Methods, 3rd ed. NCBI Bookshelf NBK305'
+			]
+		},
+		{
+			id: 'potassium_creatinine',
+			a: 'potassium',
+			b: 'creatinine',
+			relation: 'positive',
+			why: 'The kidneys remove most of the potassium we eat, so when kidney function drops (creatinine rising) potassium tends to rise, especially with medicines that hold potassium back.',
+			windowDays: 0,
+			together: {
+				title: 'Potassium and creatinine rose together',
+				says: 'Potassium and creatinine both rose clearly. Reduced clearance by the kidneys is the usual link, and medicines such as ACE inhibitors, ARBs, spironolactone and anti-inflammatory painkillers often play a part. Worth contacting your doctor, who will usually repeat the test and review medicines.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Potassium rose while creatinine stayed steady',
+				says: 'Potassium went up clearly while kidney function stayed steady. A frequent harmless cause is the sample itself: a long tourniquet, fist clenching, a delay before processing, or damaged red cells can all release potassium into the tube. Doctors usually repeat it promptly and, if it is confirmed, look at medicines and diet.',
+				severity: 'attention',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Simon LV et al. Hyperkalemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated December 2025. NBK470284'
+			]
+		},
+		{
+			id: 'uric_acid_creatinine',
+			a: 'uric_acid',
+			b: 'creatinine',
+			relation: 'positive',
+			why: 'About two thirds of uric acid leaves the body through the kidneys, so when kidney function falls uric acid tends to rise with creatinine.',
+			windowDays: 0,
+			together: {
+				title: 'Uric acid and creatinine rose together',
+				says: 'Uric acid and creatinine both rose clearly, which often happens when the kidneys clear less, for example with dehydration, water tablets or reduced kidney function. Worth raising with your doctor, especially with a history of gout or kidney stones.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Uric acid rose while kidney function held steady',
+				says: 'Uric acid went up clearly while creatinine did not, so the change more likely comes from diet or metabolism. Common reasons are alcohol (especially beer), sugary drinks, red meat and seafood, weight gain, fasting and water tablets. Worth mentioning to your doctor if there is joint pain or a history of gout.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Leslie SW et al. Hyperuricemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2023. NBK459218'
+			]
+		},
+		{
+			id: 'ntprobnp_creatinine',
+			a: 'nt_probnp',
+			b: 'creatinine',
+			relation: 'positive',
+			why: 'NT-proBNP is released by a stretched heart and is partly cleared by the kidneys, so it rises both when the heart is under strain and when kidney function falls.',
+			windowDays: 0,
+			together: {
+				title: 'NT-proBNP and creatinine rose together',
+				says: 'NT-proBNP and creatinine both rose clearly. Part of the NT-proBNP rise can come from the kidneys clearing it less well, but heart and kidney strain often go together, for example with fluid build-up. Worth discussing with your doctor soon, particularly with breathlessness, ankle swelling or weight gain over a few days.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'NT-proBNP rose while kidney function held steady',
+				says: 'NT-proBNP went up clearly while creatinine stayed steady, so reduced kidney clearance is unlikely to explain it. It is often a sign that the heart is working harder, and it also rises with an irregular heartbeat such as atrial fibrillation, with lung conditions and with age. Worth contacting your doctor, who may arrange an ECG or a heart scan.',
+				severity: 'attention',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Renal clearance of N-terminal pro-brain natriuretic peptide is markedly decreased in chronic kidney disease. PMC7892492',
+				'Associations of NT-proBNP, estimated glomerular filtration rate, and mortality in US adults. PMC10526685'
+			]
+		},
+		{
+			id: 'sodium_chloride',
+			a: 'sodium',
+			b: 'chloride',
+			relation: 'positive',
+			why: "Sodium and chloride make up most of the salt in blood and usually rise and fall together with water balance. When chloride moves on its own it usually reflects a shift in the body's acid-base balance, because chloride trades places with bicarbonate.",
+			windowDays: 0,
+			together: {
+				title: 'Sodium and chloride moved together',
+				says: 'Sodium and chloride changed clearly in the same direction, which usually reflects water balance: both rise when the body is short of water and both fall with too much water or some medicines, such as thiazide water tablets or certain antidepressants. Worth discussing with your doctor if sodium is outside range.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'Chloride changed while sodium stayed steady',
+				says: "Chloride moved clearly while sodium did not. Chloride falling on its own is often seen after vomiting or with water tablets, and rising on its own with diarrhoea or after a saline drip, because chloride trades places with bicarbonate. Doctors may check bicarbonate (not in this app's list of tests) to look at the acid-base balance.",
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Shrimanker I et al. Electrolytes. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated July 2023. NBK541123',
+				'Alkalosis. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing. NBK545269 (vomiting causes chloride loss and metabolic alkalosis)'
+			]
+		},
+		{
+			id: 'glucose_sodium',
+			a: 'glucose',
+			b: 'sodium',
+			relation: 'negative',
+			why: 'Very high blood sugar draws water out of cells into the blood and dilutes sodium, so measured sodium falls as glucose rises, by roughly 2 mmol/L for every 5.6 mmol/L of extra glucose.',
+			windowDays: 0,
+			together: {
+				title: 'Glucose up, sodium down',
+				says: 'Glucose rose clearly while sodium fell. High blood sugar pulls water into the bloodstream and dilutes sodium, so part or all of the low sodium may be from the sugar itself, and it usually corrects as glucose comes down. If glucose is very high, or you feel very thirsty, drowsy or are passing a lot of urine, contact your doctor soon.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Hillier TA, Abbott RD, Barrett EJ. Hyponatremia: evaluating the correction factor for hyperglycemia. Am J Med 1999;106:399-403. PMID 10225241',
+				'Rout P et al. Hyponatremia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK470386'
+			]
+		},
+		{
+			id: 'calcium_phosphate',
+			a: 'calcium',
+			b: 'phosphate',
+			relation: 'negative',
+			why: 'Parathyroid hormone (PTH) raises calcium and makes the kidneys pass out phosphate, so PTH problems push the two in opposite directions. Vitamin D and kidney function affect both, which can make them move together instead.',
+			windowDays: 0,
+			together: {
+				title: 'Calcium and phosphate moved in opposite directions',
+				says: 'Calcium and phosphate moved clearly in opposite directions and at least one is outside its range. This see-saw is the typical effect of parathyroid hormone: calcium rising with phosphate falling can point to an overactive parathyroid gland, and the reverse is seen with an underactive one or with reduced kidney function. Doctors usually check PTH, vitamin D, magnesium and kidney function, and repeat calcium with albumin.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			opposite: {
+				title: 'Calcium and phosphate moved the same way',
+				says: 'Calcium and phosphate changed in the same direction. Both falling is often seen with low vitamin D or poor intake or absorption, while both rising can follow high-dose vitamin D, and phosphate tends to rise as kidney function falls. Phosphate also varies with meals and time of day, so a different sampling time can explain part of it; worth asking your doctor whether vitamin D and kidney function should be checked.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Helbing A et al. Primary Hyperparathyroidism. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated January 2026. NBK441895',
+				'Rout P et al. Hyperphosphatemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2023. NBK551586',
+				'Kaur J et al. Hypophosphatemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2024. NBK493172'
+			]
+		},
+		{
+			id: 'magnesium_calcium',
+			a: 'magnesium',
+			b: 'calcium',
+			relation: 'positive',
+			why: 'The parathyroid glands need magnesium to release PTH, so when magnesium runs low calcium tends to fall too, and it is hard to correct until magnesium is replaced.',
+			windowDays: 0,
+			together: {
+				title: 'Magnesium and calcium fell together',
+				says: 'Magnesium and calcium both dropped clearly. Low magnesium blunts the hormone that keeps calcium up, so calcium often follows it down; common causes include long-term stomach-acid medicines (PPIs), water tablets, diarrhoea and alcohol. Worth discussing with your doctor, who usually corrects magnesium first.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'down'
+			},
+			strength: 'moderate',
+			sources: [
+				'Gragossian A et al. Hypomagnesemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated November 2023. NBK500003'
+			]
+		},
+		{
+			id: 'magnesium_potassium',
+			a: 'magnesium',
+			b: 'potassium',
+			relation: 'positive',
+			why: 'Low magnesium makes the kidneys lose potassium, so the two often fall together, and potassium may not recover until magnesium is replaced.',
+			windowDays: 0,
+			together: {
+				title: 'Magnesium and potassium fell together',
+				says: 'Magnesium and potassium both dropped clearly. They are often lost together through water tablets, diarrhoea or vomiting, alcohol or long-term PPIs, and low magnesium itself makes the kidneys waste potassium. Worth discussing with your doctor, as potassium supplements alone may not work until magnesium is corrected.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'down'
+			},
+			strength: 'moderate',
+			sources: [
+				'Gragossian A et al. Hypomagnesemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated November 2023. NBK500003'
+			]
+		},
+		{
+			id: 'glucose_hba1c',
+			a: 'glucose',
+			b: 'hba1c',
+			relation: 'positive',
+			why: 'HbA1c reflects average blood sugar over the past two to three months, so over time it follows the trend in fasting glucose, though more slowly.',
+			windowDays: 14,
+			together: {
+				title: 'Glucose and HbA1c moved together',
+				says: 'Fasting glucose and HbA1c changed clearly in the same direction, so the change in blood sugar control is likely real rather than a one-off reading. Rising together often follows weight gain, less activity, steroid medicines or the natural progression of diabetes; falling together usually reflects lifestyle changes or treatment working. Worth reviewing with your doctor if either is above range.',
+				severity: 'attention',
+				require: 'one_outside'
+			},
+			aAlone: {
+				title: 'Glucose changed while HbA1c stayed steady',
+				says: 'Fasting glucose moved clearly but HbA1c did not. A single glucose reading is affected by not being fully fasted, stress, illness, a late meal or a steroid medicine, while HbA1c shows the longer average. Doctors usually repeat glucose fasting before reading much into it.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			bAlone: {
+				title: 'HbA1c changed while glucose stayed steady',
+				says: 'HbA1c moved clearly while fasting glucose stayed about the same. HbA1c depends on how long red cells live: low iron can push it up, while recent blood loss, iron treatment, pregnancy or kidney disease can pull it down, and sugar levels after meals can rise before fasting glucose does. Doctors often check the blood count and ferritin, or use another test such as a glucose tolerance test.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Eyth E et al. Hemoglobin A1C. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2025. NBK549816',
+				'American Diabetes Association. Standards of Care in Diabetes 2026, Section 2 Diagnosis and Classification. Diabetes Care 2026;49 Suppl 1'
+			]
+		},
+		{
+			id: 'glucose_triglycerides',
+			a: 'glucose',
+			b: 'triglycerides',
+			relation: 'positive',
+			why: 'When insulin works poorly the liver makes more triglyceride-rich particles and clears them less well, so higher blood sugar and higher triglycerides tend to go together. Both also rise after a meal.',
+			windowDays: 0,
+			together: {
+				title: 'Glucose and triglycerides rose together',
+				says: 'Glucose and triglycerides both rose clearly. The simplest explanation is a sample taken after eating, since both rise after a meal; if you were fasting, this pairing is often seen with insulin resistance, weight gain, alcohol or worsening diabetes control. Worth repeating fasting and discussing with your doctor if it persists.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Karanchi H et al. Hypertriglyceridemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK459368',
+				'Freeman AM et al. Insulin Resistance. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK507839',
+				'Nordestgaard BG et al. Fasting is not routinely required for determination of a lipid profile: EAS/EFLM joint consensus statement. Eur Heart J 2016;37:1944-58'
+			]
+		},
+		{
+			id: 'insulin_glucose',
+			a: 'insulin',
+			b: 'glucose',
+			relation: 'positive',
+			why: 'Insulin keeps glucose in range. When the body becomes resistant to insulin, the pancreas makes more of it, so insulin can rise for years while glucose still looks normal.',
+			windowDays: 0,
+			together: {
+				title: 'Insulin and glucose rose together',
+				says: 'Fasting insulin and glucose both rose clearly, so blood sugar is creeping up even with more insulin being made. This pattern is often seen as insulin resistance progresses towards prediabetes. Worth discussing with your doctor, who will usually check HbA1c.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Insulin rose while glucose stayed steady',
+				says: 'Fasting insulin went up clearly while glucose stayed about the same, which means the body needed more insulin to keep sugar normal. This is often seen with insulin resistance linked to weight gain, inactivity or fatty liver, and also when the sample was not fully fasting. Worth discussing with your doctor; HOMA-IR combines the two values.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'moderate',
+			sources: [
+				'Freeman AM et al. Insulin Resistance. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK507839'
+			]
+		},
+		{
+			id: 'triglycerides_hdl',
+			a: 'triglycerides',
+			b: 'hdl',
+			relation: 'negative',
+			why: 'Triglyceride-rich particles swap their fat for cholesterol carried on HDL, so when triglycerides go up HDL usually comes down, and the other way round.',
+			windowDays: 0,
+			together: {
+				title: 'Triglycerides up, HDL down',
+				says: 'Triglycerides rose clearly while HDL fell, a pattern often linked with insulin resistance, weight gain around the waist, inactivity and a diet high in sugar and refined starch. It tends to reverse with weight loss and exercise. Worth discussing with your doctor along with blood sugar and blood pressure.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			opposite: {
+				title: 'Triglycerides and HDL moved the same way',
+				says: 'Triglycerides and HDL changed in the same direction instead of opposite. Both rising together is often seen with regular alcohol, and with oestrogen-containing tablets such as some contraceptive pills or HRT; both falling is less common. Worth mentioning any of these to your doctor when the results are reviewed.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Karanchi H et al. Hypertriglyceridemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK459368',
+				'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88',
+				'Metabolic and biochemical effects of low-to-moderate alcohol consumption (meta-analysis: alcohol raises HDL and apoA1). PMC3568441; The effect of alcohol on postprandial and fasting triglycerides, PMC3179875'
+			]
+		},
+		{
+			id: 'cholesterol_ldl',
+			a: 'cholesterol',
+			b: 'ldl',
+			relation: 'positive',
+			why: 'LDL carries most of the cholesterol in blood, so total cholesterol usually rises and falls with LDL.',
+			windowDays: 0,
+			together: {
+				title: 'Total and LDL cholesterol moved together',
+				says: 'Total and LDL cholesterol changed clearly in the same direction. Rising together often follows diet changes, weight gain, stopping a cholesterol medicine, menopause or an underactive thyroid; falling together usually means treatment or lifestyle changes are working. Worth reviewing with your doctor if LDL is above your target.',
+				severity: 'info',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Mach F et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-88',
+				'Patil N et al. Hypothyroidism. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated February 2024. NBK519536'
+			]
+		},
+		{
+			id: 'uric_acid_triglycerides',
+			a: 'uric_acid',
+			b: 'triglycerides',
+			relation: 'positive',
+			why: 'Alcohol, sugary drinks (fructose) and insulin resistance raise both uric acid and triglycerides, and the two are part of the same metabolic picture.',
+			windowDays: 0,
+			together: {
+				title: 'Uric acid and triglycerides rose together',
+				says: 'Uric acid and triglycerides both rose clearly. This pairing is often linked with alcohol (beer in particular), sugary drinks, weight gain and insulin resistance. Worth discussing with your doctor, especially with a history of gout; the same lifestyle changes usually bring both down.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Leslie SW et al. Hyperuricemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated October 2023. NBK459218',
+				'Karanchi H et al. Hypertriglyceridemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK459368'
+			]
+		},
+		{
+			id: 'alt_triglycerides',
+			a: 'alt',
+			b: 'triglycerides',
+			relation: 'positive',
+			why: 'Fatty liver, the most common cause of a raised ALT, is driven by the same insulin resistance that raises triglycerides, so the two often rise and fall together with weight.',
+			windowDays: 0,
+			together: {
+				title: 'ALT and triglycerides rose together',
+				says: 'ALT and triglycerides both rose clearly, a combination often seen as fat builds up in the liver with weight gain, alcohol or insulin resistance. Losing even a modest amount of weight usually brings both down. Worth discussing with your doctor, who may check blood sugar and a liver scan or fibrosis score.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Karanchi H et al. Hypertriglyceridemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated August 2023. NBK459368',
+				'Jogu P et al. Liver Function Tests. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated June 2026. NBK482489'
+			]
+		},
+		{
+			id: 'triglycerides_calcium',
+			a: 'triglycerides',
+			b: 'calcium',
+			relation: 'positive',
+			why: 'Population studies find only a weak link between triglycerides and calcium (correlations around 0.1 to 0.2), and a study following changes over time found no direct link. The practical connection is a laboratory one: very high triglycerides make the sample milky and can make calcium read falsely high on some analysers.',
+			windowDays: 0,
+			together: {
+				title: 'Triglycerides and calcium rose together',
+				says: 'Triglycerides and calcium both rose clearly. There is no strong reason in the body for them to move together, but a very fatty (milky) sample, usually from eating before the test, can make calcium read falsely high on some lab methods. Worth repeating both on a fasting sample before acting on the calcium; if calcium stays high when fasting, raise it with your doctor.',
+				severity: 'info',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'weak',
+			sources: [
+				'Jin Y et al. Serum calcium levels are not associated with coronary heart disease. Vasc Health Risk Manag 2013;9:517-20. PMC3772709 (calcium vs triglycerides r = 0.13-0.17)',
+				'A structural equation model for assessment of links between changes in serum triglycerides, urate and glucose and changes in serum calcium, magnesium and phosphate in type 2 diabetes and non-diabetes metabolism (Vindeln cohort). PMC3265426',
+				'Soleimani N, Mohammadzadeh S, Asadian F. Lipemia interferences in biochemical tests, investigating the efficacy of different removal methods in comparison with ultracentrifugation as the gold standard. J Anal Methods Chem 2020. PMC7037534',
+				'Corrected serum ionized calcium as a risk factor related to adult dyslipidemia (5,416 Chinese adults). Front Cardiovasc Med 2022;9:916991. PMC9299357'
+			]
+		},
+		{
+			id: 'amylase_lipase',
+			a: 'amylase',
+			b: 'lipase',
+			relation: 'positive',
+			why: 'Both enzymes are made by the pancreas and leak into the blood when it is inflamed. Amylase also comes from the salivary glands, and both are partly cleared by the kidneys.',
+			windowDays: 0,
+			together: {
+				title: 'Amylase and lipase rose together',
+				says: 'Amylase and lipase both rose clearly and both are above range, which points to the pancreas as the source. With tummy pain spreading to the back, vomiting or fever, contact your doctor soon; gallstones, alcohol and very high triglycerides are common triggers of pancreas inflammation.',
+				severity: 'prompt',
+				require: 'both_outside',
+				towards: 'up'
+			},
+			aAlone: {
+				title: 'Amylase rose while lipase stayed steady',
+				says: 'Amylase went up clearly while lipase, the more pancreas-specific enzyme, did not. This often comes from the salivary glands, from reduced clearance by the kidneys, or from macroamylasaemia, a harmless condition in which amylase sticks to a blood protein and is cleared slowly. Without symptoms doctors often do no more than repeat it, sometimes with a urine amylase.',
+				severity: 'info',
+				direction: 'up',
+				require: 'one_outside'
+			},
+			strength: 'strong',
+			sources: [
+				'Zubair M et al. Evaluation of Hyperamylasemia. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing, updated November 2026. NBK559273',
+				'Macroamylasemia; a dilemma in morbidity. PMC4497705'
+			]
+		},
+		{
+			id: 'testosterone_hct',
+			a: 'testosterone',
+			b: 'hct',
+			relation: 'positive',
+			why: 'Testosterone stimulates red blood cell production, partly by lowering the iron-regulating hormone hepcidin, so haematocrit tends to rise with testosterone, especially on testosterone treatment.',
+			windowDays: 30,
+			together: {
+				title: 'Testosterone and haematocrit rose together',
+				says: 'Testosterone and haematocrit both rose clearly. Testosterone stimulates red cell production, so this is an expected effect of testosterone treatment, but a haematocrit that keeps climbing makes the blood thicker. Worth raising with your doctor, who may adjust the dose or how it is given if haematocrit goes above about 50 to 54%.',
+				severity: 'attention',
+				require: 'one_outside',
+				towards: 'up'
+			},
+			strength: 'moderate',
+			sources: [
+				'Bhasin S et al. Testosterone therapy in men with hypogonadism: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2018;103:1715-44',
+				'Diagnosis, management, and outcomes of drug-induced erythrocytosis: a systematic review. PMC12051125; Bachman E et al. Testosterone suppresses hepcidin in men. PMC3050108'
+			]
+		}
+	]
 };

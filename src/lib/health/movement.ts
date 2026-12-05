@@ -57,14 +57,21 @@ export interface PairDef {
 	windowDays: number;
 	together?:
 		(PairText & { require: 'one_outside' | 'both_outside'; towards?: Direction | null }) | null;
-	aAlone?: (PairText & { direction?: Direction | null }) | null;
-	bAlone?: (PairText & { direction?: Direction | null }) | null;
-	opposite?: PairText | null;
+	/**
+	 * One moved, its partner stayed put. `require: 'one_outside'` (the default)
+	 * wants the one that moved to be outside its range now, so drift within
+	 * range says nothing; `'none'` is for splits whose source is the point.
+	 */
+	aAlone?: (PairText & { direction?: Direction | null; require?: AloneRequire }) | null;
+	bAlone?: (PairText & { direction?: Direction | null; require?: AloneRequire }) | null;
+	/** Both moved against the relation; `'one_outside'` wants either outside its range now. */
+	opposite?: (PairText & { require?: AloneRequire }) | null;
 	strength: 'strong' | 'moderate' | 'weak';
 	sources: readonly string[];
 }
 
 export type Direction = 'up' | 'down';
+type AloneRequire = 'one_outside' | 'none';
 
 const DAY_MS = 86_400_000;
 const days = (a: string, b: string) =>
@@ -164,13 +171,17 @@ export function pairFinding(
 		const enough = t?.require === 'both_outside' ? outside === 2 : outside >= 1;
 		if (t && enough && (!t.towards || t.towards === da)) [text, which] = [t, 'together'];
 	} else if (da && db) {
-		if (def.opposite) [text, which] = [def.opposite, 'opposite'];
-	} else if (da && !db) {
-		const t = def.aAlone;
-		if (t && (!t.direction || t.direction === da)) [text, which] = [t, `${def.a}_alone`];
-	} else if (db && !da) {
-		const t = def.bAlone;
-		if (t && (!t.direction || t.direction === db)) [text, which] = [t, `${def.b}_alone`];
+		const t = def.opposite;
+		const outside = sideOf(now.a) !== null || sideOf(now.b) !== null;
+		if (t && (t.require === 'none' || outside)) [text, which] = [t, 'opposite'];
+	} else if (da || db) {
+		const [key, t, dir, reading] = da
+			? ([def.a, def.aAlone, da, now.a] as const)
+			: ([def.b, def.bAlone, db!, now.b] as const);
+		const outside = sideOf(reading) !== null;
+		if (t && (!t.direction || t.direction === dir) && (t.require === 'none' || outside)) {
+			[text, which] = [t, `${key}_alone`];
+		}
 	}
 	if (!text) return null;
 
