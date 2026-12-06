@@ -45,16 +45,21 @@
 	);
 	// A single pill would be a label pretending to be a choice.
 	const tabs = $derived(screens.length > 1 ? screens : []);
+	// The LONGEST screen path the URL sits under, so an area whose first screen
+	// is its root (`/health`) does not light that tab up on every other one
+	// (`/health/labs`) as well.
 	const current = $derived(
-		area?.screens.find(
-			(screen) =>
-				page.url.pathname === screen.path || page.url.pathname.startsWith(screen.path + '/')
-		)
+		area?.screens
+			.filter(
+				(screen) =>
+					page.url.pathname === screen.path || page.url.pathname.startsWith(screen.path + '/')
+			)
+			.sort((a, b) => b.path.length - a.path.length)[0]
 	);
 	const titleIcon = $derived(icon ?? current?.icon);
 
 	function isCurrent(path: string): boolean {
-		return page.url.pathname === path || page.url.pathname.startsWith(path + '/');
+		return current?.path === path;
 	}
 </script>
 

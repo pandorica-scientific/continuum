@@ -24,3 +24,4 @@ export * from './equity';
 export * from './tax';
 export * from './jobs';
 export * from './life';
+export * from './health';

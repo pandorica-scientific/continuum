@@ -288,6 +288,33 @@ export const ICONS = {
 	],
 	// `info`'s stem and dot inside a triangle rather than a ring. The shape has
 	// to carry the warning by itself: hue is a second channel, not the only one.
+	// Health. A heart for the area; the screens each draw what they hold.
+	heart: [
+		{
+			path: 'M12 19.6s-7.6-4.5-7.6-10.1A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.6 2.5c0 5.6-7.6 10.1-7.6 10.1z'
+		}
+	],
+	flask: [
+		{ path: 'M10.2 3.5v5.4L5 18.1a1.9 1.9 0 0 0 1.7 2.9h10.6a1.9 1.9 0 0 0 1.7-2.9l-5.2-9.2V3.5' },
+		{ line: [8.8, 3.5, 15.2, 3.5] },
+		{ line: [7.4, 15, 16.6, 15] }
+	],
+	// A capsule on the diagonal, split across its waist.
+	pill: [
+		{ path: 'M10.33 19.33 19.33 10.33A4 4 0 0 0 13.67 4.67L4.67 13.67A4 4 0 0 0 10.33 19.33z' },
+		{ line: [9.17, 9.17, 14.83, 14.83] }
+	],
+	pulse: [{ path: 'M3 12h4l2.4-6 5.2 12 2.4-6H21' }],
+	stethoscope: [
+		{ path: 'M5.5 3.5V8a4.5 4.5 0 0 0 9 0V3.5' },
+		{ path: 'M10 12.5v2a5 5 0 0 0 10 0v-1.7' },
+		{ circle: [20, 10.8, 2] }
+	],
+	image: [
+		{ rect: [3.5, 4.5, 17, 15, 2] },
+		{ circle: [9, 9.6, 1.6] },
+		{ path: 'M20.5 15.6 15.4 10.5 6.5 19.4' }
+	],
 	alert: [
 		{ path: 'M12 4.2 21 19.8H3z' },
 		{ line: [12, 10.5, 12, 15] },

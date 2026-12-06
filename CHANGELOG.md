@@ -4,10 +4,25 @@
 
 ## 0.13.0 — Unreleased
 
-> Trips can show how far a car gets from a pin in a given time, before anybody has picked where to go.
+> Trips can show how far a car gets from a pin in a given time, before anybody has picked where to go, and each person's health record has an area of its own, with lab results charted over time.
 
 ### ✨ Added
 
+- 🩺 **Health, a new area, keeps each person's record: lab results, medication, conditions, visits, vaccinations and imaging** — one person at a time, switched under the summary, with an Overview of what is out of range, what is taken now and what happened when.
+- 🧪 **A lab report dropped in as a PDF or a photo is read into rows and checked by a person before anything is charted** — the page beside the rows, each row's test, value, unit and printed range correctable, and the original filed on the Health shelf in Documents.
+- 🌍 **72 common tests are known by 933 names in English, Czech, German, Polish and Spanish** — with their abbreviations, ignoring case, accents and words like _serum_ or _nalačno_, and a name picked by hand at review is learned for that lab's next report.
+- ⚖️ **Every test is charted in one unit whatever each lab printed** — `µkat/l` against `U/l`, `mg/dl` against `mmol/l` by molar mass, HbA1c `%` against `mmol/mol` — and held against the range its own report printed, or the catalogue's for the person's sex and age when it printed none.
+- 📏 **Every test has typical ranges by sex and age, from birth to old age, used wherever a report printed none** — from Czech and European lab tables, population studies and guidelines, each with its sources, drawn as a grey band and labelled _typical_.
+- 💬 **Worth a look describes what a value below or above its range is often seen with, for every test, and marks a value past where published critical-value lists begin** — the span across lists drawn on the chart and named on the test's page, for orientation. Health keeps results together and shows how they relate; it is not a medical device and never says what to do.
+- 🔗 **A test's page lists the tests it usually moves with, and why.**
+- 🔗 **48 pairs of tests that usually move together are watched for moving together past their ranges, or apart** — liver enzymes and bilirubin, glucose and triglycerides, TSH and free T4 — with a change counted only when it is bigger than that test's day-to-day variation.
+- 🔁 **Results that stay off are noticed: eGFR below 60 for three months, TSH 10 or more on tests three months apart, HbA1c or glucose in the diabetes range twice, ALT above range for six months** — the latest readings all past the limit, one back in range starting the count again.
+- 🩸 **aPTT printed as a ratio, as Czech labs print it, is a test of its own beside aPTT in seconds** — the unit, or none, decides which, and each has its own ranges.
+- 🔎 **Worth a look lists combinations of results that guidelines single out, with the medicines taken at the time** — such as a high TSH while taking levothyroxine with calcium or iron, which cut its absorption — each with how soon to ask, the values behind it and its source, never as a diagnosis.
+- 🧮 **eGFR, albumin-adjusted calcium, LDL, FIB-4 and other values are worked out from tests measured the same day**, and charted like any other test.
+- 📈 **A test's page draws every reading on a real time axis, with medicines started and stopped marked on it** — so a dose change and the value it moved are on one chart.
+- 🩻 **An imaging study holds X-rays and scans as JPEG, PNG, TIFF or BMP, with a viewer that zooms, pans, inverts and adjusts brightness and contrast** — the original kept untouched, and a PNG drawn beside a TIFF or BMP for the screen.
+- 🔑 **Health is an area an API token can be limited to.**
 - 🚗 **"How far by car", beside New trip, draws where a drive of up to twelve hours reaches** — put a pin on the map, choose a time, and the area comes back in bands of travel time with its size and its farthest point.
 - 🔌 **An electric car counts its charging** — range, the charge it starts and stops at and how long a charge takes are yours to state, and a place past the first charge counts only where a Tesla Supercharger is near enough to have stopped at. It is an estimate and says so: stops are not planned along the road.
 - 🔍 **Fine detail samples a long drive every ten kilometres** — the quick picture is drawn first and the detailed one replaces it, a minute or two later for a twelve-hour drive.
@@ -16,6 +31,7 @@
 ### 🔧 Changed
 
 - 🌐 **Asking for a drive time sends the pin to a routing server** — the pin and a grid of points round it, through this server and never from the browser, with nothing that says whose they are, and only when Calculate is pressed. It is OSRM's public demo server unless `CONTINUUM_ROUTING_URL` names one of your own, and the dialog names the server it asks.
+- 🔒 **A medical record, a lab report among them, needs the Health area over the API, as a payslip needs Salary** — a token limited to Documents no longer reads medical records; give it Health as well where it should.
 
 ## 0.12.2 — Unreleased
 

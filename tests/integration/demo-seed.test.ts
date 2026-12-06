@@ -599,3 +599,16 @@ describe('the demo seed', () => {
 		expect(dog.history.length).toBeGreaterThan(0);
 	});
 });
+
+describe('the demo health record', () => {
+	it('converts every lab value it seeds, in whatever unit the lab printed', async () => {
+		const rows = await harness.sql<
+			{ raw_name: string; canonical_value: number | null; warnings: string[] }[]
+		>`select raw_name, canonical_value, warnings from lab_result`;
+		expect(rows.length).toBeGreaterThan(40);
+		for (const row of rows) {
+			expect(row.canonical_value, row.raw_name).not.toBeNull();
+			expect(row.warnings, row.raw_name).toEqual([]);
+		}
+	});
+});

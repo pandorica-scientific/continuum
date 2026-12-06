@@ -73,7 +73,13 @@ export const ENTITY_KINDS = [
 	// An idea holds the plan somebody drew up for it — a travel planner's PDF —
 	// so it is a record paper files against too. Once absent on the grounds that
 	// nobody files a receipt against a maybe; a plan is exactly what a maybe has.
-	'trip_idea'
+	'trip_idea',
+	// Health records paper arrives for: the discharge letter after a visit, the
+	// specialist's report on a condition, the radiologist's on an X-ray. A lab
+	// report is not here — it IS one document, and points at it directly.
+	'health_visit',
+	'health_condition',
+	'imaging_study'
 ] as const;
 
 export type EntityKind = (typeof ENTITY_KINDS)[number];
@@ -114,7 +120,8 @@ export const ENUMS = {
 		'contacts',
 		'trips',
 		'cookbook',
-		'collections'
+		'collections',
+		'health'
 	],
 
 	'account.kind': ['current', 'savings', 'brokerage'],
@@ -363,10 +370,40 @@ export const ENUMS = {
 	 */
 	'tax_statement.role': ['residence', 'source'],
 
+	/**
+	 * Which reference ranges apply. Two values because typical ranges are
+	 * published for two; a person who records neither gets the envelope of
+	 * both, which never calls a normal value abnormal.
+	 */
+	'health_profile.sex': ['female', 'male'],
+
+	/**
+	 * Where a lab report is on its way in. `reading` waits for the OCR job to
+	 * finish; `draft` holds rows nobody has looked at, which no chart reads;
+	 * `confirmed` is what a person checked; `failed` is a file nothing could be
+	 * read from, kept so the paper is not lost and the rows can be typed.
+	 */
+	'lab_report.status': ['reading', 'draft', 'confirmed', 'failed'],
+
+	/** How the rows were read, recorded so "how do we know" is a query. */
+	'lab_report.source': ['text_layer', 'ocr', 'manual'],
+
+	/** A result printed as "<0.5" is a bound, not a measurement. */
+	'lab_result.comparator': ['<', '<=', '>', '>='],
+
+	'lab_result.flag': ['low', 'high', 'normal', 'abnormal'],
+
+	'health_condition.status': ['active', 'chronic', 'resolved'],
+
+	'health_visit.kind': ['checkup', 'specialist', 'emergency', 'hospital', 'dental', 'other'],
+
+	/** What took the picture. Plain images, so `photo` covers a skin lesion or a wound. */
+	'imaging_study.modality': ['xray', 'ct', 'mri', 'ultrasound', 'photo', 'other'],
+
 	'entity.kind': ENTITY_KINDS
 } as const satisfies Record<string, readonly string[]>;
 
-type EnumKey = keyof typeof ENUMS;
+export type EnumKey = keyof typeof ENUMS;
 export type EnumValue<K extends EnumKey> = (typeof ENUMS)[K][number];
 
 /**
@@ -423,6 +460,14 @@ export const ENUM_COLUMNS: { table: string; column: string; enum: EnumKey }[] = 
 	{ table: 'place', column: 'kind', enum: 'place.kind' },
 	{ table: 'bottle', column: 'type', enum: 'bottle.type' },
 	{ table: 'tax_statement', column: 'role', enum: 'tax_statement.role' },
+	{ table: 'health_profile', column: 'sex', enum: 'health_profile.sex' },
+	{ table: 'lab_report', column: 'status', enum: 'lab_report.status' },
+	{ table: 'lab_report', column: 'source', enum: 'lab_report.source' },
+	{ table: 'lab_result', column: 'comparator', enum: 'lab_result.comparator' },
+	{ table: 'lab_result', column: 'flag', enum: 'lab_result.flag' },
+	{ table: 'health_condition', column: 'status', enum: 'health_condition.status' },
+	{ table: 'health_visit', column: 'kind', enum: 'health_visit.kind' },
+	{ table: 'imaging_study', column: 'modality', enum: 'imaging_study.modality' },
 	{ table: 'entity', column: 'kind', enum: 'entity.kind' }
 ];
 
