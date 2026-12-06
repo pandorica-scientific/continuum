@@ -2,9 +2,9 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
-## 0.13.0 — Unreleased
+## 0.14.0 — Unreleased
 
-> Trips can show how far a car gets from a pin in a given time, before anybody has picked where to go, and each person's health record has an area of its own, with lab results charted over time.
+> Each person's health record has an area of its own, with lab results charted over time.
 
 ### ✨ Added
 
@@ -23,6 +23,17 @@
 - 📈 **A test's page draws every reading on a real time axis, with medicines started and stopped marked on it** — so a dose change and the value it moved are on one chart.
 - 🩻 **An imaging study holds X-rays and scans as JPEG, PNG, TIFF or BMP, with a viewer that zooms, pans, inverts and adjusts brightness and contrast** — the original kept untouched, and a PNG drawn beside a TIFF or BMP for the screen.
 - 🔑 **Health is an area an API token can be limited to.**
+
+### 🔧 Changed
+
+- 🔒 **A medical record, a lab report among them, needs the Health area over the API, as a payslip needs Salary** — a token limited to Documents no longer reads medical records; give it Health as well where it should.
+
+## 0.13.0 — Unreleased
+
+> Trips can show how far a car gets from a pin in a given time, before anybody has picked where to go.
+
+### ✨ Added
+
 - 🚗 **"How far by car", beside New trip, draws where a drive of up to twelve hours reaches** — put a pin on the map, choose a time, and the area comes back in bands of travel time with its size and its farthest point.
 - 🔌 **An electric car counts its charging** — range, the charge it starts and stops at and how long a charge takes are yours to state, and a place past the first charge counts only where a Tesla Supercharger is near enough to have stopped at. It is an estimate and says so: stops are not planned along the road.
 - 🔍 **Fine detail samples a long drive every ten kilometres** — the quick picture is drawn first and the detailed one replaces it, a minute or two later for a twelve-hour drive.
@@ -31,7 +42,6 @@
 ### 🔧 Changed
 
 - 🌐 **Asking for a drive time sends the pin to a routing server** — the pin and a grid of points round it, through this server and never from the browser, with nothing that says whose they are, and only when Calculate is pressed. It is OSRM's public demo server unless `CONTINUUM_ROUTING_URL` names one of your own, and the dialog names the server it asks.
-- 🔒 **A medical record, a lab report among them, needs the Health area over the API, as a payslip needs Salary** — a token limited to Documents no longer reads medical records; give it Health as well where it should.
 
 ## 0.12.2 — Unreleased
 
