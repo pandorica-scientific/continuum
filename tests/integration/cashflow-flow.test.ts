@@ -1,24 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
-import { category, categoryGroup, loanEvent } from '$lib/server/db/schema';
-import { flowData } from '$lib/server/cashflow';
-import { registerMonths, registerPage } from '$lib/server/transactions';
-import { KEPT_COLOR, KEPT_KEY, RESERVES_KEY } from '$lib/charts/flow-graph';
-import { LOAN_PRINCIPAL_CATEGORY } from '$lib/categories';
-import { parseFilter, UNCATEGORISED } from '$lib/transactions/filter';
-import { fromMajor, toMajor } from '$lib/money';
+import { category, categoryGroup, loanEvent } from '#lib/server/db/schema/index.ts';
+import { flowData } from '#lib/server/cashflow/index.ts';
+import { registerMonths, registerPage } from '#lib/server/transactions/index.ts';
+import { KEPT_COLOR, KEPT_KEY, RESERVES_KEY } from '#lib/charts/flow-graph.ts';
+import { LOAN_PRINCIPAL_CATEGORY } from '#lib/categories.ts';
+import { parseFilter, UNCATEGORISED } from '#lib/transactions/filter.ts';
+import { fromMajor, toMajor } from '#lib/money.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeLoan, makeTransaction } from './fixtures';
 import { rowId } from '../row-id';
 
 /** `flowData` reads the module-level `db` singleton rather than taking a
  *  handle, so it must be pointed at this harness. */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

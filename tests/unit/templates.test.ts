@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { ENUMS } from '$lib/enums';
+import { ENUMS } from '#lib/enums.ts';
 import {
 	TEMPLATE_LABELS,
 	templateDefaults,
 	templateEngine,
 	unitsForTemplate
-} from '$lib/documents/templates';
+} from '#lib/documents/templates.ts';
 
 // Seven template names, four engines: timeline/kit/obligations are the
 // dossier engine with a different seed and history order, not separate

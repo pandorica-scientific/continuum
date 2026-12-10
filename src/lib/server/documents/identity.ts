@@ -14,11 +14,11 @@
  * and are still there if the type comes back, because a mis-set dropdown should
  * not throw away five things somebody typed.
  */
-import { isCountryCode } from '$lib/countries';
+import { isCountryCode } from '#lib/countries.ts';
 import { eq } from 'drizzle-orm';
-import { asEnumValue, type EnumValue } from '$lib/enums';
-import { db, type Queryable } from '$lib/server/db';
-import { documentIdentity, documentIdentityNumber } from '$lib/server/db/schema';
+import { asEnumValue, type EnumValue } from '#lib/enums.ts';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { documentIdentity, documentIdentityNumber } from '#lib/server/db/schema/index.ts';
 
 /** One more number the document carries, named by whoever typed it. */
 export interface IdentityNumber {

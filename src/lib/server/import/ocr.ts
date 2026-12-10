@@ -22,7 +22,7 @@
  * never on a request.
  *
  * Whether this machine can recognise anything, which languages it has, and how
- * a PDF page becomes pixels are decided once in `$lib/server/ocr`, not here.
+ * a PDF page becomes pixels are decided once in `#lib/server/ocr/index.ts`, not here.
  * What stays here is turning recognised words back into the line-and-cell
  * model a statement is read from.
  */
@@ -33,7 +33,7 @@ import {
 	ocrAvailable,
 	renderPdfPages,
 	type OcrLanguage
-} from '$lib/server/ocr';
+} from '#lib/server/ocr/index.ts';
 import type { PdfLine } from './types';
 
 interface Word {

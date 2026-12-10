@@ -1,12 +1,12 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import BrandMark from '$lib/components/BrandMark.svelte';
-	import { modules } from '$lib/modules/registry';
+	import BrandMark from '#lib/components/BrandMark.svelte';
+	import { modules } from '#lib/modules/registry.ts';
 	import { untrack } from 'svelte';
-	import { passwordHint } from '$lib/password-policy';
+	import { passwordHint } from '#lib/password-policy.ts';
 
-	import { currencyLabel } from '$lib/currencies';
-	import Field from '$lib/components/Field.svelte';
+	import { currencyLabel } from '#lib/currencies.ts';
+	import Field from '#lib/components/Field.svelte';
 
 	let { data, form } = $props();
 
@@ -127,8 +127,10 @@
 					extraRows += 1;
 					peopleNames.push('');
 					peopleBirthYears.push('');
-				}}>➕ Add a person</button
+				}}
 			>
+				➕ Add a person
+			</button>
 		</fieldset>
 
 		<fieldset>
@@ -173,7 +175,7 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: var(--space-4);
 	}
 	.wordmark {
 		font-size: var(--text-xl);
@@ -181,7 +183,7 @@
 		letter-spacing: -0.01em;
 	}
 	h1 {
-		margin: 10px 0 0;
+		margin: var(--space-5) 0 0;
 		font-size: var(--text-4xl);
 		font-weight: 600;
 		letter-spacing: -0.02em;
@@ -227,14 +229,14 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.form {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
-		padding: 18px;
+		gap: var(--space-9);
+		padding: var(--space-9);
 	}
 	fieldset {
 		border: 0;
@@ -242,10 +244,10 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 9px;
+		gap: var(--space-4);
 	}
 	legend {
-		padding: 0 0 4px;
+		padding: 0 0 var(--space-2);
 	}
 	.person-row {
 		display: grid;

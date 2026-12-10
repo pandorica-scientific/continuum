@@ -1,9 +1,9 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Board from '$lib/overview/Board.svelte';
-	import { panelAvailable } from '$lib/overview/panels';
-	import { monthLabel } from '$lib/cashflow/period';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Board from '#lib/overview/Board.svelte';
+	import { panelAvailable } from '#lib/overview/panels.ts';
+	import { monthLabel } from '#lib/cashflow/period.ts';
 
 	let { data } = $props();
 

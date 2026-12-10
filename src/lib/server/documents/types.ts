@@ -9,8 +9,8 @@
  */
 import { asc, eq } from 'drizzle-orm';
 import postgres from 'postgres';
-import { db, type Queryable } from '$lib/server/db';
-import { documentType } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { documentType } from '#lib/server/db/schema/index.ts';
 
 export interface DocumentTypeRow {
 	key: string;

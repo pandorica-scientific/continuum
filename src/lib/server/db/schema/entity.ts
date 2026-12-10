@@ -12,8 +12,8 @@ import {
 	uniqueIndex,
 	uuid
 } from 'drizzle-orm/pg-core';
-// Relative, not aliased: drizzle-kit loads these files outside Vite and
-// does not resolve SvelteKit's $lib.
+// Relative, not aliased: drizzle-kit loads these files outside Vite, so they
+// do not lean on the `#lib` import map.
 import { ENTITY_KINDS, type EntityKind } from '../../../enums';
 import { contact } from './contacts';
 import { document, tag } from './documents';
@@ -148,7 +148,7 @@ export const contactLink = pgTable(
  *
  * Written as a loop over `ENTITY_KINDS` rather than a copy per kind — twelve
  * copies of the same four statements is twelve chances for one to differ by
- * accident — and the list is read from `$lib/enums` rather than repeated, so
+ * accident — and the list is read from `#lib/enums.ts` rather than repeated, so
  * adding a kind is one edit in one language.
  */
 export const entitySql = `

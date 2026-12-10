@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { accountBalanceInBase } from '$lib/accounts/balance';
+import { accountBalanceInBase } from '#lib/accounts/balance.ts';
 
 describe('accountBalanceInBase', () => {
 	it('keeps a missing-rate account in totals while marking its display conversion unavailable', () => {

@@ -5,7 +5,7 @@ import {
 	normaliseTagName,
 	rollUpTaggedAmounts,
 	rollUpTagTotals
-} from '$lib/server/tags';
+} from '#lib/server/tags/index.ts';
 
 describe('applyTagDelta', () => {
 	it('applies additions and removals by normalized identity without duplicating a tag', () => {

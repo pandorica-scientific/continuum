@@ -43,7 +43,7 @@ import {
 	type LoanTerms,
 	type MonthRow
 } from './amortise';
-import type { DayCount } from '$lib/loans';
+import type { DayCount } from '#lib/loans/index.ts';
 import { anchorMonthFor } from './simulate';
 
 /** How a split was arrived at, worst case last. */

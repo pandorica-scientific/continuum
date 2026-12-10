@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapPool, PUSH_CONCURRENCY } from '$lib/server/calendar/sync/pool';
+import { mapPool, PUSH_CONCURRENCY } from '#lib/server/calendar/sync/pool.ts';
 
 /**
  * The bounded worker pool both provider adapters push through.

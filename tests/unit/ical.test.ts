@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { fold, parseIcs, toIcs, toIcsCalendar, unescapeText } from '$lib/server/calendar/sync/ical';
-import { hashSeries, type EventSeries, type SeriesException } from '$lib/server/calendar/series';
+import {
+	fold,
+	parseIcs,
+	toIcs,
+	toIcsCalendar,
+	unescapeText
+} from '#lib/server/calendar/sync/ical.ts';
+import { hashSeries, type EventSeries, type SeriesException } from '#lib/server/calendar/series.ts';
 
 const single: EventSeries = {
 	uid: 'evt-1',

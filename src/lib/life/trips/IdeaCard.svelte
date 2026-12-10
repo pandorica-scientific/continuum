@@ -8,8 +8,8 @@
 	 * and the extras wrap. `auto-fit` was tried during design and is wrong —
 	 * it stretches a lone card across the whole screen.
 	 */
-	import Icon from '$lib/components/Icon.svelte';
-	import { documentFileHref } from '$lib/ui/file-viewer';
+	import Icon from '#lib/components/Icon.svelte';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
 
 	interface Heart {
 		id: string;
@@ -62,13 +62,13 @@
 	     works with script switched off. Above the art layer, or the art swallows
 	     the pointer — a plain `z-index` in a style string was not enough. -->
 	<button class="remove" type="submit" aria-label="Take {name} off the board">
-		<Icon name="plus" size={14} />
+		<Icon name="close" size={14} />
 	</button>
 
 	<div class="art">
 		{#if art}
 			<!-- The one `{@html}` in this product, and it is checked rather than
-			     trusted: `assertInertSvg` in $lib/life/art refuses any drawing
+			     trusted: `assertInertSvg` in #lib/life/art refuses any drawing
 			     carrying a script, a handler or an external reference, and the
 			     household's own trip name is the only non-machine part of it. -->
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
@@ -118,18 +118,22 @@
 						class="heart"
 						style:--tag={`var(${hues[heart.id] ?? '--fg3'})`}
 						title={heart.name}
-						aria-label={heart.name}>{heart.initials}</span
+						aria-label={heart.name}
 					>
+						{heart.initials}
+					</span>
 				{/each}
 			</div>
 			<a
-				class="btn btn-primary make"
+				class="btn btn-sm btn-primary make"
 				href={makeHref}
 				onclick={(event) => {
 					event.preventDefault();
 					onmake();
-				}}>Make a trip</a
+				}}
 			>
+				Make a trip
+			</a>
 		</div>
 	</div>
 </article>
@@ -160,7 +164,6 @@
 		box-shadow: var(--shadow-card);
 		overflow: hidden;
 	}
-	/* The ✕ rotated into a cross, so the set needs no second glyph for it. */
 	.remove {
 		position: absolute;
 		top: var(--space-4);
@@ -181,7 +184,6 @@
 		   same ink, or it reads as a grey sticker left on a coloured card. */
 		background: color-mix(in srgb, var(--ink) 9%, var(--surface-3));
 		color: var(--fg3);
-		transform: rotate(45deg);
 		transition:
 			color var(--dur) var(--ease),
 			border-color var(--dur) var(--ease),
@@ -214,7 +216,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: var(--space-6) 14px 14px;
+		padding: var(--space-6) var(--space-7) var(--space-7);
 		flex: 1;
 	}
 	h3 {
@@ -276,11 +278,8 @@
 		font-weight: 600;
 	}
 	.make {
-		/* Not the control height: this button sits on a card rather than in a row
-		   of fields, and the 36px floor left it overpowering a 268px card. */
-		min-height: auto;
-		padding: var(--space-3) 12px;
-		font-size: var(--text-sm);
+		/* Compact: it sits on a card rather than in a row of fields. Allowed to
+		   wrap, because a long idea name runs onto two lines on a 268px card. */
 		white-space: normal;
 	}
 </style>

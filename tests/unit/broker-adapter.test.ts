@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { brokerAdapters, detectBroker } from '$lib/server/invest/adapter';
-import '$lib/server/invest/xtb'; // registers the XTB adapter
+import { brokerAdapters, detectBroker } from '#lib/server/invest/adapter.ts';
+import '#lib/server/invest/xtb.ts'; // registers the XTB adapter
 
 const XLSX_MAGIC = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);
 

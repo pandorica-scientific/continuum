@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { inflateSync } from 'node:zlib';
 import { PDFDocument } from 'pdf-lib';
-import { deflate, isBilevel, packBilevel } from '$lib/scan/core/bilevel';
-import { assemblePdf, type PageProvider } from '$lib/scan/core/pdf';
-import type { Frame } from '$lib/scan/core/types';
+import { deflate, isBilevel, packBilevel } from '#lib/scan/core/bilevel.ts';
+import { assemblePdf, type PageProvider } from '#lib/scan/core/pdf.ts';
+import type { Frame } from '#lib/scan/core/types.ts';
 
 /** Build a frame from a grid of 0/1, where 1 is white. */
 function frameFrom(rows: number[][]): Frame {

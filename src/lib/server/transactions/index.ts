@@ -5,7 +5,7 @@
 // imports categorize — putting it there would close a cycle.
 
 import { and, asc, desc, eq, or, sql, type SQL } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	account,
 	category,
@@ -14,24 +14,24 @@ import {
 	transaction,
 	transactionSplit,
 	tagLink
-} from '$lib/server/db/schema';
-import { LOAN_PRINCIPAL_CATEGORY } from '$lib/categories';
-import { PAYMENT_KINDS } from '$lib/loans';
-import { learnRule } from '$lib/server/categorize';
+} from '#lib/server/db/schema/index.ts';
+import { LOAN_PRINCIPAL_CATEGORY } from '#lib/categories.ts';
+import { PAYMENT_KINDS } from '#lib/loans/index.ts';
+import { learnRule } from '#lib/server/categorize/index.ts';
 import {
 	lockTransferPairing,
 	pairAndCategorise,
 	pairingWindowAround
-} from '$lib/server/import/pairing-run';
-import { applyScores, autoThreshold, loadRules } from '$lib/server/rules';
-import { addTagsToTransaction } from '$lib/server/tags';
-import { decideWithRules, scoreChanges } from '$lib/rules/match';
-import { minorDigits } from '$lib/money';
-import { attributeSalary, recordSalary, rememberAttribution } from '$lib/server/salary';
-import { monthAfter, UNCATEGORISED, type RegisterFilter } from '$lib/transactions/filter';
-import { parseAmountSearch } from '$lib/transactions/amount-search';
-import type { EnumValue } from '$lib/enums';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
+} from '#lib/server/import/pairing-run.ts';
+import { applyScores, autoThreshold, loadRules } from '#lib/server/rules/index.ts';
+import { addTagsToTransaction } from '#lib/server/tags/index.ts';
+import { decideWithRules, scoreChanges } from '#lib/rules/match.ts';
+import { minorDigits } from '#lib/money.ts';
+import { attributeSalary, recordSalary, rememberAttribution } from '#lib/server/salary/index.ts';
+import { monthAfter, UNCATEGORISED, type RegisterFilter } from '#lib/transactions/filter.ts';
+import { parseAmountSearch } from '#lib/transactions/amount-search.ts';
+import type { EnumValue } from '#lib/enums.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
 
 /**
  * What the search box matches against — what a person actually remembers.

@@ -10,13 +10,13 @@
 	 * stays visible behind the dialog, which is the thing being turned into a
 	 * trip.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import EmojiPicker from '$lib/components/EmojiPicker.svelte';
-	import StampPicker from '$lib/life/trips/StampPicker.svelte';
-	import { TRIP_EMOJI } from '$lib/life/trips/emoji';
-	import { countryName } from '$lib/life/geo/countries';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import EmojiPicker from '#lib/components/EmojiPicker.svelte';
+	import StampPicker from '#lib/life/trips/StampPicker.svelte';
+	import { TRIP_EMOJI } from '#lib/life/trips/emoji.ts';
+	import { countryName } from '#lib/life/geo/countries.ts';
 
 	interface Person {
 		id: string;

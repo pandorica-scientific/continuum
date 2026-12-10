@@ -60,7 +60,9 @@ export function depthFor(width: number): 2 | 3 | 4 {
 	return 4;
 }
 
-const INCOME = '--green';
+// The income group's own token, as on every other screen. Green is a verdict
+// (`tone.ts`), and earning money is a quantity, not one.
+const INCOME = '--series-income';
 
 /** Spending money the household already had is a state, and states are red. */
 export const RESERVES_COLOR = '--red';

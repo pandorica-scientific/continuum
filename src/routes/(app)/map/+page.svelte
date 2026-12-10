@@ -2,14 +2,14 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import WorldMap from '$lib/life/map/WorldMap.svelte';
-	import TimeZones from '$lib/life/map/TimeZones.svelte';
-	import Continents from '$lib/life/map/Continents.svelte';
-	import type { Tile } from '$lib/components/tiles';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import WorldMap from '#lib/life/map/WorldMap.svelte';
+	import TimeZones from '#lib/life/map/TimeZones.svelte';
+	import Continents from '#lib/life/map/Continents.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
 
 	let { data } = $props();
 
@@ -25,12 +25,12 @@
 	const member = $derived(page.url.searchParams.get('who') || null);
 
 	function show(next: string | null) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (next) url.searchParams.set('who', next);
 		else url.searchParams.delete('who');
 		// Replaces rather than pushes: flicking between tabs is looking, not
 		// travelling, and it should not take five Backs to leave the screen.
-		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+		goto(url, { replace: true, reset: false });
 	}
 
 	const who = $derived([
@@ -140,7 +140,7 @@
 		align-items: stretch;
 	}
 	.missing {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		max-width: 60ch;
 	}
 	.missing h2 {

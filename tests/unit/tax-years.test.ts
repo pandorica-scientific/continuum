@@ -7,7 +7,7 @@
 // filing already on record — never from crossing every country the household
 // has ever seen with every year it has ever worked.
 import { describe, expect, it } from 'vitest';
-import { taxRowState, taxYearCards, type TaxYearInput } from '$lib/documents/tax-years';
+import { taxRowState, taxYearCards, type TaxYearInput } from '#lib/documents/tax-years.ts';
 
 const PEOPLE = [
 	{ id: 'p1', name: 'Robert' },

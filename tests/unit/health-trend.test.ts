@@ -6,7 +6,7 @@ import {
 	trendGeometry,
 	valueAxis,
 	type TrendPoint
-} from '$lib/health/trend';
+} from '#lib/health/trend.ts';
 
 const point = (
 	on: string,

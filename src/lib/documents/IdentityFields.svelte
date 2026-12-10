@@ -8,8 +8,9 @@
 	// the two copies can't drift out of sync. `readIdentityFields` on the server
 	// reads whichever form posted it.
 	import { untrack } from 'svelte';
-	import { IDENTITY_KINDS, IDENTITY_KIND_LABELS } from '$lib/documents';
-	import { countryOptions } from '$lib/countries';
+	import { IDENTITY_KINDS, IDENTITY_KIND_LABELS } from '#lib/documents/index.ts';
+	import { countryOptions } from '#lib/countries.ts';
+	import Icon from '#lib/components/Icon.svelte';
 
 	let {
 		identity = null,
@@ -79,10 +80,12 @@
 			<input class="mono" name="identityExtraValue" placeholder="Number" value={extra.value} />
 			<button
 				type="button"
-				class="chip-x"
+				class="icon-btn sm bare"
 				aria-label="Remove {extra.label || 'this number'}"
-				onclick={() => (rows = rows.filter((_, at) => at !== i))}>✕</button
+				onclick={() => (rows = rows.filter((_, at) => at !== i))}
 			>
+				<Icon name="close" size={14} />
+			</button>
 		</div>
 	{/each}
 	<button
@@ -103,7 +106,7 @@
 	.id-field {
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 		font-size: var(--text-xs);
 	}
 	.id-field.wide {

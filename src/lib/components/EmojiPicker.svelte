@@ -106,12 +106,14 @@
 				/>
 				<button
 					type="button"
-					class="btn small"
+					class="btn btn-sm"
 					onclick={() => {
 						value = '🗂️';
 						open = false;
-					}}>Clear</button
+					}}
 				>
+					Clear
+				</button>
 			</div>
 		</div>
 	{/if}
@@ -192,7 +194,7 @@
 		border-radius: var(--radius-md);
 		background: var(--card);
 		color: var(--fg1);
-		padding: 0 10px;
+		padding: 0 var(--space-5);
 		font-size: var(--text-md);
 	}
 </style>

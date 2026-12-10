@@ -2,19 +2,15 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
 import { eq } from 'drizzle-orm';
-import { document, documentLink, entity, subject } from '$lib/server/db/schema';
-import { createCard } from '$lib/server/documents/cards';
-import { loadDossier } from '$lib/server/documents/dossier-load';
-import { lanesFor } from '$lib/server/organisations/mutations';
-import { addShelf, listShelves, shelfIdByKey } from '$lib/server/documents/shelves';
+import { document, documentLink, entity, subject } from '#lib/server/db/schema/index.ts';
+import { createCard } from '#lib/server/documents/cards.ts';
+import { loadDossier } from '#lib/server/documents/dossier-load.ts';
+import { lanesFor } from '#lib/server/organisations/mutations.ts';
+import { addShelf, listShelves, shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makeLoan, makePerson, makeTransaction } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * The last read path, and the one where the leak would be a number.

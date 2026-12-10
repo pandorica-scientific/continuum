@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { monthlyTotals } from '$lib/server/salary/history';
+import { monthlyTotals } from '#lib/server/salary/history.ts';
 
 const entry = (over: {
 	periodMonth: string;

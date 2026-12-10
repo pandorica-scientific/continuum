@@ -10,11 +10,11 @@ import { createReadStream } from 'node:fs';
 import { mkdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { env } from '$env/dynamic/private';
+import { UPLOAD_DIR } from '$app/env/private';
 import type { StorageDriver } from './storage';
 
 function uploadDir(): string {
-	return env.UPLOAD_DIR || 'data';
+	return UPLOAD_DIR || 'data';
 }
 
 export const localDisk: StorageDriver = {

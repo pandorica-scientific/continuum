@@ -2,7 +2,7 @@
 // What the documents screen and its form share that is not shelf-shaped.
 // Shelves themselves are rows — see `src/lib/server/documents/shelves.ts`.
 
-import { ENUMS } from '$lib/enums';
+import { ENUMS } from '#lib/enums.ts';
 
 /** Derived, so the document form and the CHECK on document.expiry_verb agree. */
 export const EXPIRY_VERBS = ENUMS['document.expiry_verb'];

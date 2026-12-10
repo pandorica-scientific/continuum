@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { configuredMeterProperty } from '$lib/server/home';
+import { configuredMeterProperty } from '#lib/server/home/index.ts';
 
 describe('configuredMeterProperty', () => {
 	it('uses the explicitly bound lived-in property when several exist', () => {

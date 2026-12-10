@@ -4,7 +4,7 @@
  *
  * Pure: dates are ISO strings, units are numbers, and money never appears —
  * a tranche is valued elsewhere by multiplying units by a close. Kept out of
- * `$lib/server` because the grant dialog previews an expanded schedule in the
+ * `#lib/server` because the grant dialog previews an expanded schedule in the
  * browser before anything is saved.
  */
 

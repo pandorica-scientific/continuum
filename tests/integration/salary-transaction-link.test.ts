@@ -15,10 +15,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { and, eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { documentLink, salaryEntry, transaction } from '$lib/server/db/schema';
+import { documentLink, salaryEntry, transaction } from '#lib/server/db/schema/index.ts';
 
-import { removeDocument } from '$lib/server/documents/lifecycle';
-import { recordSalary } from '$lib/server/salary';
+import { removeDocument } from '#lib/server/documents/lifecycle.ts';
+import { recordSalary } from '#lib/server/salary/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makePerson, makeTransaction } from './fixtures';
 

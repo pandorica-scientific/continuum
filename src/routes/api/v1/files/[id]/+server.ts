@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // One attached file: its bytes, or its removal. Reach is the records it hangs off.
-import { answering, apiError, grantOf, json } from '$lib/server/api/respond';
-import { removeFile, storedFileOf } from '$lib/server/api/files';
-import { openUpload } from '$lib/server/system/files';
-import { asRowId } from '$lib/ids';
+import { answering, apiError, grantOf, json } from '#lib/server/api/respond.ts';
+import { removeFile, storedFileOf } from '#lib/server/api/files.ts';
+import { openUpload } from '#lib/server/system/files.ts';
+import { asRowId } from '#lib/ids.ts';
 import type { RequestHandler } from './$types';
 
 // Served by the same function as the app's own /files route, so a PDF arrives

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { Figure } from '$lib/components/FigureGrid.svelte';
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import type { Figure } from '#lib/components/FigureGrid.svelte';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import { uuidv7 } from 'uuidv7';
-import { asEnumValue } from '$lib/enums';
+import { asEnumValue } from '#lib/enums.ts';
 import { extname } from 'node:path';
 import { fail } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	contact,
 	contactLink,
@@ -14,12 +14,12 @@ import {
 	tagLink,
 	tag,
 	propertyOpening
-} from '$lib/server/db/schema';
-import { initialsFor } from '$lib/people';
-import { syncMeterBill } from '$lib/server/home';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { removeUpload, saveUpload, saveUploadAndHash } from '$lib/server/system/files';
+} from '#lib/server/db/schema/index.ts';
+import { initialsFor } from '#lib/people.ts';
+import { syncMeterBill } from '#lib/server/home/index.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { removeUpload, saveUpload, saveUploadAndHash } from '#lib/server/system/files.ts';
 import {
 	createPropertyBill,
 	createTenancy,
@@ -28,20 +28,20 @@ import {
 	setPropertyDrawing,
 	removePropertyImage,
 	setPropertyImage
-} from '$lib/server/property/mutations';
-import { updatePropertyTags } from '$lib/server/tags';
+} from '#lib/server/property/mutations.ts';
+import { updatePropertyTags } from '#lib/server/tags/index.ts';
 import {
 	attachDocument,
 	candidateDocuments,
 	detachDocument,
 	documentsAbout
-} from '$lib/server/documents/targets';
-import { periodForMonth } from '$lib/loans/amortise';
-import { displayCurrency, formatMinor, parseAmountToMinor, toMajorString } from '$lib/money';
-import { recordOpening, recordValuation, valuationHistory } from '$lib/server/property';
-import { propertyFinancials, sharesForLoan } from '$lib/property/finance';
-import { activeTenanciesByProperty } from '$lib/property/tenancy';
-import { readPropertyScreen } from '$lib/server/property/queries';
+} from '#lib/server/documents/targets.ts';
+import { periodForMonth } from '#lib/loans/amortise.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor, toMajorString } from '#lib/money.ts';
+import { recordOpening, recordValuation, valuationHistory } from '#lib/server/property/index.ts';
+import { propertyFinancials, sharesForLoan } from '#lib/property/finance.ts';
+import { activeTenanciesByProperty } from '#lib/property/tenancy.ts';
+import { readPropertyScreen } from '#lib/server/property/queries.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 function daysUntil(date: string): number {

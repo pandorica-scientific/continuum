@@ -8,7 +8,7 @@
  * separate from either route so the view can move again without being copied.
  */
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	document,
 	loan,
@@ -16,11 +16,11 @@ import {
 	tagLink,
 	transaction,
 	transactionSplit
-} from '$lib/server/db/schema';
-import { convertedTagTotal, tagTotals, tagUsage } from '$lib/server/tags';
-import { getBaseCurrency } from '$lib/server/settings';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { displayCurrency, formatMinor } from '$lib/money';
+} from '#lib/server/db/schema/index.ts';
+import { convertedTagTotal, tagTotals, tagUsage } from '#lib/server/tags/index.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
 
 /** Inline list cap: the items themselves, "+N more" only past this. */
 const INLINE = 5;

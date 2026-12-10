@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { sniffFormat } from '$lib/server/import/format';
-import { MAX_UPLOAD_BYTES, assertSafeToParse, inspectZip } from '$lib/server/import/safety';
+import { sniffFormat } from '#lib/server/import/format.ts';
+import { MAX_UPLOAD_BYTES, assertSafeToParse, inspectZip } from '#lib/server/import/safety.ts';
 
 const bytes = (...values: number[]) => new Uint8Array(values);
 const text = (s: string) => new TextEncoder().encode(s);

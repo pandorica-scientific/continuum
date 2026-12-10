@@ -8,7 +8,7 @@
 // for living there or the second one a broker's country wanted is telling
 // somebody to chase the wrong form.
 import { describe, expect, it } from 'vitest';
-import { taxYearCards, type TaxYearInput } from '$lib/documents/tax-years';
+import { taxYearCards, type TaxYearInput } from '#lib/documents/tax-years.ts';
 
 const PEOPLE = [{ id: 'p1', name: 'Robert' }];
 

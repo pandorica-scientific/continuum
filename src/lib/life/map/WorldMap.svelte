@@ -1,5 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from '#lib/components/Icon.svelte';
 	/**
 	 * The world, with the places this household has been in colour.
 	 *
@@ -11,10 +12,10 @@
 	 * Nothing here binds the wheel and nothing binds a swipe — a map that eats
 	 * the scroll is a map you cannot get past on a phone.
 	 */
-	import { countryFill, countryColour, type CountryColour } from '$lib/life/geo/country-colour';
-	import { COUNTRY_COLOURS } from '$lib/life/geo/country-colour-table';
-	import { VIEW } from '$lib/life/map/projection';
-	import { FOIL, FOIL_EDGE, foilFor } from '$lib/life/map/materials';
+	import { countryFill, countryColour, type CountryColour } from '#lib/life/geo/country-colour.ts';
+	import { COUNTRY_COLOURS } from '#lib/life/geo/country-colour-table.ts';
+	import { VIEW } from '#lib/life/map/projection.ts';
+	import { FOIL, FOIL_EDGE, foilFor } from '#lib/life/map/materials.ts';
 
 	interface Props {
 		/** The world, already projected by the server. */
@@ -240,23 +241,23 @@
 			Click a country to open it. Double click to zoom in and out.
 			<span class="zoom">
 				<button
-					class="step"
+					class="icon-btn sm"
 					type="button"
 					aria-label="Zoom out"
 					disabled={k <= 1}
 					onclick={() => zoomAbout(VIEW.width / 2, VIEW.height / 2, 1 / 1.5)}
 				>
-					−
+					<Icon name="minus" size={14} />
 				</button>
 				<span class="level mono">{k.toFixed(1)}×</span>
 				<button
-					class="step"
+					class="icon-btn sm"
 					type="button"
 					aria-label="Zoom in"
 					disabled={k >= MOST}
 					onclick={() => zoomAbout(VIEW.width / 2, VIEW.height / 2, 1.5)}
 				>
-					+
+					<Icon name="plus" size={14} />
 				</button>
 			</span>
 		</p>
@@ -367,23 +368,6 @@
 		align-items: center;
 		gap: var(--space-3);
 		margin-left: var(--space-4);
-	}
-	.step {
-		width: 24px;
-		height: 24px;
-		min-height: auto;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-sm);
-		background: var(--card);
-		color: var(--fg1);
-		font-size: var(--text-lg);
-		line-height: 1;
-	}
-	.step:disabled {
-		opacity: 0.4;
 	}
 	.level {
 		min-width: 34px;

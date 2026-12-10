@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { CATALOGUE, type Sex } from '$lib/health/catalogue';
-import { REFERENCE } from '$lib/health/reference';
-import { typicalRange } from '$lib/health/ranges';
+import { CATALOGUE, type Sex } from '#lib/health/catalogue.ts';
+import { REFERENCE } from '#lib/health/reference.ts';
+import { typicalRange } from '#lib/health/ranges.ts';
 
 describe('the typical reference ranges', () => {
 	it('cover every test in the catalogue, and nothing else', () => {

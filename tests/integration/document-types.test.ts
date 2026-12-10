@@ -10,9 +10,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { ENUMS } from '$lib/enums';
-import { typeLabel, typeLabels, TYPE_LABELS } from '$lib/documents/view';
-import { shelfType } from '$lib/server/db/schema';
+import { ENUMS } from '#lib/enums.ts';
+import { typeLabel, typeLabels, TYPE_LABELS } from '#lib/documents/view.ts';
+import { shelfType } from '#lib/server/db/schema/index.ts';
 import {
 	addDocumentType,
 	asDocumentType,
@@ -21,16 +21,12 @@ import {
 	typeKeyFor,
 	TYPE_IN_USE,
 	TYPE_IS_BUILTIN
-} from '$lib/server/documents/types';
-import { shelfIdByKey, setShelfTypes } from '$lib/server/documents/shelves';
+} from '#lib/server/documents/types.ts';
+import { shelfIdByKey, setShelfTypes } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

@@ -5,7 +5,7 @@ import {
 	resolveDateOrder,
 	resolveDecimalMark,
 	resolvePeriod
-} from '$lib/server/import/tabular/determinacy';
+} from '#lib/server/import/tabular/determinacy.ts';
 
 describe('date order', () => {
 	it('is determined by a day above twelve', () => {

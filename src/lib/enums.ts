@@ -13,7 +13,7 @@
  *
  * Client-safe by construction: no imports, so this can be read by a Svelte
  * component, by `schema.ts` under drizzle-kit (which runs outside Vite and
- * cannot resolve `$lib`), and by a migration test.
+ * cannot resolve `#lib`), and by a migration test.
  *
  * ---
  *
@@ -138,7 +138,7 @@ export const ENUMS = {
 	/**
 	 * How a shelf draws, in the household's words rather than the code's.
 	 *
-	 * Seven names, four engines: `templateEngine` in `$lib/documents/templates`
+	 * Seven names, four engines: `templateEngine` in `#lib/documents/templates.ts`
 	 * is the mapping, and `timeline`, `kit` and `obligations` are the dossier
 	 * with a different start — which lanes a new card is seeded with, and which
 	 * way its history reads. They are separate names because a household picking

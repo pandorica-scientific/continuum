@@ -1,10 +1,11 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import { tagHue } from '$lib/tag-hue';
-	import { reach } from '$lib/tags-view';
-	import type { TagsScreen } from '$lib/server/tags/screen';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from './Icon.svelte';
+	import { tagHue } from '#lib/tag-hue.ts';
+	import { reach } from '#lib/tags-view.ts';
+	import type { TagsScreen } from '#lib/server/tags/screen.ts';
 
 	let {
 		screen,
@@ -47,8 +48,9 @@
 					class="t-name"
 					style:color="color-mix(in srgb, var(--fg1) var(--series-ink-mix), var({tagHue(t.name)}))"
 					style:border-color="color-mix(in srgb, var({tagHue(t.name)}) 45%, transparent)"
-					>{t.name}</span
 				>
+					{t.name}
+				</span>
 				{#if t.documents.length || t.properties.length || t.loans.length || t.transactions > 0 || t.splitLines > 0}
 					<span class="t-linked">
 						{#each t.properties as p (p.id)}<span class="t-item">🏢 {p.name}</span>{/each}
@@ -104,11 +106,11 @@
 			{:else}
 				<button
 					type="button"
-					class="t-del"
+					class="icon-btn sm bare t-x"
 					aria-label="Remove {t.name}"
 					onclick={() => (confirming = t.id)}
 				>
-					✕
+					<Icon name="close" size={14} />
 				</button>
 			{/if}
 		</div>
@@ -182,7 +184,8 @@
 		flex: none;
 	}
 	.t-del:hover,
-	.t-del.confirm {
+	.t-del.confirm,
+	.t-x:hover:not(:disabled) {
 		color: var(--red);
 	}
 	.row-error {

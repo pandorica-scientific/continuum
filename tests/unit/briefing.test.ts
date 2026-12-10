@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupMonthlySpending } from '$lib/briefing';
+import { groupMonthlySpending } from '#lib/briefing.ts';
 
 describe('groupMonthlySpending', () => {
 	it('converts every effective line at its own date before summing', () => {

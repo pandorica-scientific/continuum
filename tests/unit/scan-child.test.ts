@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { WORKER_PATH, ask, scanChildAlive, shutdownScanChild } from '$lib/server/scan/child';
+import { WORKER_PATH, ask, scanChildAlive, shutdownScanChild } from '#lib/server/scan/child.ts';
 
 const FIXTURE = 'tests/fixtures/scan-page.jpg';
 

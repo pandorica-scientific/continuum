@@ -2,8 +2,8 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { SHELF_SEED_ROWS } from '$lib/server/db/schema/documents';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { SHELF_SEED_ROWS } from '#lib/server/db/schema/documents.ts';
 
 // The four shelves the application writes to by name, kept in one registry so
 // a rename is a one-line change instead of one at every writer.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { flowGraph, type FlowGraphInput } from '$lib/charts/flow-graph';
-import { buildSankey, type SankeyGraph } from '$lib/charts/sankey';
+import { flowGraph, type FlowGraphInput } from '#lib/charts/flow-graph.ts';
+import { buildSankey, type SankeyGraph } from '#lib/charts/sankey.ts';
 
 // A four-column graph shaped like the real one: two sources into a total, the
 // total into groups, one group into leaves.

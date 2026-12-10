@@ -25,7 +25,7 @@
  * for anything beyond "do we need to start an application" is using it for more
  * than it says.
  */
-import type { VisaPosition } from '$lib/life/readiness';
+import type { VisaPosition } from '#lib/life/readiness.ts';
 
 /**
  * The day these positions were last checked, as an ISO day.

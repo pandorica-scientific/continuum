@@ -64,7 +64,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
-		padding-bottom: 10px;
+		padding-bottom: var(--space-5);
 		border-bottom: 1px solid var(--bd);
 	}
 	.top {

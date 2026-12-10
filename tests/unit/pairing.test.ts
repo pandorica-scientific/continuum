@@ -6,7 +6,7 @@ import {
 	proposePairs,
 	type PairableTx,
 	type PairingContext
-} from '$lib/server/import/pairing';
+} from '#lib/server/import/pairing.ts';
 
 const accounts = [
 	{ id: 'fio', currency: 'CZK', numberKeys: [normaliseAccountKey('1234567890/2010')] },

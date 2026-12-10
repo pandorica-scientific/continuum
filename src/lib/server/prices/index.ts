@@ -10,16 +10,16 @@
  * others; screens show how old the price they display is.
  */
 import { and, desc, eq, gte, inArray, isNull } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { equityGrant, equityTranche, holding, securityPrice } from '$lib/server/db/schema';
-import { isCurrencyCode, minorDigits } from '$lib/money';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { equityGrant, equityTranche, holding, securityPrice } from '#lib/server/db/schema/index.ts';
+import { isCurrencyCode, minorDigits } from '#lib/money.ts';
 import { priceProviders, type PriceProviderId, type Quote } from './adapter';
 import { getPriceAliases, withAlias } from './settings';
 import { STOOQ_SCALE_CURRENCY } from './stooq';
 import './yahoo';
 import './stooq';
 
-export { isStale } from '$lib/prices';
+export { isStale } from '#lib/prices.ts';
 
 export interface LatestPrice {
 	day: string;

@@ -12,7 +12,7 @@
  * speed, which is the whole cadence this screen is built for.
  */
 
-import { mayProposeType } from '$lib/documents';
+import { mayProposeType } from '#lib/documents/index.ts';
 
 /** The fields that carry over from the previous `File & next`. */
 export type StickyField = 'shelf' | 'type';
@@ -132,7 +132,7 @@ export function setField(session: ReviewSession, field: StickyField, value: stri
  */
 export function proposeType(session: ReviewSession, type: string | undefined): ReviewSession {
 	if (!type) return session;
-	// The rule itself lives in `$lib/documents`, because the inspector's own
+	// The rule itself lives in `#lib/documents/index.ts`, because the inspector's own
 	// shelf picker has to follow it too and two spellings of "may I fill this
 	// in" is two places for it to drift.
 	if (!mayProposeType(session.sticky.type, session.suggested.includes('type'))) return session;

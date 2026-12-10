@@ -10,7 +10,7 @@ import { date, integer, numeric, pgTable, primaryKey, text } from 'drizzle-orm/p
  * `refreshCurrencies` — never seeded by hand.
  *
  * Present so the fourteen currency columns can carry a real foreign key.
- * `$lib/money` remains the source of truth about currencies; a hand-written ISO
+ * `#lib/money.ts` remains the source of truth about currencies; a hand-written ISO
  * 4217 list here would be a second answer free to drift from it, and the two
  * disagree about real currencies (ISO gives HUF two decimal places, CLDR gives
  * zero, and CLDR is how it is written).

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { DayCount } from '$lib/loans';
-import type { FixationPeriod, LoanTerms } from '$lib/loans/amortise';
-import type { YearAgg } from '$lib/loans/simulate';
-import { formatMinor } from '$lib/money';
+import type { DayCount } from '#lib/loans/index.ts';
+import type { FixationPeriod, LoanTerms } from '#lib/loans/amortise.ts';
+import type { YearAgg } from '#lib/loans/simulate.ts';
+import { formatMinor } from '#lib/money.ts';
 
 export interface ScenarioPayload {
 	terms: {

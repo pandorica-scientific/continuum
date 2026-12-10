@@ -10,7 +10,7 @@ import {
 	pickGross,
 	pickNet,
 	tightestLabelFor
-} from '$lib/salary';
+} from '#lib/salary.ts';
 
 // Employer A prints the figure with nothing before it on the line.
 const A = [

@@ -8,8 +8,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, isNull } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { account, transaction } from '$lib/server/db/schema';
-import { archiveAccount, deleteAccount, unarchiveAccount } from '$lib/server/accounts';
+import { account, transaction } from '#lib/server/db/schema/index.ts';
+import { archiveAccount, deleteAccount, unarchiveAccount } from '#lib/server/accounts/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeTransaction } from './fixtures';
 

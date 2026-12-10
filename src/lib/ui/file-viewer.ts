@@ -11,7 +11,7 @@
 
 export type FileKind = 'image' | 'pdf' | 'download';
 
-// Kept in step with CONTENT_TYPES in $lib/server/system/files. An extension the
+// Kept in step with CONTENT_TYPES in #lib/server/system/files. An extension the
 // server will not serve inline cannot be shown inline here either.
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
 

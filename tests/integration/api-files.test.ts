@@ -5,18 +5,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { and, eq } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
-import { attachFile, listAttached, removeFile } from '$lib/server/api/files';
-import { ApiError, bodyTooLarge } from '$lib/server/api/errors';
-import { addIdea, removeIdea } from '$lib/server/life/trips';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { attachFile, listAttached, removeFile } from '#lib/server/api/files.ts';
+import { ApiError, bodyTooLarge } from '#lib/server/api/errors.ts';
+import { addIdea, removeIdea } from '#lib/server/life/trips.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocumentLink, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

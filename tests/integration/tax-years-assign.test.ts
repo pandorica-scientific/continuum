@@ -5,17 +5,13 @@
 // nobody named it is supporting paper and keeps its type.
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { assignToTaxYear } from '$lib/server/documents/tax-years';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { assignToTaxYear } from '#lib/server/documents/tax-years.ts';
 import { rowId } from '../row-id';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

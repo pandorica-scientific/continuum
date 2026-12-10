@@ -11,9 +11,9 @@ import {
 	tagLink,
 	taxStatement,
 	tenancy
-} from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { searchDocuments } from '$lib/server/documents/search';
+} from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { searchDocuments } from '#lib/server/documents/search.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import {
 	makeAccount,

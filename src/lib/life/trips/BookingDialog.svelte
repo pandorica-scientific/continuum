@@ -11,11 +11,11 @@
 	 * night, and a field that is meaningless for five of the seven kinds is a
 	 * field five out of seven people have to decide to ignore.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import type { EnumValue } from '$lib/enums';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import type { EnumValue } from '#lib/enums.ts';
 
 	type Kind = EnumValue<'booking.kind'>;
 

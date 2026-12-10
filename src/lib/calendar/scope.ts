@@ -6,7 +6,7 @@
 // from the writing is what makes the awkward middle case testable without a
 // database — and the middle case is where this normally goes wrong.
 
-import { expand, formatRrule, parseRrule, toBasicUtc } from '$lib/calendar/rrule';
+import { expand, formatRrule, parseRrule, toBasicUtc } from '#lib/calendar/rrule.ts';
 
 export type EditScope = 'this' | 'following' | 'all';
 

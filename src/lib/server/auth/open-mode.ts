@@ -12,10 +12,10 @@
  */
 
 import { and, eq, isNull } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { verifyPassword } from '$lib/server/auth';
-import { getSetting, setSetting } from '$lib/server/settings';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { verifyPassword } from '#lib/server/auth/index.ts';
+import { getSetting, setSetting } from '#lib/server/settings/index.ts';
 
 const KEY = 'openMode';
 

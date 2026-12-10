@@ -8,7 +8,7 @@ import {
 	tryRatioFromPercent,
 	type MinorConverter,
 	type Ratio
-} from '$lib/property/finance';
+} from '#lib/property/finance.ts';
 
 const eurToCzk: MinorConverter = (amount, from, to) => {
 	if (from === to) return amount;

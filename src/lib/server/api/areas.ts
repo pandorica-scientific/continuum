@@ -8,7 +8,7 @@
  * tick a ninth box when a release adds one. Each table is placed in one area in
  * `tables.ts`; each curated endpoint is placed here.
  */
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 export type ApiAccess = EnumValue<'api_token.access'>;
 export type ApiArea = EnumValue<'api_token.area'>;

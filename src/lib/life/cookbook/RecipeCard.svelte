@@ -5,7 +5,7 @@
 	 * idea board): cards never stretch to fill a row. Photo if taken, generated
 	 * line drawing otherwise.
 	 */
-	import TagChips from '$lib/life/cookbook/TagChips.svelte';
+	import TagChips from '#lib/life/cookbook/TagChips.svelte';
 
 	interface Tag {
 		id: string;
@@ -115,7 +115,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: var(--space-6) 14px 14px;
+		padding: var(--space-6) var(--space-7) var(--space-7);
 		flex: 1;
 	}
 	h3 {

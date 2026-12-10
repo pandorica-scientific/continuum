@@ -7,8 +7,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { place, sightVisit } from '$lib/server/db/schema';
-import { applyPlaces, placesFor, type PlaceSeed } from '$lib/server/life/places';
+import { place, sightVisit } from '#lib/server/db/schema/index.ts';
+import { applyPlaces, placesFor, type PlaceSeed } from '#lib/server/life/places.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 let harness: Harness;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import BrandMark from './BrandMark.svelte';
 	import Icon from './Icon.svelte';
@@ -9,8 +9,8 @@
 		SETTINGS_PATH,
 		visibleAreas,
 		type ModuleToggles
-	} from '$lib/modules/registry';
-	import type { Theme } from '$lib/theme';
+	} from '#lib/modules/registry.ts';
+	import type { Theme } from '#lib/theme.ts';
 
 	interface Props {
 		modules: ModuleToggles;
@@ -125,8 +125,9 @@
 				</span>
 			{/if}
 			<span class="hero-label">Net worth</span>
-			<span class="hero-figure display">{netWorth}<span class="hero-ccy">{baseCurrency}</span></span
-			>
+			<span class="hero-figure display">
+				{netWorth}<span class="hero-ccy">{baseCurrency}</span>
+			</span>
 			{#if netWorthDelta}
 				<span
 					class="hero-delta mono"
@@ -185,7 +186,7 @@
 				title="Dark"
 				onclick={() => setTheme('dark')}
 			>
-				<span aria-hidden="true">🌙</span><span class="theme-label">Dark</span>
+				<Icon name="moon" size={14} /><span class="theme-label">Dark</span>
 			</button>
 			<button
 				type="button"
@@ -194,21 +195,23 @@
 				title="Light"
 				onclick={() => setTheme('light')}
 			>
-				<span aria-hidden="true">☀️</span><span class="theme-label">Light</span>
+				<Icon name="sun" size={14} /><span class="theme-label">Light</span>
 			</button>
 		</div>
 		<div class="person">
 			<span
 				class="avatar"
 				style:--person-hue="var({signedIn?.hue ?? '--fg3'})"
-				title={signedIn?.name ?? householdLabel}>{initials}</span
+				title={signedIn?.name ?? householdLabel}
 			>
+				{initials}
+			</span>
 			<span class="who">
 				<span class="name">{signedIn?.name ?? householdLabel}</span>
 				<span class="household">{householdLabel}</span>
 			</span>
 			<form method="POST" action="/logout">
-				<button type="submit" class="sign-out">Sign out</button>
+				<button type="submit" class="btn btn-sm btn-ghost sign-out">Sign out</button>
 			</form>
 		</div>
 		<a class="install" href="/settings" onclick={onNavigate}>
@@ -223,10 +226,10 @@
 	aside {
 		background: var(--side);
 		border-right: 1px solid var(--bd);
-		padding: 18px 14px 20px;
+		padding: var(--space-9) var(--space-7) var(--space-10);
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: var(--space-9);
 		/* Fills the wrapper's height rather than its own 100vh — this element
 		   must reach the bottom of the screen since the background lives here. */
 		height: 100%;
@@ -251,7 +254,7 @@
 		flex: none;
 	}
 	.wordmark {
-		font-size: 17px;
+		font-size: var(--display-xs);
 		font-weight: 650;
 		letter-spacing: -0.015em;
 		min-width: 0;
@@ -303,14 +306,14 @@
 		z-index: 1;
 		grid-column: 1 / -1;
 		font-size: var(--display-hero);
-		margin: 3px 0 var(--space-3);
+		margin: var(--space-1) 0 var(--space-3);
 	}
 	.hero-ccy {
 		font-size: var(--text-sm);
 		font-weight: 400;
 		letter-spacing: 0;
 		opacity: 0.7;
-		margin-left: 5px;
+		margin-left: var(--space-2);
 	}
 	/* Translucent, not green or red — the sign is already in the number. */
 	.hero-delta {
@@ -318,7 +321,7 @@
 		z-index: 1;
 		justify-self: start;
 		font-size: var(--text-xs);
-		padding: 2px var(--space-4);
+		padding: var(--space-1) var(--space-4);
 		border-radius: var(--radius-pill);
 		background: rgba(8, 12, 24, 0.42);
 		border: 1px solid rgba(255, 255, 255, 0.14);
@@ -427,10 +430,10 @@
 		align-items: center;
 		gap: var(--space-6);
 		height: 42px;
-		padding: 0 var(--space-5) 0 5px;
+		padding: 0 var(--space-5) 0 var(--space-2);
 		border-radius: var(--radius-xl);
 		color: var(--fg2);
-		font-size: 13.5px;
+		font-size: var(--text-lg);
 		font-weight: 500;
 		transition:
 			background-color var(--dur) var(--ease),
@@ -487,8 +490,8 @@
 	.themes {
 		display: flex;
 		gap: var(--space-1);
-		padding: 3px;
-		border: 1px solid var(--bd);
+		padding: var(--space-1);
+		border: 1px solid var(--bd2);
 		border-radius: var(--radius-ctl);
 		background: var(--card);
 	}
@@ -499,11 +502,13 @@
 		justify-content: center;
 		gap: var(--space-3);
 		min-width: 0;
+		/* 28px segments in a 36px track, the same as the segmented control. */
+		min-height: var(--control-h-sm);
 		border: 0;
 		background: transparent;
 		color: var(--fg3);
 		border-radius: var(--radius-md);
-		padding: 5px var(--space-3);
+		padding: 0 var(--space-3);
 		font-size: var(--text-sm);
 		font-family: inherit;
 		cursor: pointer;
@@ -560,22 +565,14 @@
 		white-space: nowrap;
 	}
 	.sign-out {
-		border: 0;
-		background: transparent;
 		color: var(--fg2);
-		font-size: var(--text-xs);
-		cursor: pointer;
-		padding: 2px 0;
-		white-space: nowrap;
-	}
-	.sign-out:hover {
-		color: var(--fg1);
+		font-weight: 500;
 	}
 
 	.install {
 		display: flex;
 		align-items: baseline;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 		text-decoration: none;
@@ -592,7 +589,7 @@
 	 * query rather than a variant prop, since a server can't know the width. */
 	@media (min-width: 720px) and (max-width: 1179px) {
 		aside {
-			padding: 18px var(--space-5) 20px;
+			padding: var(--space-9) var(--space-5) var(--space-10);
 			align-items: center;
 			gap: var(--space-7);
 		}

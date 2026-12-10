@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { ERROR_STATES, NOTES, huesFor, isGenericMessage, stateFor } from '$lib/errors/states';
-import { ARTWORK_DIR, artworkFor } from '$lib/errors/artwork';
+import { ERROR_STATES, NOTES, huesFor, isGenericMessage, stateFor } from '#lib/errors/states.ts';
+import { ARTWORK_DIR, artworkFor } from '#lib/errors/artwork.ts';
 
 describe('choosing a screen for a status', () => {
 	it('uses the state written for that status', () => {

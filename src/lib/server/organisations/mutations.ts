@@ -10,7 +10,7 @@
 import { asc, count, eq, sql } from 'drizzle-orm';
 import postgres from 'postgres';
 import { uuidv7 } from 'uuidv7';
-import { db, inTransaction, type Queryable } from '$lib/server/db';
+import { db, inTransaction, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentLink,
@@ -18,11 +18,11 @@ import {
 	lane,
 	organisation,
 	person
-} from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
-import { foldCountry } from '$lib/countries';
-import { attachmentKind } from '$lib/tax';
-import { dayBefore } from '$lib/dates';
+} from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
+import { foldCountry } from '#lib/countries.ts';
+import { attachmentKind } from '#lib/tax.ts';
+import { dayBefore } from '#lib/dates.ts';
 
 export const ORGANISATION_NAME_TAKEN = 'An organisation with that name already exists.';
 export const ORGANISATION_IN_USE =

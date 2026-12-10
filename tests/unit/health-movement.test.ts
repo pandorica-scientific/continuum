@@ -7,8 +7,8 @@ import {
 	type OutsideDef,
 	type PairDef,
 	type Variation
-} from '$lib/health/movement';
-import { compile, findPatterns, type PatternData, type Reading } from '$lib/health/patterns';
+} from '#lib/health/movement.ts';
+import { compile, findPatterns, type PatternData, type Reading } from '#lib/health/patterns.ts';
 
 const r = (on: string, value: number, low: number | null = null, high: number | null = null) =>
 	({ on, value, low, high }) satisfies Reading;
@@ -182,7 +182,7 @@ describe('outside and pairs in findPatterns', () => {
 
 describe('critical span text', () => {
 	it('names the span low to high, without padding a round limit', async () => {
-		const { criticalSpanText } = await import('$lib/server/health/patterns');
+		const { criticalSpanText } = await import('#lib/server/health/patterns.ts');
 		expect(criticalSpanText('high', 100, 100, 'mIU/L', 2)).toBe('above 100 mIU/L');
 		expect(criticalSpanText('low', 2.8, 2.5, 'mmol/L', 1)).toBe('below 2.5–2.8 mmol/L');
 		expect(criticalSpanText('high', 20, 27.8, 'mmol/L', 1)).toBe('above 20–27.8 mmol/L');

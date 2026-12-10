@@ -11,8 +11,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 import { makeDocument, makePerson } from './fixtures';
-import { document, documentIdentity, documentLink } from '$lib/server/db/schema';
-import { tripReadiness } from '$lib/server/life/readiness';
+import { document, documentIdentity, documentLink } from '#lib/server/db/schema/index.ts';
+import { tripReadiness } from '#lib/server/life/readiness.ts';
 
 let harness: Harness;
 let person: { id: string; name: string };

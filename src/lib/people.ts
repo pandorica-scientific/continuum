@@ -37,7 +37,7 @@ export const BIRTH_YEAR_ERROR = `Birth year must be a whole year between ${EARLI
  * The colours a person is drawn in, wherever the app names one.
  *
  * The tail of the ranked reserve rather than its head: `hueTokens` in
- * $lib/tax-hues hands out the four soft steps and then r1 upward for
+ * #lib/tax-hues hands out the four soft steps and then r1 upward for
  * jurisdictions, and a person tag sitting beside a country pill in the same
  * colour would say the two were related. Eight jurisdictions would have to be
  * filed before the two sets meet at all.

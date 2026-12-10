@@ -6,9 +6,9 @@
  * this is the copy the server crops from, and it is scratch — deleted when the
  * document is saved or when the sweep reaches an abandoned session.
  */
-import { error, json } from '@sveltejs/kit';
-import { DRAFT_WIDTH } from '$lib/server/scan/protocol';
-import { scanId, scanWork } from '$lib/server/scan/http';
+import { error } from '@sveltejs/kit';
+import { DRAFT_WIDTH } from '#lib/server/scan/protocol.ts';
+import { scanId, scanWork } from '#lib/server/scan/http.ts';
 import {
 	MAX_PAGES,
 	addScanPage,
@@ -16,7 +16,7 @@ import {
 	createScanSession,
 	dropUnkeptScanPages,
 	scanPagePaths
-} from '$lib/server/scan/session';
+} from '#lib/server/scan/session.ts';
 import { extname } from 'node:path';
 import type { RequestHandler } from './$types';
 
@@ -56,7 +56,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		previewWidth: DRAFT_WIDTH
 	});
 
-	return json({
+	return Response.json({
 		sessionId,
 		pageId,
 		outline: result.outline,

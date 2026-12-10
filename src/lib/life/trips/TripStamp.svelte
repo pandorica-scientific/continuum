@@ -38,7 +38,7 @@
 	>
 		{#if art}
 			<!-- The one `{@html}` in this product, and it is checked rather than
-			     trusted: `assertInertSvg` in $lib/life/art refuses any drawing
+			     trusted: `assertInertSvg` in #lib/life/art refuses any drawing
 			     carrying a script, a handler or an external reference, and the
 			     household's own trip name is the only non-machine part of it. -->
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { category, categoryGroup } from '$lib/server/db/schema';
+import { category, categoryGroup } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
-import { loadCategories, nextSortInGroup } from '$lib/server/categorize/leaves';
-import { reorderCategories } from '$lib/server/categorize/taxonomy';
+import { loadCategories, nextSortInGroup } from '#lib/server/categorize/leaves.ts';
+import { reorderCategories } from '#lib/server/categorize/taxonomy.ts';
 
 let harness: Harness;
 let testDb: TestDb;

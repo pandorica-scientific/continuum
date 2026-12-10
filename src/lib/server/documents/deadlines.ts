@@ -27,8 +27,8 @@
  */
 
 import { and, eq, gt } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { loan, loanFixationPeriod, tenancy } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { loan, loanFixationPeriod, tenancy } from '#lib/server/db/schema/index.ts';
 
 /** The record-side dates a document's own date is compared against. */
 interface RecordDates {

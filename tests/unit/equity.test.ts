@@ -7,7 +7,7 @@ import {
 	heldUnits,
 	trancheState,
 	type TrancheFigures
-} from '$lib/equity';
+} from '#lib/equity.ts';
 
 const tranche = (over: Partial<TrancheFigures>): TrancheFigures => ({
 	id: 't',

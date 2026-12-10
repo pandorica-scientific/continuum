@@ -6,10 +6,10 @@ import './homeassistant';
 import './demo';
 
 import { and, eq } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { property, settings } from '$lib/server/db/schema';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { updateMeterBillAmount } from '$lib/server/property/mutations';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { property, settings } from '#lib/server/db/schema/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { updateMeterBillAmount } from '#lib/server/property/mutations.ts';
 import {
 	homeProviderKinds,
 	makeHomeProvider,

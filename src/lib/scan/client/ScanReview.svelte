@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import { MAX_PAGES, type ScanPage } from './session.svelte.ts';
 
 	let {
@@ -73,8 +73,10 @@
 								type="button"
 								class="step"
 								aria-label="Remove page {index + 1}"
-								onclick={() => onremove(page.id)}>✕</button
+								onclick={() => onremove(page.id)}
 							>
+								<Icon name="close" size={17} />
+							</button>
 						</div>
 					{/if}
 				</li>

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { archiveTiles, EMPTY_FACTS, shelfTiles } from '$lib/documents/shelf-tiles';
+import { archiveTiles, EMPTY_FACTS, shelfTiles } from '#lib/documents/shelf-tiles.ts';
 
 // Tiles are chosen by engine rather than by shelf key, so a household's own
 // shelf gets the same three figures a seeded one of the same kind gets.

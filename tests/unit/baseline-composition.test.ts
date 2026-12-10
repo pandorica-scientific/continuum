@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ENTITY_KINDS, ENUMS, ENUM_COLUMNS, checkName } from '$lib/enums';
-import { BASELINE_SECTIONS } from '$lib/server/db/schema/baseline';
+import { ENTITY_KINDS, ENUMS, ENUM_COLUMNS, checkName } from '#lib/enums.ts';
+import { BASELINE_SECTIONS } from '#lib/server/db/schema/baseline.ts';
 
 /**
  * `drizzle/0000_baseline.sql` is composed from drizzle-kit's tables plus SQL
@@ -35,7 +35,7 @@ describe('the composed baseline', () => {
 	});
 
 	it('writes a CHECK for every closed set, from the list itself', () => {
-		// The lists in `$lib/enums` back the column type, the UI, and this CHECK —
+		// The lists in `#lib/enums.ts` back the column type, the UI, and this CHECK —
 		// one declaration, so a hand-copied fourth list in SQL can't drift silently.
 		for (const { table, column, enum: key } of ENUM_COLUMNS) {
 			const values = (ENUMS[key] as readonly string[]).map((value) => `'${value}'`).join(', ');

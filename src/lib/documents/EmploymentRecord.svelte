@@ -13,11 +13,15 @@
 	// Nothing here is new data. A card already carries its role periods and its
 	// lanes; this draws them against twelve months instead of against a card.
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import { countryName, countryOptions, flagEmoji } from '$lib/countries';
-	import { ENUMS } from '$lib/enums';
-	import { columnCount, columnStarts, MONTHS } from '$lib/documents/dossier-cells';
-	import type { CardDocument, DossierCard, DossierLane } from '$lib/server/documents/dossier-load';
+	import Icon from '#lib/components/Icon.svelte';
+	import { countryName, countryOptions, flagEmoji } from '#lib/countries.ts';
+	import { ENUMS } from '#lib/enums.ts';
+	import { columnCount, columnStarts, MONTHS } from '#lib/documents/dossier-cells.ts';
+	import type {
+		CardDocument,
+		DossierCard,
+		DossierLane
+	} from '#lib/server/documents/dossier-load.ts';
 
 	let {
 		card,
@@ -211,8 +215,8 @@
 				<option value="">Country —</option>
 				{#each countryOptions() as c (c.code)}<option value={c.code}>{c.name}</option>{/each}
 			</select>
-			<button type="submit" class="btn small btn-primary">Save</button>
-			<button type="button" class="btn small" onclick={() => (editing = false)}>Cancel</button>
+			<button type="submit" class="btn btn-primary">Save</button>
+			<button type="button" class="btn" onclick={() => (editing = false)}>Cancel</button>
 			<span class="quiet note">
 				Without a country this raises no tax year at all — a quieter failure than a year in the
 				wrong one, but a failure.
@@ -318,8 +322,8 @@
 					<input type="hidden" name="id" value={role.id} />
 					<span class="quiet">{role.role ?? 'This role'} ended on</span>
 					<input type="date" name="endsOn" required aria-label="Last day of this role" />
-					<button type="submit" class="btn small btn-primary">End it</button>
-					<button type="button" class="btn small" onclick={() => (doing = null)}>Cancel</button>
+					<button type="submit" class="btn btn-primary">End it</button>
+					<button type="button" class="btn" onclick={() => (doing = null)}>Cancel</button>
 				</form>
 			{:else if doing.what === 'promote'}
 				<form method="POST" action="?/promoteEngagement" use:enhance={closeAfter} class="correct">
@@ -328,8 +332,8 @@
 					<input name="role" placeholder="New title" aria-label="New title" />
 					<span class="quiet">from</span>
 					<input type="date" name="startsOn" required aria-label="First day of the new role" />
-					<button type="submit" class="btn small btn-primary">Save</button>
-					<button type="button" class="btn small" onclick={() => (doing = null)}>Cancel</button>
+					<button type="submit" class="btn btn-primary">Save</button>
+					<button type="button" class="btn" onclick={() => (doing = null)}>Cancel</button>
 					<span class="quiet note">
 						The role held closes the day before, so no payslip belongs to both.
 					</span>
@@ -341,8 +345,8 @@
 					<input name="role" value={role.role ?? ''} aria-label="Role" />
 					<span class="quiet">started</span>
 					<input type="date" name="startsOn" value={role.startsOn ?? ''} aria-label="Started on" />
-					<button type="submit" class="btn small btn-primary">Save</button>
-					<button type="button" class="btn small" onclick={() => (doing = null)}>Cancel</button>
+					<button type="submit" class="btn btn-primary">Save</button>
+					<button type="button" class="btn" onclick={() => (doing = null)}>Cancel</button>
 					<span class="quiet note">
 						Dated, its span stops being a guess from where its documents landed.
 					</span>
@@ -358,7 +362,7 @@
 			<span class="loose-label">{lane.label}</span>
 			<span class="quiet">{looseSummary(lane)}</span>
 			{#if lane.documents.length > 0}
-				<button type="button" class="btn small" onclick={() => onopen(lane.documents[0].id)}>
+				<button type="button" class="btn btn-sm" onclick={() => onopen(lane.documents[0].id)}>
 					Open
 				</button>
 			{/if}
@@ -374,7 +378,7 @@
 			</select>
 			<input name="role" placeholder="Role (optional)" aria-label="Role" />
 			<input type="date" name="startsOn" aria-label="Started on" />
-			<button type="submit" class="btn small btn-primary">Add</button>
+			<button type="submit" class="btn btn-primary">Add</button>
 		</form>
 	{/if}
 </div>
@@ -420,7 +424,7 @@
 	/* Hung off its own span by a rule in the source's hue, so the record reads as
 	   belonging to the row above rather than as a panel that happens to follow. */
 	.record {
-		margin-left: 26px;
+		margin-left: var(--space-11);
 		border-left: 2px solid color-mix(in srgb, var(--hue) 45%, transparent);
 		padding-left: var(--space-7);
 	}
@@ -439,7 +443,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
-		padding: 1px 8px;
+		padding: 1px var(--space-4);
 		background: transparent;
 	}
 	.warn-chip {

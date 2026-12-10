@@ -3,6 +3,12 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- The brand mark on a tile. Linked explicitly, so the browser stops
+		     asking for a /favicon.ico that does not exist. -->
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<!-- The same tile, full bleed and 180px, for a phone's home screen: iOS
+		     rounds the corners itself and cannot use an SVG here. -->
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<!-- The colour the BROWSER paints where the page does not reach: the
 		     pull-to-refresh area, the rubber band past either end, and the status
 		     bar on a tablet. Without it those regions are white, which is what

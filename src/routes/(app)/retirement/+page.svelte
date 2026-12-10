@@ -2,17 +2,23 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { onDestroy } from 'svelte';
 	import { onNavigate } from '$app/navigation';
-	import { createSerializedAutosave } from '$lib/actions/autosave';
-	import { sendActionForPageExit, submitAction } from '$lib/actions/result';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import LineChart from '$lib/charts/LineChart.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import type { Column } from '$lib/components/data-table';
-	import type { LineSeries } from '$lib/charts/line';
-	import { initialsFor } from '$lib/people';
-	import { MAX_RETIREMENT_AGE, MIN_RETIREMENT_AGE, retModel, type RetireConfig } from '$lib/retire';
-	import { displayCurrency } from '$lib/money';
+	import { createSerializedAutosave } from '#lib/actions/autosave.ts';
+	import { sendActionForPageExit, submitAction } from '#lib/actions/result.ts';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import LineChart from '#lib/charts/LineChart.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import type { Column } from '#lib/components/data-table.ts';
+	import type { LineSeries } from '#lib/charts/line.ts';
+	import { initialsFor } from '#lib/people.ts';
+	import {
+		MAX_RETIREMENT_AGE,
+		MIN_RETIREMENT_AGE,
+		retModel,
+		type RetireConfig
+	} from '#lib/retire.ts';
+	import { displayCurrency } from '#lib/money.ts';
 
 	let { data } = $props();
 
@@ -229,9 +235,9 @@
 			If you stopped working today, your capital would pay about
 			<span class="mono chip">{money(model.rows[0].draw)} {unit}</span> a month and the state
 			pension would add
-			<span class="mono chip"
-				>{model.rows[0].pension ? `${money(model.rows[0].pension)} ${unit}` : 'nothing yet'}</span
-			>. That covers
+			<span class="mono chip">
+				{model.rows[0].pension ? `${money(model.rows[0].pension)} ${unit}` : 'nothing yet'}
+			</span>. That covers
 			<span class="mono chip">{coveredPct}%</span>
 			of the {money(cfg.spend)}
 			{unit} you say you would need.
@@ -242,21 +248,21 @@
 	<div class="v-tiles">
 		<div class="v-tile">
 			<span class="v-label">Capital pays</span>
-			<span class="display v-value" style="color: var(--blue);"
-				>{money(model.rows[0].draw)}<span class="v-unit">{unit} / mo</span></span
-			>
+			<span class="display v-value" style="color: var(--blue);">
+				{money(model.rows[0].draw)}<span class="v-unit">{unit} / mo</span>
+			</span>
 			<span class="v-note">at {cfg.swr}% of {money(model.chart[0].pot)}</span>
 		</div>
 		<div class="v-tile">
 			<span class="v-label">Pension adds</span>
-			<span class="display v-value"
-				>{money(model.rows[0].pension)}<span class="v-unit">{unit} / mo</span></span
-			>
-			<span class="v-note"
-				>{model.rows[0].pension > 0
+			<span class="display v-value">
+				{money(model.rows[0].pension)}<span class="v-unit">{unit} / mo</span>
+			</span>
+			<span class="v-note">
+				{model.rows[0].pension > 0
 					? 'already drawing'
-					: `first in ${yearsToPension} ${yearsToPension === 1 ? 'year' : 'years'}`}</span
-			>
+					: `first in ${yearsToPension} ${yearsToPension === 1 ? 'year' : 'years'}`}
+			</span>
 		</div>
 		<div class="v-tile">
 			<span class="v-label">You need</span>
@@ -297,21 +303,19 @@
 						</label>
 						<div class="control">
 							<span>Withdrawal rate</span>
-							<div class="seg">
-								{#each [3, 3.5, 4] as rate (rate)}
-									<button
-										type="button"
-										class="mono"
-										class:active={cfg.swr === rate}
-										onclick={() => {
-											cfg.swr = rate;
-											persist();
-										}}
-									>
-										{rate.toFixed(1)}%
-									</button>
-								{/each}
-							</div>
+							<Segmented
+								fill
+								label="Withdrawal rate"
+								options={[3, 3.5, 4].map((rate) => ({
+									value: String(rate),
+									label: `${rate.toFixed(1)}%`
+								}))}
+								value={String(cfg.swr)}
+								onchange={(next) => {
+									cfg.swr = Number(next);
+									persist();
+								}}
+							/>
 						</div>
 					</div>
 				</div>
@@ -320,11 +324,11 @@
 					<span class="g-label">Growth · real, after inflation</span>
 					<div class="controls one">
 						<label>
-							<span class="split"
-								><span>Real return until then</span><span class="mono value"
-									>{cfg.realReturn.toFixed(1)}%</span
-								></span
-							>
+							<span class="split">
+								<span>Real return until then</span><span class="mono value">
+									{cfg.realReturn.toFixed(1)}%
+								</span>
+							</span>
 							<input
 								type="range"
 								min="0"
@@ -335,11 +339,11 @@
 							/>
 						</label>
 						<label>
-							<span class="split"
-								><span>Yearly contributions grow</span><span class="mono value"
-									>{cfg.contributionGrowth.toFixed(1)}%</span
-								></span
-							>
+							<span class="split">
+								<span>Yearly contributions grow</span><span class="mono value">
+									{cfg.contributionGrowth.toFixed(1)}%
+								</span>
+							</span>
 							<input
 								type="range"
 								min="-5"
@@ -350,11 +354,11 @@
 							/>
 						</label>
 						<label>
-							<span class="split"
-								><span>Property values grow</span><span class="mono value"
-									>{cfg.propertyGrowth.toFixed(1)}%</span
-								></span
-							>
+							<span class="split">
+								<span>Property values grow</span><span class="mono value">
+									{cfg.propertyGrowth.toFixed(1)}%
+								</span>
+							</span>
 							<input
 								type="range"
 								min="-5"
@@ -369,20 +373,20 @@
 
 				<div class="group">
 					<span class="g-label">The flats, once you retire</span>
-					<div class="seg">
-						{#each [['keep', 'Keep, live in it'], ['rent', 'Rent it out'], ['sell', 'Sell and invest']] as [value, label] (value)}
-							<button
-								type="button"
-								class:active={cfg.plan === value}
-								onclick={() => {
-									cfg.plan = value as RetireConfig['plan'];
-									persist();
-								}}
-							>
-								{label}
-							</button>
-						{/each}
-					</div>
+					<Segmented
+						fill
+						label="The flats, once you retire"
+						options={[
+							{ value: 'keep', label: 'Keep, live in it' },
+							{ value: 'rent', label: 'Rent it out' },
+							{ value: 'sell', label: 'Sell and invest' }
+						]}
+						value={cfg.plan}
+						onchange={(next) => {
+							cfg.plan = next as RetireConfig['plan'];
+							persist();
+						}}
+					/>
 					<span class="consequence">
 						{cfg.plan === 'keep'
 							? 'Equity stays in the walls. It is shown, but pays nothing.'
@@ -471,25 +475,25 @@
 					<span class="mono">{data.inputs.year + i}</span>
 					<span>capital <span class="mono">{money(model.chart[i].pot)}</span></span>
 					{#if cfg.plan !== 'sell'}
-						<span
-							>with flats <span class="mono">{money(model.chart[i].pot + equityAt(i))}</span></span
-						>
+						<span>
+							with flats <span class="mono">{money(model.chart[i].pot + equityAt(i))}</span>
+						</span>
 					{/if}
 				{/snippet}
 				{#snippet legend()}
-					<span class="l"
-						><span class="swatch" style="border-top: 2.5px solid var(--blue);"></span>capital</span
-					>
+					<span class="l">
+						<span class="swatch" style="border-top: 2.5px solid var(--blue);"></span>capital
+					</span>
 					{#if cfg.plan !== 'sell'}
-						<span class="l"
-							><span class="swatch" style="border-top: 2.5px solid var(--purple);"></span>capital +
-							flat equity</span
-						>
+						<span class="l">
+							<span class="swatch" style="border-top: 2.5px solid var(--purple);"></span>capital +
+							flat equity
+						</span>
 					{/if}
-					<span class="l"
-						><span class="swatch" style="border-top: 2px dashed var(--fg3);"></span>pot the target
-						needs · <span class="mono">{millions(requiredPot)}</span></span
-					>
+					<span class="l">
+						<span class="swatch" style="border-top: 2px dashed var(--fg3);"></span>pot the target
+						needs · <span class="mono">{millions(requiredPot)}</span>
+					</span>
 					<span class="l-note">{verdict}</span>
 				{/snippet}
 			</LineChart>
@@ -586,7 +590,7 @@
 	.gauge-note {
 		font-size: var(--text-xs);
 		color: var(--fg3);
-		margin-top: 2px;
+		margin-top: var(--space-1);
 	}
 	/* 380px: enough for a labelled number field and a segmented control, no more. */
 	.model {
@@ -619,10 +623,10 @@
 		border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
 		border-radius: var(--radius-card);
 		box-shadow: var(--shadow-card);
-		padding: var(--space-8) 22px;
+		padding: var(--space-8) var(--space-10);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 22px;
+		gap: var(--space-10);
 	}
 	/* Below 1100px the gauge sits above the sentence rather than squeeze into a third of the width. */
 	@media (min-width: 1100px) {
@@ -810,14 +814,14 @@
 		font-weight: 600;
 		background: var(--card2);
 		border-radius: 5px;
-		padding: 1px 7px;
+		padding: 1px var(--space-3);
 		white-space: nowrap;
 	}
 	.verdict-line {
 		font-size: var(--text-md);
 		color: var(--fg2);
 		border-top: 1px solid var(--bd);
-		padding-top: 11px;
+		padding-top: var(--space-5);
 	}
 	.stack {
 		display: flex;
@@ -827,24 +831,18 @@
 	.controls {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
-		gap: 16px 20px;
+		gap: var(--space-8) var(--space-10);
 		align-items: start;
 	}
 	label,
 	.control {
 		display: flex;
 		flex-direction: column;
-		gap: 7px;
+		gap: var(--space-3);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
 	input[type='number'] {
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-md);
-		padding: 9px 11px;
-		font-size: var(--text-md);
-		color: var(--fg1);
-		background: var(--card);
 		width: 100%;
 	}
 	input[type='range'] {
@@ -858,26 +856,6 @@
 	.split .value {
 		color: var(--fg1);
 	}
-	.seg {
-		display: flex;
-		gap: var(--space-3);
-	}
-	.seg button {
-		flex: 1 1 0;
-		border: 1px solid var(--bd);
-		background: transparent;
-		color: var(--fg2);
-		border-radius: var(--radius-md);
-		padding: var(--space-4) var(--space-3);
-		font-size: var(--text-sm);
-		cursor: pointer;
-		white-space: nowrap;
-	}
-	.seg button.active {
-		border-color: var(--blue);
-		background: var(--blue);
-		color: var(--fg-inverse);
-	}
 
 	svg {
 		width: 100%;
@@ -887,7 +865,7 @@
 	.l {
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-3);
 	}
 	.swatch {
 		width: 16px;

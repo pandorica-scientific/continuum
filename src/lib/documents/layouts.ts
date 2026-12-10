@@ -10,8 +10,8 @@
  * far — the wallet's. Other views add their own rather than growing this
  * into a switch.
  */
-import type { DocRow } from '$lib/documents/view';
-import type { EntityKind, EnumValue } from '$lib/enums';
+import type { DocRow } from '#lib/documents/view.ts';
+import type { EntityKind, EnumValue } from '#lib/enums.ts';
 
 /** One record a document is filed against: the id and kind a layout groups by. */
 export interface AboutLink {

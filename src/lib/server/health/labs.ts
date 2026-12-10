@@ -12,10 +12,10 @@
  * person chose differently from what the matcher would have chosen becomes a
  * learned wording, so the same lab's next report matches itself.
  */
-import { MATCH_NOTES, matchNotesFor } from '$lib/health/view';
+import { MATCH_NOTES, matchNotesFor } from '#lib/health/view.ts';
 import { and, asc, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentText,
@@ -25,14 +25,14 @@ import {
 	labResult,
 	medication,
 	person
-} from '$lib/server/db/schema';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { isExtractable } from '$lib/server/documents/extract';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { hashBytes, readUpload, removeUpload, saveUploadBytes } from '$lib/server/system/files';
-import { extractPdfLines } from '$lib/server/import/pdftext';
+} from '#lib/server/db/schema/index.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { isExtractable } from '#lib/server/documents/extract/index.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { hashBytes, readUpload, removeUpload, saveUploadBytes } from '#lib/server/system/files.ts';
+import { extractPdfLines } from '#lib/server/import/pdftext.ts';
 import {
 	joinCells,
 	linesOf,
@@ -41,12 +41,12 @@ import {
 	readValue,
 	type ParsedRow,
 	type ReportLine
-} from '$lib/health/parse';
-import { buildIndex, learnedKey, matchName, type NameIndex } from '$lib/health/names';
-import { flagAgainst, resolveRow } from '$lib/health/canonical';
-import type { HealthAnalyte } from '$lib/health/analytes';
-import { typicalRange, type RangeSubject } from '$lib/health/ranges';
-import type { EnumValue } from '$lib/enums';
+} from '#lib/health/parse.ts';
+import { buildIndex, learnedKey, matchName, type NameIndex } from '#lib/health/names.ts';
+import { flagAgainst, resolveRow } from '#lib/health/canonical.ts';
+import type { HealthAnalyte } from '#lib/health/analytes.ts';
+import { typicalRange, type RangeSubject } from '#lib/health/ranges.ts';
+import type { EnumValue } from '#lib/enums.ts';
 import { labKey, learnedAliases, loadRegistry, teachAlias } from './analytes';
 import { loadProfile, rangeSubjectOn, type HealthProfile } from './profile';
 

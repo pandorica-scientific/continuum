@@ -13,11 +13,11 @@
  * nothing to be missing.
  */
 import { eq } from 'drizzle-orm';
-import { unitMakesCards } from '$lib/documents/templates';
-import type { EnumValue } from '$lib/enums';
-import { db, type Queryable } from '$lib/server/db';
-import { shelf } from '$lib/server/db/schema';
-import { addLane, addOrganisation, LANE_PRESETS } from '$lib/server/organisations/mutations';
+import { unitMakesCards } from '#lib/documents/templates.ts';
+import type { EnumValue } from '#lib/enums.ts';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { shelf } from '#lib/server/db/schema/index.ts';
+import { addLane, addOrganisation, LANE_PRESETS } from '#lib/server/organisations/mutations.ts';
 import { addSubject } from './subjects';
 
 export interface NewCard {

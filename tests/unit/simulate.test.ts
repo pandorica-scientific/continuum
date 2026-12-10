@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FixationPeriod, LoanTerms } from '$lib/loans/amortise';
+import type { FixationPeriod, LoanTerms } from '#lib/loans/amortise.ts';
 import {
 	aggregateByYear,
 	anchorMonthFor,
@@ -7,7 +7,7 @@ import {
 	applyRepayment,
 	project,
 	summarize
-} from '$lib/loans/simulate';
+} from '#lib/loans/simulate.ts';
 
 const terms: LoanTerms = {
 	owedMinor: 100_000_00n,

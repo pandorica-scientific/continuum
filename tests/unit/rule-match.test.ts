@@ -5,7 +5,7 @@ import {
 	scoreChanges,
 	type Condition,
 	type RuleLike
-} from '$lib/rules/match';
+} from '#lib/rules/match.ts';
 
 const THRESHOLD = 0.5;
 

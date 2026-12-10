@@ -1,5 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// A sibling of `ShelfRow`, not a second set of props on it — a subject has
 	// no drag order, unlike a shelf, but shares the same grid/height/badge/menu.
 	let {
@@ -29,10 +30,12 @@
 		{/if}
 		<button
 			type="button"
-			class="menu"
+			class="icon-btn sm bare"
 			aria-label="More for {subject.name}"
-			onclick={() => onmenu?.()}>⋯</button
+			onclick={() => onmenu?.()}
 		>
+			<Icon name="dots" size={16} />
+		</button>
 	</span>
 </div>
 
@@ -95,15 +98,5 @@
 		border-radius: var(--radius-xl);
 		padding: var(--space-1) var(--space-4);
 		white-space: nowrap;
-	}
-	.menu {
-		border: 0;
-		background: transparent;
-		color: var(--fg3);
-		font-size: var(--text-md);
-		cursor: pointer;
-	}
-	.menu:hover {
-		color: var(--fg1);
 	}
 </style>

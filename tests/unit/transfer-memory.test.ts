@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { recallDestination, type PastDecision } from '$lib/import/transfer-memory';
+import { recallDestination, type PastDecision } from '#lib/import/transfer-memory.ts';
 
 const decision = (over: Partial<PastDecision>): PastDecision => ({
 	accountId: 'cs',

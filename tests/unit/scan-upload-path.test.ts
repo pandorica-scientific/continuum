@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { isImageFile } from '$lib/scan/core/accept';
+import { isImageFile } from '#lib/scan/core/accept.ts';
 
 // A dropped image and a photographed page must produce the same artifact —
 // this is the path for pictures the user already has, not documents to scan.

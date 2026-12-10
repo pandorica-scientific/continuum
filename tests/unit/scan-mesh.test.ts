@@ -6,9 +6,9 @@
 // is not quietly changed by a feature it does not use — and the hard case at
 // all.
 import { describe, expect, it } from 'vitest';
-import { MAX_OUTPUT_WIDTH, clampOutput } from '$lib/scan/core/geometry';
-import { isStraight, meshMaps, outlineSpan } from '$lib/scan/core/mesh';
-import type { Outline, Point } from '$lib/scan/core/types';
+import { MAX_OUTPUT_WIDTH, clampOutput } from '#lib/scan/core/geometry.ts';
+import { isStraight, meshMaps, outlineSpan } from '#lib/scan/core/mesh.ts';
+import type { Outline, Point } from '#lib/scan/core/types.ts';
 
 const square: Outline = {
 	corners: {

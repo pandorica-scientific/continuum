@@ -29,7 +29,7 @@
  * chain fails by twice the amount, which reads as a parsing bug somewhere else
  * entirely.
  */
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement } from '../types';
 
 /** YYMMDD, pivoted like every other two-digit year in this codebase. */

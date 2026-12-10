@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { normaliseSearch, SQL_FOLD_FROM, SQL_FOLD_TO } from '$lib/contacts/search';
-import { isAllowedAvatar, previousPhotoToRemove } from '$lib/server/contacts';
+import { normaliseSearch, SQL_FOLD_FROM, SQL_FOLD_TO } from '#lib/contacts/search.ts';
+import { isAllowedAvatar, previousPhotoToRemove } from '#lib/server/contacts/index.ts';
 
 describe('contact search normalisation', () => {
 	// Search must match without diacritics, e.g. "rehor" must find "Řehoř".

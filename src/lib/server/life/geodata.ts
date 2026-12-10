@@ -19,7 +19,7 @@ import {
 	shapesFrom,
 	sphereOutline,
 	worldProjection
-} from '$lib/life/map/projection';
+} from '#lib/life/map/projection.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';

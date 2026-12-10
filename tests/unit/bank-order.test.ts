@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { orderBanksForChoosing } from '$lib/banks';
+import { orderBanksForChoosing } from '#lib/banks.ts';
 
 // "Other" is a fallback, not a bank, so alphabetical order puts it in the
 // middle of a list of real institutions. It belongs at the bottom, just above

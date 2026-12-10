@@ -10,9 +10,9 @@ import {
 	securityPrice,
 	settings,
 	taxStatement
-} from '$lib/server/db/schema';
-import { buildBriefing, type BriefingItem } from '$lib/server/briefing';
-import { BRIEFING_SETTINGS_KEY } from '$lib/server/briefing/settings';
+} from '#lib/server/db/schema/index.ts';
+import { buildBriefing, type BriefingItem } from '#lib/server/briefing/index.ts';
+import { BRIEFING_SETTINGS_KEY } from '#lib/server/briefing/settings.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import {
 	makeAccount,
@@ -30,11 +30,7 @@ import {
  * Like `briefing-documents`, this points the module-level `db` singleton at
  * the harness: the sources read it rather than a handle they are given.
  */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

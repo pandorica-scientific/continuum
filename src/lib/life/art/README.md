@@ -40,7 +40,7 @@ country })` is the whole API; `renderStamp(definition)` reproduces a stored
 ## The rule that matters
 
 **Artwork is stored as a definition, never as a file, and never re-derived from
-the row.** `$lib/life/art` resolves a definition once, when the row is created,
+the row.** `#lib/life/art` resolves a definition once, when the row is created,
 and writes it to the row's `art` column. Renaming a recipe therefore does not
 silently repaint it, and upgrading one of these libraries does not repaint the
 household's history.

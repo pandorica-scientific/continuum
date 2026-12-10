@@ -5,22 +5,18 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { SHELF_SEED_ROWS } from '$lib/server/db/schema/documents';
-import { addDocumentType } from '$lib/server/documents/types';
-import { shelf, shelfType } from '$lib/server/db/schema';
+import { SHELF_SEED_ROWS } from '#lib/server/db/schema/documents.ts';
+import { addDocumentType } from '#lib/server/documents/types.ts';
+import { shelf, shelfType } from '#lib/server/db/schema/index.ts';
 import {
 	addShelf,
 	setShelfTypes,
 	shelfIdByKey,
 	shelfTypesByKey
-} from '$lib/server/documents/shelves';
+} from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

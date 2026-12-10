@@ -8,9 +8,9 @@ import { access, readdir, readFile, stat } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { sql } from 'drizzle-orm';
-import { env } from '$env/dynamic/private';
-import { db } from '$lib/server/db';
-import { currentAddresses, type Reachable } from '$lib/server/system/addresses';
+import { BACKUP_DIR, UPLOAD_DIR } from '$app/env/private';
+import { db } from '#lib/server/db/index.ts';
+import { currentAddresses, type Reachable } from '#lib/server/system/addresses.ts';
 
 interface StorageFact {
 	label: string;
@@ -94,8 +94,8 @@ export async function serverStatus(browsing?: string): Promise<ServerStatus> {
 		// database facts stay at their fallbacks if the queries fail
 	}
 
-	const storage: StorageFact[] = [await dirFact('Uploads', env.UPLOAD_DIR || 'data')];
-	if (env.BACKUP_DIR) storage.push(await dirFact('Backups', env.BACKUP_DIR));
+	const storage: StorageFact[] = [await dirFact('Uploads', UPLOAD_DIR || 'data')];
+	if (BACKUP_DIR) storage.push(await dirFact('Backups', BACKUP_DIR));
 
 	return {
 		version,

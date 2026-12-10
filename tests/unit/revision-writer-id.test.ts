@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 import { uuidv7 } from 'uuidv7';
-import { isRevisionWriterId } from '$lib/server/settings';
+import { isRevisionWriterId } from '#lib/server/settings/index.ts';
 
 // Regression: the pattern demanded UUID version 1-5 while the page issued
 // version 7, so every autosave was refused.

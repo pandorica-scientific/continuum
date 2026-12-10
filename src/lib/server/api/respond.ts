@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared response shape and the bearer-token gate for /api.
 
-import { verifyToken } from '$lib/server/api/tokens';
-import { tableReach, tableReadReach } from '$lib/server/api/tables';
-import { reaches, reachOfPath, type ApiGrant } from '$lib/server/api/areas';
-import { describeReach } from '$lib/api/areas';
-import { blockedForSeconds, recordFailure } from '$lib/server/auth/ratelimit';
+import { verifyToken } from '#lib/server/api/tokens.ts';
+import { tableReach, tableReadReach } from '#lib/server/api/tables.ts';
+import { reaches, reachOfPath, type ApiGrant } from '#lib/server/api/areas.ts';
+import { describeReach } from '#lib/api/areas.ts';
+import { blockedForSeconds, recordFailure } from '#lib/server/auth/ratelimit.ts';
 import { ApiError } from './errors';
 
 export function json(body: unknown, status = 200): Response {

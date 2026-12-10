@@ -3,10 +3,10 @@
 // page land in the same PDF at two resolutions.
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-import { MAX_OUTPUT_WIDTH } from '$lib/scan/core/geometry';
-import { renderPage } from '$lib/scan/core/enhance';
-import type { CV } from '$lib/scan/core/opencv';
-import type { Frame, Outline } from '$lib/scan/core/types';
+import { MAX_OUTPUT_WIDTH } from '#lib/scan/core/geometry.ts';
+import { renderPage } from '#lib/scan/core/enhance.ts';
+import type { CV } from '#lib/scan/core/opencv.ts';
+import type { Frame, Outline } from '#lib/scan/core/types.ts';
 
 const nodeRequire = createRequire(`${process.cwd()}/`);
 

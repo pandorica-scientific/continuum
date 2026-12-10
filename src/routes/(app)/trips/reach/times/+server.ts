@@ -7,13 +7,13 @@
  * become a way to make the server say something of a caller's choosing to
  * somebody else's.
  */
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import {
 	driveTimes,
 	MAX_POINTS,
 	parseTimesRequest,
 	RoutingUnavailable
-} from '$lib/server/life/drive';
+} from '#lib/server/life/drive.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -21,7 +21,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (!question) error(400, `A start and between 1 and ${MAX_POINTS} points are needed.`);
 
 	try {
-		return json({ times: await driveTimes(question.origin, question.points) });
+		return Response.json({ times: await driveTimes(question.origin, question.points) });
 	} catch (cause) {
 		if (cause instanceof RoutingUnavailable) error(503, cause.message);
 		throw cause;

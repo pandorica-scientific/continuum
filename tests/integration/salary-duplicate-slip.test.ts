@@ -9,22 +9,22 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { document, documentLink, salaryEntry } from '$lib/server/db/schema';
-import { payslipMatchingContent, recordSalary, restateSlipMonth } from '$lib/server/salary';
-import { hashBytes } from '$lib/server/system/files';
+import { document, documentLink, salaryEntry } from '#lib/server/db/schema/index.ts';
+import {
+	payslipMatchingContent,
+	recordSalary,
+	restateSlipMonth
+} from '#lib/server/salary/index.ts';
+import { hashBytes } from '#lib/server/system/files.ts';
 
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 
-// $env/dynamic/private snapshots process.env when Vite builds the virtual
+// $app/env/private snapshots process.env when Vite builds the virtual
 // module, which is before this suite picks the directory its uploads live in. A
 // live getter is the only way the fingerprinting reads the files written here
 // rather than looking in ./data.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

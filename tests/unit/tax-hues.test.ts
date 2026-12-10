@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { countryName, hueTokens } from '$lib/tax-hues';
+import { countryName, hueTokens } from '#lib/tax-hues.ts';
 
 describe('hueTokens', () => {
 	it('gives each jurisdiction one of the measured soft steps first', () => {

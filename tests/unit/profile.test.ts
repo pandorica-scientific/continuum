@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { candidateGrids } from '$lib/server/import/tabular/grid';
-import { chooseGrid } from '$lib/server/import/tabular/regions';
+import { candidateGrids } from '#lib/server/import/tabular/grid.ts';
+import { chooseGrid } from '#lib/server/import/tabular/regions.ts';
 import {
 	headerSignature,
 	headersOf,
@@ -8,8 +8,8 @@ import {
 	profileFromReading,
 	rolesFromProfile,
 	type ImportProfile
-} from '$lib/server/import/tabular/profile';
-import { readTabular } from '$lib/server/import/tabular/statement';
+} from '#lib/server/import/tabular/profile.ts';
+import { readTabular } from '#lib/server/import/tabular/statement.ts';
 
 const HEADERS = ['Fecha', 'Concepto', 'Importe', 'Saldo'];
 

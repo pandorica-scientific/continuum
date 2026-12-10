@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 
-import { documentExpiryTone } from '$lib/documents/view';
-import type { AboutDocument } from '$lib/server/documents/targets';
+import { documentExpiryTone } from '#lib/documents/view.ts';
+import type { AboutDocument } from '#lib/server/documents/targets.ts';
 
 const TODAY = '2026-08-28';
 

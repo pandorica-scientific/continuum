@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail, redirect } from '@sveltejs/kit';
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import {
 	addCategory,
 	countOnCategory,
@@ -12,9 +12,9 @@ import {
 	moveCategory,
 	updateCategory,
 	upsertTag
-} from '$lib/server/life/recipes';
-import { clampServings } from '$lib/life/cookbook/scale';
-import { linesFrom, tagNamesFrom } from '$lib/server/life/recipe-form';
+} from '#lib/server/life/recipes.ts';
+import { clampServings } from '#lib/life/cookbook/scale.ts';
+import { linesFrom, tagNamesFrom } from '#lib/server/life/recipe-form.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

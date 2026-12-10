@@ -1,19 +1,19 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import TagChips from '$lib/life/cookbook/TagChips.svelte';
-	import RecipeDialog from '$lib/life/cookbook/RecipeDialog.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import TagChips from '#lib/life/cookbook/TagChips.svelte';
+	import RecipeDialog from '#lib/life/cookbook/RecipeDialog.svelte';
 	import {
 		MAX_SERVINGS,
 		MIN_SERVINGS,
 		clampServings,
 		scaleQuantity,
 		servingsLabel
-	} from '$lib/life/cookbook/scale';
+	} from '#lib/life/cookbook/scale.ts';
 
 	let { data, form } = $props();
 
@@ -50,7 +50,7 @@
 	emoji={recipe.emoji || undefined}
 >
 	{#snippet actions()}
-		<a class="btn" href="/cookbook">‹ Cookbook</a>
+		<a class="btn" href="/cookbook"><Icon name="chevronLeft" size={15} /> Cookbook</a>
 		<button class="btn" type="button" onclick={() => (editing = true)}>
 			<Icon name="pencil" size={15} /> Edit
 		</button>
@@ -62,8 +62,8 @@
 				return async ({ update }) => update();
 			}}
 		>
-			<button class="btn danger" type="submit" aria-label="Delete this recipe">
-				<Icon name="plus" size={15} />
+			<button class="icon-btn btn-danger" type="submit" aria-label="Delete this recipe">
+				<Icon name="close" size={16} />
 			</button>
 		</form>
 	{/snippet}
@@ -116,20 +116,20 @@
 		<div class="line">
 			<div class="stepper">
 				<button
-					class="step"
+					class="icon-btn sm bare step"
 					type="button"
 					aria-label="One fewer serving"
 					disabled={current <= MIN_SERVINGS}
 					onclick={() => (servings = clampServings(current - 1))}
 				>
-					<Icon name="plus" size={14} />
+					<Icon name="minus" size={14} />
 				</button>
 				<span class="count">
 					<span class="display">{current}</span>
 					<span class="unit">serves</span>
 				</span>
 				<button
-					class="step plus"
+					class="icon-btn sm bare step"
 					type="button"
 					aria-label="One more serving"
 					disabled={current >= MAX_SERVINGS}
@@ -145,7 +145,7 @@
 				</span>
 			{/if}
 			{#if scaled}
-				<button class="link" type="button" onclick={() => (servings = recipe.servings)}>
+				<button class="link-btn" type="button" onclick={() => (servings = recipe.servings)}>
 					Back to {servingsLabel(recipe.servings)}
 				</button>
 			{/if}
@@ -206,17 +206,6 @@
 {/if}
 
 <style>
-	.danger {
-		color: var(--red);
-	}
-	/* The ✕ is the plus, turned. The set needs no second glyph for it. */
-	.danger :global(svg) {
-		transform: rotate(45deg);
-	}
-	.danger:hover {
-		border-color: color-mix(in srgb, var(--red) 55%, transparent);
-	}
-
 	.top {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -304,7 +293,7 @@
 		flex-direction: column;
 		gap: var(--space-5);
 		width: 100%;
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.drop-actions {
 		display: flex;
@@ -316,7 +305,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-6);
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.line {
 		display: flex;
@@ -327,35 +316,15 @@
 	.stepper {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-4);
-		padding: var(--space-3) var(--space-4);
+		gap: var(--space-3);
+		/* 28px steps in a 36px track: the stepper stands at the control height. */
+		padding: var(--space-1) var(--space-2);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-ctl);
 		background: var(--card2);
 	}
-	.step {
-		width: 26px;
-		height: 26px;
-		min-height: auto;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: none;
-		color: var(--fg2);
-	}
-	/* The minus is the plus with one stroke hidden, so the set needs no second
-	   glyph for it. */
-	.step:not(.plus) :global(svg line:first-child) {
-		display: none;
-	}
 	.step:hover:not(:disabled) {
-		background: var(--surface-3);
 		color: var(--rose);
-	}
-	.step:disabled {
-		opacity: 0.4;
 	}
 	.count {
 		display: inline-flex;
@@ -402,17 +371,6 @@
 		margin: 0;
 		color: var(--fg1);
 	}
-	.link {
-		min-height: auto;
-		padding: 0;
-		border: 0;
-		background: none;
-		font-size: var(--text-sm);
-		color: var(--blue);
-	}
-	.link:hover {
-		text-decoration: underline;
-	}
 
 	.cooking {
 		display: grid;
@@ -421,7 +379,7 @@
 		align-items: start;
 	}
 	.panel {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.label {
 		display: flex;
@@ -465,7 +423,7 @@
 		align-items: baseline;
 		justify-content: flex-end;
 		/* Hair-thin: "500 g" is one measure, not two columns. */
-		gap: 3px;
+		gap: var(--space-1);
 	}
 	.measure .unit {
 		font-size: var(--text-sm);

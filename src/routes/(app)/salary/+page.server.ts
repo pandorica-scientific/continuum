@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { fail } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { mayActFor } from '$lib/server/auth/policy';
+import { db } from '#lib/server/db/index.ts';
+import { mayActFor } from '#lib/server/auth/policy.ts';
 import {
 	createGrant,
 	engagementOwner,
@@ -16,8 +16,8 @@ import {
 	recordSettlement,
 	replaceSchedule,
 	trancheOwner
-} from '$lib/server/equity';
-import { engagement, organisation, person, salaryEntry } from '$lib/server/db/schema';
+} from '#lib/server/equity/index.ts';
+import { engagement, organisation, person, salaryEntry } from '#lib/server/db/schema/index.ts';
 import {
 	learnBonusLabel,
 	learnGrossLabel,
@@ -34,14 +34,14 @@ import {
 	recordSalary,
 	slipDocument,
 	equityNowValues
-} from '$lib/server/salary';
-import { removeDocument } from '$lib/server/documents/lifecycle';
-import { mergeSalaryYears, type SalaryYear } from '$lib/salary';
-import { getBaseCurrency } from '$lib/server/settings';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { hashBytes, removeUpload, saveUploadBytes } from '$lib/server/system/files';
-import { displayCurrency, formatMinor, parseAmountToMinor } from '$lib/money';
+} from '#lib/server/salary/index.ts';
+import { removeDocument } from '#lib/server/documents/lifecycle.ts';
+import { mergeSalaryYears, type SalaryYear } from '#lib/salary.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { hashBytes, removeUpload, saveUploadBytes } from '#lib/server/system/files.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** bigint does not survive serialisation; every figure crosses as a string and

@@ -6,7 +6,7 @@ import {
 	isPlainClick,
 	viewerFileFor,
 	viewerTitle
-} from '$lib/ui/file-viewer';
+} from '#lib/ui/file-viewer.ts';
 
 const NAME = '3f1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d';
 

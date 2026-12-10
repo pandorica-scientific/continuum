@@ -2,7 +2,7 @@
 /**
  * The geometry of one analyte over time: no DOM, so it is tested beside it.
  *
- * Two things set this chart apart from the money charts in `$lib/charts`.
+ * Two things set this chart apart from the money charts in `#lib/charts`.
  *
  * Time is real time. Blood is taken when somebody is ill or due a check-up,
  * not monthly, so the points sit at their dates and a two-year gap looks like
@@ -14,7 +14,7 @@
  * reading at 128 that mattered. So the axis covers the values and the band,
  * with headroom, and the band is drawn — the ground the eye reads against.
  */
-import { niceStep } from '$lib/charts/line';
+import { niceStep } from '#lib/charts/line.ts';
 
 export interface TrendPoint {
 	on: string;

@@ -3,18 +3,18 @@
 	import { untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import type { Column, Group } from '$lib/components/data-table';
-	import Icon from '$lib/components/Icon.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import { groupNote, groupRules, trustTone, type RuleFilter } from '$lib/rules/grouping';
+	import { refreshAll } from '$app/navigation';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import type { Column, Group } from '#lib/components/data-table.ts';
+	import Icon from '#lib/components/Icon.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import { groupNote, groupRules, trustTone, type RuleFilter } from '#lib/rules/grouping.ts';
 
 	let { data, form } = $props();
 
@@ -69,7 +69,7 @@
 	function saveFloor() {
 		const body = new FormData();
 		body.set('pct', String(floor));
-		void fetch('?/threshold', { method: 'POST', body }).then(() => invalidateAll());
+		void fetch('?/threshold', { method: 'POST', body }).then(() => refreshAll());
 	}
 
 	interface DraftCondition {
@@ -129,7 +129,7 @@
 
 <ControlRow>
 	{#snippet left()}
-		<label class="search">
+		<label class="search-box">
 			<Icon name="search" size={15} />
 			<input
 				type="search"
@@ -144,7 +144,7 @@
 			{#each FILTERS as chip (chip.value)}
 				<button
 					type="button"
-					class="chip"
+					class="filter-chip"
 					class:on={filter === chip.value}
 					aria-pressed={filter === chip.value}
 					style:--chip-hue="var({chip.hue})"
@@ -205,20 +205,22 @@
 			{@const g = groupByKey.get(group.key)!}
 			{@const note = groupNote(g)}
 			<span class="g-name">
-				<span class="chev" aria-hidden="true">{group.open ? '▾' : '▸'}</span>
+				<span class="chev" class:open={group.open} aria-hidden="true">
+					<Icon name="chevronRight" size={12} />
+				</span>
 				<span class="swatch" style:background="var({g.color})"></span>
 				<span class="g-label">{g.label}</span>
 				{#if note}<span class="g-note">{note}</span>{/if}
 				<span class="mono g-count">{g.rules.length} {g.rules.length === 1 ? 'rule' : 'rules'}</span>
 			</span>
 			<span class="trust">
-				<span class="bar"
-					><span
+				<span class="bar">
+					<span
 						class="fill"
 						style:width="{g.averagePct}%"
 						style:background="var({trustTone(g.averagePct)})"
-					></span></span
-				>
+					></span>
+				</span>
 				<span class="mono pct">{g.averagePct}%</span>
 			</span>
 			{#if visible.has('kept')}
@@ -241,13 +243,13 @@
 				</span>
 			</span>
 			<span class="trust" class:off={!r.enabled}>
-				<span class="bar"
-					><span
+				<span class="bar">
+					<span
 						class="fill"
 						style:width="{r.confidencePct}%"
 						style:background="var({trustTone(r.confidencePct)})"
-					></span></span
-				>
+					></span>
+				</span>
 				<span class="mono pct">{r.confidencePct}%</span>
 			</span>
 			{#if visible.has('kept')}
@@ -263,11 +265,11 @@
 				<span class="r-buttons">
 					<form method="POST" action="?/toggle" use:enhance>
 						<input type="hidden" name="id" value={r.id} />
-						<button type="submit" class="btn small">{r.enabled ? 'Disable' : 'Enable'}</button>
+						<button type="submit" class="btn btn-sm">{r.enabled ? 'Disable' : 'Enable'}</button>
 					</form>
 					<form method="POST" action="?/remove" use:enhance>
 						<input type="hidden" name="id" value={r.id} />
-						<button type="submit" class="btn small danger">Delete</button>
+						<button type="submit" class="btn btn-sm btn-danger">Delete</button>
 					</form>
 				</span>
 			{/if}
@@ -339,10 +341,12 @@
 					{#if conditions.length > 1}
 						<button
 							type="button"
-							class="btn"
+							class="icon-btn"
 							onclick={() => (conditions = conditions.filter((_, j) => j !== i))}
-							aria-label="Remove condition {i + 1}">✕</button
+							aria-label="Remove condition {i + 1}"
 						>
+							<Icon name="close" size={14} />
+						</button>
 					{/if}
 				</div>
 			{/each}
@@ -406,7 +410,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.g-name {
@@ -416,9 +420,13 @@
 		min-width: 0;
 	}
 	.chev {
+		display: inline-flex;
 		color: var(--fg3);
-		width: 10px;
 		flex: none;
+		transition: transform var(--dur) var(--ease);
+	}
+	.chev.open {
+		transform: rotate(90deg);
 	}
 	.swatch {
 		width: 10px;
@@ -464,7 +472,7 @@
 	}
 	.r-when,
 	.r-files {
-		font-size: 11.5px;
+		font-size: var(--text-xs);
 		color: var(--fg3);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -506,77 +514,11 @@
 		gap: var(--space-3);
 		justify-content: flex-end;
 	}
-	.btn.small {
-		min-height: 28px;
-		padding: 3px var(--space-5);
-		font-size: var(--text-sm);
-	}
-	.btn.danger {
-		color: var(--red);
-	}
-	.btn.danger:hover {
-		background: var(--red-tint);
-	}
 
-	.search {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		flex: 1 1 auto;
-		min-width: 0;
-		max-width: 320px;
-		height: 38px;
-		padding: 0 var(--space-6);
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-ctl);
-		background: var(--card);
-		color: var(--fg3);
-	}
-	.search input {
-		border: 0;
-		background: none;
-		padding: 0;
-		min-height: 0;
-		flex: 1;
-		min-width: 0;
-		color: var(--fg1);
-	}
-	.search input:focus {
-		outline: none;
-	}
-	.search:focus-within {
-		outline: 2px solid var(--blue);
-		outline-offset: 2px;
-	}
 	.chips-row {
 		display: flex;
 		gap: var(--space-3);
 		flex-wrap: wrap;
-	}
-	.chip {
-		height: 32px;
-		padding: 0 var(--space-6);
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-pill);
-		background: var(--card);
-		color: var(--fg2);
-		font-family: inherit;
-		font-size: var(--text-sm);
-		cursor: pointer;
-		white-space: nowrap;
-		transition:
-			background-color var(--dur) var(--ease),
-			border-color var(--dur) var(--ease);
-	}
-	.chip.on {
-		background: color-mix(in srgb, var(--chip-hue) 16%, transparent);
-		border-color: color-mix(in srgb, var(--chip-hue) 45%, transparent);
-		color: var(--fg1);
-		font-weight: 600;
-	}
-	.chip:focus-visible {
-		outline: 2px solid var(--blue);
-		outline-offset: 2px;
 	}
 
 	.floor {
@@ -674,7 +616,7 @@
 	.floor-pct {
 		font-size: var(--text-lg);
 		color: var(--fg3);
-		margin-left: 2px;
+		margin-left: var(--space-1);
 	}
 	.scope-note {
 		margin: 0;
@@ -700,7 +642,7 @@
 	.rule-form label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -723,7 +665,7 @@
 		gap: var(--space-5);
 		flex-wrap: wrap;
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.preview-count {
 		font-size: var(--text-sm);

@@ -1,22 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId, asRowId } from '$lib/ids';
-import { isEnumValue } from '$lib/enums';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
+import { isEnumValue } from '#lib/enums.ts';
 import { extname } from 'node:path';
 import { fail } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { mayActFor } from '$lib/server/auth/policy';
-import { document, documentLink, person, salaryEntry, taxStatement } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { mayActFor } from '#lib/server/auth/policy.ts';
+import {
+	document,
+	documentLink,
+	person,
+	salaryEntry,
+	taxStatement
+} from '#lib/server/db/schema/index.ts';
 import {
 	attachDocumentsToStatement,
 	deleteStatement,
 	loadStatements,
 	saveStatement,
 	type StatementAttachment
-} from '$lib/server/tax';
-import { detachDocument } from '$lib/server/documents/targets';
-import { removeDocument } from '$lib/server/documents/lifecycle';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
+} from '#lib/server/tax/index.ts';
+import { detachDocument } from '#lib/server/documents/targets.ts';
+import { removeDocument } from '#lib/server/documents/lifecycle.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
 import {
 	attachmentKind,
 	blendedRatePct,
@@ -25,14 +31,14 @@ import {
 	normaliseTaxView,
 	salaryYearGrossTotalConverted,
 	taxByYear
-} from '$lib/tax';
-import { countryName, hueTokens } from '$lib/tax-hues';
-import { getBaseCurrency } from '$lib/server/settings';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { removeUpload, saveUploadAndHash } from '$lib/server/system/files';
-import { foldCountry } from '$lib/countries';
-import { displayCurrency, formatMinor, parseAmountToMinor } from '$lib/money';
+} from '#lib/tax.ts';
+import { countryName, hueTokens } from '#lib/tax-hues.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { removeUpload, saveUploadAndHash } from '#lib/server/system/files.ts';
+import { foldCountry } from '#lib/countries.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

@@ -6,7 +6,7 @@ import {
 	sectionsByPerson,
 	type AboutLink,
 	type LayoutRow
-} from '$lib/documents/layouts';
+} from '#lib/documents/layouts.ts';
 
 const ROBERT: AboutLink = { id: 'p1', kind: 'person', name: 'Robert' };
 const JANA: AboutLink = { id: 'p2', kind: 'person', name: 'Jana' };

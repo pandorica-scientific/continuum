@@ -1,10 +1,10 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import type { ActionOutcome } from '$lib/actions/result';
-	import Icon from '$lib/components/Icon.svelte';
-	import { admitsImages, admitsPdf, isImageFile } from '$lib/scan/core/accept';
-	import { mergePicked } from '$lib/uploads';
-	import { isSecureForCamera } from '$lib/scan/client/camera.svelte';
+	import type { ActionOutcome } from '#lib/actions/result.ts';
+	import Icon from '#lib/components/Icon.svelte';
+	import { admitsImages, admitsPdf, isImageFile } from '#lib/scan/core/accept.ts';
+	import { mergePicked } from '#lib/uploads.ts';
+	import { isSecureForCamera } from '#lib/scan/client/camera.svelte.ts';
 
 	let {
 		accept,
@@ -60,7 +60,7 @@
 	/** Resolved once and held — must not be imported from the template.
 	 *  `{#await import(…)}` gets a new promise on every re-render, which
 	 *  invalidates the block forever and freezes the tab with no error. */
-	let ScanFlow = $state<typeof import('$lib/scan/client/ScanFlow.svelte').default | null>(null);
+	let ScanFlow = $state<typeof import('#lib/scan/client/ScanFlow.svelte').default | null>(null);
 	/** A dropped photograph waiting to go through the pipeline. */
 	let incoming = $state<File[]>([]);
 	let scanFailed = $state(false);
@@ -70,7 +70,7 @@
 		if (scanFailed) return void cameraInput?.click();
 		if (!ScanFlow) {
 			try {
-				ScanFlow = (await import('$lib/scan/client/ScanFlow.svelte')).default;
+				ScanFlow = (await import('#lib/scan/client/ScanFlow.svelte')).default;
 			} catch {
 				// The chunk did not load. Fall back to the camera app rather than
 				// leaving the button dead.
@@ -370,7 +370,7 @@
 		align-items: center;
 		gap: var(--space-4);
 		min-height: var(--control-h);
-		padding: 7px 13px;
+		padding: var(--space-3) var(--space-6);
 		border: 1.5px dashed var(--bd2);
 		border-radius: var(--radius-ctl);
 		font-size: var(--text-md);
@@ -395,12 +395,12 @@
 		text-align: center;
 	}
 	.dropzone.hero .title {
-		font-size: 15px;
+		font-size: var(--text-xl);
 		font-weight: 600;
 		color: var(--fg1);
 	}
 	.hero-note {
-		font-size: 12.5px;
+		font-size: var(--text-sm);
 		color: var(--fg3);
 		line-height: 1.5;
 	}
@@ -421,7 +421,7 @@
 	}
 	.format {
 		font-size: var(--text-xs);
-		padding: 2px var(--space-5);
+		padding: var(--space-1) var(--space-5);
 		border-radius: var(--radius-pill);
 		background: var(--surface-2);
 		color: var(--fg3);
@@ -515,7 +515,7 @@
 		white-space: nowrap;
 	}
 	.error {
-		margin: 8px 0 0;
+		margin: var(--space-4) 0 0;
 		color: var(--red);
 		font-size: var(--text-sm);
 	}

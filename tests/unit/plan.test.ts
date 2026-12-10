@@ -8,7 +8,7 @@ import {
 	PLAN_COLS,
 	PLAN_ROWS,
 	type PlanRoom
-} from '$lib/plan';
+} from '#lib/plan.ts';
 
 const rect = (x: number, y: number, w: number, h: number): [number, number][] => {
 	const cells: [number, number][] = [];
@@ -124,7 +124,7 @@ describe('areas and validation', () => {
 
 describe('smoothLoop (diagonal walls)', () => {
 	it('collapses a unit staircase into one diagonal segment', async () => {
-		const { smoothLoop, traceOutlines } = await import('$lib/plan');
+		const { smoothLoop, traceOutlines } = await import('#lib/plan.ts');
 		// right triangle: rows of width 4, 3, 2, 1 — hypotenuse is a staircase
 		const cells: [number, number][] = [];
 		for (let y = 0; y < 4; y++) for (let x = 0; x < 4 - y; x++) cells.push([x, y]);
@@ -135,7 +135,7 @@ describe('smoothLoop (diagonal walls)', () => {
 	});
 
 	it('leaves large rectilinear steps untouched', async () => {
-		const { smoothLoop, traceOutlines } = await import('$lib/plan');
+		const { smoothLoop, traceOutlines } = await import('#lib/plan.ts');
 		const cells: [number, number][] = [];
 		for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) cells.push([x, y]);
 		for (let y = 4; y < 8; y++) for (let x = 0; x < 4; x++) cells.push([x, y]);

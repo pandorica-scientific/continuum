@@ -4,8 +4,8 @@
 	 * At most two bottles worth opening, each saying why (reason is derived,
 	 * never written). A cellar with nothing to suggest draws no card at all.
 	 */
-	import Icon from '$lib/components/Icon.svelte';
-	import type { Suggestion } from '$lib/life/collections/open-tonight';
+	import Icon from '#lib/components/Icon.svelte';
+	import type { Suggestion } from '#lib/life/collections/open-tonight.ts';
 
 	let { suggestions }: { suggestions: Suggestion[] } = $props();
 </script>
@@ -29,7 +29,7 @@
 
 <style>
 	.tonight {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		border: 1px solid color-mix(in srgb, var(--rose) 30%, transparent);
 		border-radius: var(--radius-card);
 		background: var(--rose-wash);

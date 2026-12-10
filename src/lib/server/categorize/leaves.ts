@@ -5,8 +5,8 @@
  */
 
 import { asc, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { category } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { category } from '#lib/server/db/schema/index.ts';
 
 /**
  * `is_catch_all` first, so the flag beats `sort` always: nothing a household

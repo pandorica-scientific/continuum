@@ -1,10 +1,11 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { formatMinor, parseAmountToMinor } from '$lib/money';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
+	import { formatMinor, parseAmountToMinor } from '#lib/money.ts';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
 	import { enhance } from '$app/forms';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Icon from './Icon.svelte';
 
 	interface CategoryGroup {
 		key: string;
@@ -127,11 +128,11 @@
 				{#if lines.length > 2}
 					<button
 						type="button"
-						class="btn drop"
+						class="icon-btn"
 						onclick={() => (lines = lines.filter((_, j) => j !== i))}
 						aria-label="Remove line {i + 1}"
 					>
-						✕
+						<Icon name="close" size={14} />
 					</button>
 				{/if}
 			</div>
@@ -194,7 +195,7 @@
 		gap: var(--space-5);
 		flex-wrap: wrap;
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.remainder {
 		font-size: var(--text-sm);
@@ -203,9 +204,6 @@
 	}
 	.remainder.ok {
 		color: var(--green);
-	}
-	.drop {
-		padding: 7px 10px;
 	}
 	button[disabled] {
 		opacity: 0.45;

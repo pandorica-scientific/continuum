@@ -13,8 +13,8 @@
 import { error } from '@sveltejs/kit';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { scanId, scanWork } from '$lib/server/scan/http';
-import { scanPagePaths, scanSourceExt } from '$lib/server/scan/session';
+import { scanId, scanWork } from '#lib/server/scan/http.ts';
+import { scanPagePaths, scanSourceExt } from '#lib/server/scan/session.ts';
 import type { RequestHandler } from './$types';
 
 /** Enough to place a corner accurately on any phone screen, and no more. */

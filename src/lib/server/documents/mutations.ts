@@ -1,15 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import postgres from 'postgres';
-import type { DocumentTypeKey, EnumValue } from '$lib/enums';
+import type { DocumentTypeKey, EnumValue } from '#lib/enums.ts';
 import { eq } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import { and } from 'drizzle-orm';
-import { document, documentLink, documentText, lane, tag, tagLink } from '$lib/server/db/schema';
-import { upsertTag } from '$lib/server/tags';
+import {
+	document,
+	documentLink,
+	documentText,
+	lane,
+	tag,
+	tagLink
+} from '#lib/server/db/schema/index.ts';
+import { upsertTag } from '#lib/server/tags/index.ts';
 import { upsertSubjectByName } from './subjects';
-import { hashBytes, removeUpload } from '$lib/server/system/files';
+import { hashBytes, removeUpload } from '#lib/server/system/files.ts';
 import { cancelQueuedExtraction, enqueueExtraction } from './extract/queue';
-import { matchesLane } from '$lib/organisations/lane-match';
+import { matchesLane } from '#lib/organisations/lane-match.ts';
 
 /**
  * Postgres codes for a delete blocked by a foreign key: `23503` for a plain

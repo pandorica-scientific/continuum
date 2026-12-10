@@ -15,11 +15,11 @@
  * difference. Same claim, same arithmetic, same clamp.
  */
 import { and, eq, inArray } from 'drizzle-orm';
-import { LOAN_PRINCIPAL_CATEGORY } from '$lib/categories';
-import { PAYMENT_KINDS } from '$lib/loans';
-import { splitPaymentLine } from '$lib/loans/payment-split';
-import { db, type Queryable } from '$lib/server/db';
-import { category, loan, loanEvent, transaction } from '$lib/server/db/schema';
+import { LOAN_PRINCIPAL_CATEGORY } from '#lib/categories.ts';
+import { PAYMENT_KINDS } from '#lib/loans/index.ts';
+import { splitPaymentLine } from '#lib/loans/payment-split.ts';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { category, loan, loanEvent, transaction } from '#lib/server/db/schema/index.ts';
 
 /** The two lines one claimed instalment becomes, in the transaction's currency. */
 export interface LoanPaymentHalves {

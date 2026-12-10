@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement, PdfLine } from '../types';
 
 // RB writes dates both with and without spaces around the dots ("3.1.2025"

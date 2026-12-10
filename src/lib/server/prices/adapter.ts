@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The price seam, shaped like the broker seam in `$lib/server/invest/adapter`:
+// The price seam, shaped like the broker seam in `#lib/server/invest/adapter.ts`:
 // a provider turns a ticker into one close, and the refresh never knows which
 // feed answered. Adding a feed is one file that registers itself here.
 

@@ -2,8 +2,8 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// The fixation pill comes from the same function the Loans screen uses, so
 	// the two cannot disagree about when a rate stops being settled.
-	import Pill from '$lib/components/Pill.svelte';
-	import type { Hue } from '$lib/ui/hue';
+	import Pill from '#lib/components/Pill.svelte';
+	import type { Hue } from '#lib/ui/hue.ts';
 
 	interface Row {
 		id: string;
@@ -80,7 +80,7 @@
 		display: flex;
 		justify-content: space-between;
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 		font-size: var(--text-md);
 		font-weight: 600;
 	}

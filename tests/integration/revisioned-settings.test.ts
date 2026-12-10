@@ -1,12 +1,12 @@
 import { rowId } from '../row-id';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
-import { exportConfig, importConfig } from '$lib/server/system/config-file';
-import { lockTransferPairing } from '$lib/server/import/pairing-run';
-import { mutateRuleAndReplay, saveRuleDefinition } from '$lib/server/rules/mutations';
-import { getRevisionedSetting, setRevisionedSetting } from '$lib/server/settings';
+import { exportConfig, importConfig } from '#lib/server/system/config-file.ts';
+import { lockTransferPairing } from '#lib/server/import/pairing-run.ts';
+import { mutateRuleAndReplay, saveRuleDefinition } from '#lib/server/rules/mutations.ts';
+import { getRevisionedSetting, setRevisionedSetting } from '#lib/server/settings/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

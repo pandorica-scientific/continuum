@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { calendarEvent, calendarEventException } from '$lib/server/db/schema';
-import { planScopeChange, type EditScope } from '$lib/calendar/scope';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { calendarEvent, calendarEventException } from '#lib/server/db/schema/index.ts';
+import { planScopeChange, type EditScope } from '#lib/calendar/scope.ts';
 
 type EventMutationResult =
 	{ ok: true; id: string } | { ok: false; status: 400 | 404; message: string };

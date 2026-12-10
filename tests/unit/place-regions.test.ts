@@ -6,7 +6,7 @@
  * region names (e.g. `Grand Est`), so the build asks the geometry instead.
  */
 import { describe, expect, it } from 'vitest';
-import { resolveRegion, type RegionFeature } from '$lib/life/geo/place-region';
+import { resolveRegion, type RegionFeature } from '#lib/life/geo/place-region.ts';
 
 /**
  * Two squares side by side, as the build sees a country's dissolved regions.

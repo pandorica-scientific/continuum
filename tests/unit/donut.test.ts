@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { positiveDonutSlices } from '$lib/charts/donut';
+import { positiveDonutSlices } from '#lib/charts/donut.ts';
 
 describe('positiveDonutSlices', () => {
 	it('uses only rendered positive balances as its denominator', () => {

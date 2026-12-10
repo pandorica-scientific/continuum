@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planScopeChange } from '$lib/calendar/scope';
+import { planScopeChange } from '#lib/calendar/scope.ts';
 
 const WEEKLY = 'FREQ=WEEKLY;BYDAY=TU';
 const OCCURRENCE = '2026-09-15T09:00:00.000Z';

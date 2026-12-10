@@ -3,15 +3,15 @@
 // this loads rules, records evidence, and previews matches without writing.
 
 import { eq, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { rule, ruleTag, settings } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { rule, ruleTag, settings } from '#lib/server/db/schema/index.ts';
 import {
 	DEFAULT_AUTO_THRESHOLD,
 	ruleMatches,
 	type Condition,
 	type RowLike,
 	type RuleLike
-} from '$lib/rules/match';
+} from '#lib/rules/match.ts';
 
 /** Confidence a rule must reach before it files without asking. */
 export async function autoThreshold(handle: Queryable = db): Promise<number> {
@@ -72,7 +72,7 @@ interface PreviewResult {
  */
 export async function previewMatches(conditions: Condition[], limit = 5): Promise<PreviewResult> {
 	if (conditions.length === 0) return { count: 0, rows: [] };
-	const { transaction } = await import('$lib/server/db/schema');
+	const { transaction } = await import('#lib/server/db/schema/index.ts');
 
 	const candidate: RuleLike = {
 		id: 'preview',

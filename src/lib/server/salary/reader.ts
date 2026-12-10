@@ -7,11 +7,11 @@
 // its own, and keeping it apart from how salary is RECORDED is what stopped the
 // two importing each other.
 
-import { db, type Db } from '$lib/server/db';
-import { extractPdfLines } from '$lib/server/import/pdftext';
-import { readUpload } from '$lib/server/system/files';
-import { getBaseCurrency, getSetting, setSetting } from '$lib/server/settings';
-import { availableCurrencies } from '$lib/server/fx/currencies';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { extractPdfLines } from '#lib/server/import/pdftext.ts';
+import { readUpload } from '#lib/server/system/files.ts';
+import { getBaseCurrency, getSetting, setSetting } from '#lib/server/settings/index.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
 import {
 	bonusLabelOnSlip,
 	bonusLabelSubset,
@@ -27,7 +27,7 @@ import {
 	tightestLabelFor,
 	type AmountCandidate,
 	type CurrencySource
-} from '$lib/salary';
+} from '#lib/salary.ts';
 
 export interface PayslipReading {
 	/** What the slip states as gross, or null when it names no gross line. */

@@ -11,7 +11,7 @@ import {
 	monthsBetween,
 	settlementOverdue,
 	taxYearToChase
-} from '$lib/server/briefing/pure';
+} from '#lib/server/briefing/pure.ts';
 
 /**
  * The briefing's judgements that need no database.

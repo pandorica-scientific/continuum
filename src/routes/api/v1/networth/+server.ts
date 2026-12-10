@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { json } from '$lib/server/api/respond';
-import { money } from '$lib/api/serialise';
-import { computeNetWorth } from '$lib/server/networth';
+import { json } from '#lib/server/api/respond.ts';
+import { money } from '#lib/api/serialise.ts';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

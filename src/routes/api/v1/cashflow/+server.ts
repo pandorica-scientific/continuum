@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { apiError, json } from '$lib/server/api/respond';
-import { flowData } from '$lib/server/cashflow';
-import { parsePeriodParams, PERIODS, type Period } from '$lib/cashflow/period';
-import { money } from '$lib/api/serialise';
-import { fromMajor } from '$lib/money';
-import { getBaseCurrency } from '$lib/server/settings';
+import { apiError, json } from '#lib/server/api/respond.ts';
+import { flowData } from '#lib/server/cashflow/index.ts';
+import { parsePeriodParams, PERIODS, type Period } from '#lib/cashflow/period.ts';
+import { money } from '#lib/api/serialise.ts';
+import { fromMajor } from '#lib/money.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {

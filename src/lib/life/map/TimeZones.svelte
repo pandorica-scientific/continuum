@@ -17,7 +17,7 @@
 	 * zone geometry is a megabyte, and asking a phone to hold it so it can answer
 	 * forty point-in-polygon questions is how a card costs a second of scrolling.
 	 */
-	import { FOIL } from '$lib/life/map/materials';
+	import { FOIL } from '#lib/life/map/materials.ts';
 
 	interface Band {
 		zone: number;
@@ -116,7 +116,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-		padding: 14px 16px;
+		padding: var(--space-7) var(--space-8);
 	}
 	header {
 		display: flex;
@@ -191,7 +191,7 @@
 		bottom: 8px;
 		transform: translateX(-50%) rotate(180deg);
 		writing-mode: vertical-rl;
-		font-size: 10px;
+		font-size: var(--text-2xs);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		line-height: 1;

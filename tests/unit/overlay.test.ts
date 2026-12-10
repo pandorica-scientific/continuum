@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { nextFocusIndex, overlayFocus } from '$lib/actions/overlay';
+import { nextFocusIndex, overlayFocus } from '#lib/actions/overlay.ts';
 
 class FakeElement {
 	tagName = 'BUTTON';

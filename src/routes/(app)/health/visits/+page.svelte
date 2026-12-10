@@ -1,19 +1,19 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import { VISIT_KIND } from '$lib/health/view';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import { VISIT_KIND } from '#lib/health/view.ts';
 
 	let { data } = $props();
 
@@ -112,7 +112,7 @@
 							</button>
 							{#if v.conditionName}<Pill hue="teal">{v.conditionName}</Pill>{/if}
 							<button
-								class="btn small"
+								class="btn btn-sm"
 								type="button"
 								aria-expanded={open === v.id}
 								onclick={() => (open = open === v.id ? null : v.id)}
@@ -221,14 +221,16 @@
 			<div class="actions">
 				{#if v}
 					<button
-						class="btn danger"
+						class="btn btn-danger"
 						type="submit"
 						formaction="?/removeVisit"
 						onclick={(e) => {
 							if (!confirm('Delete this visit? Its documents stay in Documents.'))
 								e.preventDefault();
-						}}>Delete</button
+						}}
 					>
+						Delete
+					</button>
 				{/if}
 				<span class="spacer"></span>
 				<button class="btn" type="button" onclick={() => (visit = null)}>Cancel</button>
@@ -280,13 +282,15 @@
 			<div class="actions">
 				{#if s}
 					<button
-						class="btn danger"
+						class="btn btn-danger"
 						type="submit"
 						formaction="?/removeVaccination"
 						onclick={(e) => {
 							if (!confirm('Delete this vaccination?')) e.preventDefault();
-						}}>Delete</button
+						}}
 					>
+						Delete
+					</button>
 				{/if}
 				<span class="spacer"></span>
 				<button class="btn" type="button" onclick={() => (shot = null)}>Cancel</button>
@@ -385,12 +389,6 @@
 		padding: var(--space-2) 0;
 		font-size: var(--text-md);
 	}
-	.small {
-		min-height: auto;
-		padding: var(--space-2) var(--space-4);
-		font-size: var(--text-sm);
-		gap: var(--space-2);
-	}
 	.quiet {
 		color: var(--fg3);
 		font-size: var(--text-sm);
@@ -413,9 +411,6 @@
 	}
 	.spacer {
 		flex: 1;
-	}
-	.danger {
-		color: var(--red);
 	}
 	@media (max-width: 899px) {
 		.board {

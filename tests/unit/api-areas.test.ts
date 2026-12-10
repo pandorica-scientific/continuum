@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { ENUMS } from '$lib/enums';
-import { MODULE_KEYS } from '$lib/modules/registry';
-import { documentTypesOutOfReach, reaches, reachOfPath } from '$lib/server/api/areas';
-import { areasFromForm, describeReach } from '$lib/api/areas';
+import { ENUMS } from '#lib/enums.ts';
+import { MODULE_KEYS } from '#lib/modules/registry.ts';
+import { documentTypesOutOfReach, reaches, reachOfPath } from '#lib/server/api/areas.ts';
+import { areasFromForm, describeReach } from '#lib/api/areas.ts';
 
 describe('the areas a token can be limited to', () => {
 	// Written out in enums.ts because drizzle-kit loads that file outside Vite;

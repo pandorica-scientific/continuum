@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { gridTemplate, visibleColumns, type Column } from '$lib/components/data-table';
+import { gridTemplate, visibleColumns, type Column } from '#lib/components/data-table.ts';
 
 const cols: Column[] = [
 	{ key: 'name', label: 'Name', width: 'minmax(0,1.6fr)' },

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { fromMajor } from '$lib/money';
+import { fromMajor } from '#lib/money.ts';
 import { providerSymbol, registerPriceProvider, type Quote } from './adapter';
 
 const CHART_URL = (symbol: string) =>

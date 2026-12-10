@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
- * The data `$lib/health/patterns` runs on: derived values, rules over
+ * The data `#lib/health/patterns.ts` runs on: derived values, rules over
  * combinations of results, medicines and what they are known to move, and
  * trends. Each item names the guideline, paper or product information it was
  * taken from.

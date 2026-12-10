@@ -13,7 +13,7 @@
  */
 
 import { readFile } from 'node:fs/promises';
-import { env } from '$env/dynamic/private';
+import { CONTINUUM_NAME, CONTINUUM_NETWORK_FILE, CONTINUUM_PORT } from '$app/env/private';
 
 /** What the announcer writes: the host as it sees itself. */
 export interface NetworkFacts {
@@ -125,7 +125,7 @@ export function reachableAddresses(
 
 /** The announcer's facts, or null when it has not written any (yet, or ever). */
 export async function readNetworkFacts(
-	path: string = env.CONTINUUM_NETWORK_FILE || DEFAULT_FACTS_FILE
+	path: string = CONTINUUM_NETWORK_FILE || DEFAULT_FACTS_FILE
 ): Promise<NetworkFacts | null> {
 	try {
 		const parsed = JSON.parse(await readFile(path, 'utf8')) as Partial<NetworkFacts>;
@@ -147,8 +147,8 @@ export async function readNetworkFacts(
  * announcer cannot describe.
  */
 export async function currentAddresses(browsing?: string): Promise<Reachable[]> {
-	const port = Number(env.CONTINUUM_PORT) || 80;
-	const name = (env.CONTINUUM_NAME || 'continuum')
+	const port = Number(CONTINUUM_PORT) || 80;
+	const name = (CONTINUUM_NAME || 'continuum')
 		.trim()
 		.toLowerCase()
 		.replace(/\.local$/, '');

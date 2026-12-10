@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error } from '@sveltejs/kit';
-import { openUpload } from '$lib/server/system/files';
+import { openUpload } from '#lib/server/system/files.ts';
 import type { RequestHandler } from './$types';
 
 // Uploaded images and property media, auth-guarded by the (app) layout via

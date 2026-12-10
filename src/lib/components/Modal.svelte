@@ -1,7 +1,8 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	import type { Snippet } from 'svelte';
-	import { overlayFocus } from '$lib/actions/overlay';
+	import { overlayFocus } from '#lib/actions/overlay.ts';
 
 	let {
 		title,
@@ -36,7 +37,9 @@
 		<div class="head">
 			<span class="title">{title}</span>
 			{#if titleAside}{@render titleAside()}{/if}
-			<button type="button" class="close" onclick={onclose} aria-label="Close">✕</button>
+			<button type="button" class="close icon-btn sm bare" onclick={onclose} aria-label="Close">
+				<Icon name="close" size={16} />
+			</button>
 		</div>
 		{@render children()}
 	</div>
@@ -49,7 +52,7 @@
 		background: rgb(0 0 0 / 0.55);
 		display: grid;
 		place-items: center;
-		padding: 20px;
+		padding: var(--space-10);
 		z-index: 60;
 		overflow-y: auto;
 		/* Contain scroll so it doesn't bleed to the page behind. */
@@ -60,7 +63,7 @@
 		background: linear-gradient(var(--card), var(--card)), var(--bg);
 		border: 1px solid var(--bd2);
 		border-radius: 14px;
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		width: min(860px, 100%);
 		max-height: calc(100vh - 40px);
 		overflow-y: auto;
@@ -85,14 +88,6 @@
 		font-weight: 600;
 	}
 	.close {
-		border: 0;
-		background: transparent;
-		color: var(--fg3);
-		font-size: var(--text-lg);
-		cursor: pointer;
-		padding: 4px;
-	}
-	.close:hover {
-		color: var(--fg1);
+		flex: none;
 	}
 </style>

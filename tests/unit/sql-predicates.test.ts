@@ -1,7 +1,7 @@
 import { and, eq, or, sql } from 'drizzle-orm';
 import { PgDialect } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
-import { transferPair } from '$lib/server/db/schema';
+import { transferPair } from '#lib/server/db/schema/index.ts';
 
 // Drizzle's and() wraps the whole list in parentheses but never its operands,
 // so a raw sql fragment carrying a top-level `or` silently escapes the filters

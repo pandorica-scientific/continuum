@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { cookieSecure, requestIsSecure, withRequest } from '$lib/server/auth/cookies';
+import { cookieSecure, requestIsSecure, withRequest } from '#lib/server/auth/cookies.ts';
+import { themeCookieOptions } from '#lib/theme.ts';
 
 describe('requestIsSecure', () => {
 	it('is true only when a proxy says the browser used https', () => {
@@ -35,5 +36,14 @@ describe('cookieSecure', () => {
 			return cookieSecure();
 		});
 		expect(result).toBe(true);
+	});
+});
+
+describe('themeCookieOptions', () => {
+	it('states the secure flag it is given, so SvelteKit cannot default it to Secure', () => {
+		// The inline script in app.html reads this cookie before paint. Left to
+		// SvelteKit, it is Secure on any host but localhost and dropped on the LAN.
+		expect(themeCookieOptions(false)).toMatchObject({ secure: false, httpOnly: false });
+		expect(themeCookieOptions(true)).toMatchObject({ secure: true });
 	});
 });

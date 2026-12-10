@@ -15,7 +15,7 @@ import {
 	lastOfMonth,
 	monthsCovered,
 	yearsCovered
-} from '$lib/statements/coverage';
+} from '#lib/statements/coverage.ts';
 
 const TODAY = '2026-08-31';
 const stmt = (id: string, periodOn: string, periodEndOn: string | null = null) => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { effectiveLines, matchingLineTotal } from '$lib/transactions/lines';
+import { effectiveLines, matchingLineTotal } from '#lib/transactions/lines.ts';
 
 const txn = (
 	amountMinor: bigint,

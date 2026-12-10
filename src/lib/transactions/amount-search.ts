@@ -21,7 +21,7 @@
  * typing an invoice number that looks like a sum still finds the invoice.
  */
 
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 
 export interface AmountSearch {
 	/** Inclusive lower bound in minor units of the currency asked for, if any. */

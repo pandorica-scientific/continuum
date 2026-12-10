@@ -32,10 +32,10 @@ import type { DateOrder, DecimalMark } from './tabular/determinacy';
 import { gridsFromPdfLines } from './tabular/frompdf';
 import { gridsFromRhythm } from './tabular/rhythm';
 import { looksLikeHoldings } from './holdings';
-import { OCR_LANGUAGES, missingLanguageDataMessage, ocrAvailable } from '$lib/server/ocr';
+import { OCR_LANGUAGES, missingLanguageDataMessage, ocrAvailable } from '#lib/server/ocr/index.ts';
 import { languagesFor, ocrImage, ocrPdf } from './ocr';
 import { FORMAT_LABEL, sniffFormat, type StatementFormat } from './format';
-import { formatMinor, isCurrencyCode } from '$lib/money';
+import { formatMinor, isCurrencyCode } from '#lib/money.ts';
 import { assertSafeToParse } from './safety';
 import type { ParsedStatement, PdfLine } from './types';
 

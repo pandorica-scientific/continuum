@@ -9,15 +9,15 @@
  */
 import { and, eq, gt, isNull, lte, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { engagement, equityGrant, equityTranche } from '$lib/server/db/schema';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { engagement, equityGrant, equityTranche } from '#lib/server/db/schema/index.ts';
 import {
 	expandSchedule,
 	heldUnits,
 	type Schedule,
 	type ScheduleInterval,
 	type TrancheFigures
-} from '$lib/equity';
+} from '#lib/equity.ts';
 
 export interface GrantInput {
 	personId: string;

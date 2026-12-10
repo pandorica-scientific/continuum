@@ -15,9 +15,9 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { uuidv7 } from 'uuidv7';
-import { taxFilingOverride } from '$lib/server/db/schema';
-import { loadDossier } from '$lib/server/documents/dossier-load';
-import { listShelves } from '$lib/server/documents/shelves';
+import { taxFilingOverride } from '#lib/server/db/schema/index.ts';
+import { loadDossier } from '#lib/server/documents/dossier-load.ts';
+import { listShelves } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 

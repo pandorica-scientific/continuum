@@ -2,7 +2,12 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { page } from '$app/state';
 	import Icon from './Icon.svelte';
-	import { areaForPath, visibleAreas, type Area, type ModuleToggles } from '$lib/modules/registry';
+	import {
+		areaForPath,
+		visibleAreas,
+		type Area,
+		type ModuleToggles
+	} from '#lib/modules/registry.ts';
 
 	/**
 	 * The phone's navigation, below 720px: four areas plus a drawer for the rest

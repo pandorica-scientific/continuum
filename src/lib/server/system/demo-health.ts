@@ -11,7 +11,7 @@
  * report does — so the demo also exercises the code it shows off.
  */
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	healthCondition,
 	healthProfile,
@@ -20,10 +20,10 @@ import {
 	labResult,
 	medication,
 	vaccination
-} from '$lib/server/db/schema';
-import { catalogueAnalyte } from '$lib/health/catalogue';
-import { resolveRow } from '$lib/health/canonical';
-import { ageOn } from '$lib/health/ranges';
+} from '#lib/server/db/schema/index.ts';
+import { catalogueAnalyte } from '#lib/health/catalogue.ts';
+import { resolveRow } from '#lib/health/canonical.ts';
+import { ageOn } from '#lib/health/ranges.ts';
 
 const DAY = 86_400_000;
 const isoDay = (offsetDays: number): string =>

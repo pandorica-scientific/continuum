@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement, PdfLine } from '../types';
 
 const DATE = /^(\d{2})\.(\d{2})\.(\d{4})$/;

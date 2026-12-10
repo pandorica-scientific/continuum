@@ -1,7 +1,7 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
-import { ENUMS, ENUM_COLUMNS, checkName } from '$lib/enums';
+import { ENUMS, ENUM_COLUMNS, checkName } from '#lib/enums.ts';
 
 /**
  * Not style checks: each one encodes a defect class the schema has already been bitten by.

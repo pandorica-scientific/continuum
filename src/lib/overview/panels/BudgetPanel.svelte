@@ -2,8 +2,8 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// Two bars a row: this month's cost over what it usually costs. Paired
 	// rather than one bar with a marker, so "how far apart" reads without a number.
-	import { deltaTone } from '$lib/charts/delta';
-	import type { BudgetRow } from '$lib/budget';
+	import { deltaTone } from '#lib/charts/delta.ts';
+	import type { BudgetRow } from '#lib/budget.ts';
 
 	let { data }: { data: { month: string | null; unit: string; rows: BudgetRow[] } } = $props();
 

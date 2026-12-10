@@ -3,13 +3,13 @@
  * Read a payslip without filing it, so the figures can be checked on screen
  * before anything is written. Reads only: no document stored, no entry written.
  */
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { readPayslip } from '$lib/server/salary';
-import { getBaseCurrency } from '$lib/server/settings';
-import { formatMinor } from '$lib/money';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { readPayslip } from '#lib/server/salary/index.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { formatMinor } from '#lib/money.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
@@ -31,7 +31,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// crosses as null so the dialog asks rather than silently filling one in.
 	const currency = reading.currency ?? (await getBaseCurrency());
 
-	return json({
+	return Response.json({
 		periodMonth: reading.periodMonth,
 		currency: reading.currency,
 		currencyFrom: reading.currencyFrom,

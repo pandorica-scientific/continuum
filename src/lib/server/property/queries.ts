@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { asc } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	document,
 	loan,
@@ -10,7 +10,7 @@ import {
 	propertyBill,
 	tag,
 	tenancy
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 
 /**
  * Every property, in a stable order.

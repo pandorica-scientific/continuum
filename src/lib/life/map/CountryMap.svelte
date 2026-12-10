@@ -9,9 +9,9 @@
 	 */
 	import { untrack } from 'svelte';
 	import { invalidate } from '$app/navigation';
-	import { submitAction } from '$lib/actions/result';
-	import { countryColour, regionFill } from '$lib/life/geo/country-colour';
-	import { COUNTRY_COLOURS } from '$lib/life/geo/country-colour-table';
+	import { submitAction } from '#lib/actions/result.ts';
+	import { countryColour, regionFill } from '#lib/life/geo/country-colour.ts';
+	import { COUNTRY_COLOURS } from '#lib/life/geo/country-colour-table.ts';
 	import {
 		VIEW,
 		clusterRegions,
@@ -21,12 +21,12 @@
 		mainExtent,
 		moveCrimea,
 		type InsetBox
-	} from '$lib/life/map/projection';
-	import { placeRegionLabels } from '$lib/life/map/labels';
-	import { FOIL_HALO, FOIL_INK, SCRATCHED_HALO, SCRATCHED_INK } from '$lib/life/map/materials';
-	import ScratchLayer from '$lib/life/map/ScratchLayer.svelte';
-	import type { Cell } from '$lib/life/map/foil';
-	import { VISITS } from '$lib/life/map/depends';
+	} from '#lib/life/map/projection.ts';
+	import { placeRegionLabels } from '#lib/life/map/labels.ts';
+	import { FOIL_HALO, FOIL_INK, SCRATCHED_HALO, SCRATCHED_INK } from '#lib/life/map/materials.ts';
+	import ScratchLayer from '#lib/life/map/ScratchLayer.svelte';
+	import type { Cell } from '#lib/life/map/foil.ts';
+	import { VISITS } from '#lib/life/map/depends.ts';
 	import { geoArea, geoContains, geoMercator, geoPath, type GeoProjection } from 'd3-geo';
 	import type { Feature, FeatureCollection, Geometry } from 'geojson';
 	import type { Topology } from 'topojson-specification';
@@ -567,7 +567,7 @@
 	}
 	.panel-name {
 		fill: var(--fg3);
-		font-size: 9px;
+		font-size: var(--text-2xs);
 		font-weight: 600;
 	}
 	.region {

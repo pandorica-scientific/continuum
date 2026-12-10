@@ -16,8 +16,8 @@
  * `matchProfile`'s "first exact hit" depend on query row order.
  */
 import { desc, eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { importProfile } from '$lib/server/db/schema';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { importProfile } from '#lib/server/db/schema/index.ts';
 import { type ImportProfile } from './tabular/profile';
 
 type Handle = Db | Parameters<Parameters<Db['transaction']>[0]>[0];

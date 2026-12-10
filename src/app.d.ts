@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { SessionPerson } from '$lib/server/auth';
-import type { ApiGrant } from '$lib/server/api/areas';
+import type { SessionPerson } from '#lib/server/auth/index.ts';
+import type { ApiGrant } from '#lib/server/api/areas.ts';
 
 declare global {
 	namespace App {

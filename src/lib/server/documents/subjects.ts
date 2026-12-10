@@ -13,8 +13,8 @@
 import { count, eq, sql } from 'drizzle-orm';
 import postgres from 'postgres';
 import { uuidv7 } from 'uuidv7';
-import { db, type Queryable } from '$lib/server/db';
-import { document, documentLink, subject } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { document, documentLink, subject } from '#lib/server/db/schema/index.ts';
 
 /**
  * What a new subject gets when nobody picked an emoji.

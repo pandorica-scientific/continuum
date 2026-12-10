@@ -3,10 +3,10 @@
  * Who the Health screens are about, and what ranges need to know about them.
  */
 import { asc, eq, isNull } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { healthProfile, person } from '$lib/server/db/schema';
-import { ageOn, type RangeSubject } from '$lib/health/ranges';
-import type { EnumValue } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { healthProfile, person } from '#lib/server/db/schema/index.ts';
+import { ageOn, type RangeSubject } from '#lib/health/ranges.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 export interface HealthPerson {
 	id: string;

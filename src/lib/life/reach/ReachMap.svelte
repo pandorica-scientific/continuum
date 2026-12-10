@@ -1,5 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from '#lib/components/Icon.svelte';
 	/**
 	 * The map a drive-time picture is drawn on, and the pin is dropped on.
 	 *
@@ -19,8 +20,8 @@
 	 */
 	import { geoMercator, geoPath } from 'd3-geo';
 	import type { FeatureCollection, Geometry } from 'geojson';
-	import type { BandArea } from '$lib/life/reach/contour';
-	import type { LonLat } from '$lib/life/reach/grid';
+	import type { BandArea } from '#lib/life/reach/contour.ts';
+	import type { LonLat } from '#lib/life/reach/grid.ts';
 	import {
 		dotsPath,
 		linesPath,
@@ -30,7 +31,7 @@
 		type GeoBox,
 		type Label,
 		type Project
-	} from '$lib/life/reach/draw';
+	} from '#lib/life/reach/draw.ts';
 
 	interface Props {
 		countries: FeatureCollection<Geometry> | null;
@@ -270,23 +271,23 @@
 		Click the map to put the pin down. Double click to zoom in, drag to move.
 		<span class="zoom">
 			<button
-				class="step"
+				class="icon-btn sm"
 				type="button"
 				aria-label="Zoom out"
 				disabled={k <= 1}
 				onclick={() => zoomAbout(FRAME.width / 2, FRAME.height / 2, 1 / 1.6)}
 			>
-				−
+				<Icon name="minus" size={14} />
 			</button>
 			<span class="level mono">{k < 10 ? k.toFixed(1) : k.toFixed(0)}×</span>
 			<button
-				class="step"
+				class="icon-btn sm"
 				type="button"
 				aria-label="Zoom in"
 				disabled={k >= MOST}
 				onclick={() => zoomAbout(FRAME.width / 2, FRAME.height / 2, 1.6)}
 			>
-				+
+				<Icon name="plus" size={14} />
 			</button>
 		</span>
 	</p>
@@ -404,27 +405,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-3);
-	}
-	.step {
-		min-height: auto;
-		width: 26px;
-		height: 26px;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-md);
-		background: var(--card);
-		color: var(--fg1);
-		font-size: var(--text-lg);
-		cursor: pointer;
-	}
-	.step:hover:not(:disabled) {
-		background: var(--card2);
-	}
-	.step:disabled {
-		opacity: 0.45;
-		cursor: not-allowed;
 	}
 	.level {
 		min-width: 4ch;

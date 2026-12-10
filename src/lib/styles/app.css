@@ -203,6 +203,12 @@
 	--space-6: 12px;
 	--space-7: 14px;
 	--space-8: 16px;
+	/* The three wide steps: card padding (18 · 20) and the roomiest gaps (24).
+	 * Past 24 a value is page layout — a gutter, an indent, the room the bottom
+	 * bar owns — and stays a number where it is decided. */
+	--space-9: 18px;
+	--space-10: 20px;
+	--space-11: 24px;
 
 	/* One height for anything a person types into or presses in a form row.
 	 * The base control layer applies it as a `min-height` to every input, select
@@ -213,6 +219,12 @@
 	 * smaller keeps its own padding and only stops being SHORTER than this.
 	 */
 	--control-h: 36px;
+	/* The one smaller height, for a control that belongs to a row or a card
+	 * rather than to the screen's control row: a row's own Edit, a pager step,
+	 * a dialog's close. Before this token a "small" button measured 19, 23, 24,
+	 * 26, 28, 30 or 33px depending on which file drew it. `.btn-sm`,
+	 * `.icon-btn.sm` and `Segmented size="sm"` all stand on it. */
+	--control-h-sm: 28px;
 
 	/* ── Scan engine ──────────────────────────────────────────────────────────
 	 * Five axes the scan flow reads. Everything in src/lib/scan/client consumes
@@ -448,13 +460,20 @@
 	outline-offset: 1px;
 }
 
-/* The way off a chip. A bare ✕, never a button that looks like one. */
+/* The way off a chip. A bare ✕ (`<Icon name="close" size={12} />`), never a
+   button that looks like one. Centred in 18px, so the target is not the 12px
+   glyph alone. */
 .chip-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 18px;
+	height: 18px;
 	border: 0;
 	padding: 0;
 	background: none;
 	color: var(--fg3);
-	font-size: var(--text-xs);
 	line-height: 1;
 	cursor: pointer;
 }
@@ -683,6 +702,12 @@ button,
 textarea {
 	font-family: inherit;
 }
+/* A button that names no size of its own otherwise takes the browser's, 13.33px
+   on most platforms — a step on no ramp, and found on 46 buttons of the
+   settings screen alone. `:where()` so any component rule still wins. */
+:where(button) {
+	font-size: var(--text-md);
+}
 input::placeholder {
 	color: var(--fg3);
 }
@@ -762,7 +787,7 @@ input[type='file']::file-selector-button:hover {
 	border: 1px solid var(--bd);
 	border-radius: var(--radius-card);
 	box-shadow: var(--shadow-card);
-	padding: 18px 20px;
+	padding: var(--space-9) var(--space-10);
 }
 
 /* A headline figure. The sans, tightened and tabular — see --font-display. */
@@ -806,7 +831,7 @@ input[type='file']::file-selector-button:hover {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
-	gap: 14px;
+	gap: var(--space-7);
 	flex-wrap: wrap;
 }
 
@@ -818,7 +843,7 @@ input[type='file']::file-selector-button:hover {
 .section {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: var(--space-6);
 }
 /* `display: flex` above beats the `[hidden]` attribute's own `display: none`,
    so a section hidden by an attribute stayed on screen. Stated here rather
@@ -853,7 +878,7 @@ textarea {
 	background: var(--card);
 	color: var(--fg1);
 	border-radius: var(--radius-ctl);
-	padding: var(--space-4) 11px;
+	padding: var(--space-4) var(--space-5);
 	font-size: var(--text-md);
 	font-family: inherit;
 	/* One line box and one floor, or controls of the same nominal size still come
@@ -869,6 +894,20 @@ textarea {
 	min-height: var(--control-h);
 }
 
+/* Date and time fields draw their segments in a box of the browser's own, with
+   a pixel of padding above and below each segment, and came out at 38px beside
+   36px text fields on the property and payslip forms. A fixed height is safe
+   here — these never wrap — and the inner padding goes. */
+input:where([type='date'], [type='time'], [type='month'], [type='datetime-local']) {
+	height: var(--control-h);
+	padding-top: 0;
+	padding-bottom: 0;
+}
+input::-webkit-datetime-edit,
+input::-webkit-datetime-edit-fields-wrapper {
+	padding: 0;
+}
+
 /* A select is the one control the browser insists on decorating — its own
    arrow, its own bevel, a different one per platform — and every screen with
    one showed the platform's idea of a menu next to the app's idea of a field.
@@ -879,11 +918,11 @@ textarea {
 select {
 	appearance: none;
 	-webkit-appearance: none;
-	padding-right: calc(11px + 14px + var(--space-4));
+	padding-right: calc(var(--space-5) + 14px + var(--space-4));
 	background-color: var(--card);
 	background-image: var(--select-chevron);
 	background-repeat: no-repeat;
-	background-position: right 11px center;
+	background-position: right var(--space-5) center;
 	background-size: 14px 14px;
 	cursor: pointer;
 	transition: background-color var(--dur) var(--ease);
@@ -942,7 +981,7 @@ main:focus {
 	background: var(--card);
 	color: var(--fg1);
 	border-radius: var(--radius-ctl);
-	padding: 7px 13px;
+	padding: var(--space-3) var(--space-6);
 	font-weight: 600;
 	font-size: var(--text-md);
 	cursor: pointer;
@@ -1009,25 +1048,225 @@ main:focus {
 	transform: translateY(1px);
 }
 
-/* A square control holding one glyph — the ⓘ that reveals an explainer, and
-   anything else that is an icon rather than a label. Here rather than in each
-   screen because it appeared in two files with the same rules copied, which is
-   how two of them end up different sizes. */
-.icon-btn {
-	background: none;
-	border: 1px solid var(--bd);
-	border-radius: var(--radius-lg);
-	color: var(--fg3);
-	cursor: pointer;
+/* A compact button: a control that belongs to a row or a card rather than to
+   the screen — a row's Stop, a card's Edit plan, a folder count. One size for
+   all of them, on `--control-h-sm`; the copies this replaces drew it at five
+   heights with five paddings. */
+.btn-sm {
+	min-height: var(--control-h-sm);
+	padding: var(--space-1) var(--space-5);
+	font-size: var(--text-sm);
+	border-radius: var(--radius-md);
+	gap: var(--space-2);
+}
+
+/* A destructive action. Red ink and a red edge on the usual ground, filled
+   with the tint on hover: the action reads as dangerous before it is
+   pressed, without a solid red block shouting from every row that has one. */
+.btn-danger {
+	color: var(--red);
+	border-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+.btn-danger:hover {
+	background: var(--red-tint);
+}
+
+/* A borderless button for a toolbar's quieter actions — the outline returns on
+   hover, so it still reads as pressable. */
+.btn-ghost {
+	border-color: transparent;
+	background: transparent;
+}
+.btn-ghost:hover {
+	background: var(--surface-2);
+}
+
+/* An action written as text inside a sentence or under a list: "Show all 16",
+   "Change", "Clear". Copied into five components before it lived here, each
+   with its own colour and size. It has no floor of its own — it sits on the
+   line of the text around it — so `min-height` is reset. */
+.link-btn {
 	display: inline-flex;
 	align-items: center;
-	padding: 5px 8px;
+	gap: var(--space-2);
+	min-height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--blue);
+	font: inherit;
+	font-size: var(--text-sm);
+	font-weight: 600;
+	cursor: pointer;
+	text-align: inherit;
 }
-.icon-btn:hover,
-.icon-btn:focus-visible,
+.link-btn:hover {
+	text-decoration: underline;
+}
+.link-btn:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+	border-radius: var(--radius-xs);
+}
+.link-btn:disabled {
+	color: var(--fg3);
+	cursor: default;
+	text-decoration: none;
+}
+
+/* A square control holding one glyph — the ⓘ that reveals an explainer, a
+   dialog's close, a pager's step, a row's remove. Square at the control height
+   so it lines up with the fields and buttons beside it; `.sm` for one that
+   sits on a row or a card, `.bare` for one with no edge of its own (a close
+   in a title bar, a stepper inside a field). Here rather than in each screen
+   because close buttons alone were drawn four ways, at 24, 26, 30 and 36px. */
+.icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: var(--control-h);
+	height: var(--control-h);
+	padding: 0;
+	border: 1px solid var(--bd2);
+	border-radius: var(--radius-ctl);
+	background: var(--card);
+	color: var(--fg2);
+	font-size: var(--text-lg);
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease),
+		color var(--dur) var(--ease);
+}
+.icon-btn.sm {
+	width: var(--control-h-sm);
+	height: var(--control-h-sm);
+	border-radius: var(--radius-md);
+	font-size: var(--text-md);
+}
+.icon-btn.bare {
+	border-color: transparent;
+	background: transparent;
+	color: var(--fg3);
+}
+.icon-btn:hover:not(:disabled),
 .icon-btn[aria-expanded='true'] {
-	border-color: var(--blue);
+	background: var(--surface-2);
 	color: var(--fg1);
+}
+.icon-btn:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+.icon-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+/* A delete that is only a glyph: the same red as `.btn-danger`. */
+.icon-btn.btn-danger {
+	color: var(--red);
+	border-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+.icon-btn.btn-danger:hover:not(:disabled) {
+	background: var(--red-tint);
+	color: var(--red);
+}
+
+/* A quick filter: one of a row of chips beside a search box. At the control
+   height, because it sits in the control row and a row of controls agrees on
+   one height — three screens drew it at 24, 25 and 32px. `--chip-hue` names
+   the area's hue for the chosen state; blue when a screen gives none. A link
+   or a button, so a filter that lives in the URL can be an `<a>`. */
+.filter-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--control-h);
+	padding: 0 var(--space-6);
+	border: 1px solid var(--bd2);
+	border-radius: var(--radius-pill);
+	background: var(--card);
+	color: var(--fg2);
+	font: inherit;
+	font-size: var(--text-sm);
+	line-height: 1.35;
+	white-space: nowrap;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease);
+}
+.filter-chip:hover {
+	background: var(--surface-2);
+	color: var(--fg1);
+	text-decoration: none;
+}
+.filter-chip.on {
+	background: color-mix(in srgb, var(--chip-hue, var(--blue)) 16%, transparent);
+	border-color: color-mix(in srgb, var(--chip-hue, var(--blue)) 45%, transparent);
+	color: var(--fg1);
+	font-weight: 600;
+}
+.filter-chip:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+/* The count after a chip's name: a figure, so mono. */
+.filter-chip .chip-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	color: var(--fg3);
+	font-weight: 400;
+}
+.filter-chip.on .chip-count {
+	color: var(--fg2);
+}
+
+/* A search field with its magnifier inside: a label wrapping an icon and a
+   borderless input, so the whole box is the hit area and takes the focus ring.
+   At the control height — the two copies this replaces stood at 38px beside
+   36px chips and buttons. */
+.search-box {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	flex: 1 1 220px;
+	min-width: 0;
+	max-width: 320px;
+	height: var(--control-h);
+	padding: 0 var(--space-6);
+	border: 1px solid var(--bd2);
+	border-radius: var(--radius-ctl);
+	background: var(--card);
+	color: var(--fg3);
+}
+.search-box input {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--fg1);
+}
+.search-box input:focus {
+	outline: none;
+}
+.search-box:focus-within {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+/* On a phone the box takes its own row: squeezed beside a row of chips it
+   showed "Search, or an" and nothing a person could type into. */
+@media (max-width: 640px) {
+	.search-box {
+		flex-basis: 100%;
+		max-width: none;
+	}
 }
 
 /* Honour a stated preference for less motion: the colour change still reports

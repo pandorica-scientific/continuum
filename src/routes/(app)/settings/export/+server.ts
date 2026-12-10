@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { exportConfig } from '$lib/server/system/config-file';
-import { requireAdmin } from '$lib/server/auth/policy';
+import { exportConfig } from '#lib/server/system/config-file.ts';
+import { requireAdmin } from '#lib/server/auth/policy.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {

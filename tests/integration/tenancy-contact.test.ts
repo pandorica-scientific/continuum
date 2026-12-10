@@ -2,10 +2,10 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeContact, makeProperty } from './fixtures';
-import { createTenancy, setPropertyFigure } from '$lib/server/property/mutations';
+import { createTenancy, setPropertyFigure } from '#lib/server/property/mutations.ts';
 
 let harness: Harness;
 let testDb: TestDb;

@@ -341,7 +341,7 @@ Recorded so they are not retried.
 | Header vocabulary                   | `tabular/vocabulary.ts`             |
 | Saved layouts                       | `profiles.ts`, `tabular/profile.ts` |
 | The mapping wizard                  | `wizard.ts`                         |
-| Reading from pixels                 | `ocr.ts`, over `$lib/server/ocr`    |
+| Reading from pixels                 | `ocr.ts`, over `#lib/server/ocr`    |
 | Background reading                  | `queue.ts`                          |
 | Which account a statement is for    | `account-resolution.ts`             |
 | Dedup and filing                    | `ingest.ts`                         |

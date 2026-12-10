@@ -3,9 +3,9 @@
 // a visa" costs five minutes; a wrong "you do not" costs a border turn-back.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { isCoveredPassport, visaCaption, visaPosition, VISA_AS_OF } from '$lib/life/visa';
-import { COVERED_PASSPORTS, VISA_TABLE } from '$lib/life/visa/table';
-import { VISA_HUE } from '$lib/life/readiness';
+import { isCoveredPassport, visaCaption, visaPosition, VISA_AS_OF } from '#lib/life/visa/index.ts';
+import { COVERED_PASSPORTS, VISA_TABLE } from '#lib/life/visa/table.ts';
+import { VISA_HUE } from '#lib/life/readiness.ts';
 
 describe('looking a pair up', () => {
 	it('knows the ones this household actually travels on', () => {

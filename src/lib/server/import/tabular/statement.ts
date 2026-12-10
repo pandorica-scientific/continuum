@@ -10,8 +10,8 @@
  * Where the file does not settle something, this returns the open question
  * rather than a guess, for the single-question resolver to ask about.
  */
-import { escapeRegExp } from '$lib/regex';
-import { isCurrencyCode, minorDigits } from '$lib/money';
+import { escapeRegExp } from '#lib/regex.ts';
+import { isCurrencyCode, minorDigits } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement } from '../types';
 import {
 	applyDateOrder,

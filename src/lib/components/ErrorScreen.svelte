@@ -1,8 +1,8 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { onMount } from 'svelte';
-	import { ERROR_STATES, NOTES, huesFor, isGenericMessage, stateFor } from '$lib/errors/states';
-	import { ARTWORK_SIZE, artworkFor } from '$lib/errors/artwork';
+	import { ERROR_STATES, NOTES, huesFor, isGenericMessage, stateFor } from '#lib/errors/states.ts';
+	import { ARTWORK_SIZE, artworkFor } from '#lib/errors/artwork.ts';
 
 	let {
 		status,
@@ -228,7 +228,7 @@
 	.text-col {
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		gap: var(--space-10);
 		min-width: 0;
 	}
 
@@ -236,10 +236,10 @@
 		display: inline-flex;
 		align-self: flex-start;
 		align-items: center;
-		gap: 9px;
+		gap: var(--space-4);
 		border: 1px solid;
 		border-radius: var(--radius-xl);
-		padding: 4px 13px;
+		padding: var(--space-2) var(--space-6);
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		font-weight: 600;
@@ -276,7 +276,7 @@
 
 	.actions a {
 		border-radius: var(--radius-md);
-		padding: 10px 18px;
+		padding: var(--space-5) var(--space-9);
 		font-size: var(--text-md);
 		text-decoration: none;
 	}
@@ -310,10 +310,10 @@
 
 	.tech {
 		border-top: 1px solid var(--bd);
-		padding-top: 15px;
+		padding-top: var(--space-7);
 		display: flex;
 		flex-wrap: wrap;
-		gap: 6px 20px;
+		gap: var(--space-3) var(--space-10);
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		color: var(--fg3);
@@ -398,7 +398,7 @@
 		margin: 0;
 		display: flex;
 		align-items: flex-start;
-		gap: 9px;
+		gap: var(--space-4);
 		max-width: 34ch;
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
@@ -416,7 +416,7 @@
 	@media (max-width: 720px) {
 		.layout {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 18px;
+			gap: var(--space-9);
 			justify-items: stretch;
 		}
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { confidence } from '$lib/rules/confidence';
-import { DEFAULT_AUTO_THRESHOLD, DEFAULT_RULE_PRIOR } from '$lib/rules/match';
+import { confidence } from '#lib/rules/confidence.ts';
+import { DEFAULT_AUTO_THRESHOLD, DEFAULT_RULE_PRIOR } from '#lib/rules/match.ts';
 
 describe('confidence', () => {
 	it('is zero with no evidence at all', () => {

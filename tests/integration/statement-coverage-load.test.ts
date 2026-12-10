@@ -5,16 +5,12 @@
  * match the wrong table and return no evidence for any account without throwing.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadCoverage } from '$lib/server/statements/coverage-load';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { loadCoverage } from '#lib/server/statements/coverage-load.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makeDocumentLink, makeTransaction } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

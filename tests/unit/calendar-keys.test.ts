@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generatedKey, toRemoteId, type OriginBinding } from '$lib/calendar/keys';
+import { generatedKey, toRemoteId, type OriginBinding } from '#lib/calendar/keys.ts';
 
 const loanBinding: OriginBinding = { table: 'loan', rowId: 'abc', field: 'paymentDay' };
 

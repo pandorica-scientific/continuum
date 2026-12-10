@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { LANE_LEGEND, LANE_ORDER, laneRank, laneStyle, reviewLane } from '$lib/import/review-lane';
-import { REJECTED_REASON } from '$lib/server/import/transfer-decisions';
+import {
+	LANE_LEGEND,
+	LANE_ORDER,
+	laneRank,
+	laneStyle,
+	reviewLane
+} from '#lib/import/review-lane.ts';
+import { REJECTED_REASON } from '#lib/server/import/transfer-decisions.ts';
 
 describe('which lane a queued row belongs to', () => {
 	it('puts a proposed pairing in its own lane whatever else is known', () => {

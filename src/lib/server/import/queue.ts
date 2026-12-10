@@ -7,7 +7,7 @@
  * behind.
  *
  * ONE at a time, deliberately, and one across every CPU-bound kind, not one
- * per kind: the claim, lease and sweep live in `$lib/server/jobs/dispatcher`,
+ * per kind: the claim, lease and sweep live in `#lib/server/jobs/dispatcher.ts`,
  * shared with document extraction, since two of those at once starve the web
  * server on the sort of box this product is self-hosted on.
  *
@@ -16,9 +16,9 @@
  */
 import { uuidv7 } from 'uuidv7';
 import { and, count, desc, eq, gt, isNull, or } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { job } from '$lib/server/db/schema';
-import { LEASE_MS, type JobHandler } from '$lib/server/jobs/dispatcher';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { job } from '#lib/server/db/schema/index.ts';
+import { LEASE_MS, type JobHandler } from '#lib/server/jobs/dispatcher.ts';
 import { ingestFile, type IngestResult } from './ingest';
 
 type Handle = Db | Parameters<Parameters<Db['transaction']>[0]>[0];

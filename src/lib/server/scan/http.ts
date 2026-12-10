@@ -12,7 +12,7 @@
  * applies and nothing has to be relaxed.
  */
 import { error } from '@sveltejs/kit';
-import { holdCpuQueueForScan } from '$lib/server/jobs';
+import { holdCpuQueueForScan } from '#lib/server/jobs/index.ts';
 import { ask } from './child';
 import { isScanId } from './session';
 import type { PendingScanRequest, ScanReply } from './protocol';

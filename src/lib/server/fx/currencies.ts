@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { currencyRate } from '$lib/server/db/schema';
-import { getBaseCurrency } from '$lib/server/settings';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { currencyRate } from '#lib/server/db/schema/index.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import { RATE_PIVOT, SOURCE_QUOTES, currencyUses } from './index';
 
 /**

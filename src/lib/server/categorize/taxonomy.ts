@@ -4,16 +4,16 @@
  */
 
 import { count, eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	category,
 	categoryGroup,
 	rule,
 	transaction,
 	transactionSplit
-} from '$lib/server/db/schema';
-import { isEnumValue, type EnumValue } from '$lib/enums';
-import { CATEGORY_GROUP_SEED, RESERVE_COLOR_TOKENS, nextFreeColorToken } from '$lib/categories';
+} from '#lib/server/db/schema/index.ts';
+import { isEnumValue, type EnumValue } from '#lib/enums.ts';
+import { CATEGORY_GROUP_SEED, RESERVE_COLOR_TOKENS, nextFreeColorToken } from '#lib/categories.ts';
 
 export type TaxonomyResult = { ok: true } | { ok: false; status: 400 | 404 | 409; message: string };
 

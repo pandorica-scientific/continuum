@@ -1,26 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId } from '$lib/ids';
+import { asOptionalRowId } from '#lib/ids.ts';
 import { fail } from '@sveltejs/kit';
 import { asc, isNull } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { calendarConflict, calendarEvent, calendarEventException } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import {
+	calendarConflict,
+	calendarEvent,
+	calendarEventException
+} from '#lib/server/db/schema/index.ts';
 import {
 	CALENDAR_RULES,
 	generateEvents,
 	getCalendarRules,
 	icsToken,
 	type CalendarRuleKey
-} from '$lib/server/calendar';
-import { createEvent, deleteEvent, updateEvent } from '$lib/server/calendar/mutations';
-import { allOccurrences, type ExceptionRow, type SeriesRow } from '$lib/calendar/occurrences';
-import { markerForCategory, markerForGenerated } from '$lib/calendar/markers';
-import { EVENT_CATEGORIES, EVENT_CATEGORY_KEYS } from '$lib/modules/registry';
-import type { EditScope } from '$lib/calendar/scope';
-import { instantOfWall, localDate } from '$lib/calendar/rrule';
-import { listCalendarAccounts } from '$lib/server/calendar/sync';
-import { acknowledgeConflicts } from '$lib/server/calendar/conflicts';
-import { setSetting } from '$lib/server/settings';
-import { formatMinor } from '$lib/money';
+} from '#lib/server/calendar/index.ts';
+import { createEvent, deleteEvent, updateEvent } from '#lib/server/calendar/mutations.ts';
+import { allOccurrences, type ExceptionRow, type SeriesRow } from '#lib/calendar/occurrences.ts';
+import { markerForCategory, markerForGenerated } from '#lib/calendar/markers.ts';
+import { EVENT_CATEGORIES, EVENT_CATEGORY_KEYS } from '#lib/modules/registry.ts';
+import type { EditScope } from '#lib/calendar/scope.ts';
+import { instantOfWall, localDate } from '#lib/calendar/rrule.ts';
+import { listCalendarAccounts } from '#lib/server/calendar/sync/index.ts';
+import { acknowledgeConflicts } from '#lib/server/calendar/conflicts.ts';
+import { setSetting } from '#lib/server/settings/index.ts';
+import { formatMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The zone events are authored in. Recurrence expands against wall-clock time,

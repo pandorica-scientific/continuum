@@ -11,7 +11,7 @@
 	 * scratch still works. It is the interaction, not decoration.
 	 */
 	import { untrack } from 'svelte';
-	import { Foil, type Cell } from '$lib/life/map/foil';
+	import { Foil, type Cell } from '#lib/life/map/foil.ts';
 
 	interface Props {
 		cells: Cell[];

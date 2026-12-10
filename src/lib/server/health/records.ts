@@ -11,9 +11,14 @@
  */
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Queryable } from '$lib/server/db';
-import { healthCondition, healthVisit, medication, vaccination } from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	healthCondition,
+	healthVisit,
+	medication,
+	vaccination
+} from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 // ---- Conditions ----
 

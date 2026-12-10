@@ -4,12 +4,12 @@
  *
  * The screens call these; no `+page.server.ts` writes SQL of its own. The
  * scaling itself is not here — it is pure arithmetic in
- * `$lib/life/cookbook/scale`, and the stored quantity is what reaches the
+ * `#lib/life/cookbook/scale.ts`, and the stored quantity is what reaches the
  * browser so the stepper can rescale without asking the server again.
  */
 import { asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	recipe,
 	recipeCategory,
@@ -17,9 +17,9 @@ import {
 	recipeStep,
 	recipeTag,
 	recipeTagLink
-} from '$lib/server/db/schema';
-import { dishSvg, resolveDish, type ArtDefinition } from '$lib/life/art';
-import { RESERVE_COLOR_TOKENS } from '$lib/categories';
+} from '#lib/server/db/schema/index.ts';
+import { dishSvg, resolveDish, type ArtDefinition } from '#lib/life/art/index.ts';
+import { RESERVE_COLOR_TOKENS } from '#lib/categories.ts';
 
 export interface CategoryView {
 	id: string;

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
-import { documentLink, job, tenancy } from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { buildBriefing, type BriefingItem } from '$lib/server/briefing';
+import { documentLink, job, tenancy } from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { buildBriefing, type BriefingItem } from '#lib/server/briefing/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeLoan, makeProperty } from './fixtures';
 
@@ -14,11 +14,7 @@ import { makeDocument, makeLoan, makeProperty } from './fixtures';
  * The briefing sources read the module-level `db` singleton rather than a
  * handle they are given, so this suite points that singleton at the harness.
  */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

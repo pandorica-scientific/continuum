@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { uuidv7 } from 'uuidv7';
 import { asc } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { retirementInputs } from '$lib/server/retirement';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { retirementInputs } from '#lib/server/retirement/index.ts';
 import {
 	getBaseCurrency,
 	getRevisionedSetting,
 	isRevisionWriterId,
 	setRevisionedSetting
-} from '$lib/server/settings';
+} from '#lib/server/settings/index.ts';
 import {
 	MAX_RETIREMENT_AGE,
 	MIN_RETIREMENT_AGE,
 	RETIRE_DEFAULTS,
 	RETIRE_LABELS,
 	type RetireConfig
-} from '$lib/retire';
+} from '#lib/retire.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const RETIRE_NUMBER_KEYS = [

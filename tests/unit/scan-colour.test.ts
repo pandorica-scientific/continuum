@@ -7,9 +7,9 @@
 // Loads a real OpenCV, since the fault lives in the arithmetic itself.
 import { afterAll, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-import { renderPage } from '$lib/scan/core/enhance';
-import type { CV } from '$lib/scan/core/opencv';
-import type { Frame } from '$lib/scan/core/types';
+import { renderPage } from '#lib/scan/core/enhance.ts';
+import type { CV } from '#lib/scan/core/opencv.ts';
+import type { Frame } from '#lib/scan/core/types.ts';
 
 const nodeRequire = createRequire(`${process.cwd()}/`);
 

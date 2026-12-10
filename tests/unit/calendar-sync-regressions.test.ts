@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { expand } from '$lib/calendar/rrule';
-import { merge } from '$lib/calendar/merge';
-import { fromRemoteId, isGeneratedKey, overrideRemoteId, toRemoteId } from '$lib/calendar/keys';
-import { parseIcs, toIcs } from '$lib/server/calendar/sync/ical';
-import { toGoogleEvents } from '$lib/server/calendar/sync/google';
-import type { EventSeries } from '$lib/server/calendar/series';
+import { expand } from '#lib/calendar/rrule.ts';
+import { merge } from '#lib/calendar/merge.ts';
+import { fromRemoteId, isGeneratedKey, overrideRemoteId, toRemoteId } from '#lib/calendar/keys.ts';
+import { parseIcs, toIcs } from '#lib/server/calendar/sync/ical.ts';
+import { toGoogleEvents } from '#lib/server/calendar/sync/google.ts';
+import type { EventSeries } from '#lib/server/calendar/series.ts';
 
 // Every case here is one that shipped broken and that the suite did not catch.
 // Grouped by the thing that goes wrong rather than by the module, because what

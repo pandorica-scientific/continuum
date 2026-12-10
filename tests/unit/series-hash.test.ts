@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonical, hashSeries, type EventSeries } from '$lib/server/calendar/series';
+import { canonical, hashSeries, type EventSeries } from '#lib/server/calendar/series.ts';
 
 const base: EventSeries = {
 	uid: 'a',

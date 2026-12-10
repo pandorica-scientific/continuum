@@ -1,15 +1,16 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { submitAction } from '$lib/actions/result';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import EquityCard from '$lib/components/EquityCard.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import type { Column } from '$lib/components/data-table';
+	import { submitAction } from '#lib/actions/result.ts';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import EquityCard from '#lib/components/EquityCard.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import type { Column } from '#lib/components/data-table.ts';
 
 	let { data, form } = $props();
 
@@ -156,11 +157,11 @@
 		<span>{errorMessage}</span>
 		<button
 			type="button"
-			class="dismiss"
+			class="icon-btn sm bare dismiss"
 			aria-label="Dismiss"
 			onclick={() => (dismissed = errorMessage)}
 		>
-			✕
+			<Icon name="close" size={14} />
 		</button>
 	</div>
 {/if}
@@ -402,28 +403,29 @@
 			</div>
 		</div>
 		<div class="years mono">
-			{#each chart.years as y (y.year)}<span style:left="{y.left}%" class:end={y.end}>{y.year}</span
-				>{/each}
+			{#each chart.years as y (y.year)}<span style:left="{y.left}%" class:end={y.end}>
+					{y.year}
+				</span>{/each}
 		</div>
 		<div class="legend">
-			<span class="l"
-				><span class="swatch" style="border-top: 2.5px solid var(--teal);"></span>actual</span
-			>
+			<span class="l">
+				<span class="swatch" style="border-top: 2.5px solid var(--teal);"></span>actual
+			</span>
 			{#if data.markedAsOf}
-				<span class="l"
-					><span class="swatch" style="border-top: 2.5px dashed var(--teal);"></span>marked to
-					market · to {data.markedAsOf}</span
-				>
+				<span class="l">
+					<span class="swatch" style="border-top: 2.5px dashed var(--teal);"></span>marked to market
+					· to {data.markedAsOf}
+				</span>
 			{/if}
-			<span class="l"
-				><span class="swatch" style="border-top: 2px dashed var(--fg3);"></span>money in</span
-			>
-			<span class="l"
-				><span class="swatch" style="border-top: 2px dashed var(--orange);"></span>at 5% a year</span
-			>
-			<span class="l"
-				><span class="swatch" style="border-top: 2px dashed var(--purple);"></span>at 10% a year</span
-			>
+			<span class="l">
+				<span class="swatch" style="border-top: 2px dashed var(--fg3);"></span>money in
+			</span>
+			<span class="l">
+				<span class="swatch" style="border-top: 2px dashed var(--orange);"></span>at 5% a year
+			</span>
+			<span class="l">
+				<span class="swatch" style="border-top: 2px dashed var(--purple);"></span>at 10% a year
+			</span>
 			<span class="l-note">market value at report dates · at cost + realised between</span>
 		</div>
 		{#if data.unpricedTickers.length > 0}
@@ -436,9 +438,9 @@
 					<form method="POST" action="?/setPrice" use:enhance class="price-prompt">
 						<input type="hidden" name="ticker" value={u.ticker} />
 						<input type="hidden" name="currency" value={u.currency} />
-						<span class="quiet"
-							>No feed prices {u.ticker} · type today's close to start the tail</span
-						>
+						<span class="quiet">
+							No feed prices {u.ticker} · type today's close to start the tail
+						</span>
 						<input
 							name="close"
 							inputmode="decimal"
@@ -446,7 +448,7 @@
 							aria-label="Close price for {u.ticker} in {u.currency}"
 							required
 						/>
-						<button type="submit" class="btn small">Save</button>
+						<button type="submit" class="btn">Save</button>
 					</form>
 					<!-- The one-time fix, beside the every-time one: a feed usually
 					     just calls the same security something else, not nothing —
@@ -461,7 +463,7 @@
 							aria-label="What a feed calls {u.ticker}"
 							required
 						/>
-						<button type="submit" class="btn small">Fetch automatically</button>
+						<button type="submit" class="btn">Fetch automatically</button>
 					</form>
 				{/each}
 			</div>
@@ -474,10 +476,10 @@
 		<section class="card own">
 			<Eyebrow hue="--purple" icon="chart" label="What you own">
 				{#snippet right()}
-					<span class="quiet"
-						>{data.donut.length}
-						{data.donut.length === 1 ? 'holding' : 'holdings'}</span
-					>
+					<span class="quiet">
+						{data.donut.length}
+						{data.donut.length === 1 ? 'holding' : 'holdings'}
+					</span>
 				{/snippet}
 			</Eyebrow>
 			<div class="donut-wrap">
@@ -585,21 +587,18 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: var(--space-6);
 	}
-	.dismiss {
-		background: none;
-		border: 0;
+	/* Red like the message it dismisses, and pulled into the first line so the
+	   banner stays as short as its text. */
+	.error .dismiss {
+		margin-block: calc(-1 * var(--space-2));
 		color: inherit;
-		cursor: pointer;
-		font-size: var(--text-lg);
-		line-height: 1;
-		padding: var(--space-1) var(--space-2);
 	}
 	.chart-card {
 		display: flex;
@@ -624,7 +623,7 @@
 		flex-direction: column;
 		gap: var(--space-1);
 		/* Clear of the guide line rather than under the pointer. */
-		margin-left: 10px;
+		margin-left: var(--space-5);
 		padding: var(--space-4) var(--space-5);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-md);
@@ -662,8 +661,8 @@
 		text-align: right;
 	}
 	.r-gain {
-		margin-top: 2px;
-		padding-top: 3px;
+		margin-top: var(--space-1);
+		padding-top: var(--space-1);
 		border-top: 1px solid var(--bd);
 		text-align: right;
 		color: var(--green);
@@ -697,33 +696,33 @@
 	.years span {
 		position: absolute;
 		top: 0;
-		padding-left: 4px;
+		padding-left: var(--space-2);
 		white-space: nowrap;
 	}
 	.years span.end {
 		transform: translateX(-100%);
 		padding-left: 0;
-		padding-right: 4px;
+		padding-right: var(--space-2);
 	}
 	.legend {
 		display: flex;
-		gap: 14px 18px;
+		gap: var(--space-7) var(--space-9);
 		flex-wrap: wrap;
 		font-size: var(--text-sm);
 		color: var(--fg2);
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.l {
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-3);
 	}
 	.unpriced {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.price-prompt {
 		display: flex;
@@ -769,7 +768,7 @@
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 22px;
+		gap: var(--space-10);
 		flex-wrap: wrap;
 	}
 	.donut {
@@ -792,7 +791,7 @@
 	.legend-row {
 		display: grid;
 		grid-template-columns: 11px 90px minmax(0, 1fr) auto;
-		gap: 9px;
+		gap: var(--space-4);
 		align-items: center;
 		font-size: var(--text-sm);
 	}
@@ -853,11 +852,11 @@
 		color: var(--fg3);
 	}
 	:global(.dropzone) {
-		margin-top: 12px;
+		margin-top: var(--space-6);
 		border: 1.5px dashed var(--bd2);
 		background: transparent;
 		border-radius: var(--radius-lg);
-		padding: 14px;
+		padding: var(--space-7);
 		color: var(--fg2);
 		font-size: var(--text-md);
 		cursor: pointer;

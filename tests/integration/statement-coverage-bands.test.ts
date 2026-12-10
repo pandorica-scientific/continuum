@@ -6,7 +6,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makeDocumentLink, makeLoan, makeTransaction } from './fixtures';
-import { loadCoverage } from '$lib/server/statements/coverage-load';
+import { loadCoverage } from '#lib/server/statements/coverage-load.ts';
 
 let harness: Harness;
 let testDb: TestDb;

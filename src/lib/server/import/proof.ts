@@ -26,11 +26,11 @@
  * are every one of them misread by the same factor of a thousand closes its
  * chain perfectly. The lexical checks below are what close that hole.
  */
-import { minorDigits } from '$lib/money';
-import type { EnumValue } from '$lib/enums';
+import { minorDigits } from '#lib/money.ts';
+import type { EnumValue } from '#lib/enums.ts';
 import type { ParsedRow, ParsedStatement } from './types';
 
-// Declared once, in $lib/enums, so the CHECK constraint on import_file.proof_class
+// Declared once, in #lib/enums, so the CHECK constraint on import_file.proof_class
 // and transaction.proof_class cannot drift from this union.
 export type ProofClass = EnumValue<'proof_class'>;
 

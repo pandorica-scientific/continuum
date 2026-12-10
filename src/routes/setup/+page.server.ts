@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { fail, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { createSession, hashPassword } from '$lib/server/auth';
-import { initialSetupPeopleLimitError, runInitialSetup } from '$lib/server/auth/generation';
-import { setSetting } from '$lib/server/settings';
-import { MODULE_KEYS, type ModuleToggles } from '$lib/modules/registry';
-import { passwordMinLength } from '$lib/server/system/policy';
-import { currentAddresses } from '$lib/server/system/addresses';
-import { passwordLengthError, passwordsMatchError } from '$lib/password-policy';
-import { BIRTH_YEAR_ERROR, initialsFor, parseBirthYear } from '$lib/people';
-import { availableCurrencies } from '$lib/server/fx/currencies';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { createSession, hashPassword } from '#lib/server/auth/index.ts';
+import { initialSetupPeopleLimitError, runInitialSetup } from '#lib/server/auth/generation.ts';
+import { setSetting } from '#lib/server/settings/index.ts';
+import { MODULE_KEYS, type ModuleToggles } from '#lib/modules/registry.ts';
+import { passwordMinLength } from '#lib/server/system/policy.ts';
+import { currentAddresses } from '#lib/server/system/addresses.ts';
+import { passwordLengthError, passwordsMatchError } from '#lib/password-policy.ts';
+import { BIRTH_YEAR_ERROR, initialsFor, parseBirthYear } from '#lib/people.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => ({

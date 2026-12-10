@@ -2,7 +2,7 @@
 // Wordings a payslip prints in the languages a household is likely paid in.
 // These decide whether the FIRST slip from a new employer reads itself.
 import { describe, expect, it } from 'vitest';
-import { detectPeriod, extractCandidates, pickGross, pickNet } from '$lib/salary';
+import { detectPeriod, extractCandidates, pickGross, pickNet } from '#lib/salary.ts';
 
 const read = (lines: string[], currency = 'EUR') => {
 	const c = extractCandidates(lines, currency);

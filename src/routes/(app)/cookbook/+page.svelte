@@ -1,12 +1,12 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import CategoryRail from '$lib/life/cookbook/CategoryRail.svelte';
-	import RecipeCard from '$lib/life/cookbook/RecipeCard.svelte';
-	import RecipeDialog from '$lib/life/cookbook/RecipeDialog.svelte';
-	import CategoryDialog from '$lib/life/cookbook/CategoryDialog.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import CategoryRail from '#lib/life/cookbook/CategoryRail.svelte';
+	import RecipeCard from '#lib/life/cookbook/RecipeCard.svelte';
+	import RecipeDialog from '#lib/life/cookbook/RecipeDialog.svelte';
+	import CategoryDialog from '#lib/life/cookbook/CategoryDialog.svelte';
 
 	let { data, form } = $props();
 
@@ -106,10 +106,10 @@
 			<div class="chips" role="group" aria-label="Filter by tag">
 				{#each tagsHere as tag (tag.id)}
 					<button
-						class="chip"
+						class="filter-chip"
 						class:on={tagFilter === tag.id}
 						type="button"
-						style:--ink="var(--{tag.series})"
+						style:--chip-hue="var(--{tag.series})"
 						aria-pressed={tagFilter === tag.id}
 						onclick={() => (tagFilter = tagFilter === tag.id ? null : tag.id)}
 					>
@@ -224,18 +224,10 @@
 		flex-wrap: wrap;
 		gap: var(--space-3);
 	}
-	.chip {
-		min-height: auto;
-		padding: var(--space-2) var(--space-5);
-		border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
-		border-radius: var(--radius-pill);
-		background: none;
-		color: color-mix(in srgb, var(--ink) 55%, var(--fg1));
-		font-size: var(--text-sm);
-		white-space: nowrap;
-	}
-	.chip.on {
-		background: color-mix(in srgb, var(--ink) 18%, transparent);
+	.filter-chip {
+		/* A tag keeps its colour on the edge while it is off, so the row reads as
+		   the same tags the cards wear; the shared chip fills it when chosen. */
+		border-color: color-mix(in srgb, var(--chip-hue) 40%, transparent);
 	}
 
 	/* The rail becomes a row of chips above the grid. */

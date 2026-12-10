@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // PDFs attached to records. The boundary has decided the token and that a
 // write needs read-write; which RECORD it may touch is decided per call, in
-// $lib/server/api/files, because a file's area is the record it hangs off.
-import { answering, apiError, grantOf, json } from '$lib/server/api/respond';
-import { attachFile, listAttached } from '$lib/server/api/files';
-import { bodyTooLarge } from '$lib/server/api/errors';
-import { MAX_UPLOAD_BYTES } from '$lib/server/import/safety';
-import { asRowId } from '$lib/ids';
+// #lib/server/api/files, because a file's area is the record it hangs off.
+import { answering, apiError, grantOf, json } from '#lib/server/api/respond.ts';
+import { attachFile, listAttached } from '#lib/server/api/files.ts';
+import { bodyTooLarge } from '#lib/server/api/errors.ts';
+import { MAX_UPLOAD_BYTES } from '#lib/server/import/safety.ts';
+import { asRowId } from '#lib/ids.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ url, locals }) =>

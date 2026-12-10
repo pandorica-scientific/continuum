@@ -4,11 +4,11 @@
 	 * One bottling in the grid. A row is not one physical bottle, so the card
 	 * carries a count as well as a state ("3 sealed, 1 open" vs "4 sealed").
 	 */
-	import { drinkPhase, phaseHue, phaseWord } from '$lib/life/collections/drink-by';
-	import { stateOf } from '$lib/life/collections/ownership';
-	import { typeWord } from '$lib/life/collections/types';
-	import BottleArt from '$lib/life/collections/BottleArt.svelte';
-	import type { EnumValue } from '$lib/enums';
+	import { drinkPhase, phaseHue, phaseWord } from '#lib/life/collections/drink-by.ts';
+	import { stateOf } from '#lib/life/collections/ownership.ts';
+	import { typeWord } from '#lib/life/collections/types.ts';
+	import BottleArt from '#lib/life/collections/BottleArt.svelte';
+	import type { EnumValue } from '#lib/enums.ts';
 
 	interface Props {
 		href: string;
@@ -75,9 +75,9 @@
 		{#if facts.length}
 			<p class="facts">
 				{#each facts as fact, at (fact)}
-					{#if at > 0}<span class="dot" aria-hidden="true">·</span>{/if}<span class="mono"
-						>{fact}</span
-					>
+					{#if at > 0}<span class="dot" aria-hidden="true">·</span>{/if}<span class="mono">
+						{fact}
+					</span>
 				{/each}
 			</p>
 		{/if}
@@ -122,7 +122,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: var(--space-6) 14px 14px;
+		padding: var(--space-6) var(--space-7) var(--space-7);
 		flex: 1;
 	}
 	h3 {

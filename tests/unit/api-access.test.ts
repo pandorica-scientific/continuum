@@ -14,11 +14,11 @@ const GRANTS: Record<string, { access: 'read' | 'read-write'; areas: string[] | 
 	emptied: { access: 'read', areas: [] }
 };
 
-vi.mock('$lib/server/api/tokens', () => ({
+vi.mock('#lib/server/api/tokens.ts', () => ({
 	verifyToken: vi.fn(async (raw: string | null) => (raw ? (GRANTS[raw] ?? null) : null))
 }));
 
-const { authorizeApiRequest } = await import('$lib/server/api/respond');
+const { authorizeApiRequest } = await import('#lib/server/api/respond.ts');
 
 function call(
 	method: string,

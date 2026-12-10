@@ -10,16 +10,23 @@
 import { extname } from 'node:path';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { account, document, documentType, shelf, tag, tagLink } from '$lib/server/db/schema';
-import { hashBytes, saveUploadBytes } from '$lib/server/system/files';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { attachmentKind } from '$lib/tax';
-import type { AboutDocument } from '$lib/server/documents/targets';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	account,
+	document,
+	documentType,
+	shelf,
+	tag,
+	tagLink
+} from '#lib/server/db/schema/index.ts';
+import { hashBytes, saveUploadBytes } from '#lib/server/system/files.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { attachmentKind } from '#lib/tax.ts';
+import type { AboutDocument } from '#lib/server/documents/targets.ts';
 import { ingestReport, parseBrokerReport, type BrokerIngestResult } from './ingest';
 
 /**

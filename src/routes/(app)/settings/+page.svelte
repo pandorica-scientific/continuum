@@ -5,26 +5,27 @@
 		messageFromActionResult,
 		shouldCloseAfterAction,
 		submitAction
-	} from '$lib/actions/result';
+	} from '#lib/actions/result.ts';
 	import { deserialize } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import { SETUP_GUIDES } from '$lib/calendar/setup-steps';
-	import Field from '$lib/components/Field.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import { SETUP_GUIDES } from '#lib/calendar/setup-steps.ts';
+	import Field from '#lib/components/Field.svelte';
 	import { goto } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import Switch from '$lib/components/Switch.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import PeopleSettings from '$lib/components/PeopleSettings.svelte';
-	import { modules } from '$lib/modules/registry';
-	import { API_AREA_OPTIONS, describeReach } from '$lib/api/areas';
-	import type { EnumValue } from '$lib/enums';
-	import { passwordHint } from '$lib/password-policy';
-	import { currencyLabel } from '$lib/currencies';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import Switch from '#lib/components/Switch.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import PeopleSettings from '#lib/components/PeopleSettings.svelte';
+	import { modules } from '#lib/modules/registry.ts';
+	import { API_AREA_OPTIONS, describeReach } from '#lib/api/areas.ts';
+	import type { EnumValue } from '#lib/enums.ts';
+	import { passwordHint } from '#lib/password-policy.ts';
+	import { currencyLabel } from '#lib/currencies.ts';
 
 	let { data, form } = $props();
 
@@ -97,8 +98,8 @@
 	);
 
 	function select(key: string) {
-		// replaceState: flipping between sections is not nine entries of history.
-		void goto(`?section=${key}`, { replaceState: true, noScroll: true, keepFocus: true });
+		// replace: flipping between sections is not nine entries of history.
+		void goto(`?section=${key}`, { replace: true, reset: false });
 	}
 
 	// The Google callback redirects back with its outcome in the query string.
@@ -280,7 +281,7 @@
 	$effect(() => {
 		if (!watchBackup) return;
 		const timer = setInterval(() => {
-			void invalidateAll().then(() => {
+			void refreshAll().then(() => {
 				if (looksSinceAsked !== null) looksSinceAsked += 1;
 			});
 		}, 1000);
@@ -296,7 +297,7 @@
 		disabled={checkingLeaf === leaf.id}
 		onclick={() => askToDelete(leaf)}
 	>
-		✕
+		<Icon name="close" size={12} />
 	</button>
 {/snippet}
 
@@ -520,9 +521,9 @@
 					required
 				/>
 				<input name="confirmPassword" type="password" placeholder="Repeat new password" required />
-				<button type="submit" class="btn"
-					>{data.hasPassword ? 'Change password' : 'Set password'}</button
-				>
+				<button type="submit" class="btn">
+					{data.hasPassword ? 'Change password' : 'Set password'}
+				</button>
 			</form>
 			{#if form?.passwordChanged}
 				<p class="ok-note">Password saved. Every other signed-in device has been signed out.</p>
@@ -816,7 +817,7 @@
 							</form>
 							<form method="POST" action="?/disconnectCalendar" use:enhance>
 								<input type="hidden" name="id" value={account.id} />
-								<button class="btn danger" type="submit">Disconnect</button>
+								<button class="btn btn-danger" type="submit">Disconnect</button>
 							</form>
 						</div>
 					</div>
@@ -1242,9 +1243,9 @@
 				{#if deletingLeaf.transactions > 0}
 					<strong>{deletingLeaf.transactions}</strong>
 					{deletingLeaf.transactions === 1 ? 'transaction' : 'transactions'}
-				{/if}{#if deletingLeaf.splits > 0}{deletingLeaf.transactions > 0 ? ', ' : ''}<strong
-						>{deletingLeaf.splits}</strong
-					>
+				{/if}{#if deletingLeaf.splits > 0}{deletingLeaf.transactions > 0 ? ', ' : ''}<strong>
+						{deletingLeaf.splits}
+					</strong>
 					{deletingLeaf.splits === 1
 						? 'split line'
 						: 'split lines'}{/if}{#if deletingLeaf.rules > 0}{deletingLeaf.transactions +
@@ -1283,7 +1284,7 @@
 	.settings-grid {
 		display: grid;
 		grid-template-columns: 200px minmax(0, 1fr);
-		gap: 26px;
+		gap: var(--space-11);
 		align-items: start;
 	}
 	.sec-nav {
@@ -1324,7 +1325,7 @@
 	.pane {
 		display: flex;
 		flex-direction: column;
-		gap: 26px;
+		gap: var(--space-11);
 		min-width: 0;
 	}
 
@@ -1426,7 +1427,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 		border-top: 1px solid var(--bd);
 	}
 	.tx-head {
@@ -1458,7 +1459,7 @@
 		flex-wrap: wrap;
 		gap: var(--space-4);
 		align-items: center;
-		padding-left: 24px;
+		padding-left: var(--space-11);
 	}
 	.tx-leaf {
 		display: inline-flex;
@@ -1466,16 +1467,20 @@
 		gap: var(--space-3);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-pill);
-		padding: 3px 6px 3px 11px;
+		padding: var(--space-1) var(--space-3) var(--space-1) var(--space-5);
 		font-size: var(--text-sm);
 	}
 	.tx-leaf button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
 		background: none;
 		border: 0;
 		color: var(--fg3);
 		cursor: pointer;
-		font-size: var(--text-xs);
-		padding: 0 3px;
 	}
 	.tx-add-leaf,
 	.tx-add-group {
@@ -1485,7 +1490,7 @@
 		flex-wrap: wrap;
 	}
 	.tx-add-group {
-		padding-top: 12px;
+		padding-top: var(--space-6);
 		border-top: 1px solid var(--bd);
 	}
 	.calendar-notice {
@@ -1549,20 +1554,20 @@
 	.warn {
 		display: block;
 		color: var(--red);
-		margin-bottom: 6px;
+		margin-bottom: var(--space-3);
 	}
 
 	.steps {
 		margin: 0;
-		padding-left: 18px;
+		padding-left: var(--space-9);
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 	}
 
 	.docs {
 		display: block;
-		margin-top: 6px;
+		margin-top: var(--space-3);
 		color: var(--fg3);
 	}
 
@@ -1627,7 +1632,7 @@
 	.token-add label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 		flex: 1 1 220px;
@@ -1785,11 +1790,11 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
 		gap: var(--space-4);
-		padding-top: 11px;
+		padding-top: var(--space-5);
 		border-top: 1px solid var(--bd);
 	}
 	.ok-note {
-		margin: 8px 0 0;
+		margin: var(--space-4) 0 0;
 		font-size: var(--text-sm);
 		color: var(--green);
 	}

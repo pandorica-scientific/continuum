@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The areas an API token can be limited to, as Settings offers them.
 
-import { ENUMS, isEnumValue, type EnumValue } from '$lib/enums';
-import { MODULES } from '$lib/modules/registry';
+import { ENUMS, isEnumValue, type EnumValue } from '#lib/enums.ts';
+import { MODULES } from '#lib/modules/registry.ts';
 
 type ApiArea = EnumValue<'api_token.area'>;
 

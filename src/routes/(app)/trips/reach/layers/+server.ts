@@ -4,8 +4,8 @@
  * looking at. Cut out of the world's worth on the server, so a map of one
  * corner of a continent does not download the planet's motorways.
  */
-import { error, json } from '@sveltejs/kit';
-import { driveLayers, parseBox } from '$lib/server/life/drive';
+import { error } from '@sveltejs/kit';
+import { driveLayers, parseBox } from '#lib/server/life/drive.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {
@@ -15,5 +15,5 @@ export const GET: RequestHandler = async ({ url }) => {
 	const layers = await driveLayers(box);
 	if (!layers) error(503, 'The roads and cities have not been fetched.');
 
-	return json(layers, { headers: { 'cache-control': 'private, max-age=86400' } });
+	return Response.json(layers, { headers: { 'cache-control': 'private, max-age=86400' } });
 };

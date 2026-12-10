@@ -4,25 +4,26 @@
 	// transactions page via the URL since they're fetched per month.
 	import { deserialize } from '$app/forms';
 	import { page } from '$app/state';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import ListPager from '$lib/components/ListPager.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import ListPager from '#lib/components/ListPager.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import PageSize, {
 		DEFAULT_LIST_PAGE_SIZE,
 		LIST_PAGE_SIZES
-	} from '$lib/components/PageSize.svelte';
-	import type { Column, Group } from '$lib/components/data-table';
-	import ReceiptsDialog from '$lib/components/ReceiptsDialog.svelte';
-	import SplitDialog from '$lib/components/SplitDialog.svelte';
-	import TransactionRow from '$lib/components/TransactionRow.svelte';
-	import { REVIEW_LABELS } from '$lib/transactions/filter';
+	} from '#lib/components/PageSize.svelte';
+	import type { Column, Group } from '#lib/components/data-table.ts';
+	import ReceiptsDialog from '#lib/components/ReceiptsDialog.svelte';
+	import SplitDialog from '#lib/components/SplitDialog.svelte';
+	import TransactionRow from '#lib/components/TransactionRow.svelte';
+	import { REVIEW_LABELS } from '#lib/transactions/filter.ts';
 	// Type only — erased at compile time, so the server module is never pulled
 	// into the browser bundle.
-	import type { CandidateDocument } from '$lib/server/documents/targets';
+	import type { CandidateDocument } from '#lib/server/documents/targets.ts';
 
 	let { data, form } = $props();
 
@@ -248,7 +249,7 @@
 			{#each carried as [key, value] (key)}
 				<input type="hidden" name={key} {value} />
 			{/each}
-			<label class="search">
+			<label class="search-box">
 				<Icon name="search" size={15} />
 				<input
 					type="search"
@@ -262,7 +263,7 @@
 		<div class="chips-row" role="group" aria-label="Quick filters">
 			{#each QUICK as chip (chip.label)}
 				<a
-					class="chip"
+					class="filter-chip"
 					class:on={chip.on(data.filter)}
 					aria-current={chip.on(data.filter) ? 'true' : undefined}
 					style:--chip-hue="var({chip.hue})"
@@ -298,7 +299,9 @@
 			<div class="active-filters">
 				<span class="chip">
 					<span>Group: {data.groupLabel}</span>
-					<a class="chip-x" href={data.clearGroupHref} aria-label="Clear the group filter">✕</a>
+					<a class="chip-x" href={data.clearGroupHref} aria-label="Clear the group filter">
+						<Icon name="close" size={12} />
+					</a>
 				</span>
 			</div>
 		{/if}
@@ -454,9 +457,9 @@
 			{@const m = monthOf(group)}
 			<span class="month">
 				<!-- 34px tile, not a bare glyph — at 9px the chevron wasn't a usable target. -->
-				<span class="chevron" class:open={group.open} aria-hidden="true"
-					>{group.open ? '▾' : '▸'}</span
-				>
+				<span class="chevron" class:open={group.open} aria-hidden="true">
+					<Icon name="chevronRight" size={14} />
+				</span>
 				<span class="m-name">
 					<span class="m-label">{m.label}</span>
 					<span class="c-sub">
@@ -496,23 +499,21 @@
 
 		{#snippet aside(group)}
 			{#if data.rows.length === 0}
-				<span class="empty-month">Nothing in {monthOf(group).label} matches the filters above.</span
-				>
+				<span class="empty-month">
+					Nothing in {monthOf(group).label} matches the filters above.
+				</span>
 			{/if}
 			<!-- Links, not a posting control — page size lives in the URL like the rest of this view. -->
-			<span class="per-page" role="group" aria-label="Transactions per page">
-				{#each data.pageSizes as p (p.size)}
-					<a
-						class="per"
-						class:active={p.active}
-						href={p.href}
-						data-sveltekit-noscroll
-						aria-current={p.active ? 'true' : undefined}
-					>
-						{p.size}
-					</a>
-				{/each}
-			</span>
+			<Segmented
+				size="sm"
+				label="Transactions per page"
+				value={String(data.pageSize)}
+				options={data.pageSizes.map((p) => ({
+					value: String(p.size),
+					label: String(p.size),
+					href: p.href
+				}))}
+			/>
 			<span class="mono range">
 				{#if data.monthTotal > 0}
 					{rowFrom}–{rowTo} of {data.monthTotal}
@@ -521,18 +522,24 @@
 			{#if data.pageCount > 1}
 				<span class="nav">
 					<a
-						class="btn small"
+						class="btn btn-sm"
 						class:disabled={data.filter.page <= 1}
 						href={data.prevHref}
-						data-sveltekit-noscroll>← Newer</a
+						data-sveltekit-reset="false"
 					>
+						<Icon name="chevronLeft" size={14} />
+						Newer
+					</a>
 					<span class="mono">Page {data.filter.page} of {data.pageCount}</span>
 					<a
-						class="btn small"
+						class="btn btn-sm"
 						class:disabled={data.filter.page >= data.pageCount}
 						href={data.nextHref}
-						data-sveltekit-noscroll>Older →</a
+						data-sveltekit-reset="false"
 					>
+						Older
+						<Icon name="chevronRight" size={14} />
+					</a>
 				</span>
 			{/if}
 		{/snippet}
@@ -604,71 +611,16 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.quick-search {
 		display: contents;
 	}
-	.search {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		flex: 1 1 220px;
-		min-width: 0;
-		max-width: 320px;
-		height: 38px;
-		padding: 0 var(--space-6);
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-ctl);
-		background: var(--card);
-		color: var(--fg3);
-	}
-	.search input {
-		border: 0;
-		background: none;
-		padding: 0;
-		min-height: 0;
-		flex: 1;
-		min-width: 0;
-		color: var(--fg1);
-	}
-	.search input:focus {
-		outline: none;
-	}
-	.search:focus-within {
-		outline: 2px solid var(--blue);
-		outline-offset: 2px;
-	}
 	.chips-row {
 		display: flex;
 		gap: var(--space-3);
 		flex-wrap: wrap;
-	}
-	.chips-row .chip {
-		display: inline-flex;
-		align-items: center;
-		height: 32px;
-		padding: 0 var(--space-6);
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-pill);
-		background: var(--card);
-		color: var(--fg2);
-		font-size: var(--text-sm);
-		white-space: nowrap;
-		transition:
-			background-color var(--dur) var(--ease),
-			border-color var(--dur) var(--ease);
-	}
-	.chips-row .chip:hover {
-		background: var(--surface-2);
-		text-decoration: none;
-	}
-	.chips-row .chip.on {
-		background: color-mix(in srgb, var(--chip-hue) 16%, transparent);
-		border-color: color-mix(in srgb, var(--chip-hue) 45%, transparent);
-		color: var(--fg1);
-		font-weight: 600;
 	}
 	.filters {
 		display: flex;
@@ -684,7 +636,7 @@
 	.filters label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -695,9 +647,9 @@
 	.f-check {
 		flex-direction: row;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-3);
 		align-self: end;
-		padding-bottom: 8px;
+		padding-bottom: var(--space-4);
 	}
 	.f-check input {
 		width: auto;
@@ -716,20 +668,26 @@
 	.chip {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-4);
+		gap: var(--space-2);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
 		background: var(--card2);
-		padding: 3px 11px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
 		font-size: var(--text-sm);
 		color: var(--fg2);
 	}
 	.chip-x {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		border-radius: var(--radius-pill);
 		color: var(--fg3);
-		line-height: 1;
 		text-decoration: none;
 	}
 	.chip-x:hover {
+		background: var(--surface-2);
 		color: var(--fg1);
 		text-decoration: none;
 	}
@@ -792,6 +750,12 @@
 		background: color-mix(in srgb, var(--teal) var(--tile-alpha-active), transparent);
 		color: var(--teal);
 	}
+	.chevron :global(svg) {
+		transition: transform var(--dur) var(--ease);
+	}
+	.chevron.open :global(svg) {
+		transform: rotate(90deg);
+	}
 	.c-value {
 		font-size: var(--text-md);
 	}
@@ -851,32 +815,8 @@
 		font-size: var(--text-sm);
 	}
 	.nav .disabled {
-		opacity: 0.4;
+		opacity: 0.45;
 		pointer-events: none;
-	}
-	.per-page {
-		display: inline-flex;
-		align-items: center;
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-pill);
-		overflow: hidden;
-	}
-	.per {
-		font-size: var(--text-xs);
-		color: var(--fg3);
-		text-decoration: none;
-		padding: 3px 9px;
-	}
-	.per + .per {
-		border-left: 1px solid var(--bd);
-	}
-	.per:hover {
-		color: var(--fg1);
-		text-decoration: none;
-	}
-	.per.active {
-		background: var(--card2);
-		color: var(--fg1);
 	}
 	@media (max-width: 640px) {
 		.f-wide {

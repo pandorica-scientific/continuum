@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { makeCalDavProvider } from '$lib/server/calendar/sync/icloud';
-import { calendarProviderKinds } from '$lib/server/calendar/sync/provider';
-import { toIcs } from '$lib/server/calendar/sync/ical';
-import type { EventSeries } from '$lib/server/calendar/series';
+import { makeCalDavProvider } from '#lib/server/calendar/sync/icloud.ts';
+import { calendarProviderKinds } from '#lib/server/calendar/sync/provider.ts';
+import { toIcs } from '#lib/server/calendar/sync/ical.ts';
+import type { EventSeries } from '#lib/server/calendar/series.ts';
 
 const config = {
 	username: 'someone@icloud.com',
@@ -349,7 +349,7 @@ describe('pushing', () => {
 
 describe('registration', () => {
 	it('registers itself with fields the settings form can render', async () => {
-		await import('$lib/server/calendar/sync/icloud');
+		await import('#lib/server/calendar/sync/icloud.ts');
 		const kind = calendarProviderKinds().find((k) => k.id === 'icloud');
 		expect(kind).toBeDefined();
 		expect(kind!.fields.map((f) => f.key)).toContain('password');

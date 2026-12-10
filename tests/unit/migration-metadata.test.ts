@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { is } from 'drizzle-orm';
 import { PgTable, getTableConfig } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 
 interface DrizzleSnapshot {
 	tables: Record<

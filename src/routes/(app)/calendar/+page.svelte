@@ -1,14 +1,14 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import Switch from '$lib/components/Switch.svelte';
+	import Switch from '#lib/components/Switch.svelte';
 	import { goto } from '$app/navigation';
-	import { selectedDayForMonth } from '$lib/ui/state';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import EventDialog from '$lib/components/EventDialog.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
+	import { selectedDayForMonth } from '#lib/ui/state.ts';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import EventDialog from '#lib/components/EventDialog.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
 
 	let { data, form } = $props();
 
@@ -136,13 +136,13 @@
 <section class="layout">
 	<div class="card cal">
 		<div class="cal-head">
-			<button type="button" class="btn" onclick={() => goto(`?m=${data.prev}`, { noScroll: true })}
-				>←</button
-			>
+			<button type="button" class="btn" onclick={() => goto(`?m=${data.prev}`, { reset: false })}>
+				←
+			</button>
 			<span class="month">{data.monthLabel}</span>
-			<button type="button" class="btn" onclick={() => goto(`?m=${data.next}`, { noScroll: true })}
-				>→</button
-			>
+			<button type="button" class="btn" onclick={() => goto(`?m=${data.next}`, { reset: false })}>
+				→
+			</button>
 			<span class="count">
 				{ledgerCount + ourCount} events · {ourCount} yours, {ledgerCount} from the ledger
 			</span>
@@ -334,20 +334,20 @@
 
 	.warn {
 		display: block;
-		margin-bottom: 6px;
+		margin-bottom: var(--space-3);
 	}
 
 	.steps {
 		margin: 0;
-		padding-left: 18px;
+		padding-left: var(--space-9);
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 	}
 
 	.docs {
 		display: block;
-		margin-top: 6px;
+		margin-top: var(--space-3);
 		color: var(--fg3);
 	}
 
@@ -366,7 +366,7 @@
 	}
 
 	.e-marker {
-		margin-right: 5px;
+		margin-right: var(--space-2);
 	}
 
 	.e-time {
@@ -413,7 +413,7 @@
 		border: 1px solid var(--bd);
 		background: var(--card);
 		border-radius: 20px;
-		padding: 6px 13px;
+		padding: var(--space-3) var(--space-6);
 		font-size: var(--text-sm);
 		color: var(--fg2);
 	}
@@ -459,7 +459,7 @@
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(7, minmax(0, 1fr));
-		gap: 5px;
+		gap: var(--space-2);
 	}
 	.weekday {
 		font-size: var(--text-2xs);
@@ -467,14 +467,14 @@
 		text-transform: uppercase;
 		color: var(--fg3);
 		text-align: center;
-		padding-bottom: 3px;
+		padding-bottom: var(--space-1);
 	}
 	.day {
 		min-height: 64px;
 		border: 1px solid var(--bd);
 		background: var(--card);
 		border-radius: var(--radius-lg);
-		padding: 6px 7px 7px;
+		padding: var(--space-3) var(--space-3) var(--space-3);
 		transition:
 			background-color var(--dur) var(--ease),
 			border-color var(--dur) var(--ease);
@@ -507,7 +507,7 @@
 	}
 	.dots {
 		display: flex;
-		gap: 3px;
+		gap: var(--space-1);
 		flex-wrap: wrap;
 	}
 	.dots .dot {
@@ -519,14 +519,14 @@
 		flex-direction: column;
 		gap: var(--space-1);
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.event {
 		display: grid;
 		grid-template-columns: 30px 9px minmax(0, 1fr) auto;
 		align-items: baseline;
-		gap: 11px;
-		padding: 9px 2px;
+		gap: var(--space-5);
+		padding: var(--space-4) var(--space-1);
 		border-top: 1px solid var(--bd);
 	}
 	.event .dot {
@@ -560,9 +560,9 @@
 	.rule {
 		display: grid;
 		grid-template-columns: 38px minmax(0, 1fr);
-		gap: 11px;
+		gap: var(--space-5);
 		align-items: center;
-		padding: 8px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--bd);
 	}
 	.r-text {
@@ -583,7 +583,7 @@
 		grid-template-columns: 20px minmax(0, 1fr) auto;
 		gap: var(--space-5);
 		align-items: center;
-		padding: 8px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--bd);
 	}
 	.f-text {

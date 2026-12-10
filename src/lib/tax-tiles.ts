@@ -11,9 +11,9 @@
  * An empty record still draws four tiles, each reading `—`, so the page
  * doesn't jump as soon as one year arrives.
  */
-import type { Tile } from '$lib/components/tiles';
-import { displayCurrency, formatMinor } from '$lib/money';
-import { blendedRatePct, type YearRow } from '$lib/tax';
+import type { Tile } from '#lib/components/tiles.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
+import { blendedRatePct, type YearRow } from '#lib/tax.ts';
 
 export interface SerialisedYear {
 	year: number;

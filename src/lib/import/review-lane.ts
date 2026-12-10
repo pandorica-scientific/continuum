@@ -40,7 +40,7 @@ export interface LaneStyle {
  * place each and a rename should show up here as a lane going quiet, not as a
  * silent partial match. All three are spelled out inline rather than
  * imported, because this module is also loaded by the Import page's client
- * bundle and their owners live under `$lib/server`, out of client code's
+ * bundle and their owners live under `#lib/server`, out of client code's
  * reach. Keep them in step by hand with `src/lib/server/import/transfer-decisions.ts`
  * (the first two reasons) and `src/lib/server/splits/index.ts` (the third).
  */

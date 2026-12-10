@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as XLSX from 'xlsx';
-import { contributions, parseXtb } from '$lib/server/invest/xtb';
+import { contributions, parseXtb } from '#lib/server/invest/xtb.ts';
 
 // A synthetic workbook mirroring the real report's structure exactly.
 function makeReport(): Uint8Array {
@@ -283,7 +283,7 @@ describe('parseXtb', () => {
 
 describe('costValueSeries via buildSeries', () => {
 	it('reconstructs value between snapshots: cash + open book + realised gains', async () => {
-		const { buildSeries } = await import('$lib/server/invest/series');
+		const { buildSeries } = await import('#lib/server/invest/series.ts');
 		// Jan: deposit 10 000. Feb: buy position A for 4 000 (cash 6 000, book
 		// 4 000 → value still 10 000). Apr: sell A for 5 000 (realised +1 000 →
 		// value 11 000). Jun: snapshot says market value 12 000.
@@ -318,7 +318,7 @@ describe('costValueSeries via buildSeries', () => {
 	});
 
 	it('uses the broker currency minor-unit scale', async () => {
-		const { buildSeries } = await import('$lib/server/invest/series');
+		const { buildSeries } = await import('#lib/server/invest/series.ts');
 		const series = buildSeries(
 			[{ at: '2026-01-05', amountMinor: 1000n }],
 			[{ day: '2026-01-31', valueMinor: 1500n }],

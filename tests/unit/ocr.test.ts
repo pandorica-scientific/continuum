@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ocrAvailable, renderPdfPages } from '$lib/server/ocr';
-import { ocrPdf } from '$lib/server/import/ocr';
-import { gridsFromRhythm } from '$lib/server/import/tabular/rhythm';
-import { chooseGrid, detectRegions } from '$lib/server/import/tabular/regions';
-import { readTabular } from '$lib/server/import/tabular/statement';
-import { proveStatement } from '$lib/server/import/proof';
+import { ocrAvailable, renderPdfPages } from '#lib/server/ocr/index.ts';
+import { ocrPdf } from '#lib/server/import/ocr.ts';
+import { gridsFromRhythm } from '#lib/server/import/tabular/rhythm.ts';
+import { chooseGrid, detectRegions } from '#lib/server/import/tabular/regions.ts';
+import { readTabular } from '#lib/server/import/tabular/statement.ts';
+import { proveStatement } from '#lib/server/import/proof.ts';
 
 /**
  * Reading a statement from pixels, end to end. Guards against table-reconstruction

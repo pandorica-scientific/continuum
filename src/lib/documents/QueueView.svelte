@@ -8,13 +8,18 @@
 	// lane decides what the paper probably is. A rule proposal pre-answers all
 	// three and stays visible until somebody agrees with it.
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import TagField from '$lib/components/TagField.svelte';
-	import { documentFileHref, fileKindForExt } from '$lib/ui/file-viewer';
-	import { ALL_TYPES, EXPIRY_VERBS, EXPIRY_VERB_MEANINGS, typeOptionsFor } from '$lib/documents';
-	import IdentityFields from '$lib/documents/IdentityFields.svelte';
-	import { typeLabels } from '$lib/documents/view';
-	import type { QueuePayload } from '$lib/server/documents/queue-load';
+	import Icon from '#lib/components/Icon.svelte';
+	import TagField from '#lib/components/TagField.svelte';
+	import { documentFileHref, fileKindForExt } from '#lib/ui/file-viewer.ts';
+	import {
+		ALL_TYPES,
+		EXPIRY_VERBS,
+		EXPIRY_VERB_MEANINGS,
+		typeOptionsFor
+	} from '#lib/documents/index.ts';
+	import IdentityFields from '#lib/documents/IdentityFields.svelte';
+	import { typeLabels } from '#lib/documents/view.ts';
+	import type { QueuePayload } from '#lib/server/documents/queue-load.ts';
 
 	let {
 		queue,
@@ -283,8 +288,9 @@
 				<TagField known={knownTags} />
 			</div>
 
-			<label class="field"><span class="eyebrow">Note</span><textarea name="note"></textarea></label
-			>
+			<label class="field">
+				<span class="eyebrow">Note</span><textarea name="note"></textarea>
+			</label>
 
 			<div class="foot">
 				<button type="submit" class="btn btn-primary">File it</button>
@@ -307,7 +313,7 @@
 					</button>
 				{/if}
 				{#if confirmingDelete}
-					<button type="submit" class="btn danger" formaction="?/deleteDocument">
+					<button type="submit" class="btn btn-danger" formaction="?/deleteDocument">
 						Delete for good
 					</button>
 					<button type="button" class="btn" onclick={() => (confirmingDelete = false)}>
@@ -457,10 +463,6 @@
 		flex-wrap: wrap;
 		border-top: 1px solid var(--bd);
 		padding-top: var(--space-6);
-	}
-	.danger {
-		border-color: var(--red);
-		color: var(--red);
 	}
 	.ghost-danger {
 		margin-left: auto;

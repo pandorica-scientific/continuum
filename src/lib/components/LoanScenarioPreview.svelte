@@ -1,9 +1,9 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import LoanSchedule from '$lib/charts/LoanSchedule.svelte';
-	import type { YearAgg } from '$lib/loans/simulate';
-	import { comparisonBars } from '$lib/loans/scenario';
-	import { formatMinor } from '$lib/money';
+	import LoanSchedule from '#lib/charts/LoanSchedule.svelte';
+	import type { YearAgg } from '#lib/loans/simulate.ts';
+	import { comparisonBars } from '#lib/loans/scenario.ts';
+	import { formatMinor } from '#lib/money.ts';
 
 	type Projection = {
 		years: YearAgg[];
@@ -62,7 +62,7 @@
 		background: var(--card2);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
-		padding: 13px 15px;
+		padding: var(--space-6) var(--space-7);
 	}
 	.p-head {
 		display: flex;

@@ -4,9 +4,9 @@ import {
 	makeGoogleProvider,
 	toGoogleEvents,
 	type GoogleEvent
-} from '$lib/server/calendar/sync/google';
-import { calendarProviderKinds } from '$lib/server/calendar/sync/provider';
-import { hashSeries, type EventSeries, type SeriesException } from '$lib/server/calendar/series';
+} from '#lib/server/calendar/sync/google.ts';
+import { calendarProviderKinds } from '#lib/server/calendar/sync/provider.ts';
+import { hashSeries, type EventSeries, type SeriesException } from '#lib/server/calendar/series.ts';
 
 const config = {
 	clientId: 'cid',
@@ -520,7 +520,7 @@ describe('pushing', () => {
 
 describe('registration', () => {
 	it('registers with the fields the settings form needs', async () => {
-		await import('$lib/server/calendar/sync/google');
+		await import('#lib/server/calendar/sync/google.ts');
 		const kind = calendarProviderKinds().find((k) => k.id === 'google');
 		expect(kind).toBeDefined();
 		expect(kind!.fields.map((f) => f.key)).toEqual(['clientId', 'clientSecret']);

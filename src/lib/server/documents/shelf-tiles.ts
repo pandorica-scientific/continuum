@@ -3,17 +3,23 @@
  * The figures a shelf's summary band shows, counted once.
  *
  * One flat shape for every shelf rather than a query per shelf; WHICH three a
- * shelf shows lives in `$lib/documents/shelf-tiles`. This module fills what a
+ * shelf shows lives in `#lib/documents/shelf-tiles.ts`. This module fills what a
  * document row can answer and leaves the rest — e.g. `missing` — to the
  * loader that owns that fact.
  */
 import { eq, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { document, documentLink, documentType, entity, shelf } from '$lib/server/db/schema';
-import { SOON_DAYS } from '$lib/documents/view';
-import { daysBetween } from '$lib/dates';
-import { EMPTY_FACTS, type ShelfFacts } from '$lib/documents/shelf-tiles';
-import { templateEngine } from '$lib/documents/templates';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	document,
+	documentLink,
+	documentType,
+	entity,
+	shelf
+} from '#lib/server/db/schema/index.ts';
+import { SOON_DAYS } from '#lib/documents/view.ts';
+import { daysBetween } from '#lib/dates.ts';
+import { EMPTY_FACTS, type ShelfFacts } from '#lib/documents/shelf-tiles.ts';
+import { templateEngine } from '#lib/documents/templates.ts';
 import type { ShelfRow } from './shelves';
 
 /** A lapsed document stays red for a month, then falls quiet. */

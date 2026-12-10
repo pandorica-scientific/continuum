@@ -16,11 +16,11 @@ import {
 	snapLimitMetres,
 	type LonLat,
 	type Measured
-} from '$lib/life/reach/grid';
-import { chargerWithin, evMinutes, evModel, lastLegKm, type EvCar } from '$lib/life/reach/ev';
-import { bandAreas } from '$lib/life/reach/contour';
-import { survey } from '$lib/life/reach/survey';
-import { boxOf, durationLabel, placeLabels, zoomToFit } from '$lib/life/reach/draw';
+} from '#lib/life/reach/grid.ts';
+import { chargerWithin, evMinutes, evModel, lastLegKm, type EvCar } from '#lib/life/reach/ev.ts';
+import { bandAreas } from '#lib/life/reach/contour.ts';
+import { survey } from '#lib/life/reach/survey.ts';
+import { boxOf, durationLabel, placeLabels, zoomToFit } from '#lib/life/reach/draw.ts';
 
 const PRAGUE: LonLat = { lon: 14.42, lat: 50.09 };
 

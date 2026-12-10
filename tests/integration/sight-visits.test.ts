@@ -11,8 +11,14 @@
  * bug: somebody can see a sight on a layover without counting the country.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { sightVisit, visit } from '$lib/server/db/schema';
-import { applyPlaces, markSeen, seenIn, unmarkSeen, type PlaceSeed } from '$lib/server/life/places';
+import { sightVisit, visit } from '#lib/server/db/schema/index.ts';
+import {
+	applyPlaces,
+	markSeen,
+	seenIn,
+	unmarkSeen,
+	type PlaceSeed
+} from '#lib/server/life/places.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 let harness: Harness;

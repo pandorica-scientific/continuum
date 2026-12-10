@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { DOCUMENT_ACCEPT, UPLOAD_EXTENSIONS, mergePicked } from '$lib/uploads';
-import { admitsImages, admitsPdf } from '$lib/scan/core/accept';
+import { DOCUMENT_ACCEPT, UPLOAD_EXTENSIONS, mergePicked } from '#lib/uploads.ts';
+import { admitsImages, admitsPdf } from '#lib/scan/core/accept.ts';
 
 describe('what a document upload accepts', () => {
 	it('offers both capture buttons', () => {

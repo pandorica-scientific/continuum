@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
-import { documentLink, loanFixationPeriod, tenancy } from '$lib/server/db/schema';
+import { documentLink, loanFixationPeriod, tenancy } from '#lib/server/db/schema/index.ts';
 
-import { buildBriefing } from '$lib/server/briefing';
-import { generateEvents } from '$lib/server/calendar';
-import { setSetting } from '$lib/server/settings';
+import { buildBriefing } from '#lib/server/briefing/index.ts';
+import { generateEvents } from '#lib/server/calendar/index.ts';
+import { setSetting } from '#lib/server/settings/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeLoan, makeProperty } from './fixtures';
 
@@ -18,11 +18,7 @@ import { makeDocument, makeLoan, makeProperty } from './fixtures';
  * singleton, not a handle, so it must be pointed at this harness —
  * `generateEvents` takes an explicit handle and needs none of this.
  */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

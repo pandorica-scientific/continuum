@@ -14,7 +14,7 @@
  * Pure, and its own file, because the rule is one sentence and the screens
  * that ask it should not each answer it differently.
  */
-import { daysBetween } from '$lib/dates';
+import { daysBetween } from '#lib/dates.ts';
 
 /**
  * Days before a balance is worth marking as old.

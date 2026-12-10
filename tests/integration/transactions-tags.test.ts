@@ -1,10 +1,16 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
-import { deleteTag, loadTagsFor, setTransactionTags, tagTotals, tagUsage } from '$lib/server/tags';
-import { registerMonths, registerPage } from '$lib/server/transactions';
-import { DEFAULT_PAGE_SIZE } from '$lib/transactions/filter';
-import { UNCATEGORISED, type RegisterFilter } from '$lib/transactions/filter';
+import {
+	deleteTag,
+	loadTagsFor,
+	setTransactionTags,
+	tagTotals,
+	tagUsage
+} from '#lib/server/tags/index.ts';
+import { registerMonths, registerPage } from '#lib/server/transactions/index.ts';
+import { DEFAULT_PAGE_SIZE } from '#lib/transactions/filter.ts';
+import { UNCATEGORISED, type RegisterFilter } from '#lib/transactions/filter.ts';
 
 let harness: Harness;
 let testDb: TestDb;

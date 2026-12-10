@@ -12,9 +12,13 @@
 import { createStamp, destinations, renderStamp, symbols } from './stamps/index.mjs';
 import { createRecipeArtwork, renderRecipeDefinition } from './dishes/index.mjs';
 import { bottles, renderBottle } from './bottles/index.mjs';
-import type { EnumValue } from '$lib/enums';
-import { COUNTRY_PALETTE, countryColour, type CountryColour } from '$lib/life/geo/country-colour';
-import { COUNTRY_COLOURS } from '$lib/life/geo/country-colour-table';
+import type { EnumValue } from '#lib/enums.ts';
+import {
+	COUNTRY_PALETTE,
+	countryColour,
+	type CountryColour
+} from '#lib/life/geo/country-colour.ts';
+import { COUNTRY_COLOURS } from '#lib/life/geo/country-colour-table.ts';
 
 /**
  * The colour handed to the stamp generator, then swapped back out.

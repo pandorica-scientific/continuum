@@ -9,8 +9,8 @@
  * 404 as a document that is not there.
  */
 import { eq } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { document } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { document } from '#lib/server/db/schema/index.ts';
 
 /** The file behind a document, or null when there is no such document. */
 export async function documentStoredName(

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { and, eq, ne, sql } from 'drizzle-orm';
-import type { Db, Queryable, Tx } from '$lib/server/db';
-import { person, session, setupClaim } from '$lib/server/db/schema';
+import type { Db, Queryable, Tx } from '#lib/server/db/index.ts';
+import { person, session, setupClaim } from '#lib/server/db/schema/index.ts';
 
 const MAX_INITIAL_SETUP_PEOPLE = 20;
 

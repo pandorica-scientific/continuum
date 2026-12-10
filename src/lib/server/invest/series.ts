@@ -2,7 +2,7 @@
 // The "value against money in" chart series. Benchmarks compound every real
 // contribution from its own date — the honest comparison the design demands.
 
-import { toMajor } from '$lib/money';
+import { toMajor } from '#lib/money.ts';
 
 export interface Contribution {
 	at: string; // ISO date

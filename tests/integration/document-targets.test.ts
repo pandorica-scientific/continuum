@@ -2,8 +2,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { ENTITY_KINDS } from '$lib/enums';
-import { displayCurrency } from '$lib/money';
+import { ENTITY_KINDS } from '#lib/enums.ts';
+import { displayCurrency } from '#lib/money.ts';
 import {
 	bottle,
 	collection,
@@ -21,9 +21,9 @@ import {
 	healthCondition,
 	healthVisit,
 	imagingStudy
-} from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { upsertTag } from '$lib/server/tags';
+} from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { upsertTag } from '#lib/server/tags/index.ts';
 import {
 	attachDocument,
 	candidateDocuments,
@@ -34,7 +34,7 @@ import {
 	DOCUMENT_TARGET_KINDS,
 	loadPickableTargets,
 	loadTargetNames
-} from '$lib/server/documents/targets';
+} from '#lib/server/documents/targets.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import {
 	makeAccount,

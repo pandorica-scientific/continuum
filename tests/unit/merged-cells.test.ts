@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
-import { gridsFromWorkbook } from '$lib/server/import/tabular/grid';
+import { gridsFromWorkbook } from '#lib/server/import/tabular/grid.ts';
 
 /**
  * A workbook where one heading is written across two columns.

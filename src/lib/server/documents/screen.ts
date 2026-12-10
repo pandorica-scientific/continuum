@@ -10,7 +10,7 @@
  * into chips, groups and counts is presentation and belongs with the markup.
  */
 import { and, count, eq, getTableColumns, inArray, type SQL } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentIdentity,
@@ -21,7 +21,7 @@ import {
 	shelf as shelfTable,
 	tag,
 	tagLink
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 
 export interface DocumentsScreenRead {
 	/** The archive scope, which is what decides the list and the rail counts. */

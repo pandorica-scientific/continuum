@@ -8,8 +8,8 @@
  * Shaped like `prices/settings.ts`: one key, partial storage, defaults merged
  * on read.
  */
-import { db, type Queryable } from '$lib/server/db';
-import { getSetting } from '$lib/server/settings';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { getSetting } from '#lib/server/settings/index.ts';
 
 export interface BriefingSettings {
 	/**

@@ -6,7 +6,7 @@
  * through here, so the "as of" date and the refusal-to-guess rule cannot be
  * skipped by a caller reading the table directly.
  */
-import type { VisaPosition } from '$lib/life/readiness';
+import type { VisaPosition } from '#lib/life/readiness.ts';
 import { COVERED_PASSPORTS, VISA_AS_OF, VISA_TABLE } from './table';
 
 export { VISA_AS_OF } from './table';

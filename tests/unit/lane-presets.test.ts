@@ -3,10 +3,10 @@
 // touched it. Seeds, not rules — but a wrong seed is on every card made from
 // the day it ships, so the shape is worth holding.
 import { describe, expect, it } from 'vitest';
-import { ENUMS } from '$lib/enums';
-import { attachmentKind } from '$lib/tax';
-import { matchesLane } from '$lib/organisations/lane-match';
-import { LANE_PRESETS } from '$lib/server/organisations/mutations';
+import { ENUMS } from '#lib/enums.ts';
+import { attachmentKind } from '#lib/tax.ts';
+import { matchesLane } from '#lib/organisations/lane-match.ts';
+import { LANE_PRESETS } from '#lib/server/organisations/mutations.ts';
 
 describe('LANE_PRESETS', () => {
 	// The complaint this release answers: an annual return is one filing per

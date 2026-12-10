@@ -1,6 +1,6 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeLoan } from './fixtures';
 import {
@@ -8,7 +8,7 @@ import {
 	recordRepayment,
 	replaceFixation,
 	type CreateLoanInput
-} from '$lib/server/loans/mutations';
+} from '#lib/server/loans/mutations.ts';
 
 let harness: Harness;
 let testDb: TestDb;

@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { createEvent, deleteEvent, updateEvent } from '$lib/server/calendar/mutations';
-import { expand } from '$lib/calendar/rrule';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { createEvent, deleteEvent, updateEvent } from '#lib/server/calendar/mutations.ts';
+import { expand } from '#lib/calendar/rrule.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 
 let harness: Harness;

@@ -4,7 +4,7 @@ import {
 	messageFromActionResult,
 	sendActionForPageExit,
 	shouldCloseAfterAction
-} from '$lib/actions/result';
+} from '#lib/actions/result.ts';
 
 describe('applyActionResponse', () => {
 	it('applies an action failure without invalidating the page', async () => {
@@ -12,9 +12,14 @@ describe('applyActionResponse', () => {
 		const invalidate = vi.fn(async () => {});
 
 		const outcome = await applyActionResponse(new Response('failure', { status: 400 }), {
-			deserialize: () => ({ type: 'failure', status: 400, data: { message: 'Choose a file' } }),
+			deserialize: () => ({
+				type: 'failure',
+				status: 400,
+				data: { message: 'Choose a file' },
+				location: '/'
+			}),
 			applyAction: apply,
-			invalidateAll: invalidate
+			refreshAll: invalidate
 		});
 
 		expect(outcome).toEqual({ type: 'failure', message: 'Choose a file' });
@@ -33,9 +38,9 @@ describe('applyActionResponse', () => {
 		});
 
 		const outcome = await applyActionResponse(new Response('success'), {
-			deserialize: () => ({ type: 'success', status: 200, data: {} }),
+			deserialize: () => ({ type: 'success', status: 200, data: {}, location: '/' }),
 			applyAction: apply,
-			invalidateAll: invalidate
+			refreshAll: invalidate
 		});
 
 		expect(outcome).toEqual({ type: 'success', message: null });
@@ -53,9 +58,9 @@ describe('applyActionResponse', () => {
 		const outcome = await applyActionResponse(
 			new Response('success'),
 			{
-				deserialize: () => ({ type: 'success', status: 200, data: {} }),
+				deserialize: () => ({ type: 'success', status: 200, data: {}, location: '/' }),
 				applyAction: apply,
-				invalidateAll: invalidate
+				refreshAll: invalidate
 			},
 			{ updatePage: false }
 		);
@@ -75,10 +80,11 @@ describe('applyActionResponse', () => {
 				deserialize: () => ({
 					type: 'failure',
 					status: 409,
-					data: { message: 'Reload before editing again.' }
+					data: { message: 'Reload before editing again.' },
+					location: '/'
 				}),
 				applyAction: apply,
-				invalidateAll: invalidate
+				refreshAll: invalidate
 			},
 			{ updatePage: false }
 		);
@@ -96,7 +102,7 @@ describe('applyActionResponse', () => {
 				throw new Error('not an action result');
 			},
 			applyAction: apply,
-			invalidateAll: vi.fn(async () => {})
+			refreshAll: vi.fn(async () => {})
 		});
 
 		expect(outcome).toEqual({ type: 'error', message: 'Request failed (502).' });
@@ -107,7 +113,7 @@ describe('applyActionResponse', () => {
 		const outcome = await applyActionResponse(new Response('redirect'), {
 			deserialize: () => ({ type: 'redirect', status: 303, location: '/elsewhere' }),
 			applyAction: vi.fn(async () => {}),
-			invalidateAll: vi.fn(async () => {})
+			refreshAll: vi.fn(async () => {})
 		});
 
 		expect(outcome).toEqual({
@@ -148,15 +154,22 @@ describe('messageFromActionResult', () => {
 			messageFromActionResult({
 				type: 'failure',
 				status: 400,
-				data: { message: 'The lines no longer balance.' }
+				data: { message: 'The lines no longer balance.' },
+				location: '/'
 			})
 		).toBe('The lines no longer balance.');
 	});
 
 	it('returns no message after success and a safe fallback for other failures', () => {
-		expect(messageFromActionResult({ type: 'success', status: 200, data: {} })).toBeNull();
 		expect(
-			messageFromActionResult({ type: 'error', status: 500, error: new Error('private') })
+			messageFromActionResult({ type: 'success', status: 200, data: {}, location: '/' })
+		).toBeNull();
+		expect(
+			messageFromActionResult({
+				type: 'error',
+				status: 500,
+				error: { status: 500, message: 'private' }
+			})
 		).toBe('The request could not be completed. Please try again.');
 	});
 });

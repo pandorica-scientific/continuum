@@ -11,13 +11,13 @@ import {
 	medicationSpans,
 	rangeSubjectOn,
 	type SeriesPoint
-} from '$lib/server/health';
-import { typicalRange } from '$lib/health/ranges';
-import type { AnalyteNames } from '$lib/health/catalogue';
-import { REFERENCE } from '$lib/health/reference';
-import { localToday } from '$lib/dates';
-import { criticalSpanText } from '$lib/server/health/patterns';
-import { formatValue } from '$lib/health/canonical';
+} from '#lib/server/health/index.ts';
+import { typicalRange } from '#lib/health/ranges.ts';
+import type { AnalyteNames } from '#lib/health/catalogue.ts';
+import { REFERENCE } from '#lib/health/reference.ts';
+import { localToday } from '#lib/dates.ts';
+import { criticalSpanText } from '#lib/server/health/patterns.ts';
+import { formatValue } from '#lib/health/canonical.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, parent }) => {

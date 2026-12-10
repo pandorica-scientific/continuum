@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import * as XLSX from 'xlsx';
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 
 // The XTB account-statement XLSX. Three sheets matter:
 //  - "Open Positions":  a summary block, then instrument rows (with per-lot

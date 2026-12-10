@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { rowId } from '../row-id';
-import { document, documentLink, salaryAttribution, salaryEntry } from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import {
+	document,
+	documentLink,
+	salaryAttribution,
+	salaryEntry
+} from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makePerson } from './fixtures';
 import {
@@ -12,7 +17,7 @@ import {
 	recordSalary,
 	rememberAttribution,
 	salaryMonths
-} from '$lib/server/salary';
+} from '#lib/server/salary/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

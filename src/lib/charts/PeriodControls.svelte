@@ -3,20 +3,22 @@
 	// The window lives in the URL, so the back button steps back through windows
 	// and a link to March still means March tomorrow.
 	import { goto } from '$app/navigation';
-	import Segmented from '$lib/components/Segmented.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import {
 		addMonths,
 		monthLabel,
 		periodQuery,
 		type MonthSpan,
 		type Period
-	} from '$lib/cashflow/period';
+	} from '#lib/cashflow/period.ts';
 
 	let {
 		period,
 		anchor,
 		bounds,
-		caption
+		caption,
+		size = 'md'
 	}: {
 		period: Period;
 		/** The month the window ends on, `YYYY-MM`, or null on an empty instance. */
@@ -25,6 +27,8 @@
 		bounds: MonthSpan | null;
 		/** The window in words, as the loader named it. */
 		caption: string;
+		/** `sm` inside an Overview panel head; `md` in a screen's control row. */
+		size?: 'md' | 'sm';
 	} = $props();
 
 	const OPTIONS = [
@@ -33,10 +37,11 @@
 		{ value: '12m', label: '12 months' }
 	];
 
-	// keepFocus keeps the keyboard while stepping through months; noScroll stops
-	// a panel half-way down the Overview jumping back to the top on every step.
+	// `reset: false` keeps the keyboard on the stepper while walking through
+	// months, and stops a panel half-way down the Overview jumping back to the
+	// top on every step.
 	const show = (next: Period, month: string | null) =>
-		goto(periodQuery(next, month), { keepFocus: true, noScroll: true });
+		goto(periodQuery(next, month), { reset: false });
 
 	// aria-disabled rather than the native `disabled`: a disabled button drops
 	// out of the tab order immediately, losing focus to <body> mid-keyboard-walk.
@@ -51,28 +56,40 @@
 </script>
 
 <div class="row">
-	<Segmented options={OPTIONS} value={period} onchange={(next) => show(next as Period, anchor)} />
+	<Segmented
+		options={OPTIONS}
+		value={period}
+		{size}
+		label="Period"
+		onchange={(next) => show(next as Period, anchor)}
+	/>
 
 	<!-- Steppers only for a single month; other windows change via the segmented control. -->
 	<div class="window">
 		{#if period === 'month'}
 			<button
 				type="button"
-				class="step"
+				class="icon-btn bare step"
+				class:sm={size === 'sm'}
 				aria-disabled={earlier === null}
 				aria-label={earlier ? `Show ${monthLabel(earlier)}` : 'No earlier month'}
-				onclick={() => step(earlier)}>‹</button
+				onclick={() => step(earlier)}
 			>
+				<Icon name="chevronLeft" size={size === 'sm' ? 14 : 16} />
+			</button>
 		{/if}
 		<span class="caption">{caption}</span>
 		{#if period === 'month'}
 			<button
 				type="button"
-				class="step"
+				class="icon-btn bare step"
+				class:sm={size === 'sm'}
 				aria-disabled={later === null}
 				aria-label={later ? `Show ${monthLabel(later)}` : 'No later month'}
-				onclick={() => step(later)}>›</button
+				onclick={() => step(later)}
 			>
+				<Icon name="chevronRight" size={size === 'sm' ? 14 : 16} />
+			</button>
 		{/if}
 	</div>
 </div>
@@ -94,22 +111,10 @@
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
-	.step {
-		background: var(--card2);
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-sm);
-		color: var(--fg2);
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: 4px 7px;
-		cursor: pointer;
-	}
-	.step:hover:not([aria-disabled='true']) {
-		background: var(--card3);
-	}
 	/* Not dimmed with opacity (contrast failure); aria-disabled keeps it focusable. */
 	.step[aria-disabled='true'] {
 		color: var(--fg3);
+		background: transparent;
 		cursor: default;
 	}
 </style>

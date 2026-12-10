@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateSplits } from '$lib/server/splits';
+import { validateSplits } from '#lib/server/splits/index.ts';
 
 const line = (amountMinor: bigint, categoryId: string | null = 'groceries') => ({
 	amountMinor,

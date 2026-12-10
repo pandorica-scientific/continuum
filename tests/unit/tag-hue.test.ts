@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { tagHue } from '$lib/tag-hue';
+import { tagHue } from '#lib/tag-hue.ts';
 
 describe('tagHue', () => {
 	it('gives a tag the same colour every time, everywhere', () => {

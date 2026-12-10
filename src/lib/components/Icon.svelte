@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { ICONS, type IconName, type IconPrimitive } from '$lib/icons';
+	import { ICONS, type IconName, type IconPrimitive } from '#lib/icons.ts';
 
 	let {
 		name,

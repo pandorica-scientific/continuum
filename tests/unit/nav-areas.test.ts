@@ -8,8 +8,8 @@ import {
 	pathDisabled,
 	visibleAreas,
 	type ModuleToggles
-} from '$lib/modules/registry';
-import { ICONS } from '$lib/icons';
+} from '#lib/modules/registry.ts';
+import { ICONS } from '#lib/icons.ts';
 
 const modules = (overrides: Partial<ModuleToggles> = {}): ModuleToggles =>
 	({

@@ -2,11 +2,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
 
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { computeNetWorth } from '$lib/server/networth';
-import { loadRateTable } from '$lib/server/fx/table';
-import { expenseSpendingByMonth } from '$lib/server/cashflow/spending';
-import { panelData } from '$lib/server/overview';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
+import { loadRateTable } from '#lib/server/fx/table.ts';
+import { expenseSpendingByMonth } from '#lib/server/cashflow/spending.ts';
+import { panelData } from '#lib/server/overview/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
@@ -16,11 +16,7 @@ import { makeDocument } from './fixtures';
  * The builder reads the module-level `db` singleton rather than a handle, so it
  * has to be pointed at this harness the way the other document suites do it.
  */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

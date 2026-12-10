@@ -8,7 +8,7 @@
  * is covering.
  */
 import { describe, expect, it } from 'vitest';
-import { add, openOne, remove, stateOf } from '$lib/life/collections/ownership';
+import { add, openOne, remove, stateOf } from '#lib/life/collections/ownership.ts';
 
 describe('adding a bottle', () => {
 	it('adds a sealed one', () => {

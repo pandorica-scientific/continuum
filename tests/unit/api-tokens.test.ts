@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { hashToken } from '$lib/server/auth/token-hash';
+import { hashToken } from '#lib/server/auth/token-hash.ts';
 
 // Sessions, API tokens and enrollment links share this one function rather than
 // each keeping a private copy that claimed in a comment to match the others.

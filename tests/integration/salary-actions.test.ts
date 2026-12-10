@@ -4,10 +4,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { and, eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { document, documentLink, salaryEntry } from '$lib/server/db/schema';
+import { document, documentLink, salaryEntry } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
-import { recordSalary, salaryMonths, slipDocument } from '$lib/server/salary';
+import { recordSalary, salaryMonths, slipDocument } from '#lib/server/salary/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

@@ -12,11 +12,11 @@
 	// means the reason is always available: it is the very input the derivation
 	// ran on.
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import { countryName, flagEmoji } from '$lib/countries';
-	import PeriodListing from '$lib/statements/PeriodListing.svelte';
-	import { cardState, STATE_WORDS } from '$lib/documents/tax-years';
-	import type { TaxYearCardPayload, TaxYearDocument } from '$lib/server/documents/tax-years';
+	import Icon from '#lib/components/Icon.svelte';
+	import { countryName, flagEmoji } from '#lib/countries.ts';
+	import PeriodListing from '#lib/statements/PeriodListing.svelte';
+	import { cardState, STATE_WORDS } from '#lib/documents/tax-years.ts';
+	import type { TaxYearCardPayload, TaxYearDocument } from '#lib/server/documents/tax-years.ts';
 
 	let {
 		card,
@@ -120,11 +120,11 @@
 		<span class="mono chip" class:alert={stateWord === 'never filed'}>{stateWord}</span>
 		<button
 			type="button"
-			class="close"
+			class="close icon-btn sm bare"
 			aria-label="Close {card.year} {countryName(card.country)}"
 			onclick={onclose}
 		>
-			✕
+			<Icon name="close" size={16} />
 		</button>
 	</div>
 
@@ -161,9 +161,9 @@
 				<span class="reason">{REASON_WORD[lead.source]}</span>
 			{/if}
 			{#if rest.length > 0}
-				<span class="quiet also"
-					>also {rest.map((source) => REASON_WORD[source]).join(' and ')}</span
-				>
+				<span class="quiet also">
+					also {rest.map((source) => REASON_WORD[source]).join(' and ')}
+				</span>
 			{/if}
 		</div>
 	{/if}
@@ -202,7 +202,7 @@
 			<span class="quiet">This year will be</span>
 			<button
 				type="button"
-				class="btn small"
+				class="btn btn-sm"
 				class:btn-primary={choosing === 'split'}
 				aria-expanded={choosing === 'split'}
 				onclick={() => (choosing = choosing === 'split' ? null : 'split')}
@@ -211,7 +211,7 @@
 			</button>
 			<button
 				type="button"
-				class="btn small"
+				class="btn btn-sm"
 				class:btn-primary={choosing === 'one'}
 				aria-expanded={choosing === 'one'}
 				onclick={() => (choosing = choosing === 'one' ? null : 'one')}
@@ -240,7 +240,7 @@
 						<option value={code} selected={code === card.country}>{countryName(code)}</option>
 					{/each}
 				</select>
-				<button type="submit" class="btn small btn-primary">Save</button>
+				<button type="submit" class="btn btn-primary">Save</button>
 				<span class="quiet note">
 					The date is the first day in the new country; the half before it ends the day before.
 				</span>
@@ -256,7 +256,7 @@
 						— {countryName(other)} then wants a nil return rather than none at all.
 					{/if}
 				</span>
-				<button type="submit" class="btn small btn-primary">Save</button>
+				<button type="submit" class="btn btn-sm btn-primary">Save</button>
 			</form>
 		{/if}
 	{/if}
@@ -276,7 +276,7 @@
 		<!-- A return is a statement with figures on it, and the Tax screen is where
 		     those are recorded — so this opens that form already on this year and
 		     country rather than asking the reader to find the year again. -->
-		<a class="btn small btn-primary" href="/tax?add=1&year={card.year}&country={card.country}">
+		<a class="btn btn-sm btn-primary" href="/tax?add=1&year={card.year}&country={card.country}">
 			Add the {card.year} return
 		</a>
 		{#if documents.length === 0}
@@ -285,7 +285,7 @@
 		<form method="POST" action="?/dismissTaxYear" use:enhance class="dismiss">
 			<input type="hidden" name="year" value={card.year} />
 			<input type="hidden" name="country" value={card.country} />
-			<button type="submit" class="btn small">
+			<button type="submit" class="btn btn-sm">
 				We do not file in {countryName(card.country)} for {card.year}
 			</button>
 		</form>
@@ -319,7 +319,7 @@
 	/* Hung off the lane it belongs to, in the colour of the state that opened it:
 	   a panel that floated free would not say which cell it answers. */
 	.panel {
-		margin-left: 26px;
+		margin-left: var(--space-11);
 		border-left: 2px solid color-mix(in srgb, var(--red) 45%, transparent);
 		padding-left: var(--space-7);
 	}
@@ -338,7 +338,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
-		padding: 2px 8px;
+		padding: var(--space-1) var(--space-4);
 	}
 	.chip.alert {
 		color: var(--red);
@@ -347,15 +347,6 @@
 	}
 	.close {
 		margin-left: auto;
-		display: grid;
-		place-items: center;
-		width: 26px;
-		height: 26px;
-		border: 0;
-		border-radius: var(--radius-md);
-		background: transparent;
-		color: var(--fg3);
-		cursor: pointer;
 	}
 	.why {
 		display: flex;

@@ -9,7 +9,7 @@ import {
 	risingTotal,
 	type HaRegistry,
 	type HaState
-} from '$lib/server/home/ha-map';
+} from '#lib/server/home/ha-map.ts';
 
 const STATES: HaState[] = [
 	{

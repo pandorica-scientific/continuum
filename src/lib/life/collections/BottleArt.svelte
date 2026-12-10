@@ -8,8 +8,8 @@
 	 * drawing, not inside it: `assertInertSvg` refuses `<image>`/non-fragment
 	 * `href`, so the SVG itself can never carry the photo. See `bottleSvg`.
 	 */
-	import { BOTTLE_ASPECT, bottleLabelBox } from '$lib/life/art';
-	import type { EnumValue } from '$lib/enums';
+	import { BOTTLE_ASPECT, bottleLabelBox } from '#lib/life/art/index.ts';
+	import type { EnumValue } from '#lib/enums.ts';
 
 	interface Props {
 		/** The silhouette, already `currentColor`. Null if it cannot be drawn. */

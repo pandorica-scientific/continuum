@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { fail } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { property, propertyBill } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { property, propertyBill } from '#lib/server/db/schema/index.ts';
 import {
 	availableHomeProviders,
 	configuredHomeProvider,
@@ -11,10 +11,10 @@ import {
 	getHomeConfig,
 	haMeterCandidates,
 	syncMeterBill
-} from '$lib/server/home';
-import { generateEvents } from '$lib/server/calendar';
-import { getBaseCurrency, setSetting } from '$lib/server/settings';
-import { parseAmountToMinor } from '$lib/money';
+} from '#lib/server/home/index.ts';
+import { generateEvents } from '#lib/server/calendar/index.ts';
+import { getBaseCurrency, setSetting } from '#lib/server/settings/index.ts';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

@@ -13,8 +13,8 @@ import {
 	timestamp,
 	uuid
 } from 'drizzle-orm/pg-core';
-// Relative, not aliased: drizzle-kit loads these files outside Vite and
-// does not resolve SvelteKit's $lib.
+// Relative, not aliased: drizzle-kit loads these files outside Vite, so they
+// do not lean on the `#lib` import map.
 import type { OverviewPlacement } from '../../../overview/layout';
 import type { TaxViewPrefs } from '../../../tax';
 import { ENUMS, type EnumValue } from '../../../enums';

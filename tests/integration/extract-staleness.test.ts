@@ -5,24 +5,20 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asc, eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { documentTextChunk, job } from '$lib/server/db/schema';
+import { documentTextChunk, job } from '#lib/server/db/schema/index.ts';
 
-import { extractDocumentText } from '$lib/server/documents/extract';
+import { extractDocumentText } from '#lib/server/documents/extract/index.ts';
 import {
 	backfillExtraction,
 	cancelQueuedExtraction,
 	enqueueExtraction
-} from '$lib/server/documents/extract/queue';
-import { replaceDocumentFile } from '$lib/server/documents/mutations';
-import { hashBytes } from '$lib/server/system/files';
+} from '#lib/server/documents/extract/queue.ts';
+import { replaceDocumentFile } from '#lib/server/documents/mutations.ts';
+import { hashBytes } from '#lib/server/system/files.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * A file replaced while it was being read. Cancelling the queued job cannot

@@ -4,7 +4,7 @@
 // date that does not exist, or two periods both claiming the handover day —
 // which is what makes a payslip land in two lanes at once.
 import { describe, expect, it } from 'vitest';
-import { dayBefore } from '$lib/dates';
+import { dayBefore } from '#lib/dates.ts';
 
 describe('dayBefore', () => {
 	it('steps back a day inside a month', () => {

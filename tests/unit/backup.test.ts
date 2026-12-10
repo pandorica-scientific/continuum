@@ -5,9 +5,9 @@ import {
 	backupDue,
 	labelForDestination,
 	legacyDumps
-} from '$lib/server/backup/policy';
-import { orderTables } from '$lib/server/backup/dump';
-import { backupInProgress, runBackup } from '$lib/server/backup';
+} from '#lib/server/backup/policy.ts';
+import { orderTables } from '#lib/server/backup/dump.ts';
+import { backupInProgress, runBackup } from '#lib/server/backup/index.ts';
 
 describe('backup policy', () => {
 	const now = new Date('2026-08-13T12:00:00Z');

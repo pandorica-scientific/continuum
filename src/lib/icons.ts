@@ -186,6 +186,25 @@ export const ICONS = {
 
 	// Actions
 	plus: [{ line: [12, 5.5, 12, 18.5] }, { line: [5.5, 12, 18.5, 12] }],
+	minus: [{ line: [5.5, 12, 18.5, 12] }],
+	// Close and remove: the stroke set's own cross, so a dialog's close, a chip's
+	// way off and a row's remove are one glyph at one weight rather than a
+	// typed ✕ whose size and weight follow whatever font the button inherits.
+	close: [{ line: [6.5, 6.5, 17.5, 17.5] }, { line: [17.5, 6.5, 6.5, 17.5] }],
+	// The theme switch. Drawn rather than emoji: emoji are kept for the rows a
+	// household names, and the platform's moon and sun differ on every device.
+	sun: [
+		{ circle: [12, 12, 4] },
+		{ line: [12, 2.8, 12, 4.6] },
+		{ line: [12, 19.4, 12, 21.2] },
+		{ line: [2.8, 12, 4.6, 12] },
+		{ line: [19.4, 12, 21.2, 12] },
+		{ line: [5.5, 5.5, 6.8, 6.8] },
+		{ line: [17.2, 17.2, 18.5, 18.5] },
+		{ line: [5.5, 18.5, 6.8, 17.2] },
+		{ line: [17.2, 6.8, 18.5, 5.5] }
+	],
+	moon: [{ path: 'M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z' }],
 	clock: [{ circle: [12, 12, 8.5] }, { path: 'M12 7.2V12l3.2 2' }],
 
 	// Scan flow
@@ -238,6 +257,7 @@ export const ICONS = {
 	chevronLeft: [{ path: 'M15 5l-7 7 7 7' }],
 	chevronRight: [{ path: 'M9 5l7 7-7 7' }],
 	chevronDown: [{ path: 'M5 9l7 7 7-7' }],
+	chevronUp: [{ path: 'M5 15l7-7 7 7' }],
 	// The overflow menu, three dots on the row it belongs to.
 	dots: [{ circle: [5.5, 12, 1.3] }, { circle: [12, 12, 1.3] }, { circle: [18.5, 12, 1.3] }],
 	// A drawing pin seen from the side: the document a card's relationship rests

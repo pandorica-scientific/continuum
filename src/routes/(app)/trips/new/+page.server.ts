@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail, redirect } from '@sveltejs/kit';
 import { and, eq, isNull } from 'drizzle-orm';
-import { asOptionalRowId, asRowId } from '$lib/ids';
-import { db } from '$lib/server/db';
-import { person, tripIdea, tripIdeaHeart } from '$lib/server/db/schema';
-import { createTrip, promoteIdea } from '$lib/server/life/trips';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
+import { db } from '#lib/server/db/index.ts';
+import { person, tripIdea, tripIdeaHeart } from '#lib/server/db/schema/index.ts';
+import { createTrip, promoteIdea } from '#lib/server/life/trips.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** A trip promoted from an idea arrives with the idea's id in the query and pre-fills from it. */

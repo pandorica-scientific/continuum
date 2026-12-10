@@ -6,13 +6,13 @@
 	 * part of "250 g flour" is the number — free text would need parsing.
 	 * A row with no ingredient name is dropped on the way in.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import EmojiPicker from '$lib/components/EmojiPicker.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import { DISH_EMOJI } from '$lib/life/cookbook/emoji';
-	import { MAX_SERVINGS, MIN_SERVINGS, quantityForInput } from '$lib/life/cookbook/scale';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import EmojiPicker from '#lib/components/EmojiPicker.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import { DISH_EMOJI } from '#lib/life/cookbook/emoji.ts';
+	import { MAX_SERVINGS, MIN_SERVINGS, quantityForInput } from '#lib/life/cookbook/scale.ts';
 
 	interface Category {
 		id: string;

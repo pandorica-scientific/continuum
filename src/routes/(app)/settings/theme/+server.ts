@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { isEnumValue } from '$lib/enums';
-import { THEME_COOKIE, themeCookieOptions } from '$lib/theme';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { isEnumValue } from '#lib/enums.ts';
+import { THEME_COOKIE, themeCookieOptions } from '#lib/theme.ts';
+import { cookieSecure } from '#lib/server/auth/cookies.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -26,7 +27,7 @@ export const PUT: RequestHandler = async ({ request, locals, cookies }) => {
 	if (!isEnumValue('person.theme', theme)) error(400, 'That is not a theme.');
 
 	await db.update(person).set({ theme }).where(eq(person.id, locals.person.id));
-	cookies.set(THEME_COOKIE, theme, themeCookieOptions());
+	cookies.set(THEME_COOKIE, theme, themeCookieOptions(cookieSecure()));
 
-	return json({ theme });
+	return Response.json({ theme });
 };

@@ -2,7 +2,7 @@
 /**
  * A bank's logo, where one has been placed on disk.
  *
- * Built exactly like the place engravings next door (`$lib/server/life/places`)
+ * Built exactly like the place engravings next door (`#lib/server/life/places.ts`)
  * — a directory of committed files named by key, read once into a set, served
  * by a route that validates the key rather than joining it onto a path.
  * `scripts/fetch-bank-logos.mjs` is what refreshes them, run by hand, and

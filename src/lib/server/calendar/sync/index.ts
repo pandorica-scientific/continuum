@@ -11,9 +11,9 @@ import './icloud';
 import './google';
 
 import { eq, inArray } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { calendarAccount } from '$lib/server/db/schema';
-import { getSetting } from '$lib/server/settings';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { calendarAccount } from '#lib/server/db/schema/index.ts';
+import { getSetting } from '#lib/server/settings/index.ts';
 import { calendarProviderKinds, makeCalendarProvider, type CalendarProvider } from './provider';
 import { syncAccount, type SyncReport } from './engine';
 

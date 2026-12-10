@@ -3,8 +3,8 @@
 	import { page } from '$app/state';
 	import Icon from './Icon.svelte';
 	import IconTile from './IconTile.svelte';
-	import { areaForPath, visibleAreas, type ModuleToggles } from '$lib/modules/registry';
-	import type { IconName } from '$lib/icons';
+	import { areaForPath, visibleAreas, type ModuleToggles } from '#lib/modules/registry.ts';
+	import type { IconName } from '#lib/icons.ts';
 	import type { Snippet } from 'svelte';
 
 	let {
@@ -58,6 +58,22 @@
 	);
 	const titleIcon = $derived(icon ?? current?.icon);
 
+	// On a phone the sub-tab row scrolls sideways, and a screen late in the row
+	// (Health › Conditions) opened with its own tab off the right edge — the one
+	// tab that says where you are was the one you could not see. Brought into
+	// view along the row only: `scrollIntoView` would also scroll the page.
+	let strip = $state<HTMLElement | null>(null);
+	$effect(() => {
+		void page.url.pathname;
+		const nav = strip;
+		const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+		if (!nav || !active) return;
+		const row = nav.getBoundingClientRect();
+		const tab = active.getBoundingClientRect();
+		if (tab.left >= row.left && tab.right <= row.right) return;
+		nav.scrollLeft += tab.left - row.left - (row.width - tab.width) / 2;
+	});
+
 	function isCurrent(path: string): boolean {
 		return current?.path === path;
 	}
@@ -90,7 +106,7 @@
 </header>
 
 {#if tabs.length}
-	<nav class="subtabs" aria-label="{area?.label} screens">
+	<nav class="subtabs" aria-label="{area?.label} screens" bind:this={strip}>
 		{#each tabs as screen (screen.path)}
 			<a
 				href={screen.path}
@@ -119,7 +135,7 @@
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
-		gap: 24px;
+		gap: var(--space-11);
 		flex-wrap: wrap;
 	}
 	.titles {
@@ -161,7 +177,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-ctl);
-		padding: 7px 11px;
+		padding: var(--space-3) var(--space-5);
 		background: var(--card);
 		white-space: nowrap;
 	}

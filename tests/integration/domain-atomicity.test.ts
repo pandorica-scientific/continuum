@@ -2,17 +2,17 @@ import { rowId } from '../row-id';
 import { setTimeout as delay } from 'node:timers/promises';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { createDocument } from '$lib/server/documents/mutations';
-import { missingRateCurrencies } from '$lib/server/fx';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { createDocument } from '#lib/server/documents/mutations.ts';
+import { missingRateCurrencies } from '#lib/server/fx/index.ts';
 import {
 	registerHomeProvider,
 	syncMeterBill,
 	type HomeProvider,
 	type HomeSnapshot
-} from '$lib/server/home';
-import { registerBrokerAdapter, type BrokerReport } from '$lib/server/invest/adapter';
-import { ingestBrokerFile } from '$lib/server/invest/ingest';
+} from '#lib/server/home/index.ts';
+import { registerBrokerAdapter, type BrokerReport } from '#lib/server/invest/adapter.ts';
+import { ingestBrokerFile } from '#lib/server/invest/ingest.ts';
 import {
 	createPropertyBill,
 	createTenancy,
@@ -20,12 +20,16 @@ import {
 	setPropertyDrawing,
 	setPropertyImage,
 	updateMeterBillAmount
-} from '$lib/server/property/mutations';
-import { deleteSplits, saveSplits } from '$lib/server/splits';
-import { setSetting } from '$lib/server/settings';
-import { updateLoanTags, updatePropertyTags, updateTransactionTags } from '$lib/server/tags';
-import { saveStatement } from '$lib/server/tax';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+} from '#lib/server/property/mutations.ts';
+import { deleteSplits, saveSplits } from '#lib/server/splits/index.ts';
+import { setSetting } from '#lib/server/settings/index.ts';
+import {
+	updateLoanTags,
+	updatePropertyTags,
+	updateTransactionTags
+} from '#lib/server/tags/index.ts';
+import { saveStatement } from '#lib/server/tax/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeLoan, makePerson, makeProperty, makeTransaction } from './fixtures';
 

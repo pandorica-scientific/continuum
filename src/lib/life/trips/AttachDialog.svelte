@@ -12,9 +12,9 @@
 	 * A dialog rather than a control on the row: the timeline is a line of five
 	 * bookings, and a dropzone in each would make it a page of dropzones.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
 
 	let {
 		booking,

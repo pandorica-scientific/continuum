@@ -2,12 +2,12 @@
 import { rowId } from '../row-id';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
-import { hashPassword, verifyPassword } from '$lib/server/auth';
-import { changeOwnPassword } from '$lib/server/auth/password';
-import { resetDbResolver, setDbResolver } from '$lib/server/db';
+import { hashPassword, verifyPassword } from '#lib/server/auth/index.ts';
+import { changeOwnPassword } from '#lib/server/auth/password.ts';
+import { resetDbResolver, setDbResolver } from '#lib/server/db/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

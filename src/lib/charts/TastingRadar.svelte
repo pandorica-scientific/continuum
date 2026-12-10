@@ -5,7 +5,7 @@
 	 * from `tasting-radar.ts`. Axis labels are HTML pills over the SVG, not
 	 * `<text>` inside it — a rounded fill behind SVG text never quite fits.
 	 */
-	import { LEAST_AXES, tastingRadar, type Mention } from '$lib/charts/tasting-radar';
+	import { LEAST_AXES, tastingRadar, type Mention } from '#lib/charts/tasting-radar.ts';
 
 	let { mentions, size = 240 }: { mentions: Mention[]; size?: number } = $props();
 
@@ -67,7 +67,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: var(--space-2);
-		padding: 2px var(--space-3);
+		padding: var(--space-1) var(--space-3);
 		border-radius: var(--radius-pill);
 		/* `--bg2`, not `--card`: `--card` is translucent in dark theme, so a spoke would show through. */
 		background: color-mix(in srgb, var(--ink) 18%, var(--bg2));

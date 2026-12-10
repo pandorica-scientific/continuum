@@ -2,7 +2,7 @@
 
 ## Project shape
 
-Continuum is a self-hosted household finance server: a SvelteKit 2 application
+Continuum is a self-hosted household finance server: a SvelteKit 3 application
 using Svelte 5 runes, strict TypeScript, PostgreSQL, and Drizzle ORM. It is
 normally run as the `app` and `db` services in `compose.yaml`; the supported
 deployment path is Docker Compose.

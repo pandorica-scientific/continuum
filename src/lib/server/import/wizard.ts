@@ -23,7 +23,7 @@
  * shift of every role by one.
  */
 import { uuidv7 } from 'uuidv7';
-import type { Db } from '$lib/server/db';
+import type { Db } from '#lib/server/db/index.ts';
 import { profileFromReading } from './tabular/profile';
 import type { ColumnRole } from './tabular/vocabulary';
 import type { DateOrder, DecimalMark } from './tabular/determinacy';

@@ -88,7 +88,8 @@
 			barFormat,
 			bars,
 			barShare: bars.length ? barShare : 0,
-			maxBarWidth: 34
+			maxBarWidth: 34,
+			axisTitle: Boolean(axisTitle || barAxisTitle)
 		})
 	);
 
@@ -206,8 +207,19 @@
 							stroke-width="2"
 						/>
 					{/each}
-					{#if s.end && s.endLabel}
-						<text x={s.end.x + 12} y={s.end.y + 4} class="end mono" fill="var({s.colorVar})">
+					{#if s.end && s.endLabel && s.endLabelY !== null}
+						<!-- A leader only for a label that had to move off its point's line. -->
+						{#if Math.abs(s.endLabelY - s.end.y) > 1}
+							<line
+								x1={s.end.x + 7}
+								y1={s.end.y}
+								x2={s.end.x + 11}
+								y2={s.endLabelY}
+								stroke="var(--fg3)"
+								stroke-width="1"
+							/>
+						{/if}
+						<text x={s.end.x + 12} y={s.endLabelY + 4} class="end mono" style:fill="var(--fg2)">
 							{s.endLabel}
 						</text>
 					{/if}
@@ -232,15 +244,17 @@
 				<span
 					class="axis-title"
 					style:top="{((g.plot.y + (g.splitY - g.plot.y) / 2) / height) * 100}%"
-					>{barAxisTitle}</span
 				>
+					{barAxisTitle}
+				</span>
 			{/if}
 			{#if axisTitle}
 				<span
 					class="axis-title"
 					style:top="{((g.splitY + (g.plot.y + g.plot.h - g.splitY) / 2) / height) * 100}%"
-					>{axisTitle}</span
 				>
+					{axisTitle}
+				</span>
 			{/if}
 
 			<!-- Buttons, not a mousemove handler: reachable by tab, and readable by a screen reader. -->
@@ -326,7 +340,8 @@
 		position: absolute;
 		left: 0;
 		transform: translate(-50%, -50%) rotate(-90deg);
-		margin-left: 12px;
+		/* Centred in the gutter `line.ts` reserves for it (TITLE_GUTTER). */
+		margin-left: var(--space-4);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 		white-space: nowrap;

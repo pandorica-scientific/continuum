@@ -7,10 +7,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { documentLink, subject } from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { documentLink, subject } from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
-import { documentsAbout } from '$lib/server/documents/targets';
+import { documentsAbout } from '#lib/server/documents/targets.ts';
 import {
 	addSubject,
 	archiveSubject,
@@ -18,17 +18,13 @@ import {
 	renameSubject,
 	SUBJECT_NAME_TAKEN,
 	unarchiveSubject
-} from '$lib/server/documents/subjects';
+} from '#lib/server/documents/subjects.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
 // The Documents load reads the module-level `db` singleton, so it has to be
 // pointed at this harness the way `archive-scope` and `documents-load` do it.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

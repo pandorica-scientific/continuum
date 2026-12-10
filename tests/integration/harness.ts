@@ -7,8 +7,8 @@ import { resolve } from 'node:path';
 import EmbeddedPostgres from 'embedded-postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { refreshCurrencies } from '$lib/server/db/currency-refresh';
-import * as schema from '$lib/server/db/schema';
+import { refreshCurrencies } from '#lib/server/db/currency-refresh.ts';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { removeStalePostgresDirectory } from './embedded-postgres';
 
 export type TestDb = ReturnType<typeof drizzle<typeof schema>>;

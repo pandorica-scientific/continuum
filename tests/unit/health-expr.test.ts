@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { evaluate, namesIn, parse, type Value } from '$lib/health/expr';
+import { evaluate, namesIn, parse, type Value } from '#lib/health/expr.ts';
 
 const run = (source: string, values: Record<string, Value> = {}) =>
 	evaluate(parse(source), (name) => (name in values ? values[name] : null));

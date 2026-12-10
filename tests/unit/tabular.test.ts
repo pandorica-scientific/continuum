@@ -4,10 +4,10 @@ import {
 	decodeCandidates,
 	delimiterCandidates,
 	gridFromText
-} from '$lib/server/import/tabular/grid';
-import { chooseGrid, detectRegions, transactionRows } from '$lib/server/import/tabular/regions';
-import { normalise } from '$lib/server/import/tabular/vocabulary';
-import { looksLikeSummary, roleOfHeader } from '$lib/server/import/tabular/vocabulary';
+} from '#lib/server/import/tabular/grid.ts';
+import { chooseGrid, detectRegions, transactionRows } from '#lib/server/import/tabular/regions.ts';
+import { normalise } from '#lib/server/import/tabular/vocabulary.ts';
+import { looksLikeSummary, roleOfHeader } from '#lib/server/import/tabular/vocabulary.ts';
 
 // The shape of a real mBank export, reduced but structurally faithful: a long
 // key/value preamble, a turnover summary, an opening balance, the movements,
@@ -177,7 +177,7 @@ describe('choosing between readings', () => {
 
 describe('reading a statement from a grid', () => {
 	it('reads the value beside a label cell-wise, not from the joined row', async () => {
-		const { readEvidence } = await import('$lib/server/import/tabular/statement');
+		const { readEvidence } = await import('#lib/server/import/tabular/statement.ts');
 		// mBank writes "Uznania;2;310,00 PLN". Joined to text that reads
 		// "2 310,00" — a perfectly good space-grouped number — and the operation
 		// count silently merges into the value, ten times too large.
@@ -195,7 +195,7 @@ describe('reading a statement from a grid', () => {
 	});
 
 	it('resolves the decimal mark from the balances when the amounts cannot settle it', async () => {
-		const { readTabular } = await import('$lib/server/import/tabular/statement');
+		const { readTabular } = await import('#lib/server/import/tabular/statement.ts');
 		// Fio's movements are ungrouped integers that settle nothing; its balance
 		// line reads "382,38". Consulting only the columns picked "." and turned
 		// that balance into 38 238,00.
@@ -215,7 +215,7 @@ describe('reading a statement from a grid', () => {
 	});
 
 	it('asks about the date order rather than guessing when nothing settles it', async () => {
-		const { readTabular } = await import('$lib/server/import/tabular/statement');
+		const { readTabular } = await import('#lib/server/import/tabular/statement.ts');
 		const ambiguous = [
 			'Date;Description;Amount',
 			'03/04;Payroll;2480.00',
@@ -229,7 +229,7 @@ describe('reading a statement from a grid', () => {
 	});
 
 	it('keeps the sign of a fee, so one handed back on a refund is not charged twice', async () => {
-		const { readTabular } = await import('$lib/server/import/tabular/statement');
+		const { readTabular } = await import('#lib/server/import/tabular/statement.ts');
 		// Revolut refunds the fee with the payment and writes it negative. The
 		// chain nets `amount - fee` either way, so only the signed reading adds
 		// it back; a magnitude leaves the chain short by two fees.
@@ -248,7 +248,7 @@ describe('reading a statement from a grid', () => {
 	});
 
 	it('takes direction from which column holds the value, for a debit/credit pair', async () => {
-		const { readTabular } = await import('$lib/server/import/tabular/statement');
+		const { readTabular } = await import('#lib/server/import/tabular/statement.ts');
 		const uk = [
 			'Date;Description;Paid out;Paid in;Balance',
 			'02/04/2025;SALARY;;2850.00;4995.80',
@@ -271,7 +271,7 @@ describe('the vocabulary itself', () => {
 		// A duplicated term makes the winning role depend on object key order,
 		// which is how Spanish "Concepto" silently became a counterparty name
 		// instead of the description it actually is.
-		const { HEADER_TERMS } = await import('$lib/server/import/tabular/vocabulary');
+		const { HEADER_TERMS } = await import('#lib/server/import/tabular/vocabulary.ts');
 		const seen = new Map<string, string>();
 		const clashes: string[] = [];
 		for (const [role, terms] of Object.entries(HEADER_TERMS)) {

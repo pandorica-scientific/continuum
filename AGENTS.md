@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Continuum is a SvelteKit 2 app with Svelte 5 runes, strict TypeScript, PostgreSQL, and Drizzle.
+Continuum is a SvelteKit 3 app with Svelte 5 runes, strict TypeScript, PostgreSQL, and Drizzle.
 It ships as Docker Compose. See
 [`.github/copilot-instructions.md`](.github/copilot-instructions.md),
 [`ARCHITECTURE.md`](ARCHITECTURE.md), [`CONTRIBUTING.md`](CONTRIBUTING.md),
@@ -45,6 +45,8 @@ The `checks` job uses `actions/setup-node` with `node-version: 26` on `ubuntu-la
 
 - `src/routes/` validates input and delegates. Server domains live in `src/lib/server/<domain>/`.
 - Import a domain through `index.ts` when it has one. Do not add a barrel nothing imports (`tests/unit/module-boundaries.test.ts`).
+- `#lib` is a subpath import in `package.json` (`$lib` is gone in SvelteKit 3). A `#lib` import names the file: `#lib/money.ts`, `#lib/server/salary/index.ts`, `#lib/components/Icon.svelte`.
+- Server environment variables are declared in `src/env.ts` and imported by name from `$app/env/private`. Tests mock that module with `tests/live-env.ts`.
 - Cross-cutting server code is `src/lib/server/system/`. The rest of `src/lib/` is client-safe.
 - Drizzle schema is per domain under `src/lib/server/db/schema/`, re-exported only from `schema/index.ts`.
 - `schema/baseline.ts` folds triggers, CHECKs, the net-worth view, and seeds into `drizzle/0000_baseline.sql`, the only migration. `assertSchemaIsCurrent` refuses a database that is behind the schema.
@@ -59,7 +61,7 @@ The `checks` job uses `actions/setup-node` with `node-version: 26` on `ubuntu-la
 - Stored amounts are never re-denominated. Only screen-level totals convert at the day's rate.
 - Every `src` `.ts` and `.svelte` file starts with `// SPDX-License-Identifier: AGPL-3.0-or-later` (inside `<script>` for Svelte). ESLint adds the header with `npx eslint --fix <file>`.
 - ESLint rejects raw geometry, raw shadows, emoji eyebrows, and non-opaque floating surfaces.
-- Use tokens from `src/lib/styles/app.css` and glyphs from `$lib/icons.ts` (drawn by `Icon.svelte`). Do not add an icon library, a font, or a CDN. See `docs/ui-guidelines.md`.
+- Use tokens from `src/lib/styles/app.css` and glyphs from `#lib/icons.ts` (drawn by `Icon.svelte`). Do not add an icon library, a font, or a CDN. See `docs/ui-guidelines.md`.
 - After a schema change, run `npm run db:baseline` and add an `Upgrading` block to `CHANGELOG.md`.
 - `npm run version:sync` copies the `package.json` version into the lockfile and `docs/install.md`. A new version on `main` publishes the image, then creates the matching `v*` tag.
 - Build integration rows with `tests/integration/fixtures.ts`. Run `npm run test:where` before a new file, then `npm run test:index`.
@@ -80,6 +82,9 @@ The `checks` job uses `actions/setup-node` with `node-version: 26` on `ubuntu-la
 - OCR and map tests skip without `tessdata/` and `geodata/`. Fetch them with `npm run fetch:tessdata` and `npm run fetch:geodata`.
 - The runtime image deletes npm. `docker/entrypoint.sh` runs `node build`, or the `compose` / `mdns` commands.
 - adapter-node rejects a body over 512K unless `BODY_SIZE_LIMIT` is set. The image and Compose set that to `32M`.
+- `tsconfig.json` extends `$app/tsconfig`, which `svelte-kit sync` writes into `node_modules/$app/`. `npm ci` (through `prepare`) and `npm run check` both run it. Without it, editors report every import as unresolved.
+- If `.svelte-kit/generated/dev/env/config.js` is rewritten while `npm run dev` runs (seen after a Vitest run in another terminal), Vite hot-reloads it but `set_env` does not run again. Every `$app/env/private` value then reads as unset, and every page returns 500 with `DATABASE_URL is not set`. Restart the dev server.
+- SvelteKit's default cookie is `Secure` on every host but `localhost`, and a browser drops it over plain http on `continuum.local`. Pass `secure: cookieSecure()` (`src/lib/server/auth/cookies.ts`) to every `cookies.set` and `cookies.delete`.
 - Embedded Postgres chooses a free port and stores data under `scratch-workspace/`. Do not pin a port. `package.json` has no `engines` field, and `.npmrc` sets `engine-strict=true`.
 - `.github/copilot-instructions.md` says `npm run lint` includes the design-token check and that `npm run lint -- --fix` adds the SPDX header. Neither is true: `lint` is only `eslint . && prettier --check .`, so `--fix` reaches Prettier (`Ignored unknown option --fix`) and ESLint never fixes. Run `npm run design:tokens:check` separately (a no-op without `design_system/`).
 - With Node 26's npm 11, `npm ci` warns that `esbuild`, `tesseract.js`, and `@embedded-postgres/linux-x64` have install scripts not covered by `allowScripts` and skips them. Lint, check, the full test suite, and build still pass. Approving them writes `allowScripts` into `package.json`, so keep that out of unrelated commits.

@@ -13,7 +13,7 @@
  * `room2:photo0` (the first in the third room). Every mutation here is pure
  * and returns a new record; the server wraps it in the row lock.
  */
-import type { PlanDrawing } from '$lib/plan';
+import type { PlanDrawing } from '#lib/plan.ts';
 
 export interface PropertyImages {
 	plan?: string;

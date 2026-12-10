@@ -26,7 +26,7 @@
  * DEBIT, CREDIT, CHECK, FEE, INT, DIV — and banks disagree about which of them
  * imply a direction. The amount does not disagree with itself.
  */
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement } from '../types';
 
 /** A tag and the value that follows it, in either dialect. */

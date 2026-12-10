@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { activeTenanciesByProperty, tenancyRangesOverlap } from '$lib/property/tenancy';
-import { createTenancy } from '$lib/server/property/mutations';
+import { activeTenanciesByProperty, tenancyRangesOverlap } from '#lib/property/tenancy.ts';
+import { createTenancy } from '#lib/server/property/mutations.ts';
 
 interface Row {
 	id: string;

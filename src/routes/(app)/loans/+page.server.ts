@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import { eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	loan,
 	loanEvent,
@@ -11,36 +11,36 @@ import {
 	tagLink,
 	property,
 	tag
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import {
 	amortise,
 	debtFreeYear,
 	interestForYear,
 	periodForMonth,
 	type FixationPeriod
-} from '$lib/loans/amortise';
-import { DAY_COUNTS, type DayCount } from '$lib/loans';
-import { fixationPill } from '$lib/loans/pill';
-import { fixationBand } from '$lib/loans/fixation-band';
-import { anchorMonthFor, project } from '$lib/loans/simulate';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { updateLoanTags } from '$lib/server/tags';
+} from '#lib/loans/amortise.ts';
+import { DAY_COUNTS, type DayCount } from '#lib/loans/index.ts';
+import { fixationPill } from '#lib/loans/pill.ts';
+import { fixationBand } from '#lib/loans/fixation-band.ts';
+import { anchorMonthFor, project } from '#lib/loans/simulate.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { updateLoanTags } from '#lib/server/tags/index.ts';
 import {
 	attachDocument,
 	candidateDocumentsFor,
 	detachDocument,
 	documentsAbout
-} from '$lib/server/documents/targets';
-import { getBaseCurrency } from '$lib/server/settings';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
+} from '#lib/server/documents/targets.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
 import {
 	createLoan,
 	recordRepayment,
 	replaceFixation,
 	updateLoan
-} from '$lib/server/loans/mutations';
-import { securedPropertiesFromForm } from '$lib/loans/form';
-import { displayCurrency, formatMinor } from '$lib/money';
+} from '#lib/server/loans/mutations.ts';
+import { securedPropertiesFromForm } from '#lib/loans/form.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 function today(): string {

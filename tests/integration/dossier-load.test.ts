@@ -7,20 +7,16 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { document, lane, organisation, subject } from '$lib/server/db/schema';
-import { createCard } from '$lib/server/documents/cards';
-import { assignLane } from '$lib/server/documents/mutations';
-import { dossierMissing, loadDossier } from '$lib/server/documents/dossier-load';
-import { lanesFor } from '$lib/server/organisations/mutations';
-import { listShelves } from '$lib/server/documents/shelves';
+import { document, lane, organisation, subject } from '#lib/server/db/schema/index.ts';
+import { createCard } from '#lib/server/documents/cards.ts';
+import { assignLane } from '#lib/server/documents/mutations.ts';
+import { dossierMissing, loadDossier } from '#lib/server/documents/dossier-load.ts';
+import { lanesFor } from '#lib/server/organisations/mutations.ts';
+import { listShelves } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeDocumentLink, makeEngagement, makeLane, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

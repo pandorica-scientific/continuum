@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // One table, by its database name. Any token reads; only a read-write token
-// writes — the boundary in $lib/server/api/respond decides that before this runs.
-import { answering, grantOf, json } from '$lib/server/api/respond';
-import { ApiError, bodyTooLarge } from '$lib/server/api/errors';
-import { deleteRow, insertRows, listRows, updateRow } from '$lib/server/api/tables';
+// writes — the boundary in #lib/server/api/respond decides that before this runs.
+import { answering, grantOf, json } from '#lib/server/api/respond.ts';
+import { ApiError, bodyTooLarge } from '#lib/server/api/errors.ts';
+import { deleteRow, insertRows, listRows, updateRow } from '#lib/server/api/tables.ts';
 import type { RequestHandler } from './$types';
 
 async function body(request: Request): Promise<unknown> {

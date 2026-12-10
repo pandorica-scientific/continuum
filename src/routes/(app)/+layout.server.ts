@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error } from '@sveltejs/kit';
 import { sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person, transaction } from '$lib/server/db/schema';
-import { computeNetWorth } from '$lib/server/networth';
-import { missingRateCurrencies } from '$lib/server/fx';
-import { getHouseholdName, getModules } from '$lib/server/settings';
-import { pathDisabled } from '$lib/modules/registry';
-import { personHues } from '$lib/people';
-import { displayCurrency, formatMinor } from '$lib/money';
-import { THEME_COOKIE, themeCookieOptions, themeOrDefault } from '$lib/theme';
-import { installFacts } from '$lib/server/system/status';
+import { db } from '#lib/server/db/index.ts';
+import { person, transaction } from '#lib/server/db/schema/index.ts';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
+import { missingRateCurrencies } from '#lib/server/fx/index.ts';
+import { getHouseholdName, getModules } from '#lib/server/settings/index.ts';
+import { pathDisabled } from '#lib/modules/registry.ts';
+import { personHues } from '#lib/people.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
+import { THEME_COOKIE, themeCookieOptions, themeOrDefault } from '#lib/theme.ts';
+import { cookieSecure } from '#lib/server/auth/cookies.ts';
+import { installFacts } from '#lib/server/system/status.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ url, cookies, locals }) => {
@@ -45,7 +46,7 @@ export const load: LayoutServerLoad = async ({ url, cookies, locals }) => {
 	// so signing in as someone else (or on another device) is corrected immediately.
 	const theme = themeOrDefault(locals.person?.theme);
 	if (cookies.get(THEME_COOKIE) !== theme) {
-		cookies.set(THEME_COOKIE, theme, themeCookieOptions());
+		cookies.set(THEME_COOKIE, theme, themeCookieOptions(cookieSecure()));
 	}
 
 	// Sidebar shows the signed-in person, in the same hue their payslips/statements use elsewhere.

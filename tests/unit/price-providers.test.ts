@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { providerSymbol } from '$lib/server/prices/adapter';
-import { parseYahooChart } from '$lib/server/prices/yahoo';
-import { parseStooqCsv } from '$lib/server/prices/stooq';
-import { withAlias } from '$lib/server/prices/settings';
+import { providerSymbol } from '#lib/server/prices/adapter.ts';
+import { parseYahooChart } from '#lib/server/prices/yahoo.ts';
+import { parseStooqCsv } from '#lib/server/prices/stooq.ts';
+import { withAlias } from '#lib/server/prices/settings.ts';
 
 const YAHOO = JSON.stringify({
 	chart: {
@@ -97,7 +97,7 @@ describe('parseStooqCsv', () => {
 
 describe('refreshPrices provider fallback', () => {
 	it('moves on to the next feed when the first answers in a currency the app cannot convert', async () => {
-		const { refreshPrices } = await import('$lib/server/prices');
+		const { refreshPrices } = await import('#lib/server/prices/index.ts');
 		// A GBp quote is re-scaled to GBP rather than dropped.
 		const body = JSON.stringify({
 			chart: {

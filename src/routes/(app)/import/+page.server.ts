@@ -1,42 +1,52 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import { fail } from '@sveltejs/kit';
 import { and, desc, eq, gte, inArray, isNotNull, isNull, not, or, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { loadCategories } from '$lib/server/categorize/leaves';
-import { account, importFile, person, transaction, transferPair } from '$lib/server/db/schema';
-import { fileTransaction } from '$lib/server/transactions';
-import { dismissJob, enqueue, jobBytes, queueStatus } from '$lib/server/import/queue';
-import { logoHref } from '$lib/server/banks/logos';
-import { activeAccount } from '$lib/server/accounts';
-import { UNTRACKED_ACCOUNT } from '$lib/import/transfer-target';
-import { identifyingDetail } from '$lib/import/row-detail';
-import { matchAttribution } from '$lib/server/salary';
-import { recallDestination } from '$lib/import/transfer-memory';
-import { laneRank } from '$lib/import/review-lane';
-import { groupReviewRows, takeGroups } from '$lib/import/review-groups';
+import { db } from '#lib/server/db/index.ts';
+import { loadCategories } from '#lib/server/categorize/leaves.ts';
+import {
+	account,
+	importFile,
+	person,
+	transaction,
+	transferPair
+} from '#lib/server/db/schema/index.ts';
+import { fileTransaction } from '#lib/server/transactions/index.ts';
+import { dismissJob, enqueue, jobBytes, queueStatus } from '#lib/server/import/queue.ts';
+import { logoHref } from '#lib/server/banks/logos.ts';
+import { activeAccount } from '#lib/server/accounts/index.ts';
+import { UNTRACKED_ACCOUNT } from '#lib/import/transfer-target.ts';
+import { identifyingDetail } from '#lib/import/row-detail.ts';
+import { matchAttribution } from '#lib/server/salary/index.ts';
+import { recallDestination } from '#lib/import/transfer-memory.ts';
+import { laneRank } from '#lib/import/review-lane.ts';
+import { groupReviewRows, takeGroups } from '#lib/import/review-groups.ts';
 
-import { salaryAttribution } from '$lib/server/db/schema';
-import { runCpuQueue } from '$lib/server/jobs';
-import { previewLayout } from '$lib/server/import/detect';
-import { confirmMapping } from '$lib/server/import/wizard';
-import { loadProfiles } from '$lib/server/import/profiles';
-import type { ColumnRole } from '$lib/server/import/tabular/vocabulary';
-import type { DateOrder, DecimalMark } from '$lib/server/import/tabular/determinacy';
-import { PROOF_LABELS, sourceLabel } from '$lib/transactions/provenance';
+import { salaryAttribution } from '#lib/server/db/schema/index.ts';
+import { runCpuQueue } from '#lib/server/jobs/index.ts';
+import { previewLayout } from '#lib/server/import/detect.ts';
+import { confirmMapping } from '#lib/server/import/wizard.ts';
+import { loadProfiles } from '#lib/server/import/profiles.ts';
+import type { ColumnRole } from '#lib/server/import/tabular/vocabulary.ts';
+import type { DateOrder, DecimalMark } from '#lib/server/import/tabular/determinacy.ts';
+import { PROOF_LABELS, sourceLabel } from '#lib/transactions/provenance.ts';
 import {
 	confirmTransferProposal,
 	markOneSidedTransfer,
 	markUntrackedTransfer,
 	rejectTransferProposal
-} from '$lib/server/import/transfer-decisions';
-import { loadCategoryGroups } from '$lib/server/categorize/groups';
-import { createCategory, createCategoryGroup, taxonomyKey } from '$lib/server/categorize/taxonomy';
-import { asEnumValue, ENUMS } from '$lib/enums';
-import { daysBetween } from '$lib/dates';
-import { cadenceWord, statementStatus } from '$lib/statements/cadence';
-import { localToday } from '$lib/dates';
-import { displayCurrency, formatMinor } from '$lib/money';
+} from '#lib/server/import/transfer-decisions.ts';
+import { loadCategoryGroups } from '#lib/server/categorize/groups.ts';
+import {
+	createCategory,
+	createCategoryGroup,
+	taxonomyKey
+} from '#lib/server/categorize/taxonomy.ts';
+import { asEnumValue, ENUMS } from '#lib/enums.ts';
+import { daysBetween } from '#lib/dates.ts';
+import { cadenceWord, statementStatus } from '#lib/statements/cadence.ts';
+import { localToday } from '#lib/dates.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

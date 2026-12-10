@@ -3,9 +3,9 @@
 	import Sankey from './Sankey.svelte';
 	import Delta from './Delta.svelte';
 	import { KEPT_KEY, ROUNDING } from './flow-graph';
-	import { formatMinor, displayCurrency, fromMajor } from '$lib/money';
+	import { formatMinor, displayCurrency, fromMajor } from '#lib/money.ts';
 	import { signTone } from './tone';
-	import type { FlowData } from '$lib/server/cashflow';
+	import type { FlowData } from '#lib/server/cashflow/index.ts';
 
 	let { flow, currency }: { flow: FlowData; currency: string } = $props();
 
@@ -62,9 +62,9 @@
 	<div class="total" style:--wash={wash ?? 'var(--surface)'}>
 		<span class="t-name">{name}</span>
 		<span class="t-line">
-			<span class="display t-value" style:color
-				>{fmt(flow.totals[key])}<span class="t-unit">{unit}</span></span
-			>
+			<span class="display t-value" style:color>
+				{fmt(flow.totals[key])}<span class="t-unit">{unit}</span>
+			</span>
 			{#if flow.previous}
 				<Delta
 					current={flow.totals[key]}
@@ -124,7 +124,7 @@
 
 <style>
 	.flow-card {
-		padding: 18px 20px 20px;
+		padding: var(--space-9) var(--space-10) var(--space-10);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-7);
@@ -143,7 +143,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
-		padding: 12px 14px;
+		padding: var(--space-6) var(--space-7);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
 		background: var(--wash);
@@ -166,7 +166,7 @@
 	.t-unit {
 		font-size: var(--text-sm);
 		color: var(--fg3);
-		margin-left: 5px;
+		margin-left: var(--space-2);
 	}
 	.against {
 		font-size: var(--text-xs);
@@ -182,15 +182,15 @@
 	.breakdown {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(174px, 1fr));
-		gap: 16px 22px;
+		gap: var(--space-8) var(--space-10);
 		border-top: 1px solid var(--bd);
-		padding-top: 15px;
-		margin-top: 4px;
+		padding-top: var(--space-7);
+		margin-top: var(--space-2);
 	}
 	.b-group {
 		display: flex;
 		flex-direction: column;
-		gap: 7px;
+		gap: var(--space-3);
 	}
 	.b-head {
 		display: flex;

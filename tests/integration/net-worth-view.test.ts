@@ -1,6 +1,6 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { computeNetWorth } from '$lib/server/networth';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
 import { makePerson } from './fixtures';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 

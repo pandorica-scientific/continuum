@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { loan, loanEvent, loanFixationPeriod } from '$lib/server/db/schema';
-import { recordLinkedPayment, unlinkLoanPayment } from '$lib/server/loans/mutations';
+import { loan, loanEvent, loanFixationPeriod } from '#lib/server/db/schema/index.ts';
+import { recordLinkedPayment, unlinkLoanPayment } from '#lib/server/loans/mutations.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeLoan, makeTransaction } from './fixtures';
 import { rowId } from '../row-id';

@@ -43,10 +43,10 @@
 		background: var(--wash);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
-		padding: var(--space-8) 18px;
+		padding: var(--space-8) var(--space-9);
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 		min-width: 0;
 	}
 	.tile.compact {
@@ -67,7 +67,7 @@
 		font-weight: 400;
 		letter-spacing: 0;
 		color: var(--fg3);
-		margin-left: 5px;
+		margin-left: var(--space-2);
 	}
 	.note {
 		font-size: var(--text-xs);

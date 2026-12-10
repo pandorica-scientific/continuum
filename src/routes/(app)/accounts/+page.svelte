@@ -1,12 +1,13 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { shouldCloseAfterAction } from '$lib/actions/result';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
+	import { shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
 
 	let { data, form } = $props();
 
@@ -24,7 +25,7 @@
 			result
 		}: {
 			update: () => Promise<void>;
-			result: import('@sveltejs/kit').ActionResult;
+			result: import('$app/forms').ActionResult;
 		}) => {
 			await update();
 			if (shouldCloseAfterAction(result.type)) close();
@@ -65,12 +66,12 @@
 
 <!-- Spans both columns so the first account card and the pie start on the same edge. -->
 <div class="list-head">
-	<span class="list-title"
-		>Accounts <span class="list-note"
-			>native currency · {data.cashTotalFormatted}
-			{data.baseCurrencyDisplay} in total</span
-		></span
-	>
+	<Eyebrow
+		hue="--teal"
+		icon="wallet"
+		label="Accounts"
+		caption="native currency · {data.cashTotalFormatted} {data.baseCurrencyDisplay} in total"
+	/>
 </div>
 
 {#if form?.message}
@@ -106,28 +107,28 @@
 						<span class="name">{a.name}</span>
 						<button
 							type="button"
-							class="edit"
+							class="icon-btn sm bare"
 							aria-label="Edit {a.name}"
 							aria-expanded={editing === a.id}
 							onclick={() => (editing = editing === a.id ? null : a.id)}
 						>
-							✎
+							<Icon name="pencil" size={14} />
 						</button>
 					</span>
-					<span class="meta"
-						>{#if a.archived}<span class="closed-tag">Closed</span> ·
+					<span class="meta">
+						{#if a.archived}<span class="closed-tag">Closed</span> ·
 						{/if}{a.meta}{#if a.balanceAge}<span
 								class="stale"
 								title="The figure beside this is the closing balance of that statement — later movements are not in it yet"
-								>&nbsp;· ⚠ {a.balanceAge}</span
-							>{/if}</span
-					>
+							>
+								&nbsp;· ⚠ {a.balanceAge}
+							</span>{/if}
+					</span>
 					{#if a.share !== null}
 						<span class="share">
-							<span class="bar"
-								><span class="fill" style:width="{a.share}%" style:background={a.color}
-								></span></span
-							>
+							<span class="bar">
+								<span class="fill" style:width="{a.share}%" style:background={a.color}></span>
+							</span>
 							<span class="mono share-pct">{a.share.toFixed(1)}%</span>
 						</span>
 					{/if}
@@ -247,7 +248,7 @@
 							<div class="danger-choice">
 								<form method="POST" action="?/deleteAccount" use:enhance>
 									<input type="hidden" name="id" value={a.id} />
-									<button type="submit" class="btn danger">Delete</button>
+									<button type="submit" class="btn btn-danger">Delete</button>
 								</form>
 								<span class="quiet">Never held anything, so there is nothing to keep.</span>
 							</div>
@@ -313,9 +314,9 @@
 			<Eyebrow hue="--teal" icon="chart" label="Where the cash sits">
 				{#snippet right()}
 					<!-- Total is in the header, not the donut's hole — this figure is too important to print that small. -->
-					<span class="sits-total display"
-						>{data.cashTotalFormatted}<span class="ccy">{data.baseCurrencyDisplay}</span></span
-					>
+					<span class="sits-total display">
+						{data.cashTotalFormatted}<span class="ccy">{data.baseCurrencyDisplay}</span>
+					</span>
 				{/snippet}
 			</Eyebrow>
 			<div class="donut-wrap">
@@ -402,22 +403,7 @@
 		min-width: 0;
 	}
 	.list-head {
-		display: flex;
-		align-items: center;
-		gap: var(--space-5);
-		padding: 0 var(--space-2);
 		margin-bottom: var(--space-6);
-		flex-wrap: wrap;
-	}
-	.list-title {
-		font-size: var(--text-lg);
-		font-weight: 600;
-	}
-	.list-note {
-		font-size: var(--text-sm);
-		font-weight: 400;
-		color: var(--fg3);
-		margin-left: var(--space-3);
 	}
 
 	.acct {
@@ -429,7 +415,7 @@
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
 		box-shadow: var(--shadow-card);
-		padding: var(--space-8) 18px;
+		padding: var(--space-8) var(--space-9);
 		transition:
 			transform var(--dur) var(--ease),
 			border-color var(--dur) var(--ease);
@@ -471,7 +457,7 @@
 	.acct-mid {
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 		min-width: 0;
 	}
 	.name-line {
@@ -486,19 +472,6 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-	}
-	.edit {
-		background: none;
-		border: 0;
-		color: var(--fg3);
-		cursor: pointer;
-		font-size: var(--text-sm);
-		line-height: 1;
-		padding: 0;
-		flex: none;
-	}
-	.edit:hover {
-		color: var(--fg1);
 	}
 	.meta {
 		font-size: var(--text-sm);
@@ -552,9 +525,6 @@
 			gap: var(--space-2);
 		}
 	}
-	.btn.danger {
-		color: var(--red);
-	}
 	/* Same figure as the pie wedge, repeated here so it reads without looking at the chart. */
 	.share {
 		display: flex;
@@ -592,7 +562,7 @@
 		font-weight: 500;
 		letter-spacing: 0;
 		color: var(--fg3);
-		margin-left: 5px;
+		margin-left: var(--space-2);
 	}
 	.equivalent {
 		font-size: var(--text-xs);
@@ -609,7 +579,7 @@
 		border-top: 0;
 		border-radius: 0 0 var(--radius-card) var(--radius-card);
 		box-shadow: var(--shadow-card);
-		padding: 0 18px var(--space-8);
+		padding: 0 var(--space-9) var(--space-8);
 		margin-top: calc(var(--space-6) * -1);
 	}
 	.numbers {
@@ -632,7 +602,7 @@
 	.donut-wrap {
 		display: flex;
 		align-items: center;
-		gap: 22px;
+		gap: var(--space-10);
 		flex-wrap: wrap;
 	}
 	.legend {
@@ -699,7 +669,7 @@
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: baseline;
 		gap: var(--space-6);
-		padding: 9px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--bd);
 		font-size: var(--text-md);
 	}
@@ -729,12 +699,12 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.empty {
 		margin: 0;
-		padding: 10px 0;
+		padding: var(--space-5) 0;
 		font-size: var(--text-md);
 		color: var(--fg3);
 	}
@@ -746,7 +716,7 @@
 		   onto its own line before any of them get that small. */
 		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 		gap: var(--space-4);
-		padding-top: 11px;
+		padding-top: var(--space-5);
 		border-top: 1px solid var(--bd);
 	}
 	.bank-form {
@@ -757,7 +727,7 @@
 	.bank-form label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}

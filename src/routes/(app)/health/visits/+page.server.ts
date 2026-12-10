@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail } from '@sveltejs/kit';
-import { localToday } from '$lib/dates';
+import { localToday } from '#lib/dates.ts';
 import {
 	dateField,
 	deleteVaccination,
@@ -18,7 +18,7 @@ import {
 	saveVaccination,
 	saveVisit,
 	textField
-} from '$lib/server/health';
+} from '#lib/server/health/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {

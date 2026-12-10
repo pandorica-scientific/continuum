@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { isNull, type SQL } from 'drizzle-orm';
-import { account } from '$lib/server/db/schema';
+import { account } from '#lib/server/db/schema/index.ts';
 
 /**
  * Accounts still in use — everything except the ones closed or archived.

@@ -5,13 +5,13 @@
 	 * schema for a future camera feature, but nothing here reads one yet).
 	 * Everything below the name is optional.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import { ENUMS } from '$lib/enums';
-	import { displayCurrency, toMajorString } from '$lib/money';
-	import { typeWord } from '$lib/life/collections/types';
-	import type { EnumValue } from '$lib/enums';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import { ENUMS } from '#lib/enums.ts';
+	import { displayCurrency, toMajorString } from '#lib/money.ts';
+	import { typeWord } from '#lib/life/collections/types.ts';
+	import type { EnumValue } from '#lib/enums.ts';
 
 	interface Existing {
 		id: string;

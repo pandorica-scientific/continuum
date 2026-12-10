@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import { uuidv7 } from 'uuidv7';
 import { fail } from '@sveltejs/kit';
 import { eq, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { loadCategories } from '$lib/server/categorize/leaves';
-import { rule, ruleTag, settings, tag } from '$lib/server/db/schema';
-import { autoThreshold, previewMatches } from '$lib/server/rules';
-import { pairAndCategorise } from '$lib/server/import/pairing-run';
-import { mutateRuleAndReplay, saveRuleDefinition } from '$lib/server/rules/mutations';
-import { confidence } from '$lib/rules/confidence';
-import { DEFAULT_RULE_PRIOR, normalise, type Condition } from '$lib/rules/match';
-import { loadCategoryGroups } from '$lib/server/categorize/groups';
-import { displayCurrency, formatMinor, parseAmountToMinor } from '$lib/money';
-import { getBaseCurrency } from '$lib/server/settings';
+import { db } from '#lib/server/db/index.ts';
+import { loadCategories } from '#lib/server/categorize/leaves.ts';
+import { rule, ruleTag, settings, tag } from '#lib/server/db/schema/index.ts';
+import { autoThreshold, previewMatches } from '#lib/server/rules/index.ts';
+import { pairAndCategorise } from '#lib/server/import/pairing-run.ts';
+import { mutateRuleAndReplay, saveRuleDefinition } from '#lib/server/rules/mutations.ts';
+import { confidence } from '#lib/rules/confidence.ts';
+import { DEFAULT_RULE_PRIOR, normalise, type Condition } from '#lib/rules/match.ts';
+import { loadCategoryGroups } from '#lib/server/categorize/groups.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor } from '#lib/money.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const FIELD_LABELS: Record<string, string> = {

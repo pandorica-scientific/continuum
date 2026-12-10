@@ -55,7 +55,7 @@
 	.chip {
 		display: inline-flex;
 		align-items: center;
-		padding: 2px var(--space-4);
+		padding: var(--space-1) var(--space-4);
 		border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
 		border-radius: var(--radius-pill);
 		background: color-mix(in srgb, var(--ink) 15%, transparent);

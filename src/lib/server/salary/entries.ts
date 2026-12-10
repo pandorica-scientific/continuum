@@ -9,19 +9,19 @@
 
 import { and, eq, inArray, isNotNull, isNull, type SQL } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentLink,
 	person,
 	salaryAttribution,
 	salaryEntry
-} from '$lib/server/db/schema';
-import { hashStoredUpload } from '$lib/server/system/files';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
+} from '#lib/server/db/schema/index.ts';
+import { hashStoredUpload } from '#lib/server/system/files.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
 
 export type SalaryResult = { ok: true } | { ok: false; status: 400 | 404; message: string };
 

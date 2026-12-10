@@ -4,7 +4,7 @@
 	// The Union's mark, with a member state's code inside it: twelve gold stars
 	// on Reflex Blue, the same convention used on EU ID documents and plates.
 	//
-	// NOT in `$lib/icons`: that set is one geometry (24 viewBox, no fill,
+	// NOT in `#lib/icons.ts`: that set is one geometry (24 viewBox, no fill,
 	// `currentColor`, stroke 1.7), while this is a filled, two-colour emblem
 	// that carries text — bending the icon rules around one member isn't right.
 	let { code, size = 24 }: { code: string; size?: number } = $props();
@@ -44,8 +44,10 @@
 		font-weight="700"
 		letter-spacing="1"
 		text-anchor="middle"
-		dominant-baseline="central">{code}</text
+		dominant-baseline="central"
 	>
+		{code}
+	</text>
 </svg>
 
 <style>

@@ -7,10 +7,10 @@
 	 */
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import { currencyLabel } from '$lib/currencies';
+	import { messageFromActionResult } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import { currencyLabel } from '#lib/currencies.ts';
 
 	let {
 		people,
@@ -164,7 +164,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -212,11 +212,11 @@
 	}
 	.refused-list {
 		margin: 0;
-		padding-left: 18px;
+		padding-left: var(--space-9);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 	}
 </style>

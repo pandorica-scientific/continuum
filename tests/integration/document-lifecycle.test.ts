@@ -27,25 +27,21 @@ import {
 	importFile,
 	salaryEntry,
 	transaction
-} from '$lib/server/db/schema';
-import { ingestFile } from '$lib/server/import/ingest';
-import { deleteDocument } from '$lib/server/documents/mutations';
-import { removeDocument } from '$lib/server/documents/lifecycle';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { recordSalary } from '$lib/server/salary';
-import { saveUploadBytes, uploadSize } from '$lib/server/system/files';
+} from '#lib/server/db/schema/index.ts';
+import { ingestFile } from '#lib/server/import/ingest.ts';
+import { deleteDocument } from '#lib/server/documents/mutations.ts';
+import { removeDocument } from '#lib/server/documents/lifecycle.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { recordSalary } from '#lib/server/salary/index.ts';
+import { saveUploadBytes, uploadSize } from '#lib/server/system/files.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makePerson, makeTransaction } from './fixtures';
 
-// $env/dynamic/private snapshots process.env when Vite builds the virtual
+// $app/env/private snapshots process.env when Vite builds the virtual
 // module, which is before this suite picks the directory its uploads live in.
 // A live getter is the only way `saveUploadBytes`/`readUpload` see the files
 // written under the directory this suite chose rather than ./data.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

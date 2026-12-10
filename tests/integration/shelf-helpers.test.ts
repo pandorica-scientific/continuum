@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { shelfIdByKey, systemShelfId } from '$lib/server/documents/shelves';
+import { shelfIdByKey, systemShelfId } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 /**

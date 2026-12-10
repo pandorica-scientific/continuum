@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
-	import { submitAction } from '$lib/actions/result';
+	import { submitAction } from '#lib/actions/result.ts';
 	import {
 		DEFAULT_CELL_CM,
 		outlinePath,
@@ -12,7 +12,7 @@
 		totalAreaM2,
 		type PlanDrawing,
 		type PlanRoom
-	} from '$lib/plan';
+	} from '#lib/plan.ts';
 
 	let {
 		propertyId,
@@ -336,7 +336,7 @@
 		gap: var(--space-3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-md);
-		padding: 3px;
+		padding: var(--space-1);
 		background: var(--card);
 	}
 	.seg button {
@@ -353,7 +353,7 @@
 		color: var(--fg1);
 	}
 	.seg button:disabled {
-		opacity: 0.5;
+		opacity: 0.45;
 		cursor: default;
 	}
 	.scale {
@@ -369,7 +369,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-md);
-		padding: 6px 9px;
+		padding: var(--space-3) var(--space-4);
 		font-size: var(--text-sm);
 	}
 	.hint {
@@ -459,7 +459,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-md);
-		padding: 7px 11px;
+		padding: var(--space-3) var(--space-5);
 		font-size: var(--text-md);
 	}
 	.spacer {

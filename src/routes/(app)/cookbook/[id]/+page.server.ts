@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error, fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { asRowId } from '$lib/ids';
-import { db } from '$lib/server/db';
-import { recipe } from '$lib/server/db/schema';
-import { saveUpload } from '$lib/server/system/files';
+import { asRowId } from '#lib/ids.ts';
+import { db } from '#lib/server/db/index.ts';
+import { recipe } from '#lib/server/db/schema/index.ts';
+import { saveUpload } from '#lib/server/system/files.ts';
 import {
 	deleteRecipe,
 	listCategories,
@@ -12,9 +12,9 @@ import {
 	loadRecipe,
 	updateRecipe,
 	upsertTag
-} from '$lib/server/life/recipes';
-import { clampServings } from '$lib/life/cookbook/scale';
-import { linesFrom, tagNamesFrom } from '$lib/server/life/recipe-form';
+} from '#lib/server/life/recipes.ts';
+import { clampServings } from '#lib/life/cookbook/scale.ts';
+import { linesFrom, tagNamesFrom } from '#lib/server/life/recipe-form.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ART_KEYS, GENERIC_ART, documentArtUrl } from '$lib/documents/art';
-import { ENUMS } from '$lib/enums';
+import { ART_KEYS, GENERIC_ART, documentArtUrl } from '#lib/documents/art.ts';
+import { ENUMS } from '#lib/enums.ts';
 
 // The manifest and ART_KEYS are produced by different steps; a render that
 // failed halfway would silently degrade to the generic face and look deliberate.

@@ -9,10 +9,10 @@
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { detachDocument } from '$lib/server/documents/targets';
-import { recordSalary } from '$lib/server/salary';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { detachDocument } from '#lib/server/documents/targets.ts';
+import { recordSalary } from '#lib/server/salary/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 import {
@@ -20,16 +20,12 @@ import {
 	loadStatements,
 	saveStatement,
 	statementDocumentName
-} from '$lib/server/tax';
+} from '#lib/server/tax/index.ts';
 
 // The `deleteAttachment` suite calls the page's own action, which reaches for
 // the module-level `db` rather than a handle it was passed — so, only for
 // that suite, `db` has to resolve to this harness too.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

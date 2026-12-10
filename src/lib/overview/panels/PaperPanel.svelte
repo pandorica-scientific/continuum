@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { readableDate } from '$lib/documents/view';
+	import { readableDate } from '#lib/documents/view.ts';
 
 	interface Shelf {
 		key: string;
@@ -80,7 +80,7 @@
 		align-items: baseline;
 		gap: var(--space-5);
 		color: var(--fg1);
-		padding: 3px 0;
+		padding: var(--space-1) 0;
 	}
 	a.figure:hover {
 		text-decoration: none;
@@ -115,7 +115,7 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: var(--space-5);
-		padding: 6px 0;
+		padding: var(--space-3) 0;
 		border-bottom: 1px solid var(--bd);
 		color: var(--fg2);
 	}

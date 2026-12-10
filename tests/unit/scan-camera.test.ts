@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { isSecureForCamera } from '$lib/scan/client/camera.svelte';
+import { isSecureForCamera } from '#lib/scan/client/camera.svelte.ts';
 
 describe('isSecureForCamera', () => {
 	it('is true over https', () => {

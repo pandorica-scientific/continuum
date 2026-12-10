@@ -1,13 +1,14 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// Deleting a filed statement sits behind a ⋯ menu — an always-visible
 	// Delete for records touched once a year was too easy to misclick.
 	import { enhance } from '$app/forms';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import { ATTACHMENT_KINDS } from '$lib/tax';
-	import type { AboutDocument } from '$lib/server/documents/targets';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import { ATTACHMENT_KINDS } from '#lib/tax.ts';
+	import type { AboutDocument } from '#lib/server/documents/targets.ts';
 
 	interface Statement {
 		id: string;
@@ -43,7 +44,7 @@
 		statements: Statement[];
 		countries: { code: string; name: string; token: string }[];
 		/** The filer's colour, assigned over the whole household — see
-		 *  `personHues` in $lib/people — so it stays consistent with Salary. */
+		 *  `personHues` in #lib/people — so it stays consistent with Salary. */
 		personHue: (personId: string) => string;
 		onedit: (statement: Statement) => void;
 	} = $props();
@@ -132,13 +133,15 @@
 				<div class="menu-wrap">
 					<button
 						type="button"
-						class="icon"
+						class="icon-btn sm bare"
 						aria-label="More for {s.year} {s.country}"
 						aria-expanded={menuOpen === `statement:${s.id}`}
 						onclick={() => {
 							menuOpen = menuOpen === `statement:${s.id}` ? null : `statement:${s.id}`;
-						}}>⋯</button
+						}}
 					>
+						<Icon name="dots" size={16} />
+					</button>
 					{#if menuOpen === `statement:${s.id}`}
 						<form method="POST" action="?/remove" use:enhance class="menu">
 							<input type="hidden" name="id" value={s.id} />
@@ -199,7 +202,7 @@
 		color: var(--fg2);
 	}
 	.rate {
-		color: var(--yellow);
+		color: var(--teal);
 	}
 	.filed,
 	.note {
@@ -221,17 +224,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-	}
-	.icon {
-		background: none;
-		border: 0;
-		color: var(--fg3);
-		cursor: pointer;
-		font-size: var(--text-sm);
-		padding: 2px 5px;
-	}
-	.icon:hover {
-		color: var(--fg1);
 	}
 	.menu-item.danger {
 		color: var(--red);

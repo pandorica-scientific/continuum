@@ -11,11 +11,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { account, organisation } from '$lib/server/db/schema';
-import { updateAccount } from '$lib/server/accounts/mutations';
+import { account, organisation } from '#lib/server/db/schema/index.ts';
+import { updateAccount } from '#lib/server/accounts/mutations.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount } from './fixtures';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
 let harness: Harness;
 let testDb: TestDb;

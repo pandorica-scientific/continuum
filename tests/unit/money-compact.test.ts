@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { compactAxis, compactMinor } from '$lib/money';
+import { compactAxis, compactMinor } from '#lib/money.ts';
 
 describe('compactMinor', () => {
 	it('abbreviates millions to two decimals', () => {

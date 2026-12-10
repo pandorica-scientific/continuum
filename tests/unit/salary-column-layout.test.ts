@@ -10,7 +10,7 @@ import {
 	pickGross,
 	pickNet,
 	type LabelledLine
-} from '$lib/salary';
+} from '#lib/salary.ts';
 
 // Each value sits to the RIGHT of the heading it belongs to, not under its left edge.
 const STACKED: LabelledLine[] = [

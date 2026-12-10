@@ -5,17 +5,17 @@
 // so a breaking rename fails CI here rather than surfacing downstream later.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { setStorageDriver, storageDriver, type StorageDriver } from '$lib/server/system/storage';
-import { localDisk } from '$lib/server/system/local-disk';
-import { openUpload, readUpload, removeUpload, uploadSize } from '$lib/server/system/files';
-import { db, resetDbResolver, setDbResolver, type Db } from '$lib/server/db';
+import { setStorageDriver, storageDriver, type StorageDriver } from '#lib/server/system/storage.ts';
+import { localDisk } from '#lib/server/system/local-disk.ts';
+import { openUpload, readUpload, removeUpload, uploadSize } from '#lib/server/system/files.ts';
+import { db, resetDbResolver, setDbResolver, type Db } from '#lib/server/db/index.ts';
 import {
 	bootSteps,
 	bootTasks,
 	registerBootStep,
 	registerBootTask,
 	unregisterBoot
-} from '$lib/server/boot';
+} from '#lib/server/boot/index.ts';
 import {
 	AREAS,
 	areas,
@@ -27,7 +27,7 @@ import {
 	registerScreen,
 	visibleAreas,
 	type ModuleToggles
-} from '$lib/modules/registry';
+} from '#lib/modules/registry.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import {
 	isPublicPath,
@@ -36,7 +36,7 @@ import {
 	registerRequestGate,
 	requestGates,
 	unregisterRequestGate
-} from '$lib/server/auth/gates';
+} from '#lib/server/auth/gates.ts';
 
 describe('the extensions front door', () => {
 	it('exists and is empty', () => {
@@ -49,7 +49,7 @@ describe('the extensions front door', () => {
 
 	it('is imported by the server hooks before any registry is read', () => {
 		const hooks = readFileSync('src/hooks.server.ts', 'utf8');
-		expect(hooks).toContain("import '$lib/server/extensions';");
+		expect(hooks).toContain("import '#lib/server/extensions/index.ts';");
 	});
 });
 

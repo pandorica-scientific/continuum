@@ -6,7 +6,7 @@
 import { readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { env } from '$env/dynamic/private';
+import { BACKUP_DIR } from '$app/env/private';
 import { labelForDestination } from './policy';
 
 interface BackupDestination {
@@ -26,7 +26,7 @@ export function detectDestinations(): BackupDestination[] {
 	const found: string[] = [];
 
 	// The Docker image mounts a backups volume and points BACKUP_DIR at it.
-	if (env.BACKUP_DIR && isDir(env.BACKUP_DIR)) found.push(env.BACKUP_DIR);
+	if (BACKUP_DIR && isDir(BACKUP_DIR)) found.push(BACKUP_DIR);
 
 	const home = homedir();
 

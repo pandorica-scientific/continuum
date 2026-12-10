@@ -12,7 +12,7 @@ import {
 	stepsAlong,
 	strokePressure,
 	strokeWidth
-} from '$lib/life/map/brush';
+} from '#lib/life/map/brush.ts';
 
 const box = (width: number, height: number): [[number, number], [number, number]] => [
 	[0, 0],

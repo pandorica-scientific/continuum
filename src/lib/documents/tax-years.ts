@@ -244,7 +244,7 @@ export interface ResolvedResidence {
  * years exist.
  *
  * Every year is resolved on its own evidence; `residenceForYear` has no
- * parameter for the year before it. See the module note in `$lib/tax-residence`
+ * parameter for the year before it. See the module note in `#lib/tax-residence.ts`
  * for why that absence is the design rather than an omission.
  */
 export function taxResidences(input: TaxYearInput): ResolvedResidence[] {
@@ -472,9 +472,9 @@ export function taxRowState(filedCount: number, year: number, thisYear: number):
 
 // ---- The two ways the tab draws the cards ----
 
-import { ATTACHMENT_KINDS } from '$lib/tax';
-import { foldCountry } from '$lib/countries';
-import { residenceForYear, type Residence, type ResidenceEvidence } from '$lib/tax-residence';
+import { ATTACHMENT_KINDS } from '#lib/tax.ts';
+import { foldCountry } from '#lib/countries.ts';
+import { residenceForYear, type Residence, type ResidenceEvidence } from '#lib/tax-residence.ts';
 
 /**
  * Whether a tax document is paper BEHIND a return rather than the return.

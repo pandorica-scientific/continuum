@@ -11,8 +11,8 @@
  */
 import { uuidv7 } from 'uuidv7';
 import { eq, sql } from 'drizzle-orm';
-import { account, bank } from '$lib/server/db/schema';
-import type { Queryable } from '$lib/server/db';
+import { account, bank } from '#lib/server/db/schema/index.ts';
+import type { Queryable } from '#lib/server/db/index.ts';
 import type { ParsedStatement } from './types';
 import { accountKeysMatch, canonicalAccountIdentity, normaliseAccountKey } from './pairing';
 

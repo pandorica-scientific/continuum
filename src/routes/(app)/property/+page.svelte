@@ -1,25 +1,25 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import { shouldCloseAfterAction } from '$lib/actions/result';
-	import TagInput from '$lib/components/TagInput.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import { shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import TagInput from '#lib/components/TagInput.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
 	import { goto } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import ImageSlot from '$lib/components/ImageSlot.svelte';
-	import Lightbox from '$lib/components/Lightbox.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import { roomCounts, roomPhotos, unassignedPhotos } from '$lib/property/media';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import FloorPlan from '$lib/components/FloorPlan.svelte';
-	import FloorPlanEditor from '$lib/components/FloorPlanEditor.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import FigureGrid from '$lib/components/FigureGrid.svelte';
-	import { documentFileHref } from '$lib/ui/file-viewer';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import ImageSlot from '#lib/components/ImageSlot.svelte';
+	import Lightbox from '#lib/components/Lightbox.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import { roomCounts, roomPhotos, unassignedPhotos } from '#lib/property/media.ts';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import FloorPlan from '#lib/components/FloorPlan.svelte';
+	import FloorPlanEditor from '#lib/components/FloorPlanEditor.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import FigureGrid from '#lib/components/FigureGrid.svelte';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
 
 	let { data, form } = $props();
 
@@ -33,7 +33,7 @@
 			result
 		}: {
 			update: () => Promise<void>;
-			result: import('@sveltejs/kit').ActionResult;
+			result: import('$app/forms').ActionResult;
 		}) => {
 			await update();
 			if (shouldCloseAfterAction(result.type)) close();
@@ -102,7 +102,7 @@
 			type="button"
 			class="tab"
 			class:active={tab.active}
-			onclick={() => goto(`?p=${tab.id}`, { keepFocus: true, noScroll: true })}
+			onclick={() => goto(`?p=${tab.id}`, { reset: false })}
 		>
 			<IconTile hue="--purple" icon="buildings" size={28} />
 			<span class="t-name">{tab.name}</span>
@@ -125,40 +125,36 @@
 		<div class="grid">
 			<label><span>Name</span><input name="name" placeholder="Karlín, Praha 8" /></label>
 			<label><span>Size line</span><input name="sizeLabel" placeholder="3+kk · 78 m²" /></label>
-			<label
-				><span>Kind</span>
+			<label>
+				<span>Kind</span>
 				<select name="kind">
 					<option value="lived">You live here</option>
 					<option value="rented">Rented out</option>
-				</select></label
-			>
-			<label
-				><span>Currency</span>
-				<select name="currency"
-					>{#each data.currencies as c (c)}<option>{c}</option>{/each}</select
-				></label
-			>
-			<label
-				><span>Estimated value</span><input
+				</select>
+			</label>
+			<label>
+				<span>Currency</span>
+				<select name="currency">
+					{#each data.currencies as c (c)}<option>{c}</option>{/each}
+				</select>
+			</label>
+			<label>
+				<span>Estimated value</span><input
 					name="value"
 					inputmode="decimal"
 					placeholder="9 850 000"
-				/></label
-			>
-			<label
-				><span>Money in so far</span><input
+				/>
+			</label>
+			<label>
+				<span>Money in so far</span><input
 					name="moneyIn"
 					inputmode="decimal"
 					placeholder="2 940 000"
-				/></label
-			>
-			<label
-				><span>Bought (year)</span><input
-					name="boughtYear"
-					inputmode="numeric"
-					placeholder="2019"
-				/></label
-			>
+				/>
+			</label>
+			<label>
+				<span>Bought (year)</span><input name="boughtYear" inputmode="numeric" placeholder="2019" />
+			</label>
 		</div>
 		<div class="row">
 			<button type="submit" class="btn btn-primary">Add property</button>
@@ -180,7 +176,9 @@
 						<input type="hidden" name="id" value={data.detail.id} />
 						<input type="hidden" name="removeTag" value={t} />
 						<span>{t}</span>
-						<button type="submit" aria-label="Remove tag {t}">✕</button>
+						<button type="submit" aria-label="Remove tag {t}">
+							<Icon name="close" size={12} />
+						</button>
 					</form>
 				{/each}
 				<form method="POST" action="?/tags" use:enhance>
@@ -209,8 +207,8 @@
 		<div class="card stack">
 			<div class="eyebrow-row">
 				<Eyebrow hue="--purple" icon="buildings" label="Floor plan" />
-				<button type="button" class="btn plan-edit" onclick={() => (editingPlan = !editingPlan)}>
-					{#if !editingPlan}<Icon name="pencil" size={13} />{/if}
+				<button type="button" class="btn btn-sm" onclick={() => (editingPlan = !editingPlan)}>
+					{#if !editingPlan}<Icon name="pencil" size={14} />{/if}
 					{editingPlan ? 'Close editor' : data.detail.images.drawing ? 'Edit plan' : 'Draw plan'}
 				</button>
 			</div>
@@ -233,12 +231,12 @@
 				<div class="plan-foot">
 					<span class="quiet">Press a room to see or add its photos.</span>
 					{#if unassigned.length > 0}
-						<button type="button" class="btn small" onclick={() => (gallery = 'unassigned')}>
+						<button type="button" class="btn btn-sm" onclick={() => (gallery = 'unassigned')}>
 							{unassigned.length}
 							{unassigned.length === 1 ? 'photo' : 'photos'} not in a room
 						</button>
 					{:else}
-						<button type="button" class="btn small" onclick={() => (gallery = 'unassigned')}>
+						<button type="button" class="btn btn-sm" onclick={() => (gallery = 'unassigned')}>
 							Add a photo without a room
 						</button>
 					{/if}
@@ -342,20 +340,20 @@
 									{#each data.contactNames as name, i (i)}<option value={name}></option>{/each}
 								</datalist>
 							</label>
-							<label
-								><span>Rent / month</span><input
+							<label>
+								<span>Rent / month</span><input
 									name="rent"
 									inputmode="decimal"
 									placeholder="16 500"
-								/></label
-							>
-							<label
-								><span>Deposit held</span><input
+								/>
+							</label>
+							<label>
+								<span>Deposit held</span><input
 									name="deposit"
 									inputmode="decimal"
 									placeholder="33 000"
-								/></label
-							>
+								/>
+							</label>
 							<label><span>Since</span><input name="startsOn" type="date" /></label>
 							<label>
 								<span>Lease ends</span>
@@ -370,15 +368,15 @@
 								<input type="checkbox" bind:checked={openEnded} />
 								<span>No end date — runs until ended</span>
 							</label>
-							<label
-								><span>Renewal notice by</span><input name="renewalNoticeDate" type="date" /></label
-							>
+							<label>
+								<span>Renewal notice by</span><input name="renewalNoticeDate" type="date" />
+							</label>
 						</div>
 						<div class="row">
 							<button type="submit" class="btn btn-primary">Add tenancy</button>
-							<button type="button" class="btn" onclick={() => (addingTenancy = false)}
-								>Cancel</button
-							>
+							<button type="button" class="btn" onclick={() => (addingTenancy = false)}>
+								Cancel
+							</button>
 						</div>
 					</form>
 				{:else}
@@ -413,8 +411,10 @@
 									rel="noopener"
 									class="b-file"
 									data-file-name={bill.label}
-									aria-label="Open the bill for {bill.label}">📎</a
+									aria-label="Open the bill for {bill.label}"
 								>
+									📎
+								</a>
 							{/if}
 							<form method="POST" action="?/setBillSource" use:enhance class="b-meter">
 								<input type="hidden" name="billId" value={bill.id} />
@@ -426,8 +426,12 @@
 									title={bill.fromMeter
 										? 'Read from the meter — click to go back to a fixed amount'
 										: 'Read this bill from the smart meter instead'}
+									aria-label={bill.fromMeter
+										? undefined
+										: 'Read this bill from the smart meter instead'}
 								>
-									{bill.fromMeter ? '📟 from meter' : '📟'}
+									<Icon name="pulse" size={12} />
+									{#if bill.fromMeter}from meter{/if}
 								</button>
 							</form>
 						</span>
@@ -474,17 +478,17 @@
 				<div class="card stack">
 					<div class="eyebrow-row">
 						<Eyebrow hue="--purple" icon="bank" label="Mortgage" />
-						<span class="eyebrow-caption" style="color: var(--yellow);"
-							>{data.detail.mortgage.fixation}</span
-						>
+						<span class="eyebrow-caption" style="color: var(--yellow);">
+							{data.detail.mortgage.fixation}
+						</span>
 					</div>
 					<div class="track">
 						<div class="fill" style:width="{data.detail.mortgage.paidPct}%"></div>
 					</div>
 					<span class="quiet">{data.detail.mortgage.paidNote}</span>
-					<a href="/loans" class="btn" style="align-self: flex-start;"
-						>Schedule &amp; repayments →</a
-					>
+					<a href="/loans" class="btn" style="align-self: flex-start;">
+						Schedule &amp; repayments →
+					</a>
 				</div>
 			{:else}
 				<div class="card stack">
@@ -638,7 +642,7 @@
 			<p class="quiet gallery-note">
 				{galleryPhotos.length === 0
 					? 'Nothing here yet. Drop a picture on the empty slot, or click it to browse.'
-					: 'Click a photo to see it full size. ↺ replaces it, ✕ removes it.'}
+					: 'Click a photo to see it full size. The round arrow replaces it, the cross removes it.'}
 			</p>
 		</Modal>
 	{/key}
@@ -702,7 +706,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.switcher {
@@ -713,7 +717,7 @@
 	.tab {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: var(--space-4);
 		border: 1px solid var(--bd);
 		background: var(--surface);
 		color: var(--fg2);
@@ -772,18 +776,13 @@
 	}
 	.plan.drawn {
 		background: var(--card);
-		padding: 8px;
-	}
-	.plan-edit {
-		min-height: auto;
-		padding: 5px 11px;
-		font-size: var(--text-sm);
+		padding: var(--space-4);
 	}
 	.photos {
 		display: flex;
 		gap: var(--space-5);
 		overflow-x: auto;
-		padding-bottom: 4px;
+		padding-bottom: var(--space-2);
 	}
 	.plan-foot {
 		display: flex;
@@ -875,7 +874,7 @@
 	.b-file {
 		text-decoration: none;
 		font-size: var(--text-sm);
-		margin-left: 4px;
+		margin-left: var(--space-2);
 	}
 	.b-meter {
 		display: inline;
@@ -883,24 +882,25 @@
 	/* Sits inline inside a sentence, so it takes its height from the line it is
 	   part of rather than the form-control floor. */
 	.b-meter-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
 		min-height: auto;
-		margin-left: 6px;
-		padding: 1px 5px;
+		margin-left: var(--space-3);
+		padding: var(--space-1) var(--space-2);
 		border: 1px solid transparent;
 		border-radius: var(--radius-sm);
 		background: none;
 		color: var(--fg3);
 		font-size: var(--text-xs);
 		cursor: pointer;
-		opacity: 0.45;
 	}
 	.b-meter-btn:hover,
 	.b-meter-btn:focus-visible {
-		opacity: 1;
+		color: var(--fg1);
 		border-color: var(--bd2);
 	}
 	.b-meter-btn.on {
-		opacity: 1;
 		color: var(--teal);
 		border-color: var(--bd2);
 	}
@@ -908,7 +908,7 @@
 		grid-column: 1 / -1;
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 	}
@@ -930,7 +930,7 @@
 		border: 1.5px dashed var(--bd2);
 		background: transparent;
 		border-radius: var(--radius-lg);
-		padding: 18px;
+		padding: var(--space-9);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -967,7 +967,7 @@
 		align-items: center;
 		gap: var(--space-4);
 		align-self: end;
-		padding-bottom: 8px;
+		padding-bottom: var(--space-4);
 	}
 	.t-check input {
 		width: auto;
@@ -975,7 +975,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -998,11 +998,6 @@
 		font-size: var(--text-xs);
 		color: var(--fg3);
 	}
-	.plan-edit {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-3);
-	}
 	.p-tags {
 		display: inline-flex;
 		flex-wrap: wrap;
@@ -1012,19 +1007,23 @@
 	.tag-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-2);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-pill);
-		padding: 3px 5px 3px 10px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
 		font-size: var(--text-sm);
 		color: var(--fg2);
 	}
 	.tag-chip button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
 		border: 0;
 		background: none;
 		color: var(--fg3);
 		cursor: pointer;
-		font-size: var(--text-xs);
-		padding: 0 3px;
 	}
 </style>

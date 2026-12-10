@@ -4,10 +4,10 @@
 // knows how those params map onto a filter — pure, so it is testable without
 // a database, in keeping with the src/lib split.
 
-import { ENUMS, isEnumValue, type EnumValue } from '$lib/enums';
-import type { Hue } from '$lib/ui/hue';
+import { ENUMS, isEnumValue, type EnumValue } from '#lib/enums.ts';
+import type { Hue } from '#lib/ui/hue.ts';
 
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 
 export type Direction = 'any' | 'in' | 'out';
 

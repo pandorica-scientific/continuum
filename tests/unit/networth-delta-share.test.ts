@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { deltaShareOfBiggest, monthlyDeltas } from '$lib/networth/history';
+import { deltaShareOfBiggest, monthlyDeltas } from '#lib/networth/history.ts';
 
 describe('month-on-month deltas', () => {
 	it('produces one fewer delta than there are months', () => {

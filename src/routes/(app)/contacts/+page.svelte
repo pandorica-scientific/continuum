@@ -1,10 +1,10 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import { personHues } from '$lib/people';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import ContactForm from '$lib/components/ContactForm.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import { personHues } from '#lib/people.ts';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import ContactForm from '#lib/components/ContactForm.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
 
 	let { data, form } = $props();
 
@@ -151,7 +151,7 @@
 	.search-row {
 		display: flex;
 		gap: var(--space-4);
-		margin-bottom: 12px;
+		margin-bottom: var(--space-6);
 		flex-wrap: wrap;
 	}
 
@@ -215,17 +215,17 @@
 	}
 
 	.c-name {
-		font-size: 15px;
+		font-size: var(--text-xl);
 		font-weight: 650;
 		letter-spacing: -0.01em;
 	}
 
 	.c-work {
 		color: var(--fg3);
-		font-size: 12.5px;
+		font-size: var(--text-sm);
 	}
 	.reach {
-		font-size: 12.5px;
+		font-size: var(--text-sm);
 	}
 
 	.reach {

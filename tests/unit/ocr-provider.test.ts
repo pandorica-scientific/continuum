@@ -9,8 +9,8 @@ import {
 	ocrAvailable,
 	renderPdfPages,
 	usableLanguages
-} from '$lib/server/ocr';
-import { tesseractProvider } from '$lib/server/documents/extract/ocr';
+} from '#lib/server/ocr/index.ts';
+import { tesseractProvider } from '#lib/server/documents/extract/ocr.ts';
 
 // `tessdata/` is fetched at build time and is not in the repository, so CI has none;
 // most cases here test against a fixed list instead of the models on disk.

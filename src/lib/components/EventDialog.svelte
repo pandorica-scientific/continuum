@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
-	import RecurrenceEditor from '$lib/components/RecurrenceEditor.svelte';
+	import RecurrenceEditor from '#lib/components/RecurrenceEditor.svelte';
 
 	interface Category {
 		key: string;
@@ -164,7 +164,7 @@
 		<button class="btn btn-primary" type="submit">Save</button>
 		<button class="btn" type="button" onclick={onclose}>Cancel</button>
 		{#if occurrence}
-			<button class="btn danger" type="submit" formaction="?/deleteEvent">Delete</button>
+			<button class="btn btn-danger" type="submit" formaction="?/deleteEvent">Delete</button>
 		{/if}
 	</div>
 </form>
@@ -189,7 +189,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -198,7 +198,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-		padding-top: 4px;
+		padding-top: var(--space-2);
 		border-top: 1px solid var(--bd2);
 	}
 
@@ -214,7 +214,7 @@
 	legend {
 		font-size: var(--text-sm);
 		color: var(--fg3);
-		padding: 0 5px;
+		padding: 0 var(--space-2);
 	}
 
 	.tick {
@@ -234,9 +234,8 @@
 		gap: var(--space-4);
 	}
 
-	.danger {
+	.btn-danger {
 		margin-left: auto;
-		color: var(--red);
 	}
 
 	@media (max-width: 40rem) {

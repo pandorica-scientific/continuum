@@ -17,10 +17,10 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
-import { env } from '$env/dynamic/private';
+import { UPLOAD_DIR } from '$app/env/private';
 import { uuidv7 } from 'uuidv7';
-import { isImageFile } from '$lib/scan/core/accept';
-import type { PageMode } from '$lib/scan/core/types';
+import { isImageFile } from '#lib/scan/core/accept.ts';
+import type { PageMode } from '#lib/scan/core/types.ts';
 
 /**
  * How long a session survives without being finished.
@@ -45,7 +45,7 @@ export const MAX_PAGES = 20;
  * somewhere else, and a module-level constant cannot be pointed anywhere.
  */
 function scanRoot(): string {
-	return resolve(env.UPLOAD_DIR || 'data', 'scan');
+	return resolve(UPLOAD_DIR || 'data', 'scan');
 }
 
 /**

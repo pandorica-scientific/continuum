@@ -5,8 +5,8 @@
 // same way bank statement markers are; everything person-specific is learned
 // from corrections, never hard-coded.
 
-import { escapeRegExp } from '$lib/regex';
-import { minorDigits } from '$lib/money';
+import { escapeRegExp } from '#lib/regex.ts';
+import { minorDigits } from '#lib/money.ts';
 
 export interface AmountCandidate {
 	/** the text on the line before the amount, lowercased — the amount's label */

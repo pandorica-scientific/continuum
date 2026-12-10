@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { gridFromText, repairedGrids } from '$lib/server/import/tabular/grid';
-import { detectAndParseAll } from '$lib/server/import/detect';
+import { gridFromText, repairedGrids } from '#lib/server/import/tabular/grid.ts';
+import { detectAndParseAll } from '#lib/server/import/detect.ts';
 
 const encode = (text: string) => new TextEncoder().encode(text);
 const texts = (grid: { rows: { text: string }[][] }, row: number) =>

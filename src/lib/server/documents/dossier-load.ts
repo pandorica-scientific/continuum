@@ -17,7 +17,7 @@
  *   a safe thing to do.
  */
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	account,
 	document,
@@ -30,22 +30,22 @@ import {
 	shelf,
 	subject,
 	taxFilingOverride
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import {
 	monthlyCells,
 	onceCell,
 	yearlyCells,
 	type DossierCell
-} from '$lib/documents/dossier-cells';
-import { coverageRow } from '$lib/statements/coverage';
-import { templateDefaults, unitMakesCards, type ShelfUnit } from '$lib/documents/templates';
+} from '#lib/documents/dossier-cells.ts';
+import { coverageRow } from '#lib/statements/coverage.ts';
+import { templateDefaults, unitMakesCards, type ShelfUnit } from '#lib/documents/templates.ts';
 import {
 	currentEngagement,
 	engagementSpan,
 	engagementsFor
-} from '$lib/server/organisations/engagements';
-import { lanesFor, type LaneRow } from '$lib/server/organisations/mutations';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
+} from '#lib/server/organisations/engagements.ts';
+import { lanesFor, type LaneRow } from '#lib/server/organisations/mutations.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
 import type { ShelfRow } from './shelves';
 
 export interface CardDocument {
@@ -192,7 +192,7 @@ async function cardsFor(shelfRow: ShelfRow, handle: Queryable): Promise<CardReco
 			// An account OR a loan: `unit: 'account'` means anything a bank numbers
 			// and sends statements about, so a mortgage statement has a card of its
 			// own rather than living out its life under "Not assigned yet". See the
-			// note on `shelf.unit` in `$lib/enums`.
+			// note on `shelf.unit` in `#lib/enums.ts`.
 			const [accounts, loans] = await Promise.all([
 				handle.select({ id: account.id, name: account.name }).from(account).orderBy(account.name),
 				handle.select({ id: loan.id, name: loan.name }).from(loan).orderBy(loan.name)

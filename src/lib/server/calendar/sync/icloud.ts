@@ -18,9 +18,9 @@ import {
 	type PushResult,
 	type RemoteCalendar,
 	type RemoteChange
-} from '$lib/server/calendar/sync/provider';
-import { parseIcs, toIcs } from '$lib/server/calendar/sync/ical';
-import { mapPool, PUSH_CONCURRENCY } from '$lib/server/calendar/sync/pool';
+} from '#lib/server/calendar/sync/provider.ts';
+import { parseIcs, toIcs } from '#lib/server/calendar/sync/ical.ts';
+import { mapPool, PUSH_CONCURRENCY } from '#lib/server/calendar/sync/pool.ts';
 
 const DEFAULT_HOST = 'https://caldav.icloud.com';
 const TIMEOUT_MS = 20_000;

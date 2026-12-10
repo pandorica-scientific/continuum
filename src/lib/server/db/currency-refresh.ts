@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { sql } from 'drizzle-orm';
-import { minorDigits } from '$lib/money';
+import { minorDigits } from '#lib/money.ts';
 import { currency } from './schema';
 import type { Queryable } from './index';
 
@@ -8,7 +8,7 @@ import type { Queryable } from './index';
  * Materialise CLDR's currency list into the `currency` table.
  *
  * The table exists so currency columns can carry a real foreign key. It is
- * NOT a source of truth about currencies: `$lib/money` (reading the
+ * NOT a source of truth about currencies: `#lib/money.ts` (reading the
  * runtime's CLDR data) is — seeding ISO 4217 by hand would create a second
  * answer free to drift from the first (e.g. ISO gives HUF two decimal
  * places, CLDR gives zero).

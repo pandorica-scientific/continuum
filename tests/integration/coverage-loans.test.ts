@@ -4,16 +4,12 @@
 // first movement: a mortgage has no transactions of its own here, and without
 // that bound its opening year would draw as twelve missing months.
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadCoverage } from '$lib/server/statements/coverage-load';
+import { loadCoverage } from '#lib/server/statements/coverage-load.ts';
 import { rowId } from '../row-id';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makeDocumentLink, makeLoan, makeTransaction } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

@@ -1,6 +1,6 @@
 import { deflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { assertSafeToParse } from '$lib/server/import/safety';
+import { assertSafeToParse } from '#lib/server/import/safety.ts';
 
 /**
  * A zip's declared sizes are written by whoever made the file, so they are

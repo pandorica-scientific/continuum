@@ -8,7 +8,7 @@ import {
 	removeUpload,
 	saveUpload,
 	saveUploadAndHash
-} from '$lib/server/system/files';
+} from '#lib/server/system/files.ts';
 
 const DIRECTORY = resolve('scratch-workspace/files-test');
 let previousDirectory: string | undefined;

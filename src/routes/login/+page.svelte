@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
-	import BrandMark from '$lib/components/BrandMark.svelte';
+	import BrandMark from '#lib/components/BrandMark.svelte';
 
 	let { data, form } = $props();
 
@@ -130,7 +130,7 @@
 	}
 	.facts li {
 		font-size: var(--text-sm);
-		padding: 4px var(--space-6);
+		padding: var(--space-2) var(--space-6);
 		border-radius: var(--radius-pill);
 		background: rgba(255, 255, 255, 0.16);
 	}
@@ -151,11 +151,11 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: var(--space-4);
 		color: var(--brand);
 	}
 	.wordmark {
-		font-size: 17px;
+		font-size: var(--display-xs);
 		font-weight: 650;
 		letter-spacing: -0.015em;
 	}
@@ -171,7 +171,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-ctl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.form {
@@ -249,7 +249,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-ctl);
-		padding: 9px 11px;
+		padding: var(--space-4) var(--space-5);
 		font-size: var(--text-md);
 	}
 	.sign-in {

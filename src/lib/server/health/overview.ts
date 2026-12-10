@@ -5,7 +5,7 @@
  * Built from the other modules' lists rather than its own queries, so the
  * Overview cannot disagree with the screen a tile links to.
  */
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import { analyteSummaries, listReports, type AnalyteSummary } from './labs';
 import {
 	dueVaccinations,

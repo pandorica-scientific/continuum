@@ -13,10 +13,10 @@
  */
 
 import { and, eq, inArray, sql, type SQL } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { asRowId } from '$lib/ids';
-import { displayCurrency, formatMinor } from '$lib/money';
-import type { DocumentTypeKey, EnumValue } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { asRowId } from '#lib/ids.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
+import type { DocumentTypeKey, EnumValue } from '#lib/enums.ts';
 import {
 	account,
 	bottle,
@@ -43,7 +43,7 @@ import {
 	healthCondition,
 	healthVisit,
 	imagingStudy
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import { archiveScopePredicate, assertDocumentExists, NO_SUCH_DOCUMENT } from './visibility';
 
 /**

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 
-import { defaultFilename } from '$lib/scan/core/naming';
+import { defaultFilename } from '#lib/scan/core/naming.ts';
 
 describe('defaultFilename', () => {
 	it('dates the file, from a timestamp rather than a clock', () => {

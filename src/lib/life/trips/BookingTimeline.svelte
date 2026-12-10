@@ -9,10 +9,10 @@
 	 * the one non-obvious rule lives.
 	 */
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import { documentFileHref } from '$lib/ui/file-viewer';
-	import type { IconName } from '$lib/icons';
-	import type { EnumValue } from '$lib/enums';
+	import Icon from '#lib/components/Icon.svelte';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
+	import type { IconName } from '#lib/icons.ts';
+	import type { EnumValue } from '#lib/enums.ts';
 
 	interface Booking {
 		id: string;
@@ -97,9 +97,9 @@
 						{/if}
 						{#if booking.endsAt && booking.kind === 'hotel'}
 							<span class="dot" aria-hidden="true">·</span>
-							<span
-								><span class="mono">{nights(booking.startsAt, booking.endsAt)}</span> nights</span
-							>
+							<span>
+								<span class="mono">{nights(booking.startsAt, booking.endsAt)}</span> nights
+							</span>
 						{/if}
 					</span>
 
@@ -133,7 +133,7 @@
 									<button class="unlink" type="submit">Unhook</button>
 								</form>
 							{:else}
-								<button class="btn pick" type="button" onclick={() => onattach?.(booking)}>
+								<button class="btn btn-sm" type="button" onclick={() => onattach?.(booking)}>
 									<Icon name="plus" size={14} /> Attach the confirmation
 								</button>
 							{/if}
@@ -147,8 +147,12 @@
 				{#if ondelete}
 					<form method="POST" action="?/deleteBooking" use:enhance>
 						<input type="hidden" name="id" value={booking.id} />
-						<button class="remove" type="submit" aria-label="Remove {booking.title}">
-							<Icon name="plus" size={13} />
+						<button
+							class="icon-btn sm bare remove"
+							type="submit"
+							aria-label="Remove {booking.title}"
+						>
+							<Icon name="close" size={14} />
 						</button>
 					</form>
 				{/if}
@@ -235,14 +239,6 @@
 	.unlink:hover {
 		color: var(--red);
 	}
-	/* A real button, not a quiet link. It is the one thing a reader does to a
-	   booking row that has no confirmation yet, and as text it disappeared into
-	   the metadata line above it. Compact, because the row is a row. */
-	.pick {
-		min-height: auto;
-		padding: var(--space-2) var(--space-5);
-		font-size: var(--text-sm);
-	}
 	.title {
 		font-size: var(--text-md);
 		color: var(--fg1);
@@ -273,19 +269,6 @@
 		margin: 0;
 		font-size: var(--text-md);
 		color: var(--fg3);
-	}
-	/* The ✕, rotated out of `plus`. */
-	.remove {
-		width: 24px;
-		height: 24px;
-		min-height: auto;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--fg3);
-		transform: rotate(45deg);
 	}
 	.remove:hover {
 		color: var(--red);

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { taxSummaryTiles } from '$lib/tax-tiles';
-import { salarySummaryTiles } from '$lib/salary-tiles';
+import { taxSummaryTiles } from '#lib/tax-tiles.ts';
+import { salarySummaryTiles } from '#lib/salary-tiles.ts';
 
 // Tiles always draw, reading `—` with no data, so the page never jumps layout
 // the moment the first year arrives.

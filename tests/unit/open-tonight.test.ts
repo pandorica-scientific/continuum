@@ -4,7 +4,11 @@
  * household can disagree with the reasoning rather than with the taste.
  */
 import { describe, expect, it } from 'vitest';
-import { MOST_SUGGESTIONS, openTonight, type Candidate } from '$lib/life/collections/open-tonight';
+import {
+	MOST_SUGGESTIONS,
+	openTonight,
+	type Candidate
+} from '#lib/life/collections/open-tonight.ts';
 
 const YEAR = 2026;
 

@@ -12,13 +12,13 @@
 	// the months its statement covers, because a real statement says how far it
 	// reaches. An EMPTY box is always one month, because nothing says whether a
 	// hole is one missing quarterly statement or three missing monthly ones —
-	// see `$lib/statements/coverage`, which decides all of it.
-	import { seriesFor } from '$lib/invest/series';
-	import Icon from '$lib/components/Icon.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import type { CoveragePayload } from '$lib/server/statements/coverage-load';
-	import { DECADE, lastOfMonth } from '$lib/statements/coverage';
-	import PeriodListing from '$lib/statements/PeriodListing.svelte';
+	// see `#lib/statements/coverage.ts`, which decides all of it.
+	import { seriesFor } from '#lib/invest/series.ts';
+	import Icon from '#lib/components/Icon.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import type { CoveragePayload } from '#lib/server/statements/coverage-load.ts';
+	import { DECADE, lastOfMonth } from '#lib/statements/coverage.ts';
+	import PeriodListing from '#lib/statements/PeriodListing.svelte';
 
 	let {
 		coverage,
@@ -403,7 +403,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-6);
-		padding: 10px 14px;
+		padding: var(--space-5) var(--space-7);
 		border-bottom: 1px solid var(--bd);
 	}
 	.year {
@@ -475,7 +475,7 @@
 		width: 100%;
 		border-collapse: separate;
 		border-spacing: 3px;
-		padding: var(--space-4) 11px;
+		padding: var(--space-4) var(--space-5);
 	}
 	.account-head,
 	.month-head {
@@ -544,7 +544,7 @@
 	}
 
 	.listing-slot {
-		margin: 0 11px var(--space-5);
+		margin: 0 var(--space-5) var(--space-5);
 	}
 	.empty,
 	.empty-link {
@@ -582,7 +582,7 @@
 		align-items: center;
 		flex-wrap: wrap;
 		gap: var(--space-3) var(--space-6);
-		padding: 10px 14px;
+		padding: var(--space-5) var(--space-7);
 		border-top: 1px solid var(--bd);
 		font-size: var(--text-xs);
 		color: var(--fg3);

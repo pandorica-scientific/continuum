@@ -4,15 +4,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * `$env/dynamic/private` snapshots process.env when Vite builds the virtual
+ * `$app/env/private` snapshots process.env when Vite builds the virtual
  * module, which is BEFORE this suite picks its directory — without this mock the
  * module under test would write into the developer's own uploads directory.
  */
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -35,7 +31,7 @@ afterAll(async () => {
 	delete process.env.UPLOAD_DIR;
 });
 
-const load = () => import('$lib/server/scan/session');
+const load = () => import('#lib/server/scan/session.ts');
 
 describe('a scan session', () => {
 	it('keeps its originals under scan/, away from filed documents', async () => {

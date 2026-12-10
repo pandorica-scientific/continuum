@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makePerson, makeTransaction } from './fixtures';
 
@@ -121,7 +121,7 @@ describe('import database integrity', () => {
 			create trigger task1_fail_second_transaction before insert on "transaction"
 			for each row execute function task1_fail_second_transaction();
 		`);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
 		await expect(ingestFile('atomic.txt', buffer, rowId('fio-czk'), testDb)).rejects.toThrow();
@@ -132,7 +132,7 @@ describe('import database integrity', () => {
 	it('rejects a selected account with conflicting currency or statement identity', async () => {
 		await insertAccount(rowId('wrong-currency'), 'EUR', ['1234567890/2010']);
 		await insertAccount(rowId('wrong-number'), 'CZK', ['9999999999/2010']);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
 		const currencyResult = await ingestFile(
@@ -153,7 +153,7 @@ describe('import database integrity', () => {
 
 	it('never auto-assigns a statement to matching number metadata from another bank', async () => {
 		await insertAccount(rowId('wrong-bank'), 'CZK', ['1234567890/2010'], 'other');
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
 		const result = await ingestFile('bank-identity.txt', buffer, undefined, testDb);
@@ -177,7 +177,7 @@ describe('import database integrity', () => {
 		// authority on which bank it is, and a format name is not evidence about
 		// an institution.
 		await insertAccount(rowId('chosen-pln'), 'PLN', [], 'cs');
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(
 			await readFile(resolve('tests/fixtures/synthetic/csv/statement-001-comma-utf8-bom.csv'))
 		);
@@ -200,7 +200,7 @@ describe('import database integrity', () => {
 		// picks its emoji, and is published through /api/v1. With nothing to
 		// identify the account, the honest move is the question, because the
 		// answer becomes permanent metadata.
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(
 			await readFile(resolve('tests/fixtures/synthetic/csv/statement-001-comma-utf8-bom.csv'))
 		);
@@ -217,7 +217,7 @@ describe('import database integrity', () => {
 	it('requires a choice when duplicate account records share the exact identity', async () => {
 		await insertAccount(rowId('duplicate-a'), 'CZK', ['1234567890/2010']);
 		await insertAccount(rowId('duplicate-b'), 'CZK', ['CZ6520100000001234567890']);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const buffer = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
 		const result = await ingestFile('ambiguous-identity.txt', buffer, undefined, testDb);
@@ -232,7 +232,7 @@ describe('import database integrity', () => {
 		// A CAMT export with two accounts is one file and two statements. Each
 		// resolves on its own evidence, and both must land — this is the case the
 		// pipeline's array shape exists for.
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const camt = multiAccountCamt();
 		const result = await ingestFile('camt-two-accounts.xml', camt, undefined, testDb);
 
@@ -268,7 +268,7 @@ describe('import database integrity', () => {
 		// stranding the EUR statement for good. All or nothing.
 		await insertAccount(rowId('camt-eur-a'), 'EUR', ['CZ2010000000002500834780'], 'camt053');
 		await insertAccount(rowId('camt-eur-b'), 'EUR', ['CZ2010000000002500834780'], 'camt053');
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 
 		const result = await ingestFile('camt-ambiguous.xml', multiAccountCamt(), undefined, testDb);
 
@@ -279,7 +279,7 @@ describe('import database integrity', () => {
 
 	it('learns a statement number assigned to a compatible account for later automatic imports', async () => {
 		await insertAccount(rowId('manual-fio-account'), 'CZK');
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const source = new TextDecoder().decode(await readFile(resolve('tests/fixtures/fio.csv')));
 		const first = new TextEncoder().encode(source.replace('Výpis č. 7/2026', 'Výpis č. 6/2026'));
 		const second = new TextEncoder().encode(source.replace('Výpis č. 7/2026', 'Výpis č. 8/2026'));
@@ -319,7 +319,7 @@ describe('import database integrity', () => {
 			create trigger task1_delay_account_insert before insert on account
 			for each row execute function task1_delay_account_insert();
 		`);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const source = new TextDecoder().decode(await readFile(resolve('tests/fixtures/fio.csv')));
 		const first = new TextEncoder().encode(source.replace('Výpis č. 7/2026', 'Výpis č. 6/2026'));
 		const second = new TextEncoder().encode(source.replace('Výpis č. 7/2026', 'Výpis č. 8/2026'));
@@ -339,8 +339,8 @@ describe('import database integrity', () => {
 	});
 
 	it('reads queued statements one at a time and records what happened', async () => {
-		const { enqueue, queueStatus } = await import('$lib/server/import/queue');
-		const { runCpuQueue } = await import('$lib/server/jobs');
+		const { enqueue, queueStatus } = await import('#lib/server/import/queue.ts');
+		const { runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await insertAccount(rowId('fio-queue'), 'CZK', ['1234567890/2010']);
 		const source = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
@@ -374,8 +374,8 @@ describe('import database integrity', () => {
 	}, 30_000);
 
 	it('offers a job again when the worker holding it died, and not before', async () => {
-		const { enqueue, LEASE_MS } = await import('$lib/server/import/queue');
-		const { runCpuQueue } = await import('$lib/server/jobs');
+		const { enqueue, LEASE_MS } = await import('#lib/server/import/queue.ts');
+		const { runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await insertAccount(rowId('fio-lease'), 'CZK', ['1234567890/2010']);
 		const source = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 		const id = await enqueue('fio.csv', source, rowId('fio-lease'), testDb);
@@ -404,8 +404,8 @@ describe('import database integrity', () => {
 	}, 30_000);
 
 	it('does not read the same file twice when two workers start at once', async () => {
-		const { enqueue } = await import('$lib/server/import/queue');
-		const { runCpuQueue } = await import('$lib/server/jobs');
+		const { enqueue } = await import('#lib/server/import/queue.ts');
+		const { runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await insertAccount(rowId('fio-race'), 'CZK', ['1234567890/2010']);
 		const source = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 		await enqueue('fio.csv', source, rowId('fio-race'), testDb);
@@ -430,7 +430,7 @@ describe('import database integrity', () => {
 		// arbitration, it is losing an account: the file imported one of them,
 		// recorded its content hash, and the corrected re-upload was then refused
 		// as a duplicate.
-		const { detectAndParseAll } = await import('$lib/server/import/detect');
+		const { detectAndParseAll } = await import('#lib/server/import/detect.ts');
 		const bytes = new Uint8Array(
 			await readFile(resolve('tests/fixtures/synthetic/xlsx/multi-account-ambiguous-workbook.xlsx'))
 		);
@@ -447,7 +447,7 @@ describe('import database integrity', () => {
 		// number, and its first three characters sit beside a digit exactly as a
 		// currency code would — so a workbook imported with a currency of "SYN",
 		// past a guard that checked the shape and nothing else.
-		const { isCurrencyCode } = await import('$lib/money');
+		const { isCurrencyCode } = await import('#lib/money.ts');
 		expect(isCurrencyCode('SYN')).toBe(false);
 		expect(isCurrencyCode('PRA')).toBe(false);
 		expect(isCurrencyCode('CZK')).toBe(true);
@@ -467,8 +467,8 @@ describe('import database integrity', () => {
 		].join('\n');
 		const bytes = new TextEncoder().encode(csv);
 
-		const { previewLayout } = await import('$lib/server/import/detect');
-		const { confirmMapping } = await import('$lib/server/import/wizard');
+		const { previewLayout } = await import('#lib/server/import/detect.ts');
+		const { confirmMapping } = await import('#lib/server/import/wizard.ts');
 		await insertAccount(rowId('bank-id'), 'IDR', [], 'tabular');
 
 		// The reader refuses it — but it can still say what it saw, which is what
@@ -513,9 +513,9 @@ describe('import database integrity', () => {
 		// positional mapping gets silently wrong: every role shifts one to the
 		// right and the import still looks fine. Matching on labels turns it into
 		// a question.
-		const { previewLayout } = await import('$lib/server/import/detect');
-		const { confirmMapping } = await import('$lib/server/import/wizard');
-		const { loadProfiles } = await import('$lib/server/import/profiles');
+		const { previewLayout } = await import('#lib/server/import/detect.ts');
+		const { confirmMapping } = await import('#lib/server/import/wizard.ts');
+		const { loadProfiles } = await import('#lib/server/import/profiles.ts');
 		await insertAccount(rowId('bank-drift'), 'IDR', [], 'tabular');
 
 		const before = new TextEncoder().encode(
@@ -594,7 +594,7 @@ describe('import database integrity', () => {
 			'2026-03-15,Belanja harian,-320500,9999999',
 			'2026-03-16,Tagihan listrik,-179500,1111111'
 		].join('\n');
-		const { confirmMapping } = await import('$lib/server/import/wizard');
+		const { confirmMapping } = await import('#lib/server/import/wizard.ts');
 		await insertAccount(rowId('bank-id2'), 'IDR', [], 'tabular');
 
 		const result = await confirmMapping(
@@ -622,8 +622,8 @@ describe('import database integrity', () => {
 	it('shows what a statement was checked against, in words', async () => {
 		// The proof engine must keep its reasoning, not just its accept/reject
 		// verdict — these are the fields the evidence panel reads.
-		const { ingestFile } = await import('$lib/server/import/ingest');
-		const { PROOF_LABELS, sourceLabel } = await import('$lib/transactions/provenance');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
+		const { PROOF_LABELS, sourceLabel } = await import('#lib/transactions/provenance.ts');
 		await insertAccount(rowId('fio-evidence'), 'CZK', ['1234567890/2010']);
 		const source = new Uint8Array(await readFile(resolve('tests/fixtures/fio.csv')));
 
@@ -642,7 +642,7 @@ describe('import database integrity', () => {
 	}, 30_000);
 
 	it('records how each statement was read and what proved it', async () => {
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		await insertAccount(rowId('fio-prov'), 'CZK', ['1234567890/2010']);
 		const source = await readFile(resolve('tests/fixtures/fio.csv'));
 
@@ -684,7 +684,7 @@ describe('import database integrity', () => {
 			'Transfer,Current,2026-08-02 08:00:00,2026-08-02 08:00:00,Second move,50.00,0.00,CZK,COMPLETED,1150.00',
 			'Transfer,Current,2026-08-03 08:00:00,2026-08-03 08:00:00,Third move,25.00,0.00,CZK,COMPLETED,1175.00'
 		];
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 
 		await insertAccount(rowId('rev-czk'), 'CZK', [], 'revolut');
 		// The account was left at 1000.00 on the day before this statement starts,
@@ -733,7 +733,7 @@ describe('import database integrity', () => {
 			create trigger task1_delay_old_import before insert on "transaction"
 			for each row execute function task1_delay_old_import();
 		`);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const source = new TextDecoder().decode(await readFile(resolve('tests/fixtures/fio.csv')));
 		// Each statement has to add up on its own: the five movements come to
 		// 22 602.00, so a different closing balance means a different opening one.
@@ -779,7 +779,7 @@ describe('import database integrity', () => {
 	it('pairs exact own-account evidence in historical statements', async () => {
 		await insertAccount(rowId('historical-out-account'), 'CZK', ['11111111/0100']);
 		await insertAccount(rowId('historical-in-account'), 'CZK', ['22222222/0300']);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 
 		const outResult = await ingestFile(
 			'historical-out.txt',
@@ -838,7 +838,7 @@ describe('import database integrity', () => {
 			create trigger task1_delay_import_leg after insert on "transaction"
 			for each row execute function task1_delay_import_leg();
 		`);
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 
 		const results = await Promise.all([
 			ingestFile(
@@ -885,8 +885,8 @@ describe('import database integrity', () => {
 			{ id: rowId('split-first-category'), groupKey: 'living', name: 'Split first', sort: 1 },
 			{ id: rowId('split-second-category'), groupKey: 'living', name: 'Split second', sort: 2 }
 		]);
-		const { ingestFile } = await import('$lib/server/import/ingest');
-		const { saveSplits } = await import('$lib/server/splits');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
+		const { saveSplits } = await import('#lib/server/splits/index.ts');
 
 		await ingestFile(
 			'split-out.txt',
@@ -962,8 +962,8 @@ describe('import database integrity', () => {
 			create trigger task1_delay_transaction_tag before insert on tag_link
 			for each row execute function task1_delay_transaction_tag();
 		`);
-		const { updateTransactionTags } = await import('$lib/server/tags');
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { updateTransactionTags } = await import('#lib/server/tags/index.ts');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 
 		const tagEdit = updateTransactionTags(rowId('tagged-out'), { add: 'Race tag' }, testDb);
 		let tagLockReached = false;
@@ -1036,7 +1036,7 @@ describe('import database integrity', () => {
 			create trigger task1_fail_leg_update before update on "transaction"
 			for each row execute function task1_fail_leg_update();
 		`);
-		const { confirmTransferProposal } = await import('$lib/server/import/transfer-decisions');
+		const { confirmTransferProposal } = await import('#lib/server/import/transfer-decisions.ts');
 
 		await expect(confirmTransferProposal(rowId('proposal-out'), testDb)).rejects.toThrow();
 
@@ -1090,7 +1090,7 @@ describe('import database integrity', () => {
 		// Imported, not copied: the trigger below fires on the exact wording the
 		// reject path writes, so a reworded reason must fail this test rather
 		// than quietly stop matching and assert nothing.
-		const { REJECTED_REASON } = await import('$lib/server/import/transfer-decisions');
+		const { REJECTED_REASON } = await import('#lib/server/import/transfer-decisions.ts');
 		await harness.sql.unsafe(`
 			create function task1_fail_leg_update() returns trigger language plpgsql as $$
 			begin
@@ -1103,7 +1103,7 @@ describe('import database integrity', () => {
 			create trigger task1_fail_leg_update before update on "transaction"
 			for each row execute function task1_fail_leg_update();
 		`);
-		const { rejectTransferProposal } = await import('$lib/server/import/transfer-decisions');
+		const { rejectTransferProposal } = await import('#lib/server/import/transfer-decisions.ts');
 
 		await expect(rejectTransferProposal(rowId('reject-out'), testDb)).rejects.toThrow();
 
@@ -1161,7 +1161,7 @@ describe('import database integrity', () => {
 			for each row when (old.state = 'proposed') execute function task1_delay_pair_transition();
 		`);
 		const { confirmTransferProposal, rejectTransferProposal } =
-			await import('$lib/server/import/transfer-decisions');
+			await import('#lib/server/import/transfer-decisions.ts');
 
 		const results = await Promise.all([
 			confirmTransferProposal(rowId('decision-out'), testDb),
@@ -1217,7 +1217,7 @@ describe('import database integrity', () => {
 			create trigger task1_delay_pair_insert before insert on transfer_pair
 			for each row execute function task1_delay_pair_insert();
 		`);
-		const { pairAndCategorise } = await import('$lib/server/import/pairing-run');
+		const { pairAndCategorise } = await import('#lib/server/import/pairing-run.ts');
 
 		await Promise.all([pairAndCategorise(testDb), pairAndCategorise(testDb)]);
 
@@ -1341,7 +1341,7 @@ describe('import database integrity', () => {
 			create trigger task1_delay_pair_insert before insert on transfer_pair
 			for each row execute function task1_delay_pair_insert();
 		`);
-		const { pairAndCategorise } = await import('$lib/server/import/pairing-run');
+		const { pairAndCategorise } = await import('#lib/server/import/pairing-run.ts');
 
 		const firstPass = pairAndCategorise(testDb);
 		await new Promise((resolveDelay) => setTimeout(resolveDelay, 40));
@@ -1428,8 +1428,8 @@ describe('import database integrity', () => {
 			currency: 'CZK',
 			dedupFingerprint: rowId('rule-transaction')
 		});
-		const { loadRules, autoThreshold } = await import('$lib/server/rules');
-		const { decideWithRules } = await import('$lib/rules/match');
+		const { loadRules, autoThreshold } = await import('#lib/server/rules/index.ts');
+		const { decideWithRules } = await import('#lib/rules/match.ts');
 		const loadedRules = await loadRules(testDb);
 		expect(loadedRules).toMatchObject([
 			{
@@ -1454,7 +1454,7 @@ describe('import database integrity', () => {
 				await autoThreshold(testDb)
 			)
 		).toMatchObject({ kind: 'auto', categoryId: rowId('rule-category') });
-		const { pairAndCategorise } = await import('$lib/server/import/pairing-run');
+		const { pairAndCategorise } = await import('#lib/server/import/pairing-run.ts');
 
 		await pairAndCategorise(testDb);
 
@@ -1470,7 +1470,7 @@ describe('import database integrity', () => {
 	// A pairing pass must be bounded to the changed row's neighbourhood, not the
 	// entire unpaired ledger, and must not care how old the row is.
 	it('bounds a pairing pass to the neighbourhood of what changed', async () => {
-		const { pairingWindowAround } = await import('$lib/server/import/pairing-run');
+		const { pairingWindowAround } = await import('#lib/server/import/pairing-run.ts');
 
 		expect(pairingWindowAround(['2021-03-10'])).toEqual({
 			from: '2021-03-03',

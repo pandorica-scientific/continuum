@@ -1,13 +1,13 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import LoanScenarioPreview from '$lib/components/LoanScenarioPreview.svelte';
-	import { applyRepayment, project } from '$lib/loans/simulate';
-	import { decodeScenarioPayload, type ScenarioPayload } from '$lib/loans/scenario';
-	import { parseAmountToMinor } from '$lib/money';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import LoanScenarioPreview from '#lib/components/LoanScenarioPreview.svelte';
+	import { applyRepayment, project } from '#lib/loans/simulate.ts';
+	import { decodeScenarioPayload, type ScenarioPayload } from '#lib/loans/scenario.ts';
+	import { parseAmountToMinor } from '#lib/money.ts';
 	let {
 		loanId,
 		currency,
@@ -58,29 +58,29 @@
 		<ActionError message={actionError} />
 		<div class="fields">
 			<label><span>Date</span><input name="date" type="date" bind:value={date} /></label>
-			<label
-				><span>Amount</span><input
+			<label>
+				<span>Amount</span><input
 					name="amount"
 					inputmode="decimal"
 					placeholder="300 000"
 					bind:value={amount}
-				/></label
-			>
-			<label
-				><span>Balance after (optional, from the bank)</span><input
+				/>
+			</label>
+			<label>
+				<span>Balance after (optional, from the bank)</span><input
 					name="balanceAfter"
 					inputmode="decimal"
 					placeholder="blank = amount comes off"
 					bind:value={balanceAfter}
-				/></label
-			>
-			<label
-				><span>Note</span><input
+				/>
+			</label>
+			<label>
+				<span>Note</span><input
 					name="note"
 					placeholder="e.g. annual free repayment"
 					bind:value={note}
-				/></label
-			>
+				/>
+			</label>
 		</div>
 
 		<LoanScenarioPreview
@@ -116,7 +116,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -132,9 +132,5 @@
 	.hint {
 		font-size: var(--text-xs);
 		color: var(--fg3);
-	}
-	.btn:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
 	}
 </style>

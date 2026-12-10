@@ -6,9 +6,9 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { rowId } from '../row-id';
-import { grantsWithTranches, recordMove, recordSale } from '$lib/server/equity';
-import { equityNowValues, vestValues } from '$lib/server/salary';
-import { grantSummary } from '$lib/equity';
+import { grantsWithTranches, recordMove, recordSale } from '#lib/server/equity/index.ts';
+import { equityNowValues, vestValues } from '#lib/server/salary/index.ts';
+import { grantSummary } from '#lib/equity.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
 

@@ -13,7 +13,7 @@
  * part worth holding by test — there is no browser suite here, and a rule this
  * quiet is exactly the kind that drifts unnoticed.
  */
-import { daysBetween } from '$lib/dates';
+import { daysBetween } from '#lib/dates.ts';
 
 /**
  * The window an account with no readable rhythm gets.

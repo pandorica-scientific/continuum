@@ -5,18 +5,14 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { asc, eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { document, documentText, documentTextChunk } from '$lib/server/db/schema';
+import { document, documentText, documentTextChunk } from '#lib/server/db/schema/index.ts';
 
-import { extractDocumentText } from '$lib/server/documents/extract';
-import type { OcrProvider } from '$lib/server/documents/extract/ocr';
+import { extractDocumentText } from '#lib/server/documents/extract/index.ts';
+import type { OcrProvider } from '#lib/server/documents/extract/ocr.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * Routing is per PAGE, not per file: a whole-file decision either OCRs typed

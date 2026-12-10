@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { IconName } from '$lib/icons';
+import type { IconName } from '#lib/icons.ts';
 
 // The module registry is the single source of truth for the sidebar and for
 // which screens exist. Settings toggles modules on and off; a disabled module's

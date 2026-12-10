@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { orderBookings, type OrderableBooking } from '$lib/life/trips/booking-order';
+import { orderBookings, type OrderableBooking } from '#lib/life/trips/booking-order.ts';
 
 const booking = (
 	kind: OrderableBooking['kind'],

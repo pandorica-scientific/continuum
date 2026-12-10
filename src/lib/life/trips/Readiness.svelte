@@ -11,9 +11,9 @@
 	 * members cannot tell green from amber still has to be able to read this,
 	 * and this is the screen where being unable to is expensive.
 	 */
-	import Pill from '$lib/components/Pill.svelte';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import { countryFlag, countryName } from '$lib/life/geo/countries';
+	import Pill from '#lib/components/Pill.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import { countryFlag, countryName } from '#lib/life/geo/countries.ts';
 	import {
 		PASSPORT_HUE,
 		PASSPORT_WORDING,
@@ -21,7 +21,7 @@
 		VISA_WORDING,
 		type PassportState,
 		type VisaPosition
-	} from '$lib/life/readiness';
+	} from '#lib/life/readiness.ts';
 
 	interface Line {
 		personId: string;

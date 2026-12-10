@@ -6,10 +6,10 @@
 	 * A row rather than a card because an upcoming trip is read left to right —
 	 * where, when, who, is everyone ready — and there are never many of them.
 	 */
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import { countryFlag } from '$lib/life/geo/countries';
-	import type { Hue } from '$lib/ui/hue';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import { countryFlag } from '#lib/life/geo/countries.ts';
+	import type { Hue } from '#lib/ui/hue.ts';
 
 	interface Member {
 		id: string;
@@ -86,8 +86,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 200px 148px;
 		align-items: center;
-		gap: var(--space-5) 18px;
-		padding: 14px 18px;
+		gap: var(--space-5) var(--space-9);
+		padding: var(--space-7) var(--space-9);
 		color: inherit;
 	}
 	.trip:hover {

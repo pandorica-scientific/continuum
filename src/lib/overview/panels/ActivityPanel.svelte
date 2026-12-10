@@ -38,7 +38,7 @@
 		grid-template-columns: 42px minmax(0, 1fr) auto;
 		align-items: baseline;
 		gap: var(--space-5);
-		padding: 7px 0;
+		padding: var(--space-3) 0;
 		border-bottom: 1px solid var(--bd);
 	}
 	.date {
@@ -55,7 +55,7 @@
 	.cat {
 		font-size: var(--text-xs);
 		color: var(--fg3);
-		margin-left: 6px;
+		margin-left: var(--space-3);
 	}
 	.amount {
 		font-size: var(--text-sm);

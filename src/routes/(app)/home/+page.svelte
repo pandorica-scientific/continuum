@@ -1,11 +1,11 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { submitAction } from '$lib/actions/result';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
+	import { submitAction } from '#lib/actions/result.ts';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
 
 	let { data, form } = $props();
 
@@ -52,35 +52,35 @@
 			</InfoHint>
 		</div>
 		<form method="POST" action="?/configure" use:enhance class="stack">
-			<label
-				><span>Home for meter readings</span>
+			<label>
+				<span>Home for meter readings</span>
 				<select name="meterPropertyId" required>
 					<option value="">Choose a lived-in property</option>
 					{#each data.livedInOptions as property (property.id)}
 						<option value={property.id}>{property.name}</option>
 					{/each}
-				</select></label
-			>
-			<label
-				><span>Platform</span>
+				</select>
+			</label>
+			<label>
+				<span>Platform</span>
 				<select name="kind" bind:value={kind}>
 					{#each data.providers as p (p.id)}
 						<option value={p.id}>{p.label}</option>
 					{/each}
-				</select></label
-			>
+				</select>
+			</label>
 			{#if selected && selected.fields.length}
 				<!-- the form renders itself from the provider's field description -->
 				<div class="grid">
 					{#each selected.fields as f (f.key)}
-						<label
-							><span>{f.label}</span><input
+						<label>
+							<span>{f.label}</span><input
 								name={f.key}
 								type={f.secret ? 'password' : 'text'}
 								inputmode={f.kind === 'amount' ? 'decimal' : undefined}
 								placeholder={f.placeholder ?? ''}
-							/></label
-						>
+							/>
+						</label>
 					{/each}
 				</div>
 				{#if selected.hint}
@@ -205,7 +205,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.setup {
@@ -227,7 +227,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -241,12 +241,12 @@
 	}
 	.attention {
 		display: flex;
-		gap: 10px 22px;
+		gap: var(--space-5) var(--space-10);
 		flex-wrap: wrap;
 		border: 1px solid var(--yellow);
 		background: var(--yellow-tint);
 		border-radius: var(--radius-xl);
-		padding: 10px 15px;
+		padding: var(--space-5) var(--space-7);
 	}
 	.a-item {
 		font-size: var(--text-md);
@@ -288,7 +288,7 @@
 		border: 1px solid var(--bd);
 		background: transparent;
 		border-radius: var(--radius-md);
-		padding: 9px 10px;
+		padding: var(--space-4) var(--space-5);
 		cursor: pointer;
 		text-align: left;
 		color: var(--fg2);
@@ -349,7 +349,7 @@
 		grid-template-columns: 52px minmax(0, 1fr);
 		gap: var(--space-6);
 		align-items: baseline;
-		padding: 8px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--bd);
 		font-size: var(--text-md);
 	}

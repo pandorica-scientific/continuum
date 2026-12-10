@@ -5,7 +5,7 @@
 	 * (not a heading pretending to be one), so future shelf types beyond the
 	 * Cellar land in it without the screen being rebuilt.
 	 */
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 
 	interface Shelf {
 		id: string;
@@ -67,8 +67,8 @@
 		align-items: center;
 		gap: var(--space-4);
 		width: 100%;
-		min-height: auto;
-		padding: var(--space-4) var(--space-5);
+		min-height: var(--control-h);
+		padding: 0 var(--space-5);
 		border: 0;
 		border-radius: var(--radius-ctl);
 		background: none;
@@ -104,9 +104,9 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
-		min-height: auto;
+		min-height: var(--control-h);
 		margin-top: var(--space-3);
-		padding: var(--space-4) var(--space-5);
+		padding: 0 var(--space-5);
 		border: 1px dashed var(--bd2);
 		border-radius: var(--radius-ctl);
 		background: none;

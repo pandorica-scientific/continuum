@@ -10,7 +10,7 @@
 		type SankeyRibbon
 	} from './sankey';
 	import { depthFor, flowGraph, type FlowGraphInput } from './flow-graph';
-	import { formatMinor, fromMajor } from '$lib/money';
+	import { formatMinor, fromMajor } from '#lib/money.ts';
 
 	let { flow, currency }: { flow: FlowGraphInput; currency: string } = $props();
 
@@ -362,7 +362,7 @@
 	.label.plate {
 		background: var(--plate);
 		border-radius: var(--radius-sm);
-		padding: 0 5px;
+		padding: 0 var(--space-2);
 	}
 	.leader {
 		stroke-width: 1;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error } from '@sveltejs/kit';
-import { buildIcs, icsToken } from '$lib/server/calendar';
+import { buildIcs, icsToken } from '#lib/server/calendar/index.ts';
 import type { RequestHandler } from './$types';
 
 // Calendar apps can't log in, so the URL carries a secret token instead of a session.

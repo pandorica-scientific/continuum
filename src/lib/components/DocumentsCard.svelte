@@ -6,21 +6,22 @@
 	// It renders what it is handed and posts what it is asked to. The archive
 	// scope is not here and must not be: `documentsAbout` applies it in SQL.
 	import { enhance } from '$app/forms';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from './Icon.svelte';
 	import {
 		documentExpiryTone,
 		expiryTreatment,
 		SOON_DAYS,
 		type ExpiryTone
-	} from '$lib/documents/view';
-	import { documentFileHref } from '$lib/ui/file-viewer';
+	} from '#lib/documents/view.ts';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
 	// Type only — erased at compile time, so the server module is never pulled
 	// into the browser bundle.
 	import type {
 		AboutDocument,
 		CandidateDocument,
 		DocumentTargetKind
-	} from '$lib/server/documents/targets';
+	} from '#lib/server/documents/targets.ts';
 
 	let {
 		documents,
@@ -113,8 +114,10 @@
 							href={documentFileHref(d.id)}
 							target="_blank"
 							rel="noopener"
-							data-file-ext={d.ext}>{d.name}</a
+							data-file-ext={d.ext}
 						>
+							{d.name}
+						</a>
 					{:else}
 						<span class="name-text">{d.name}</span>
 					{/if}
@@ -138,11 +141,11 @@
 				     detach deletes the document (see `confirmDetach` above). -->
 				<button
 					type="button"
-					class="unlink"
+					class="icon-btn sm bare"
 					aria-label="Delete {d.name} from {target.label}"
 					onclick={() => (armed = d.id)}
 				>
-					✕
+					<Icon name="close" size={14} />
 				</button>
 			{:else if detachAction}
 				<!-- No confirm step: detaching only removes the link, the document
@@ -150,9 +153,13 @@
 				<form method="POST" action="?/{detachAction}" use:enhance class="detach">
 					<input type="hidden" name="targetId" value={target.id} />
 					<input type="hidden" name="documentId" value={d.id} />
-					<button type="submit" class="unlink" aria-label="Unfile {d.name} from {target.label}"
-						>✕</button
+					<button
+						type="submit"
+						class="icon-btn sm bare"
+						aria-label="Unfile {d.name} from {target.label}"
 					>
+						<Icon name="close" size={14} />
+					</button>
 				</form>
 			{/if}
 		</div>
@@ -194,9 +201,9 @@
 	.doc {
 		display: grid;
 		grid-template-columns: 38px minmax(0, 1fr) auto;
-		gap: 11px;
+		gap: var(--space-5);
 		align-items: center;
-		padding: 4px 0;
+		padding: var(--space-2) 0;
 	}
 	.ext {
 		font-size: var(--text-2xs);
@@ -204,7 +211,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: 5px;
-		padding: 4px 0;
+		padding: var(--space-2) 0;
 		text-align: center;
 	}
 	.doc-names {
@@ -232,7 +239,8 @@
 	.detach {
 		display: flex;
 	}
-	/* Quiet until reached for: unfiling is a correction, not an offered action. */
+	/* The ✕ is a bare `.icon-btn`, quiet until reached for: unfiling is a
+	   correction, not an offered action. */
 	.unlink {
 		background: none;
 		border: none;
@@ -241,9 +249,6 @@
 		font-size: var(--text-sm);
 		line-height: 1;
 		cursor: pointer;
-	}
-	.unlink:hover {
-		color: var(--fg1);
 	}
 	/* The second tap of a `confirmDetach` card: loud, since it can't be undone. */
 	.unlink.confirm {

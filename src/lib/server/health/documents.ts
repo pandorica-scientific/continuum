@@ -8,7 +8,7 @@
  * visit it came out of and from Documents' search alike.
  */
 import { fail } from '@sveltejs/kit';
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import {
 	attachDocument,
 	candidateDocumentsFor,
@@ -17,7 +17,7 @@ import {
 	type AboutDocument,
 	type CandidateDocument,
 	type DocumentTargetKind
-} from '$lib/server/documents/targets';
+} from '#lib/server/documents/targets.ts';
 
 export interface FiledPaper {
 	documents: AboutDocument[];

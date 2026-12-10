@@ -3,7 +3,7 @@
 // server amortisation engine and the loan form.
 
 /** Derived, so the loan form and the CHECK on loan.day_count cannot disagree. */
-import { ENUMS, type EnumValue } from '$lib/enums';
+import { ENUMS, type EnumValue } from '#lib/enums.ts';
 
 export const DAY_COUNTS = ENUMS['loan.day_count'];
 export type DayCount = (typeof DAY_COUNTS)[number];

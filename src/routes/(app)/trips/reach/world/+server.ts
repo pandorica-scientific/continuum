@@ -7,7 +7,7 @@
  * screen's routes are arranged.
  */
 import { error } from '@sveltejs/kit';
-import { worldOutline } from '$lib/server/life/geodata';
+import { worldOutline } from '#lib/server/life/geodata.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

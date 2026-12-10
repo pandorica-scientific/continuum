@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { isExtractable, slicePlainText } from '$lib/server/documents/extract';
-import { MAX_CHUNK_BYTES } from '$lib/server/documents/extract/limits';
+import { isExtractable, slicePlainText } from '#lib/server/documents/extract/index.ts';
+import { MAX_CHUNK_BYTES } from '#lib/server/documents/extract/limits.ts';
 
 // PostgreSQL refuses a tsvector over about 1 MB, so plain text is cut under
 // the same cap as OCR output rather than written as one unindexable column.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deltaSinceMonthStart } from '$lib/networth/history';
+import { deltaSinceMonthStart } from '#lib/networth/history.ts';
 
 describe('deltaSinceMonthStart', () => {
 	// The month opened at the close of the previous one. Measuring from the

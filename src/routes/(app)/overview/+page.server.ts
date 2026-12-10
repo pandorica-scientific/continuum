@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { computeNetWorth } from '$lib/server/networth';
-import { loadRateTable } from '$lib/server/fx/table';
-import { panelData } from '$lib/server/overview';
-import { expenseSpendingByMonth } from '$lib/server/cashflow/spending';
-import { getBaseCurrency, getModules } from '$lib/server/settings';
-import { normalise, visible } from '$lib/overview/layout';
-import { PANEL_BOUNDS, panelAvailable } from '$lib/overview/panels';
-import { latestMonthWithData } from '$lib/server/cashflow';
-import { parsePeriodParams } from '$lib/cashflow/period';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
+import { loadRateTable } from '#lib/server/fx/table.ts';
+import { panelData } from '#lib/server/overview/index.ts';
+import { expenseSpendingByMonth } from '#lib/server/cashflow/spending.ts';
+import { getBaseCurrency, getModules } from '#lib/server/settings/index.ts';
+import { normalise, visible } from '#lib/overview/layout.ts';
+import { PANEL_BOUNDS, panelAvailable } from '#lib/overview/panels.ts';
+import { latestMonthWithData } from '#lib/server/cashflow/index.ts';
+import { parsePeriodParams } from '#lib/cashflow/period.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url, locals }) => {

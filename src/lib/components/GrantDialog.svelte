@@ -5,11 +5,11 @@
 	// saving so a typo in the count is seen here, not on the chart.
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import { expandSchedule, type Schedule, type ScheduleInterval } from '$lib/equity';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import { expandSchedule, type Schedule, type ScheduleInterval } from '#lib/equity.ts';
 
 	let {
 		people,
@@ -118,11 +118,9 @@
 					<select name="engagementId">
 						<option value="">—</option>
 						{#each myEngagements as e (e.id)}
-							<option value={e.id}
-								>{e.employer}{e.role ? ` · ${e.role}` : ''}{e.endsOn
-									? ` (to ${e.endsOn})`
-									: ''}</option
-							>
+							<option value={e.id}>
+								{e.employer}{e.role ? ` · ${e.role}` : ''}{e.endsOn ? ` (to ${e.endsOn})` : ''}
+							</option>
 						{/each}
 					</select>
 				</label>
@@ -213,15 +211,19 @@
 							type="button"
 							class="btn"
 							onclick={() => (list = list.filter((_, j) => j !== i))}
-							disabled={list.length === 1}>Remove</button
+							disabled={list.length === 1}
 						>
+							Remove
+						</button>
 					</div>
 				{/each}
 				<button
 					type="button"
 					class="btn"
-					onclick={() => (list = [...list, { vestsOn: '', units: '' }])}>Add tranche</button
+					onclick={() => (list = [...list, { vestsOn: '', units: '' }])}
 				>
+					Add tranche
+				</button>
 			</div>
 		{/if}
 
@@ -237,9 +239,9 @@
 
 		<ActionError message={error} />
 		<div class="row">
-			<button type="submit" class="btn btn-primary"
-				>{editing ? 'Save schedule' : 'Add grant'}</button
-			>
+			<button type="submit" class="btn btn-primary">
+				{editing ? 'Save schedule' : 'Add grant'}
+			</button>
 			<button type="button" class="btn" onclick={onclose}>Cancel</button>
 		</div>
 	</form>

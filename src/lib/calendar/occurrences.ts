@@ -5,7 +5,7 @@
 // through here, because two expansions that disagreed would show one thing and
 // send another.
 
-import { expand, localDate } from '$lib/calendar/rrule';
+import { expand, localDate } from '#lib/calendar/rrule.ts';
 
 export interface SeriesRow {
 	id: string;

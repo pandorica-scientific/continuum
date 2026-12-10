@@ -9,7 +9,7 @@ import {
 	flagEmoji,
 	isCountryCode,
 	isEuCountry
-} from '$lib/countries';
+} from '#lib/countries.ts';
 
 describe('the country list', () => {
 	it('is alpha-2 codes, each one once', () => {

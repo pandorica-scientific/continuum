@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { createHash } from 'node:crypto';
-import { strip } from '$lib/calendar/markers';
+import { strip } from '#lib/calendar/markers.ts';
 
 // The unit of sync: a series and every one of its exceptions, moved atomically.
 //

@@ -1,9 +1,9 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import IconTile from '$lib/components/IconTile.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import { BRIEFING_STRIP_SIZE, stripBriefing } from '$lib/briefing';
-	import type { Briefing } from '$lib/server/briefing';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import { BRIEFING_STRIP_SIZE, stripBriefing } from '#lib/briefing.ts';
+	import type { Briefing } from '#lib/server/briefing/index.ts';
 
 	let { data }: { data: Briefing } = $props();
 
@@ -77,7 +77,7 @@
 		border-radius: var(--radius-card);
 		color: var(--fg3);
 		font: inherit;
-		padding: 13px 15px;
+		padding: var(--space-6) var(--space-7);
 		cursor: pointer;
 		transition:
 			background-color var(--dur) var(--ease),
@@ -103,11 +103,11 @@
 		text-align: left;
 		display: flex;
 		flex-direction: column;
-		gap: 7px;
+		gap: var(--space-3);
 		background: color-mix(in srgb, var(--brief-hue) 8%, var(--surface));
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
-		padding: 13px 15px;
+		padding: var(--space-6) var(--space-7);
 		color: var(--fg1);
 		transition:
 			background-color var(--dur) var(--ease),

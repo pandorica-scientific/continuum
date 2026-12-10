@@ -1,5 +1,6 @@
 <script module lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	/**
 	 * The grid every row in this table is built on. Header, summary, year rows,
 	 * and the Salary screen's payslip rows all read `--row-cols`/`--row-min`
@@ -26,16 +27,16 @@
 	// Base and bonus are the breakdown, gross is their sum. Net and the monthly
 	// average are context beside them, never summed in — net already came
 	// after tax, so adding it to gross would double-count pay.
-	import { compactMinor, displayCurrency, formatMinor } from '$lib/money';
+	import { compactMinor, displayCurrency, formatMinor } from '#lib/money.ts';
 	import type { Snippet } from 'svelte';
-	import ListPager from '$lib/components/ListPager.svelte';
+	import ListPager from '#lib/components/ListPager.svelte';
 	import PageSize, {
 		DEFAULT_LIST_PAGE_SIZE,
 		LIST_PAGE_SIZES
-	} from '$lib/components/PageSize.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import type { Column, Group } from '$lib/components/data-table';
-	import { NO_EQUITY_NOW, type SerialisedEquityNow } from '$lib/salary-tiles';
+	} from '#lib/components/PageSize.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import type { Column, Group } from '#lib/components/data-table.ts';
+	import { NO_EQUITY_NOW, type SerialisedEquityNow } from '#lib/salary-tiles.ts';
 
 	interface SerialisedSalaryYear {
 		year: number;
@@ -257,7 +258,9 @@
 			{@const equityOnPayslip = BigInt(row.equityOnPayslipMinor)}
 			{@const equityUnvested = BigInt(row.equityUnvestedMinor)}
 			<span class="year mono">
-				<span class="chevron" class:open={group.open}>{group.open ? '▼' : '▶'}</span>
+				<span class="chevron" class:open={group.open} aria-hidden="true">
+					<Icon name="chevronRight" size={12} />
+				</span>
 				{row.year}
 			</span>
 
@@ -293,13 +296,13 @@
 						     that is what it is, and kept out of the bar's gross for the
 						     same reason. What is still to vest is named apart from it —
 						     that half is a quote at today's close, not a settled figure. -->
-						<span class="c-sub equity"
-							>+ {compactMinor(equity, currency)} equity{equityUnvested > 0n
+						<span class="c-sub equity">
+							+ {compactMinor(equity, currency)} equity{equityUnvested > 0n
 								? ` · ${compactMinor(equityUnvested, currency)} to vest`
 								: ''}{equityOnPayslip > 0n
 								? ` · ${compactMinor(equityOnPayslip, currency)} on slips`
-								: ''}</span
-						>
+								: ''}
+						</span>
 					{/if}
 				</span>
 			{/if}
@@ -399,11 +402,15 @@
 		color: var(--fg1);
 	}
 	.chevron {
-		font-size: 9px;
+		/* One disclosure glyph product-wide: the stroke set's chevron, turned a
+		   quarter when the group is open. */
+		display: inline-flex;
 		color: var(--fg3);
+		transition: transform var(--dur) var(--ease);
 	}
 	.chevron.open {
 		color: var(--green);
+		transform: rotate(90deg);
 	}
 	.cell {
 		display: flex;
@@ -449,14 +456,14 @@
 		color: var(--fg1);
 	}
 	.cell.gross {
-		gap: 5px;
+		gap: var(--space-2);
 	}
 	.track {
 		width: 100%;
 		height: 3px;
 		border-radius: var(--radius-xs);
 		background: var(--bd2);
-		margin-top: 3px;
+		margin-top: var(--space-1);
 		overflow: hidden;
 	}
 	.fill {

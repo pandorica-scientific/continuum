@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail } from '@sveltejs/kit';
 import { asc, desc, eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	account,
 	brokerOperation,
@@ -12,23 +12,28 @@ import {
 	person,
 	portfolioSnapshot,
 	securityPrice
-} from '$lib/server/db/schema';
-import { grantsWithTranches, normaliseTicker } from '$lib/server/equity';
-import { latestPrices, priceHistory, pricedTickers, refreshPrices } from '$lib/server/prices';
-import { getPriceSettings, setPriceAlias } from '$lib/server/prices/settings';
-import { equityGrantRows, grantEquityValues } from '$lib/invest/equity-rows';
-import { grantSummary } from '$lib/equity';
-import { brokerReports, uploadBrokerReport } from '$lib/server/invest/reports';
-import { documentsAbout } from '$lib/server/documents/targets';
-import { annualisedReturn, buildSeries, markedTail } from '$lib/server/invest/series';
-import { seriesFor } from '$lib/invest/series';
-import { convertMinorSync, convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { getSetting } from '$lib/server/settings';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { DEFAULT_GAINS_POLICY, realisedGains, type GainsPolicy } from '$lib/invest/gains';
-import { getBaseCurrency } from '$lib/server/settings';
-import { displayCurrency, formatMinor, parseAmountToMinor, toMajor } from '$lib/money';
-import { positiveDonutSlices } from '$lib/charts/donut';
+} from '#lib/server/db/schema/index.ts';
+import { grantsWithTranches, normaliseTicker } from '#lib/server/equity/index.ts';
+import {
+	latestPrices,
+	priceHistory,
+	pricedTickers,
+	refreshPrices
+} from '#lib/server/prices/index.ts';
+import { getPriceSettings, setPriceAlias } from '#lib/server/prices/settings.ts';
+import { equityGrantRows, grantEquityValues } from '#lib/invest/equity-rows.ts';
+import { grantSummary } from '#lib/equity.ts';
+import { brokerReports, uploadBrokerReport } from '#lib/server/invest/reports.ts';
+import { documentsAbout } from '#lib/server/documents/targets.ts';
+import { annualisedReturn, buildSeries, markedTail } from '#lib/server/invest/series.ts';
+import { seriesFor } from '#lib/invest/series.ts';
+import { convertMinorSync, convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { getSetting } from '#lib/server/settings/index.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { DEFAULT_GAINS_POLICY, realisedGains, type GainsPolicy } from '#lib/invest/gains.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor, toMajor } from '#lib/money.ts';
+import { positiveDonutSlices } from '#lib/charts/donut.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

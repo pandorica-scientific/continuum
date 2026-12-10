@@ -7,8 +7,8 @@
 // problem, and a server's response to a malformed body is a 400 with no useful
 // detail.
 
-import type { EventSeries, SeriesException } from '$lib/server/calendar/series';
-import { instantOfWall, isKnownTimeZone } from '$lib/calendar/rrule';
+import type { EventSeries, SeriesException } from '#lib/server/calendar/series.ts';
+import { instantOfWall, isKnownTimeZone } from '#lib/calendar/rrule.ts';
 
 const CRLF = '\r\n';
 /** RFC 5545: a content line is at most 75 OCTETS, excluding the line break. */

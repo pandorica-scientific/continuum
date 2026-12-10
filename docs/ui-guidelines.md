@@ -72,12 +72,15 @@ stored on the record rather than computed. Its geometry matches `MetricTile` to 
   `--text-lg`/600, and a `caption` and/or a `right` snippet. It takes `icon`, a name from
   `src/lib/icons.ts`, never an emoji — `design/no-emoji-eyebrow` fails a build otherwise.
 - **`Pill`** — the traffic light. `<Pill hue="green">`; the union lives in
-  `$lib/ui/hue.ts` so pills and Overview panels name one set. Mono, `--text-xs`/600, the
+  `#lib/ui/hue.ts` so pills and Overview panels name one set. Mono, `--text-xs`/600, the
   hue as ink and border over `--<hue>-tint`. Do not hand-roll one.
 - **`MetricTile`** — label, `display` value, optional `unit` and `note`, `color` for a
   state, `wash` for identity, `compact` for a tile inside a panel.
 - **`Segmented`** — a bindable choice of short options at `--radius-ctl`, the chosen one
-  lifted onto `--surface-3`.
+  lifted onto `--surface-3`. The track stands at `--control-h`; `size="sm"` stands at
+  `--control-h-sm` for one in a panel head or a card, `fill` shares the full width for a
+  choice that is a form field, and an option with an `href` renders as a link for a choice
+  that lives in the URL. Do not draw a row of toggle buttons of your own.
 - **`Switch`** — a form's submit button wearing a track and a knob, with `role="switch"`,
   `aria-checked` and a required `label`. A button and not a checkbox: every switch sits
   alone in a `<form method="POST">` and IS the submission, and a checkbox would need
@@ -91,8 +94,10 @@ stored on the record rather than computed. Its geometry matches `MetricTile` to 
   `ActionError`. Read the one you need before writing a near-copy of it.
 
 Marks defined once in `app.css` rather than per component: `.card`, `.mono`, `.display`,
-`.quiet`, `.section`, `.field`, `.btn`, `.btn-primary`, `.icon-btn`, `.eyebrow`,
-`.eyebrow-row`, `.eyebrow-caption`, `.chips`, `.pick-chip`, `.chip-x`, `.skip-link`. A
+`.quiet`, `.section`, `.field`, `.btn`, `.btn-primary`, `.btn-sm`, `.btn-danger`,
+`.btn-ghost`, `.link-btn`, `.icon-btn` (with `.sm` and `.bare`), `.filter-chip`,
+`.search-box`, `.eyebrow`, `.eyebrow-row`, `.eyebrow-caption`, `.chips`, `.pick-chip`,
+`.chip-x`, `.skip-link`. A
 component may override any of them locally; Svelte's scoping wins.
 
 ## Colour
@@ -165,27 +170,34 @@ Headline figures have their own set: `--font-display` (the sans), `--display-tra
 ## Space, radius, border
 
 Radius and gap come from the scale: `--radius-xs/sm/md/lg/xl/2xl/pill` (4 · 6 · 8 · 10 ·
-12 · 16 · 999) and `--space-1…8` (2 · 4 · 6 · 8 · 10 · 12 · 14 · 16).
+12 · 16 · 999) and `--space-1…11` (2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 24).
 `design/no-raw-geometry` fails the build on a raw px value for `border-radius`, `gap`,
 `row-gap` or `column-gap` **when the scale already names that number**, including every
 part of a shorthand. A shorthand mixing a token with a number (`var(--space-4) 3px`) is
 left alone: that is a decision about one axis. The escape hatch is
-`/* geometry-exempt: why */` on the line above, and it must give a reason. Padding is
-deliberately not policed — the product uses odd horizontal values in dozens of places.
+`/* geometry-exempt: why */` on the line above, and it must give a reason. Padding and
+margin are not policed, but they are on the scale too: the odd values that used to be
+everywhere (5, 7, 9, 13px) were rounded down to the step below, so nothing grew and no
+row started to wrap. What stays a number is a 1px hairline, a negative pull, and page
+layout past 24px — a gutter, an indent, the room the bottom bar owns.
 
 Three radii are named by what wears them, as aliases of the scale: `--radius-ctl` (10) for
 buttons, inputs, selects and segmented controls; `--radius-tile` (12) for inner tiles;
 `--radius-card` (16) for cards, panels and metric tiles. `--radius-pill` (999) is for
 anything fully rounded — a sub-tab, an avatar, a switch knob, the quick-add.
 
-**One control height.** `--control-h` (36px) is the floor for every input, select,
+**Two control heights.** `--control-h` (36px) is the floor for every input, select,
 textarea and `.btn`, applied in `app.css`, so a row of controls agrees without any of them
-being told about the others.
+being told about the others. `--control-h-sm` (28px) is the only smaller one, for a control
+that belongs to a row, a card or a panel head rather than to the screen's control row: a
+row's Stop, a card's Edit plan, a pager step, a dialog's close. Nothing else picks its own
+height — before this rule "small" buttons measured 19, 23, 24, 26, 28, 30 and 33px.
 
 - Main content padding `26px 32px 60px`, `22px 22px 60px` at rail width, `16px 14px 90px`
   on a phone, where the bottom bar owns the last 62px plus the safe area. `--space-8`
   between sections.
-- Card padding `18px 20px`; metric tiles `var(--space-8) 18px`, and
+- Card padding `var(--space-9) var(--space-10)` (18 · 20); metric tiles
+  `var(--space-8) var(--space-9)`, and
   `var(--space-6) var(--space-7)` for one inside a panel.
 - A summary band is `repeat(auto-fit, minmax(200px, 1fr))` with `--space-6` between: a
   headline figure must never wrap, and equal `1fr` columns will squeeze five of them until
@@ -246,6 +258,11 @@ component as markup over it.
 - Colour comes from the `--series-*` families. Never spend a traffic-light hue on a
   series, and never rely on colour alone: the legend names every series and the hover
   readout repeats the name beside its figures.
+- `LineChart` reserves `TITLE_GUTTER` on the left when it prints a sideways axis title,
+  so the title never sits on the tick labels. End labels that would overlap are spread a
+  line apart by `spreadEndLabels` in `line.ts`, and a moved label gets a short leader to
+  its point. The label is neutral `--fg2`, like every other chart label;
+  the coloured dot at the line's end carries which series it is.
 
 ## Tables
 
@@ -288,11 +305,33 @@ rule can still stand on.
   draws that button, it inherits nothing, and its intrinsic height is what a file field
   takes unless the stylesheet puts it inside `--control-h`.
 - `.btn` and `.btn-primary` carry the same floor and line box, as `inline-flex` because
-  half the button-shaped things are anchors. `.icon-btn` is a square control holding one
-  glyph.
-- A control that is deliberately smaller — an inline toggle inside a sentence, a compact
-  save on a list row — says `min-height: auto` for itself. That is the opt-out, and it
-  should be rare enough to notice.
+  half the button-shaped things are anchors.
+- **Pick a variant; never write a button's size, border or colour in a component.**
+  - `.btn-sm` — compact, on `--control-h-sm`. A button inside a form with fields is full
+    height, so it lines up with them; `.btn-sm` is for one with no field beside it.
+  - `.btn-danger` — red ink and edge, red tint on hover, for a destructive action.
+  - `.btn-ghost` — no edge until hovered, for a quiet toolbar action such as Sign out.
+  - `.link-btn` — an action written as text in a sentence or under a list ("Show all 16",
+    "Change"). No floor; it sits on the text line.
+  - `.icon-btn` — a square holding one `<Icon>`, 36px; `.sm` 28px for one on a row, card
+    or panel head; `.bare` drops the edge (a dialog's close, a row's remove). Add
+    `.btn-danger` for a red delete.
+- `.filter-chip` is a quick filter beside a search box, at `--control-h` so it agrees with
+  the row; `--chip-hue` colours the chosen one, `.chip-count` is the count after its
+  name. `.search-box` is a search field with its magnifier inside, also at
+  `--control-h`, taking its own row on a phone.
+- A typed glyph is never a button's label: ✕, ✎, ‹, ›, +, −, ▾ and ▸ take their size and
+  weight from whatever font the button inherits. Use `close`, `pencil`, `chevronLeft`,
+  `chevronRight`, `plus`, `minus` and `chevronDown` from the icon set. A disclosure is
+  `chevronRight` turned a quarter when open.
+- A date or time field gets a fixed `--control-h` in `app.css`: the browser pads its
+  segments and it otherwise stands at 38px beside 36px text fields.
+- A control that is deliberately smaller still — an inline toggle inside a sentence —
+  says `min-height: auto` for itself. That is the opt-out, and it should be rare enough to
+  notice.
+- **The primary action sits at the outer edge.** In a dialog footer aligned right it
+  comes last (Cancel, then Save); in an inline form aligned left it comes first (Save,
+  then Cancel). The codebase already follows this in every form; keep it.
 - **An edit form's Save and Cancel replace the control that opened it.** Pressing Edit at
   the top of a panel and then scrolling fifteen fields to find Save is two journeys for
   one decision, and on a long record the buttons are off the screen entirely.
@@ -323,10 +362,10 @@ over the camera feed, where the backdrop's luminance is unknown.
 
 ## Icons and emoji
 
-Inline SVG only, through `<Icon name="..." />`, whose names come from `$lib/icons.ts`. One
+Inline SVG only, through `<Icon name="..." />`, whose names come from `#lib/icons.ts`. One
 geometry for the whole set: 24 viewBox, `fill: none`, `stroke: currentColor`,
 `stroke-width: 1.7`, round caps and joins, colour from context, default size 19. Add new
-glyphs to `$lib/icons.ts` as paths. **Never link an icon library or any CDN** — this ships
+glyphs to `#lib/icons.ts` as paths. **Never link an icon library or any CDN** — this ships
 self-hosted and must not call out.
 
 Emoji survive only on the rows that carry an emoji of their own — accounts, shelves,

@@ -3,8 +3,8 @@ import { asc } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson, makeProperty } from './fixtures';
-import { person } from '$lib/server/db/schema';
-import { listProperties } from '$lib/server/property/queries';
+import { person } from '#lib/server/db/schema/index.ts';
+import { listProperties } from '#lib/server/property/queries.ts';
 
 // Rows sharing a created_at tie under `ORDER BY created_at`, and an UPDATE
 // can reorder tied rows in the heap — silently swapping the selected

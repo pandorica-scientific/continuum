@@ -4,10 +4,10 @@
 // which is the entire point of changing it.
 
 import { and, eq, isNull } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { passwordMinLength } from '$lib/server/system/policy';
-import { passwordLengthError } from '$lib/password-policy';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { passwordMinLength } from '#lib/server/system/policy.ts';
+import { passwordLengthError } from '#lib/password-policy.ts';
 import { hashPassword, verifyPassword } from './index';
 import { revokeAuthenticationGeneration } from './generation';
 

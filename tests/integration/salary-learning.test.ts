@@ -2,9 +2,9 @@
 // A person with two jobs must keep both employers' learned wordings — one
 // correction must not wipe the other's.
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { extractCandidates } from '$lib/salary';
-import { learnBonusLabel, learnGrossLabel, learnNetLabel } from '$lib/server/salary';
-import { getSetting, setSetting } from '$lib/server/settings';
+import { extractCandidates } from '#lib/salary.ts';
+import { learnBonusLabel, learnGrossLabel, learnNetLabel } from '#lib/server/salary/index.ts';
+import { getSetting, setSetting } from '#lib/server/settings/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 
 let harness: Harness;

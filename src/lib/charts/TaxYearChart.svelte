@@ -8,12 +8,12 @@
 	//
 	// SVG attributes don't resolve var(), so `fill` goes through `style` in the
 	// defs, and the bars refer to those defs by `url(#id)`.
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import LineChart from './LineChart.svelte';
 	import type { BarSlot, LineSeries } from './line';
-	import { displayCurrency, formatMinor } from '$lib/money';
-	import { maxGross, taxBarSegments, type SerialisedYear } from '$lib/charts/tax-chart-geometry';
+	import { displayCurrency, formatMinor } from '#lib/money.ts';
+	import { maxGross, taxBarSegments, type SerialisedYear } from '#lib/charts/tax-chart-geometry.ts';
 
 	let {
 		years,
@@ -67,8 +67,10 @@
 			: []),
 		{
 			key: 'blended',
-			// Yellow: the colour a rate wears everywhere else on this screen.
-			colorVar: '--yellow',
+			// Teal, the tax card's own hue, and the colour the rate wears in the
+			// year detail. Not yellow: yellow means "watch" here, and this screen
+			// uses it for exactly that on a flagged cell.
+			colorVar: '--teal',
 			endLabel: 'all',
 			points: years.map((y) => ({ value: y.ratePct }))
 		}
@@ -166,10 +168,10 @@
 						earned <strong class="mono">{formatMinor(BigInt(c.grossMinor), currency)}</strong>
 						· tax <strong class="mono">{formatMinor(BigInt(c.taxMinor), currency)}</strong>
 						{#each c.native ?? [] as n, j (j)}
-							<span class="r-filed"
-								>filed {formatMinor(BigInt(n.grossMinor), n.currency)}
-								{displayCurrency(n.currency)}</span
-							>
+							<span class="r-filed">
+								filed {formatMinor(BigInt(n.grossMinor), n.currency)}
+								{displayCurrency(n.currency)}
+							</span>
 						{/each}
 					</div>
 				{/each}
@@ -258,7 +260,7 @@
 		font-size: var(--text-xs);
 	}
 	.chart :global(.r-figures) {
-		padding: 0 0 var(--space-4) 22px;
+		padding: 0 0 var(--space-4) var(--space-10);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 		line-height: 1.5;
@@ -287,7 +289,7 @@
 		background: repeating-linear-gradient(45deg, var(--fg3) 0 2px, transparent 2px 5px);
 	}
 	.chart :global(.swatch.rate-key) {
-		background: var(--yellow);
+		background: var(--teal);
 		height: 3px;
 		border-radius: var(--radius-pill);
 	}

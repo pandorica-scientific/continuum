@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { identifyingDetail } from '$lib/import/row-detail';
+import { identifyingDetail } from '#lib/import/row-detail.ts';
 
 describe('the detail behind a row that names nothing', () => {
 	it('leads with the account number, which is what repeats month to month', () => {

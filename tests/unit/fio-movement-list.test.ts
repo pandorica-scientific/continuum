@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { detectAndParseAll } from '$lib/server/import/detect';
+import { detectAndParseAll } from '#lib/server/import/detect.ts';
 
 // "Pohyby na účtu" is a movement list with no balance figures, so it is
 // unconfirmable by construction and must be refused with a pointer to the

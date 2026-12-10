@@ -2,12 +2,13 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import { currencyLabel } from '$lib/currencies';
-	import { ATTACHMENT_KINDS } from '$lib/tax';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Icon from './Icon.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import { currencyLabel } from '#lib/currencies.ts';
+	import { ATTACHMENT_KINDS } from '#lib/tax.ts';
 
 	interface Existing {
 		id: string;
@@ -170,11 +171,9 @@
 				</select>
 			</label>
 			<label>
-				<span
-					>Gross income {suggestion && !grossTouched
-						? `· from ${suggestion.months} payslips`
-						: ''}</span
-				>
+				<span>
+					Gross income {suggestion && !grossTouched ? `· from ${suggestion.months} payslips` : ''}
+				</span>
 				<input
 					class="tax-gross"
 					name="gross"
@@ -198,10 +197,12 @@
 					{#if lines.length > 1}
 						<button
 							type="button"
-							class="btn line-remove"
+							class="icon-btn"
 							onclick={() => (lines = lines.filter((_, j) => j !== i))}
-							aria-label="Remove line {i + 1}">✕</button
+							aria-label="Remove line {i + 1}"
 						>
+							<Icon name="close" size={14} />
+						</button>
 					{/if}
 				</div>
 			</div>
@@ -257,11 +258,11 @@
 							/>
 							<button
 								type="button"
-								class="f-drop"
+								class="icon-btn sm bare f-drop"
 								onclick={() => dropFile(i)}
 								aria-label="Remove {name}"
 							>
-								✕
+								<Icon name="close" size={14} />
 							</button>
 						</li>
 					{/each}
@@ -315,7 +316,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -354,16 +355,7 @@
 		text-transform: uppercase;
 		text-align: center;
 	}
-	.f-drop {
-		border: none;
-		background: none;
-		color: var(--fg3);
-		cursor: pointer;
-		padding: 0 var(--space-2);
-		font-size: var(--text-md);
-		line-height: 1;
-	}
-	.f-drop:hover {
+	.f-drop:hover:not(:disabled) {
 		color: var(--red);
 	}
 	.f-name {
@@ -409,6 +401,6 @@
 		display: flex;
 		justify-content: flex-end;
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 </style>

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Configurable via `PASSWORD_MIN_LENGTH` / `ENROLLMENT_LINK_DAYS` env vars, read
-// server-side by $lib/server/policy. Defaults live here since both server
+// server-side by #lib/server/policy. Defaults live here since both server
 // guards and browser hints import this module; the browser gets the actual
 // values via page data, never by importing the env, so a hint can't drift
 // from what the server enforces.

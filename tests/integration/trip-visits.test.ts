@@ -16,7 +16,7 @@ import {
 	pendingReveals,
 	visitedByCountry,
 	writeVisitsForEndedTrips
-} from '$lib/server/life/visits';
+} from '#lib/server/life/visits.ts';
 
 let harness: Harness;
 let jana: string;

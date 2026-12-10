@@ -8,14 +8,14 @@
  * to show them.
  *
  * The seed reads the module-level `db` singleton and the upload directory out
- * of `$env/dynamic/private`, so both must be pointed at this harness — and the
+ * of `$app/env/private`, so both must be pointed at this harness — and the
  * same mock records WHICH environment variables the seed touched, which is
  * how "fictional data only" is proved rather than asserted.
  */
 import { mkdtempSync, readdirSync } from 'node:fs';
-import { listShelves } from '$lib/server/documents/shelves';
-import { loadDossier } from '$lib/server/documents/dossier-load';
-import { loadQueue } from '$lib/server/documents/queue-load';
+import { listShelves } from '#lib/server/documents/shelves.ts';
+import { loadDossier } from '#lib/server/documents/dossier-load.ts';
+import { loadQueue } from '#lib/server/documents/queue-load.ts';
 import { rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -36,17 +36,17 @@ import {
 	tagLink,
 	tenancy,
 	transaction
-} from '$lib/server/db/schema';
-import { SUGGESTED_LAYOUT } from '$lib/overview/panels';
-import { seedBanks, seedCategories } from '$lib/server/categorize';
-import { generateEvents } from '$lib/server/calendar';
-import { listSubjects } from '$lib/server/documents/subjects';
-import { documentsAbout } from '$lib/server/documents/targets';
-import { listOrganisations } from '$lib/server/organisations/mutations';
-import { engagementSpan, engagementsFor } from '$lib/server/organisations/engagements';
-import { hashBytes, readUpload } from '$lib/server/system/files';
-import { seedDemo } from '$lib/server/system/demo';
-import { getHomeConfig } from '$lib/server/home';
+} from '#lib/server/db/schema/index.ts';
+import { SUGGESTED_LAYOUT } from '#lib/overview/panels.ts';
+import { seedBanks, seedCategories } from '#lib/server/categorize/index.ts';
+import { generateEvents } from '#lib/server/calendar/index.ts';
+import { listSubjects } from '#lib/server/documents/subjects.ts';
+import { documentsAbout } from '#lib/server/documents/targets.ts';
+import { listOrganisations } from '#lib/server/organisations/mutations.ts';
+import { engagementSpan, engagementsFor } from '#lib/server/organisations/engagements.ts';
+import { hashBytes, readUpload } from '#lib/server/system/files.ts';
+import { seedDemo } from '#lib/server/system/demo.ts';
+import { getHomeConfig } from '#lib/server/home/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 
 // Recorded, not just proxied: the seed must read no environment variable
@@ -54,15 +54,9 @@ import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harn
 // watch every read as it happens.
 const { envKeysRead } = vi.hoisted(() => ({ envKeysRead: new Set<string>() }));
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key) => {
-			if (typeof key !== 'string') return undefined;
-			envKeysRead.add(key);
-			return process.env[key];
-		}
-	})
-}));
+vi.mock('$app/env/private', async () =>
+	(await import('../live-env')).liveEnv((key) => envKeysRead.add(key))
+);
 
 /** A value nothing in a demo PDF may ever contain. */
 const SENTINEL = 'ENV-SENTINEL-must-never-reach-a-demo-page';

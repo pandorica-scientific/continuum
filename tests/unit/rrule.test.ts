@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { expand, formatRrule, isKnownTimeZone, localDate, parseRrule } from '$lib/calendar/rrule';
+import {
+	expand,
+	formatRrule,
+	isKnownTimeZone,
+	localDate,
+	parseRrule
+} from '#lib/calendar/rrule.ts';
 
 describe('RRULE expansion', () => {
 	it('expands a weekly rule on a chosen weekday', () => {

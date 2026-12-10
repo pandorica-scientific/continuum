@@ -16,20 +16,20 @@
 	// `expiryTreatment` the list uses. Nothing is painted into the artwork,
 	// because artwork is picked by a fallback chain and would otherwise state
 	// its own key rather than the document's.
-	import EuMark from '$lib/components/EuMark.svelte';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import type { Hue } from '$lib/ui/hue';
-	import { documentArtUrl } from '$lib/documents/art';
-	import { countryName, flagEmoji, isEuCountry } from '$lib/countries';
-	import { identityKindLabel } from '$lib/documents';
-	import { expiryTreatment, readableDate, typeLabel } from '$lib/documents/view';
+	import EuMark from '#lib/components/EuMark.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import type { Hue } from '#lib/ui/hue.ts';
+	import { documentArtUrl } from '#lib/documents/art.ts';
+	import { countryName, flagEmoji, isEuCountry } from '#lib/countries.ts';
+	import { identityKindLabel } from '#lib/documents/index.ts';
+	import { expiryTreatment, readableDate, typeLabel } from '#lib/documents/view.ts';
 	import {
 		countryGroups,
 		NO_COUNTRY,
 		sectionsByPerson,
 		type LayoutRow
-	} from '$lib/documents/layouts';
+	} from '#lib/documents/layouts.ts';
 
 	let {
 		rows,
@@ -209,9 +209,9 @@
 											     the only one in the wallet that did. -->
 												<EuMark code={row.identity.country} size={24} />
 											{:else}
-												<span class="mono code" style:color={INK_STRONG}
-													>{row.identity.country}</span
-												>
+												<span class="mono code" style:color={INK_STRONG}>
+													{row.identity.country}
+												</span>
 											{/if}
 										</span>
 									{:else}
@@ -223,16 +223,16 @@
 								</span>
 
 								{#if number}
-									<span class="number mono" style:background={SUPPORT} style:color={INK}
-										>{number}</span
-									>
+									<span class="number mono" style:background={SUPPORT} style:color={INK}>
+										{number}
+									</span>
 								{/if}
 
 								<span class="foot">
 									{#if section.link}
-										<span class="holder" style:background={SUPPORT} style:color={INK_STRONG}
-											>{section.label.toUpperCase()}</span
-										>
+										<span class="holder" style:background={SUPPORT} style:color={INK_STRONG}>
+											{section.label.toUpperCase()}
+										</span>
 									{/if}
 									{#if chip}
 										<!-- On a dark plate of its own, not on the artwork. The pill's
@@ -378,21 +378,21 @@
 	.kind {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
-		padding: 4px 9px;
+		gap: var(--space-2);
+		padding: var(--space-2) var(--space-4);
 		border-radius: var(--radius-md);
 		max-width: 60%;
 	}
 	.number {
 		align-self: flex-start;
-		padding: 3px 9px;
+		padding: var(--space-1) var(--space-4);
 		border-radius: var(--radius-md);
 		font-size: var(--text-md);
 		letter-spacing: 0.08em;
 	}
 	.holder,
 	.expires {
-		padding: 3px 8px;
+		padding: var(--space-1) var(--space-4);
 		border-radius: var(--radius-md);
 		font-size: var(--text-2xs);
 		letter-spacing: 0.06em;
@@ -404,11 +404,11 @@
 	.date-plate {
 		display: inline-flex;
 		align-items: center;
-		padding: 2px;
+		padding: var(--space-1);
 		border-radius: var(--radius-pill);
 	}
 	.date-plate .expires {
-		padding: 1px 7px;
+		padding: 1px var(--space-3);
 	}
 	.card-face.selected {
 		border-color: var(--brand);
@@ -420,16 +420,16 @@
 		flex-direction: column;
 		align-items: flex-start;
 		justify-content: space-between;
-		padding: 11px 12px 12px;
+		padding: var(--space-5) var(--space-6) var(--space-6);
 	}
 	.country {
 		display: inline-flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-2);
 		/* Tighter on the right than the left, because the emblem is a disc and
 		   the flag is a rectangle: equal padding reads as more space after it. */
-		padding: 3px 5px 3px 7px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
 		border-radius: var(--radius-pill);
 	}
 	.country-gap {

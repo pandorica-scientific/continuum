@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { property, propertyOpening } from '$lib/server/db/schema';
+import { property, propertyOpening } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeProperty } from './fixtures';
 import {
@@ -10,7 +10,7 @@ import {
 	recordOpening,
 	recordValuation,
 	valuationHistory
-} from '$lib/server/property/valuations';
+} from '#lib/server/property/valuations.ts';
 
 let harness: Harness;
 let testDb: TestDb;

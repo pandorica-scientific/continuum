@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeDocumentLink, makeLane, makeOrganisation } from './fixtures';
-import { autoAssignLane } from '$lib/server/documents/mutations';
+import { autoAssignLane } from '#lib/server/documents/mutations.ts';
 
 let harness: Harness;
 let testDb: TestDb;

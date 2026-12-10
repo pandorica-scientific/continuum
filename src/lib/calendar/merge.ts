@@ -7,7 +7,7 @@
 // Google account. The adapters stay thin and I/O-shaped; this stays reasoned
 // about.
 
-import { bindingIsWritable, type OriginBinding } from '$lib/calendar/keys';
+import { bindingIsWritable, type OriginBinding } from '#lib/calendar/keys.ts';
 
 export interface MergeInput {
 	/** What we last successfully sent. Null if this pair has never synced. */

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { isNull, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { calendarConflict } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { calendarConflict } from '#lib/server/db/schema/index.ts';
 
 // The sync engine and write-back both write these rows; either side
 // (`ours`/`theirs`) can legitimately be missing — not an error condition.

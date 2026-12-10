@@ -9,7 +9,7 @@ import {
 	roomPhotos,
 	unassignedPhotos,
 	type PropertyImages
-} from '$lib/property/media';
+} from '#lib/property/media.ts';
 
 const base = (): PropertyImages => ({
 	plan: 'p.png',

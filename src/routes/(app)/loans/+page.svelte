@@ -1,20 +1,20 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { shouldCloseAfterAction } from '$lib/actions/result';
-	import TagInput from '$lib/components/TagInput.svelte';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import LoanSchedule from '$lib/charts/LoanSchedule.svelte';
-	import RepayDialog from '$lib/components/RepayDialog.svelte';
-	import RefixDialog from '$lib/components/RefixDialog.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import { ENUMS } from '$lib/enums';
-	import { DAY_COUNTS, DAY_COUNT_LABELS } from '$lib/loans';
+	import { shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import TagInput from '#lib/components/TagInput.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import LoanSchedule from '#lib/charts/LoanSchedule.svelte';
+	import RepayDialog from '#lib/components/RepayDialog.svelte';
+	import RefixDialog from '#lib/components/RefixDialog.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import { ENUMS } from '#lib/enums.ts';
+	import { DAY_COUNTS, DAY_COUNT_LABELS } from '#lib/loans/index.ts';
 
 	let { data, form } = $props();
 
@@ -30,7 +30,7 @@
 			result
 		}: {
 			update: () => Promise<void>;
-			result: import('@sveltejs/kit').ActionResult;
+			result: import('$app/forms').ActionResult;
 		}) => {
 			await update();
 			if (shouldCloseAfterAction(result.type)) close();
@@ -129,9 +129,9 @@
 				{/each}
 			</div>
 			<div class="progress">
-				<span class="note"
-					>{l.paidNote}{l.monthInterest ? ` · ${l.monthInterest} interest this month` : ''}</span
-				>
+				<span class="note">
+					{l.paidNote}{l.monthInterest ? ` · ${l.monthInterest} interest this month` : ''}
+				</span>
 				<div class="track"><div class="fill" style:width="{l.paidPct}%"></div></div>
 			</div>
 
@@ -147,9 +147,9 @@
 					</div>
 					<div class="band">
 						{#each l.band as seg, i (i)}
-							<span class="seg {seg.kind}" style:width="{seg.widthPct}%" title={seg.label}
-								>{seg.label}</span
-							>
+							<span class="seg {seg.kind}" style:width="{seg.widthPct}%" title={seg.label}>
+								{seg.label}
+							</span>
 						{/each}
 					</div>
 				</div>
@@ -162,7 +162,8 @@
 					aria-expanded={open === l.id}
 					onclick={() => (open = open === l.id ? null : l.id)}
 				>
-					{open === l.id ? 'Hide schedule & changes ▴' : 'Schedule & changes ▾'}
+					{open === l.id ? 'Hide schedule & changes' : 'Schedule & changes'}
+					<Icon name={open === l.id ? 'chevronUp' : 'chevronDown'} size={14} />
 				</button>
 				<button type="button" class="btn" onclick={() => (repayFor = l.id)}>Repay early…</button>
 				<button type="button" class="btn" onclick={() => (refixFor = l.id)}>Re-fix…</button>
@@ -185,9 +186,9 @@
 					<Icon name="folders" size={14} />
 					Documents
 				</button>
-				<span class="mini-note"
-					>Repay and re-fix preview their effect on the chart before saving</span
-				>
+				<span class="mini-note">
+					Repay and re-fix preview their effect on the chart before saving
+				</span>
 			</div>
 			{#if open === l.id}
 				<div class="detail">
@@ -197,7 +198,9 @@
 								<input type="hidden" name="id" value={l.id} />
 								<input type="hidden" name="removeTag" value={t} />
 								<span>{t}</span>
-								<button type="submit" aria-label="Remove tag {t}">✕</button>
+								<button type="submit" aria-label="Remove tag {t}">
+									<Icon name="close" size={12} />
+								</button>
 							</form>
 						{/each}
 						<form method="POST" action="?/tags" use:enhance>
@@ -239,8 +242,9 @@
 									<span>Kind</span>
 									<select name="kind">
 										{#each LOAN_KINDS as kind (kind)}
-											<option value={kind} selected={l.edit.kind === kind}>{kindLabel(kind)}</option
-											>
+											<option value={kind} selected={l.edit.kind === kind}>
+												{kindLabel(kind)}
+											</option>
 										{/each}
 									</select>
 								</label>
@@ -363,89 +367,81 @@
 			<div class="grid">
 				<label><span>Name</span><input name="name" placeholder="Mortgage · Karlín" /></label>
 				<label><span>Lender</span><input name="lender" placeholder="Česká spořitelna" /></label>
-				<label
-					><span>Kind</span>
+				<label>
+					<span>Kind</span>
 					<select name="kind">
 						{#each LOAN_KINDS as kind (kind)}
 							<option value={kind}>{kindLabel(kind)}</option>
 						{/each}
-					</select></label
-				>
-				<label
-					><span>Currency</span>
-					<select name="currency"
-						>{#each data.currencies as c (c)}<option>{c}</option>{/each}</select
-					></label
-				>
-				<label
-					><span>Original principal</span><input
+					</select>
+				</label>
+				<label>
+					<span>Currency</span>
+					<select name="currency">
+						{#each data.currencies as c (c)}<option>{c}</option>{/each}
+					</select>
+				</label>
+				<label>
+					<span>Original principal</span><input
 						name="principal"
 						inputmode="decimal"
 						placeholder="5 600 000"
-					/></label
-				>
-				<label
-					><span>Owed now</span><input
-						name="owed"
-						inputmode="decimal"
-						placeholder="4 120 000"
-					/></label
-				>
-				<label
-					><span>Monthly payment</span><input
+					/>
+				</label>
+				<label>
+					<span>Owed now</span><input name="owed" inputmode="decimal" placeholder="4 120 000" />
+				</label>
+				<label>
+					<span>Monthly payment</span><input
 						name="payment"
 						inputmode="decimal"
 						placeholder="35 000"
-					/></label
-				>
-				<label
-					><span>Annual rate %</span><input
-						name="rate"
-						inputmode="decimal"
-						placeholder="4.29"
-					/></label
-				>
-				<label
-					><span>Rate regime</span>
+					/>
+				</label>
+				<label>
+					<span>Annual rate %</span><input name="rate" inputmode="decimal" placeholder="4.29" />
+				</label>
+				<label>
+					<span>Rate regime</span>
 					<select name="regime" bind:value={regime}>
 						{#each REGIMES as option (option.value)}
 							<option value={option.value}>{option.label}</option>
 						{/each}
-					</select></label
-				>
+					</select>
+				</label>
 				{#if regime === 'fixed_period'}
 					<label><span>Fixation ends</span><input name="fixedUntil" type="date" /></label>
 				{/if}
-				<label
-					><span>Interest charged</span>
+				<label>
+					<span>Interest charged</span>
 					<select name="accrualStyle">
 						<option value="payment">with each payment (payment period)</option>
 						<option value="calendar">at month end (calendar month, e.g. Česká spořitelna)</option>
-					</select></label
-				>
-				<label
-					><span>Interest accrual</span>
+					</select>
+				</label>
+				<label>
+					<span>Interest accrual</span>
 					<select name="dayCount">
 						{#each DAY_COUNTS as dc (dc)}
 							<option value={dc}>{DAY_COUNT_LABELS[dc]}</option>
 						{/each}
-					</select></label
-				>
-				<label
-					><span>Payment day of month</span><input
+					</select>
+				</label>
+				<label>
+					<span>Payment day of month</span><input
 						name="paymentDay"
 						inputmode="numeric"
 						placeholder="15"
-					/></label
-				>
+					/>
+				</label>
 				<label><span>Started</span><input name="startsOn" type="date" /></label>
 				<label><span>Ends (contract)</span><input name="endsOn" type="date" /></label>
 			</div>
 			{#if data.properties.length}
 				<fieldset class="secured">
-					<legend
-						>Secured by — one agreement can cover several flats; give each its share of the debt</legend
-					>
+					<legend>
+						Secured by — one agreement can cover several flats; give each its share of the debt
+					</legend>
 					{#each data.properties as p (p.id)}
 						<div class="secured-row">
 							<label class="toggle">
@@ -469,10 +465,10 @@
 	{:else}
 		<button type="button" class="add-tile" onclick={() => (adding = true)}>
 			<span class="a-title">➕ Add loan</span>
-			<span class="a-note"
-				>Mortgage, car, consumer, or a loan to family. Payments then match themselves from your
-				statements.</span
-			>
+			<span class="a-note">
+				Mortgage, car, consumer, or a loan to family. Payments then match themselves from your
+				statements.
+			</span>
 		</button>
 	{/if}
 </section>
@@ -483,7 +479,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.loan {
@@ -506,7 +502,7 @@
 	.names {
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
+		gap: var(--space-1);
 	}
 	.name {
 		font-size: var(--text-xl);
@@ -621,13 +617,13 @@
 		flex-direction: column;
 		gap: var(--space-8);
 		border-top: 1px solid var(--bd);
-		padding-top: 14px;
+		padding-top: var(--space-7);
 	}
 	.edit-form {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-6);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 		border-top: 1px solid var(--bd);
 	}
 	.edit-form .sec-row {
@@ -673,7 +669,7 @@
 		grid-template-columns: 86px minmax(0, 1fr) auto;
 		gap: var(--space-6);
 		align-items: baseline;
-		padding: 7px 0;
+		padding: var(--space-3) 0;
 		border-bottom: 1px solid var(--bd);
 		font-size: var(--text-md);
 	}
@@ -693,7 +689,7 @@
 		border: 1.5px dashed color-mix(in srgb, var(--purple) 40%, transparent);
 		background: color-mix(in srgb, var(--purple) 5%, transparent);
 		border-radius: var(--radius-card);
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -726,7 +722,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -748,7 +744,7 @@
 	.secured legend {
 		font-size: var(--text-sm);
 		color: var(--fg3);
-		padding-bottom: 4px;
+		padding-bottom: var(--space-2);
 	}
 	.secured-row {
 		display: grid;
@@ -769,19 +765,23 @@
 	.tag-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-2);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-pill);
-		padding: 3px 5px 3px 10px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
 		font-size: var(--text-sm);
 		color: var(--fg2);
 	}
 	.tag-chip button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
 		border: 0;
 		background: none;
 		color: var(--fg3);
 		cursor: pointer;
-		font-size: var(--text-xs);
-		padding: 0 3px;
 	}
 </style>

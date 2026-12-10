@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { decideImport, proveStatement } from '$lib/server/import/proof';
-import type { ParsedRow, ParsedStatement } from '$lib/server/import/types';
+import { decideImport, proveStatement } from '#lib/server/import/proof.ts';
+import type { ParsedRow, ParsedStatement } from '#lib/server/import/types.ts';
 
 const row = (
 	bookedAt: string,

@@ -4,7 +4,7 @@ import {
 	type ExceptionRow,
 	type Occurrence,
 	type SeriesRow
-} from '$lib/calendar/occurrences';
+} from '#lib/calendar/occurrences.ts';
 
 const weekly: SeriesRow = {
 	id: 'e1',

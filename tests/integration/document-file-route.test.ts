@@ -4,18 +4,14 @@ import { resolve } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uuidv7 } from 'uuidv7';
 
-import { saveUploadBytes } from '$lib/server/system/files';
+import { saveUploadBytes } from '#lib/server/system/files.ts';
 
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
-// $env/dynamic/private snapshots process.env when Vite builds the virtual
+// $app/env/private snapshots process.env when Vite builds the virtual
 // module, which is before this suite picks the directory its uploads live in.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * A document's file is served through the DOCUMENT, not through its filename.

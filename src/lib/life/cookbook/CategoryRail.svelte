@@ -4,7 +4,7 @@
 	 * The shelf list down the left of the Cookbook. Same treatment as the
 	 * Documents rail, including contained overscroll.
 	 */
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 
 	interface Category {
 		id: string;
@@ -64,12 +64,12 @@
 				<span class="count mono">{category.count}</span>
 			</button>
 			<button
-				class="edit"
+				class="icon-btn sm bare edit"
 				type="button"
 				onclick={() => onedit(category.id)}
 				aria-label="Edit the {category.name} shelf"
 			>
-				<Icon name="pencil" size={13} />
+				<Icon name="pencil" size={14} />
 			</button>
 		</div>
 	{/each}
@@ -118,8 +118,8 @@
 		gap: var(--space-4);
 		flex: 1;
 		min-width: 0;
-		min-height: auto;
-		padding: var(--space-4) var(--space-5);
+		min-height: var(--control-h);
+		padding: 0 var(--space-5);
 		border: 0;
 		border-radius: var(--radius-ctl);
 		background: none;
@@ -129,17 +129,7 @@
 	/* Shown only on hover/focus so the rail reads as choosing, not editing. */
 	.edit {
 		flex: none;
-		display: grid;
-		place-items: center;
-		width: 26px;
-		height: 26px;
-		min-height: auto;
 		margin-right: var(--space-3);
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: none;
-		color: var(--fg3);
 		opacity: 0;
 	}
 	.row:hover .edit,
@@ -147,7 +137,6 @@
 		opacity: 1;
 	}
 	.edit:hover {
-		background: var(--surface-3);
 		color: var(--rose);
 	}
 	.mark {
@@ -173,9 +162,9 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
-		min-height: auto;
+		min-height: var(--control-h);
 		margin-top: var(--space-3);
-		padding: var(--space-4) var(--space-5);
+		padding: 0 var(--space-5);
 		border: 1px dashed var(--bd2);
 		border-radius: var(--radius-ctl);
 		background: none;

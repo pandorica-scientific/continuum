@@ -9,17 +9,17 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import EmojiPicker from '$lib/components/EmojiPicker.svelte';
-	import ShelfRow from '$lib/components/ShelfRow.svelte';
-	import { ENUMS, type DocumentTypeKey } from '$lib/enums';
+	import Icon from '#lib/components/Icon.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import EmojiPicker from '#lib/components/EmojiPicker.svelte';
+	import ShelfRow from '#lib/components/ShelfRow.svelte';
+	import { ENUMS, type DocumentTypeKey } from '#lib/enums.ts';
 	import {
 		TEMPLATE_BLURBS,
 		TEMPLATE_LABELS,
 		unitsForTemplate,
 		type ShelfTemplate
-	} from '$lib/documents/templates';
+	} from '#lib/documents/templates.ts';
 
 	/** A shelf as the rail draws it, and as its editor rewrites it. */
 	export interface RailShelf {
@@ -85,7 +85,7 @@
 	/** A row's address: the current query with shelf and view changed and the
 	 *  open document dropped, so other filters survive a change of shelf. */
 	function hrefFor(next: Record<string, string | null>): string {
-		const params = new SvelteURLSearchParams(page.url.searchParams);
+		const params = new SvelteURLSearchParams(page.url.search);
 		params.delete('doc');
 		for (const [key, value] of Object.entries(next)) {
 			params.delete(key);
@@ -161,11 +161,11 @@
 			class:active={data.view !== 'tags' && data.shelf === s.key}
 			aria-current={data.view !== 'tags' && data.shelf === s.key ? 'page' : undefined}
 			href={hrefFor({ shelf: s.key, view: null })}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 		>
-			<span class="rail-label"
-				>{#if s.emoji}<span class="rail-emoji">{s.emoji}</span>{/if}{s.label}</span
-			>
+			<span class="rail-label">
+				{#if s.emoji}<span class="rail-emoji">{s.emoji}</span>{/if}{s.label}
+			</span>
 			<!-- Amber only when there is something waiting: work, not an error. -->
 			<span class="mono rail-count" class:waiting={s.count > 0}>{s.count}</span>
 		</a>
@@ -201,8 +201,15 @@
 						<input type="hidden" name="id" value={s.id} />
 						<EmojiPicker name="emoji" value={s.emoji} />
 						<input name="label" value={s.label} aria-label="Shelf name" />
-						<button type="submit" class="btn small btn-primary">Save</button>
-						<button type="button" class="btn small" onclick={() => (renaming = null)}>✕</button>
+						<button type="submit" class="btn btn-sm btn-primary">Save</button>
+						<button
+							type="button"
+							class="icon-btn sm"
+							aria-label="Cancel renaming"
+							onclick={() => (renaming = null)}
+						>
+							<Icon name="close" size={14} />
+						</button>
 					</form>
 				{:else}
 					<ShelfRow
@@ -239,7 +246,7 @@
 					class:active={data.view !== 'tags' && data.shelf === s.key}
 					aria-current={data.view !== 'tags' && data.shelf === s.key ? 'page' : undefined}
 					href={hrefFor({ shelf: s.key, view: null })}
-					data-sveltekit-noscroll
+					data-sveltekit-reset="false"
 				>
 					<span class="rail-label"><span class="rail-emoji">{s.emoji}</span>{s.label}</span>
 					<span class="mono rail-count">{s.count}</span>
@@ -257,7 +264,7 @@
 			class:active={data.view !== 'tags' && data.shelf === 'all'}
 			aria-current={data.view !== 'tags' && data.shelf === 'all' ? 'page' : undefined}
 			href={hrefFor({ shelf: null, view: null })}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 		>
 			<span class="rail-label">{s.label}</span>
 			<span class="mono rail-count">{s.count}</span>
@@ -271,7 +278,7 @@
 		class:active={data.view === 'tags'}
 		aria-current={data.view === 'tags' ? 'page' : undefined}
 		href={hrefFor({ view: 'tags' })}
-		data-sveltekit-noscroll
+		data-sveltekit-reset="false"
 	>
 		<span class="rail-label"><span class="rail-emoji">🏷️</span>Tags</span>
 		<span class="mono rail-count">{data.knownTags.length}</span>
@@ -357,8 +364,10 @@
 								type="button"
 								class="chip-x"
 								aria-label="Remove the type {t.label}"
-								onclick={() => (removingType = t.key)}>✕</button
+								onclick={() => (removingType = t.key)}
 							>
+								<Icon name="close" size={12} />
+							</button>
 						{/if}
 					</span>
 				{/each}
@@ -385,8 +394,8 @@
 					Remove “{data.documentTypes.find((t) => t.key === removingType)?.label}” from this
 					household?
 				</span>
-				<button type="submit" class="btn small danger">Remove</button>
-				<button type="button" class="btn small" onclick={() => (removingType = null)}>
+				<button type="submit" class="btn btn-sm btn-danger">Remove</button>
+				<button type="button" class="btn btn-sm" onclick={() => (removingType = null)}>
 					Keep it
 				</button>
 			</form>
@@ -518,21 +527,21 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0 10px;
+		padding: 0 var(--space-5);
 		min-height: 24px;
 	}
 	.rail-tool {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 24px;
-		height: 24px;
+		min-width: var(--control-h-sm);
+		height: var(--control-h-sm);
 		padding: 0 var(--space-3);
 		border: 1px solid transparent;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-md);
 		background: transparent;
 		color: var(--fg3);
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		cursor: pointer;
 	}
 	.rail-tool:hover {
@@ -688,10 +697,5 @@
 	}
 	.manage:hover {
 		color: var(--fg2);
-	}
-	/* Removing a household type cannot be undone, so the button says so. */
-	.danger {
-		border-color: var(--red);
-		color: var(--red);
 	}
 </style>

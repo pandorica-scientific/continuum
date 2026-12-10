@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { job } from '$lib/server/db/schema';
+import { job } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
-import { SETTLED_MS, dismissJob, queueStatus } from '$lib/server/import/queue';
+import { SETTLED_MS, dismissJob, queueStatus } from '#lib/server/import/queue.ts';
 
 let harness: Harness;
 let testDb: TestDb;

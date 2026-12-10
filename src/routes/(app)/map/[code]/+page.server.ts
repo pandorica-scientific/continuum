@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error, fail } from '@sveltejs/kit';
 import { asc } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { asOptionalRowId } from '$lib/ids';
-import { countryName } from '$lib/life/geo/countries';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { asOptionalRowId } from '#lib/ids.ts';
+import { countryName } from '#lib/life/geo/countries.ts';
 import {
 	addManualVisit,
 	countryVisits,
 	removeManualVisit,
 	writeVisitsForEndedTrips
-} from '$lib/server/life/visits';
-import { localToday } from '$lib/dates';
-import { VISITS } from '$lib/life/map/depends';
+} from '#lib/server/life/visits.ts';
+import { localToday } from '#lib/dates.ts';
+import { VISITS } from '#lib/life/map/depends.ts';
 import {
 	artVersion,
 	hasArt,
@@ -20,7 +20,7 @@ import {
 	placesFor,
 	seenIn,
 	unmarkSeen
-} from '$lib/server/life/places';
+} from '#lib/server/life/places.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

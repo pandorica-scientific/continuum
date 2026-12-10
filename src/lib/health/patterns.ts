@@ -7,7 +7,7 @@
  * - **Derived values** — a corrected calcium, an eGFR, a non-HDL cholesterol —
  *   computed from readings taken the same day, and charted like a test.
  * - **Rules** — combinations a clinician would notice: TSH high with FT4 low,
- *   calcium high with phosphate low. Each is written in `$lib/health/expr`
+ *   calcium high with phosphate low. Each is written in `#lib/health/expr.ts`
  *   against the latest value of each test, and fires only when every value it
  *   needs was measured close enough in time to belong together.
  * - **Medication** — a rule can require a medicine, or stand down because one

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { ATTACHMENT_KINDS, attachmentKind, derivedNameFor, statementDocumentName } from '$lib/tax';
+import {
+	ATTACHMENT_KINDS,
+	attachmentKind,
+	derivedNameFor,
+	statementDocumentName
+} from '#lib/tax.ts';
 
 describe('statementDocumentName', () => {
 	it('keeps the two-argument name it had before kinds existed', () => {

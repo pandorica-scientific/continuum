@@ -3,10 +3,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { rowId } from '../row-id';
-import { account, bank, transaction } from '$lib/server/db/schema';
+import { account, bank, transaction } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makePerson } from './fixtures';
-import { parseAccountNumbers, updateAccount } from '$lib/server/accounts';
+import { parseAccountNumbers, updateAccount } from '#lib/server/accounts/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

@@ -9,8 +9,8 @@ test named for a behaviour often exercises several modules.
 Before adding a test file, run `npm run test:where <module>` and read what is
 already here. Extend an existing file when the behaviour belongs with it.
 
-3891 static tests across 363 files, covering 299 modules.
-215 modules under `src/lib` are imported by no test.
+4038 static tests across 373 files, covering 315 modules.
+229 modules under `src/lib` are imported by no test.
 
 ## Modules
 
@@ -225,6 +225,69 @@ already here. Extend an existing file when the behaviour belongs with it.
 ### `src/lib/errors/states.ts`
 
 - `tests/unit/error-states.test.ts` (unit, 11 tests)
+
+### `src/lib/health/analytes.ts`
+
+- `tests/unit/health-names.test.ts` (unit, 16 tests)
+
+### `src/lib/health/canonical.ts`
+
+- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+
+### `src/lib/health/catalogue.ts`
+
+- `tests/integration/health-labs.test.ts` (integration, 11 tests)
+- `tests/unit/health-names.test.ts` (unit, 16 tests)
+- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
+- `tests/unit/health-reference.test.ts` (unit, 5 tests)
+- `tests/unit/health-units.test.ts` (unit, 16 tests)
+
+### `src/lib/health/expr.ts`
+
+- `tests/unit/health-expr.test.ts` (unit, 8 tests)
+
+### `src/lib/health/movement.ts`
+
+- `tests/unit/health-movement.test.ts` (unit, 12 tests)
+
+### `src/lib/health/names.ts`
+
+- `tests/unit/health-names.test.ts` (unit, 16 tests)
+- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+
+### `src/lib/health/parse.ts`
+
+- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+
+### `src/lib/health/pattern-data.ts`
+
+- `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
+
+### `src/lib/health/patterns.ts`
+
+- `tests/unit/health-movement.test.ts` (unit, 12 tests)
+- `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
+- `tests/unit/health-patterns.test.ts` (unit, 14 tests)
+
+### `src/lib/health/ranges.ts`
+
+- `tests/integration/health-labs.test.ts` (integration, 11 tests)
+- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
+- `tests/unit/health-reference.test.ts` (unit, 5 tests)
+
+### `src/lib/health/reference.ts`
+
+- `tests/unit/health-reference.test.ts` (unit, 5 tests)
+
+### `src/lib/health/trend.ts`
+
+- `tests/unit/health-trend.test.ts` (unit, 14 tests)
+
+### `src/lib/health/units.ts`
+
+- `tests/unit/health-units.test.ts` (unit, 16 tests)
 
 ### `src/lib/icons.ts`
 
@@ -443,7 +506,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/overview/panels.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/unit/overview-panels.test.ts` (unit, 15 tests)
 
 ### `src/lib/password-policy.ts`
@@ -600,7 +663,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/api-files.test.ts` (integration, 6 tests)
 - `tests/integration/api-tables.test.ts` (integration, 32 tests)
 - `tests/integration/trip-plans.test.ts` (integration, 37 tests)
-- `tests/unit/api-tables.test.ts` (unit, 29 tests)
+- `tests/unit/api-tables.test.ts` (unit, 30 tests)
 
 ### `src/lib/server/api/files.ts`
 
@@ -615,7 +678,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 ### `src/lib/server/api/tables.ts`
 
 - `tests/integration/api-tables.test.ts` (integration, 32 tests)
-- `tests/unit/api-tables.test.ts` (unit, 29 tests)
+- `tests/unit/api-tables.test.ts` (unit, 30 tests)
 
 ### `src/lib/server/api/tokens.ts`
 
@@ -624,7 +687,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/auth/cookies.ts`
 
-- `tests/unit/cookie-secure.test.ts` (unit, 3 tests)
+- `tests/unit/cookie-secure.test.ts` (unit, 4 tests)
 
 ### `src/lib/server/auth/csrf.ts`
 
@@ -673,7 +736,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/backup/dump.ts`
 
-- `tests/integration/backup-round-trip.test.ts` (integration, 4 tests)
+- `tests/integration/backup-round-trip.test.ts` (integration, 2 tests)
 - `tests/unit/backup.test.ts` (unit, 14 tests)
 
 ### `src/lib/server/backup/index.ts`
@@ -716,7 +779,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 - `tests/integration/archive-scope.test.ts` (integration, 5 tests)
 - `tests/integration/deadlines.test.ts` (integration, 12 tests)
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/unit/calendar-ics.test.ts` (unit, 4 tests)
 
 ### `src/lib/server/calendar/mutations.ts`
@@ -781,7 +844,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/categorize/index.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 
 ### `src/lib/server/categorize/leaves.ts`
 
@@ -834,7 +897,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/auth-concurrency.test.ts` (integration, 9 tests)
 - `tests/integration/auto-assign-lane.test.ts` (integration, 4 tests)
 - `tests/integration/backlog-import.test.ts` (integration, 6 tests)
-- `tests/integration/backup-round-trip.test.ts` (integration, 4 tests)
+- `tests/integration/backup-round-trip.test.ts` (integration, 2 tests)
 - `tests/integration/briefing-documents.test.ts` (integration, 7 tests)
 - `tests/integration/briefing.test.ts` (integration, 24 tests)
 - `tests/integration/broker-ingest.test.ts` (integration, 13 tests)
@@ -847,7 +910,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/change-own-password.test.ts` (integration, 3 tests)
 - `tests/integration/contact-documents.test.ts` (integration, 6 tests)
 - `tests/integration/deadlines.test.ts` (integration, 12 tests)
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/document-identity.test.ts` (integration, 19 tests)
 - `tests/integration/document-lifecycle.test.ts` (integration, 16 tests)
 - `tests/integration/document-links-preserved.test.ts` (integration, 14 tests)
@@ -865,6 +928,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/extract-routing.test.ts` (integration, 6 tests)
 - `tests/integration/extract-staleness.test.ts` (integration, 6 tests)
 - `tests/integration/fixtures.test.ts` (integration, 15 tests)
+- `tests/integration/health-labs.test.ts` (integration, 11 tests)
 - `tests/integration/import-acknowledge.test.ts` (integration, 4 tests)
 - `tests/integration/import-integrity.test.ts` (integration, 33 tests)
 - `tests/integration/lane-proposals.test.ts` (integration, 6 tests)
@@ -908,7 +972,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/trip-plans.test.ts` (integration, 37 tests)
 - `tests/integration/trip-readiness.test.ts` (integration, 4 tests)
 - `tests/integration/trip-suggestions.test.ts` (integration, 5 tests)
-- `tests/unit/api-tables.test.ts` (unit, 29 tests)
+- `tests/unit/api-tables.test.ts` (unit, 30 tests)
 - `tests/unit/calendar-credentials.test.ts` (unit, 8 tests)
 - `tests/unit/migration-metadata.test.ts` (unit, 6 tests)
 - `tests/unit/sql-predicates.test.ts` (unit, 2 tests)
@@ -926,7 +990,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/documents/dossier-load.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/documents-load.test.ts` (integration, 25 tests)
 - `tests/integration/dossier-load.test.ts` (integration, 14 tests)
 - `tests/integration/dossier-tax-year-paper.test.ts` (integration, 6 tests)
@@ -970,7 +1034,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/documents/queue-load.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/document-identity.test.ts` (integration, 19 tests)
 
 ### `src/lib/server/documents/search.ts`
@@ -986,9 +1050,9 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/about-scope.test.ts` (integration, 6 tests)
 - `tests/integration/account-organisation.test.ts` (integration, 4 tests)
 - `tests/integration/archive-scope.test.ts` (integration, 5 tests)
-- `tests/integration/backup-round-trip.test.ts` (integration, 4 tests)
+- `tests/integration/backup-round-trip.test.ts` (integration, 2 tests)
 - `tests/integration/briefing-documents.test.ts` (integration, 7 tests)
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/document-identity.test.ts` (integration, 19 tests)
 - `tests/integration/document-lifecycle.test.ts` (integration, 16 tests)
 - `tests/integration/document-search.test.ts` (integration, 16 tests)
@@ -1020,13 +1084,13 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/documents/subjects.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/subjects.test.ts` (integration, 13 tests)
 
 ### `src/lib/server/documents/targets.ts`
 
 - `tests/integration/about-scope.test.ts` (integration, 6 tests)
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/document-targets.test.ts` (integration, 37 tests)
 - `tests/integration/lane-proposals.test.ts` (integration, 6 tests)
 - `tests/integration/subjects.test.ts` (integration, 13 tests)
@@ -1073,13 +1137,21 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/overview-paper.test.ts` (integration, 3 tests)
 - `tests/unit/fx.test.ts` (unit, 9 tests)
 
+### `src/lib/server/health/index.ts`
+
+- `tests/integration/health-labs.test.ts` (integration, 11 tests)
+
+### `src/lib/server/health/patterns.ts`
+
+- `tests/unit/health-movement.test.ts` (unit, 12 tests)
+
 ### `src/lib/server/home/ha-map.ts`
 
 - `tests/unit/ha-map.test.ts` (unit, 15 tests)
 
 ### `src/lib/server/home/index.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/domain-atomicity.test.ts` (integration, 28 tests)
 - `tests/unit/home-config.test.ts` (unit, 2 tests)
 
@@ -1339,13 +1411,13 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/organisations/engagements.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/engagements.test.ts` (integration, 10 tests)
 - `tests/integration/organisation-mutations.test.ts` (integration, 7 tests)
 
 ### `src/lib/server/organisations/mutations.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/documents-load.test.ts` (integration, 25 tests)
 - `tests/integration/dossier-load.test.ts` (integration, 14 tests)
 - `tests/integration/engagements.test.ts` (integration, 10 tests)
@@ -1427,7 +1499,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/salary-transaction-link.test.ts` (integration, 6 tests)
 - `tests/integration/salary-two-jobs.test.ts` (integration, 7 tests)
 - `tests/integration/tax-statement-document.test.ts` (integration, 21 tests)
-- `tests/unit/test-index.test.ts` (unit, 23 tests)
+- `tests/unit/test-index.test.ts` (unit, 24 tests)
 
 ### `src/lib/server/scan/child.ts`
 
@@ -1479,12 +1551,12 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/system/demo.ts`
 
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 
 ### `src/lib/server/system/files.ts`
 
 - `tests/integration/broker-ingest.test.ts` (integration, 13 tests)
-- `tests/integration/demo-seed.test.ts` (integration, 26 tests)
+- `tests/integration/demo-seed.test.ts` (integration, 27 tests)
 - `tests/integration/document-file-route.test.ts` (integration, 3 tests)
 - `tests/integration/document-lifecycle.test.ts` (integration, 16 tests)
 - `tests/integration/extract-enqueue-writers.test.ts` (integration, 4 tests)
@@ -1578,6 +1650,10 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/unit/tax-by-year.test.ts` (unit, 16 tests)
 - `tests/unit/tax-prefs.test.ts` (unit, 9 tests)
 - `tests/unit/tax.test.ts` (unit, 19 tests)
+
+### `src/lib/theme.ts`
+
+- `tests/unit/cookie-secure.test.ts` (unit, 4 tests)
 
 ### `src/lib/transactions/amount-search.ts`
 
@@ -1701,6 +1777,11 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/documents/TimelineView.svelte`
 - `src/lib/documents/WalletView.svelte`
 - `src/lib/documents/YearDossierView.svelte`
+- `src/lib/health/FindingList.svelte`
+- `src/lib/health/ImageViewer.svelte`
+- `src/lib/health/PersonSwitch.svelte`
+- `src/lib/health/TrendChart.svelte`
+- `src/lib/health/view.ts`
 - `src/lib/ids.ts`
 - `src/lib/import/transfer-target.ts`
 - `src/lib/index.ts`
@@ -1792,6 +1873,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/server/db/schema/contacts.ts`
 - `src/lib/server/db/schema/entity.ts`
 - `src/lib/server/db/schema/equity.ts`
+- `src/lib/server/db/schema/health.ts`
 - `src/lib/server/db/schema/investments.ts`
 - `src/lib/server/db/schema/jobs.ts`
 - `src/lib/server/db/schema/life.ts`
@@ -1804,6 +1886,14 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/server/documents/files.ts`
 - `src/lib/server/documents/identity.ts`
 - `src/lib/server/documents/screen.ts`
+- `src/lib/server/health/analytes.ts`
+- `src/lib/server/health/documents.ts`
+- `src/lib/server/health/form.ts`
+- `src/lib/server/health/imaging.ts`
+- `src/lib/server/health/labs.ts`
+- `src/lib/server/health/overview.ts`
+- `src/lib/server/health/profile.ts`
+- `src/lib/server/health/records.ts`
 - `src/lib/server/home/demo.ts`
 - `src/lib/server/home/homeassistant.ts`
 - `src/lib/server/home/provider.ts`
@@ -1823,10 +1913,10 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/server/scan/worker/entry.ts`
 - `src/lib/server/scan/worker/libheif-js.d.ts`
 - `src/lib/server/scan/worker/pipeline.ts`
+- `src/lib/server/system/demo-health.ts`
 - `src/lib/server/system/policy.ts`
 - `src/lib/server/tags/screen.ts`
 - `src/lib/statements/CoverageView.svelte`
 - `src/lib/statements/PeriodListing.svelte`
-- `src/lib/theme.ts`
 - `src/lib/transactions/roles.ts`
 - `src/lib/ui/hue.ts`

@@ -15,8 +15,14 @@
  */
 import { and, eq, inArray, isNull, lt, notExists, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
-import { trip, tripDestination, tripMember, visit, visitMember } from '$lib/server/db/schema';
+import { db, type Db } from '#lib/server/db/index.ts';
+import {
+	trip,
+	tripDestination,
+	tripMember,
+	visit,
+	visitMember
+} from '#lib/server/db/schema/index.ts';
 
 const todayIso = (): string => new Date().toISOString().slice(0, 10);
 
