@@ -2,6 +2,30 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.14.1 — Unreleased
+
+> Buttons, fields and spacing match on every screen, and charts no longer colour data in warning colours.
+
+### ✨ Added
+
+- 📱 **The app has an icon of its own, drawn from the brand mark, in the browser tab and on a phone's home screen.**
+
+### 🔧 Changed
+
+- 🔘 **Every button, field and toggle is one of two heights, 36 or 28 pixels, with spacing from one scale** — screens had drifted to their own sizes, and a toggle or page-size choice is now the same control everywhere.
+- 🎨 **Green, yellow and red mark a state only, never a series** — the tax rate line is teal, net worth groups take other hues, and cash flow income has its own colour.
+- 📈 **A line chart's end labels move apart with a leader line when two lines end close together** — the axis title no longer sits on the tick labels, and the hover area stays inside the chart.
+- 🧭 **On a phone, the current sub-tab scrolls into view in the header.**
+- ⬆️ **SvelteKit 3 and Svelte 5.60 run the app.**
+
+### 🐛 Fixed
+
+- ↔️ **Conditions on a phone and Salary on a tablet no longer scroll sideways.**
+
+### 🔒 Security
+
+- 🔒 **Vite, devalue, source-map-js and postcss-selector-parser are updated for their security alerts.**
+
 ## 0.14.0 — Unreleased
 
 > Each person's health record has an area of its own, with lab results charted over time.
