@@ -9,8 +9,8 @@
  * Pure and client-safe, so the arithmetic that decides what "usually" means can
  * be held by a unit test rather than by a database and a screen.
  */
-import { deltaPct } from '$lib/charts/delta';
-import { addMonths } from '$lib/cashflow/period';
+import { deltaPct } from '#lib/charts/delta.ts';
+import { addMonths } from '#lib/cashflow/period.ts';
 
 /**
  * How many months back the average reaches, at most.
@@ -54,7 +54,7 @@ export interface GroupSpend {
  * The little of a category group this needs.
  *
  * Structural rather than the server's `GroupRow`: this file is client-safe and
- * may not reach into `$lib/server`, and the three fields it reads are the three
+ * may not reach into `#lib/server`, and the three fields it reads are the three
  * a group has had since the table replaced the constant.
  */
 export interface BudgetGroup {

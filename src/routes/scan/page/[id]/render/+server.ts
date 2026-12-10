@@ -10,11 +10,11 @@
  *   flat-field blur (~1.5s at full res), and downscaling a flat-fielded page
  *   costs no fidelity.
  */
-import { error, json } from '@sveltejs/kit';
-import { DRAFT_WIDTH } from '$lib/server/scan/protocol';
-import { readJson, scanId, scanWork } from '$lib/server/scan/http';
-import { scanPagePaths, scanSourceExt } from '$lib/server/scan/session';
-import type { Outline, PageMode, Rotation } from '$lib/scan/core/types';
+import { error } from '@sveltejs/kit';
+import { DRAFT_WIDTH } from '#lib/server/scan/protocol.ts';
+import { readJson, scanId, scanWork } from '#lib/server/scan/http.ts';
+import { scanPagePaths, scanSourceExt } from '#lib/server/scan/session.ts';
+import type { Outline, PageMode, Rotation } from '#lib/scan/core/types.ts';
 import type { RequestHandler } from './$types';
 
 const MODES: PageMode[] = ['bw', 'grayscale', 'color', 'original'];
@@ -51,5 +51,5 @@ export const POST: RequestHandler = async ({ params, request }) => {
 		previewWidth: DRAFT_WIDTH
 	});
 
-	return json({ width: result.width, height: result.height });
+	return Response.json({ width: result.width, height: result.height });
 };

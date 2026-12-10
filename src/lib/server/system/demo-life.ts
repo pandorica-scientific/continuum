@@ -15,7 +15,7 @@
  */
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	bottle,
 	collection,
@@ -36,9 +36,9 @@ import {
 	tripPlace,
 	visit,
 	visitMember
-} from '$lib/server/db/schema';
-import { resolveDish, resolveStamp } from '$lib/life/art';
-import { inkForShelf } from '$lib/server/life/recipes';
+} from '#lib/server/db/schema/index.ts';
+import { resolveDish, resolveStamp } from '#lib/life/art/index.ts';
+import { inkForShelf } from '#lib/server/life/recipes.ts';
 
 /** Today, and a day a given number of days from it, as ISO days. */
 const DAY = 86_400_000;

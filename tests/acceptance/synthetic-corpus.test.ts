@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { detectAndParseAll } from '$lib/server/import/detect';
+import { detectAndParseAll } from '#lib/server/import/detect.ts';
 
 /**
  * Synthetic corpus (60 statements, 24 locales, 20 currencies, 16 layout

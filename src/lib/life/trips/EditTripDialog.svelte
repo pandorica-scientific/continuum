@@ -7,12 +7,12 @@
 	 * and stored, and renaming a trip must not silently repaint it — a stamp is
 	 * a record of where somebody went, not a label that follows the title.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import EmojiPicker from '$lib/components/EmojiPicker.svelte';
-	import { TRIP_EMOJI } from '$lib/life/trips/emoji';
-	import { countryName } from '$lib/life/geo/countries';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import EmojiPicker from '#lib/components/EmojiPicker.svelte';
+	import { TRIP_EMOJI } from '#lib/life/trips/emoji.ts';
+	import { countryName } from '#lib/life/geo/countries.ts';
 
 	interface Destination {
 		country: string;

@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { tagHue } from '$lib/tag-hue';
+	import { tagHue } from '#lib/tag-hue.ts';
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// The face carries only what a row IS — when, what, how much, filed as
 	// what — while everything you can DO to it lives in the opened panel. The
 	// one exception is `needs_review`, which gets a pill on the face too.
 	import { enhance } from '$app/forms';
-	import CategoryPicker from '$lib/components/CategoryPicker.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import TagInput from '$lib/components/TagInput.svelte';
-	import { REVIEW_HUES, REVIEW_LABELS } from '$lib/transactions/filter';
-	import { UNTRACKED_ACCOUNT } from '$lib/import/transfer-target';
+	import CategoryPicker from '#lib/components/CategoryPicker.svelte';
+	import Icon from './Icon.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import TagInput from '#lib/components/TagInput.svelte';
+	import { REVIEW_HUES, REVIEW_LABELS } from '#lib/transactions/filter.ts';
+	import { UNTRACKED_ACCOUNT } from '#lib/import/transfer-target.ts';
 
 	interface Group {
 		key: string;
@@ -135,9 +136,9 @@
 	<button type="button" class="face" aria-expanded={open} onclick={ontoggle}>
 		<!-- Where the bank booked it on another day, that day is in the title
 		     rather than a second column — the row is filed under one date. -->
-		<span class="mono t-date" title={row.bookedDate ? `Booked ${row.bookedDate}` : undefined}
-			>{row.date}</span
-		>
+		<span class="mono t-date" title={row.bookedDate ? `Booked ${row.bookedDate}` : undefined}>
+			{row.date}
+		</span>
 
 		<span class="t-name">
 			<!-- A bar, not a dot: at 8×22 it reads down a list as a stripe of
@@ -263,7 +264,9 @@
 								<input type="hidden" name="id" value={row.id} />
 								<input type="hidden" name="removeTag" value={t.name} />
 								<span>{t.name}</span>
-								<button type="submit" aria-label="Remove tag {t.name}">✕</button>
+								<button type="submit" aria-label="Remove tag {t.name}">
+									<Icon name="close" size={12} />
+								</button>
 							</form>
 						{:else}
 							<span
@@ -271,8 +274,9 @@
 								title="This tag belongs to a split line"
 								style:color="var({tagHue(t.name)})"
 								style:border-color="color-mix(in srgb, var({tagHue(t.name)}) 45%, transparent)"
-								>{t.name}</span
 							>
+								{t.name}
+							</span>
 						{/if}
 					{/each}
 					<form method="POST" action="?/tags" use:enhance>
@@ -292,8 +296,9 @@
 						<button type="button" class="btn" onclick={onsplit}>Split</button>
 					{/if}
 					<button type="button" class="btn" onclick={onreceipts}>
-						📎 Receipt{#if row.documents.length > 0}<span class="count">{row.documents.length}</span
-							>{/if}
+						📎 Receipt{#if row.documents.length > 0}<span class="count">
+								{row.documents.length}
+							</span>{/if}
 					</button>
 					{#if canRecordLoanPayment}
 						<button type="button" class="btn" onclick={() => (recording = !recording)}>
@@ -319,7 +324,9 @@
 				<form method="POST" action="?/unlinkLoanPayment" use:enhance class="tag-chip recorded">
 					<input type="hidden" name="transactionId" value={row.id} />
 					<span>Loan payment · {row.loanPayment.loanName}</span>
-					<button type="submit" aria-label="Unlink loan payment">✕</button>
+					<button type="submit" aria-label="Unlink loan payment">
+						<Icon name="close" size={12} />
+					</button>
 				</form>
 			{/if}
 
@@ -332,7 +339,9 @@
 				<form method="POST" action="?/clearTransfer" use:enhance class="tag-chip recorded">
 					<input type="hidden" name="transactionId" value={row.id} />
 					<span>Own transfer · not spending</span>
-					<button type="submit" aria-label="No longer a transfer">✕</button>
+					<button type="submit" aria-label="No longer a transfer">
+						<Icon name="close" size={12} />
+					</button>
 				</form>
 			{:else if row.transferKind === 'paired'}
 				<!-- Stated rather than left implicit. A matched pair carries no
@@ -406,8 +415,9 @@
 				<p class="mono provenance">
 					{#if row.detail}{row.detail}{/if}
 					{#if row.detail && row.readAs}·{/if}
-					{#if row.readAs}<span class="read" title={proofLabel ?? undefined}>{row.readAs}</span
-						>{/if}
+					{#if row.readAs}<span class="read" title={proofLabel ?? undefined}>
+							{row.readAs}
+						</span>{/if}
 				</p>
 			{/if}
 		</div>
@@ -429,7 +439,7 @@
 		gap: var(--space-5);
 		width: 100%;
 		min-width: 0;
-		padding: 8px var(--space-6);
+		padding: var(--space-4) var(--space-6);
 		background: none;
 		border: 0;
 		color: inherit;
@@ -468,7 +478,7 @@
 		white-space: nowrap;
 	}
 	.t-sub {
-		font-size: 11.5px;
+		font-size: var(--text-xs);
 		color: var(--fg3);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -495,7 +505,7 @@
 		align-items: center;
 		justify-self: start;
 		max-width: 100%;
-		padding: 3px 9px;
+		padding: var(--space-1) var(--space-4);
 		border-radius: var(--radius-pill);
 		background: color-mix(in srgb, var(--cat) 14%, transparent);
 		color: color-mix(in srgb, var(--fg1) var(--series-ink-mix), var(--cat));
@@ -585,20 +595,24 @@
 	.tag-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: var(--space-2);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-pill);
-		padding: 3px 5px 3px 10px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
 		font-size: var(--text-sm);
 		color: var(--fg2);
 	}
 	.tag-chip button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
 		border: 0;
 		background: none;
 		color: var(--fg3);
 		cursor: pointer;
-		font-size: var(--text-xs);
-		padding: 0 3px;
 	}
 	.tag-chip button:hover {
 		color: var(--fg1);
@@ -636,7 +650,7 @@
 	}
 	/* A statement of fact, not a control: nothing here is pressable. */
 	.matched {
-		padding: 3px 9px;
+		padding: var(--space-1) var(--space-4);
 	}
 	.move-form {
 		display: flex;
@@ -687,7 +701,7 @@
 	}
 	.read {
 		font-style: italic;
-		opacity: 0.85;
+		color: var(--fg2);
 	}
 	@media (max-width: 720px) {
 		.face {

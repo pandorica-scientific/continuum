@@ -3,16 +3,12 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { rowId } from '../row-id';
-import { document, documentLink } from '$lib/server/db/schema';
+import { document, documentLink } from '#lib/server/db/schema/index.ts';
 
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { asAdmin, makeDocument, makeLoan, type SessionLocals } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * The Loans screen's own `DocumentsCard`, one per loan.

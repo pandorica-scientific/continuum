@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { calendarAccount } from '$lib/server/db/schema';
-import { exchangeCode, stateMatches } from '$lib/server/calendar/sync/google-oauth';
-import { deletePendingGoogleAccounts } from '$lib/server/calendar/sync';
+import { db } from '#lib/server/db/index.ts';
+import { calendarAccount } from '#lib/server/db/schema/index.ts';
+import { exchangeCode, stateMatches } from '#lib/server/calendar/sync/google-oauth.ts';
+import { deletePendingGoogleAccounts } from '#lib/server/calendar/sync/index.ts';
 import type { RequestHandler } from './$types';
 
 /**

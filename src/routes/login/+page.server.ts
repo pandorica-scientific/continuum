@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import { and, eq, isNotNull, isNull } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { isOpenMode } from '$lib/server/auth/open-mode';
-import { person } from '$lib/server/db/schema';
-import { createSession, verifyPassword } from '$lib/server/auth';
+import { db } from '#lib/server/db/index.ts';
+import { isOpenMode } from '#lib/server/auth/open-mode.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { createSession, verifyPassword } from '#lib/server/auth/index.ts';
 import {
 	blockedForSeconds,
 	loginLimitSubject,
 	recordFailure,
 	recordSuccess
-} from '$lib/server/auth/ratelimit';
-import { personHues } from '$lib/people';
+} from '#lib/server/auth/ratelimit.ts';
+import { personHues } from '#lib/people.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

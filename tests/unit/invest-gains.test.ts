@@ -6,7 +6,7 @@ import {
 	realisedGains,
 	yearsHeld,
 	type ClosedPosition
-} from '$lib/invest/gains';
+} from '#lib/invest/gains.ts';
 
 const at = (iso: string) => new Date(`${iso}T12:00:00Z`);
 

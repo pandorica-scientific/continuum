@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
- * One person's results run through `$lib/health/patterns`: the combinations,
+ * One person's results run through `#lib/health/patterns.ts`: the combinations,
  * trends and medicine effects worth a look, and the values derived from what
  * was measured.
  *
@@ -9,9 +9,9 @@
  * Nothing here is stored, so a corrected report or a medicine added later
  * changes the answer at once.
  */
-import { db, type Queryable } from '$lib/server/db';
-import { CATALOGUE } from '$lib/health/catalogue';
-import { PATTERN_DATA } from '$lib/health/pattern-data';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { CATALOGUE } from '#lib/health/catalogue.ts';
+import { PATTERN_DATA } from '#lib/health/pattern-data.ts';
 import {
 	compile,
 	findPatterns,
@@ -20,10 +20,10 @@ import {
 	type Finding,
 	type MedicineEffect,
 	type Reading
-} from '$lib/health/patterns';
-import { ageOn } from '$lib/health/ranges';
-import { formatValue } from '$lib/health/canonical';
-import type { CriticalSpan } from '$lib/health/movement';
+} from '#lib/health/patterns.ts';
+import { ageOn } from '#lib/health/ranges.ts';
+import { formatValue } from '#lib/health/canonical.ts';
+import type { CriticalSpan } from '#lib/health/movement.ts';
 import { allSeries } from './labs';
 import { listMedications } from './records';
 import { loadProfile } from './profile';

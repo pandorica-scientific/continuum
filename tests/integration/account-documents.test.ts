@@ -4,16 +4,12 @@ import { resolve } from 'node:path';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { rowId } from '../row-id';
-import { document, documentLink } from '$lib/server/db/schema';
+import { document, documentLink } from '#lib/server/db/schema/index.ts';
 
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { asAdmin, makeAccount, makeDocument, type SessionLocals } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * The Accounts screen's own `DocumentsCard`, one per account.
@@ -146,7 +142,7 @@ function fioStatement({
 
 describe('a statement filed by ingest', () => {
 	it('appears on its own account’s card, and not on another account’s', async () => {
-		const { ingestFile } = await import('$lib/server/import/ingest');
+		const { ingestFile } = await import('#lib/server/import/ingest.ts');
 		const csv = fioStatement({
 			accountNumber: '2600123456/2010',
 			bookedOn: '2026-07-15',

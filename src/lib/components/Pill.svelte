@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import type { Snippet } from 'svelte';
-	import type { Hue } from '$lib/ui/hue';
+	import type { Hue } from '#lib/ui/hue.ts';
 
 	let { hue = 'grey', children }: { hue?: Hue; children: Snippet } = $props();
 

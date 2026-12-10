@@ -8,7 +8,7 @@
  * is testable on any day.
  */
 import { periodForMonth, type FixationPeriod } from './amortise';
-import type { Hue } from '$lib/ui/hue';
+import type { Hue } from '#lib/ui/hue.ts';
 
 /**
  * How far ahead a fixation ending stops being a fact and becomes a decision.

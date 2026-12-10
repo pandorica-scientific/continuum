@@ -8,8 +8,8 @@
 
 import { and, asc, desc, eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
-import { property, propertyOpening, propertyValuation } from '$lib/server/db/schema';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { property, propertyOpening, propertyValuation } from '#lib/server/db/schema/index.ts';
 
 export type PropertyResult = { ok: true } | { ok: false; status: 400 | 404; message: string };
 

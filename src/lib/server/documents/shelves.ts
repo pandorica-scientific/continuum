@@ -10,17 +10,17 @@
  */
 import { asc, count, eq, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import type { DocumentTypeKey, EnumValue } from '$lib/enums';
-import type { WrittenShelfKey } from '$lib/documents/shelves';
+import type { DocumentTypeKey, EnumValue } from '#lib/enums.ts';
+import type { WrittenShelfKey } from '#lib/documents/shelves.ts';
 import {
 	templateDefaults,
 	unitsForTemplate,
 	type LaneSeed,
 	type ShelfTemplate,
 	type ShelfUnit
-} from '$lib/documents/templates';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { document, shelf, shelfType } from '$lib/server/db/schema';
+} from '#lib/documents/templates.ts';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { document, shelf, shelfType } from '#lib/server/db/schema/index.ts';
 
 export interface ShelfRow {
 	id: string;

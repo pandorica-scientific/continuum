@@ -13,7 +13,7 @@ import {
 	postedPerson,
 	saveCondition,
 	textField
-} from '$lib/server/health';
+} from '#lib/server/health/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {

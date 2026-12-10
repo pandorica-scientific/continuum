@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { fixationBand } from '$lib/loans/fixation-band';
-import type { FixationPeriod } from '$lib/loans/amortise';
+import { fixationBand } from '#lib/loans/fixation-band.ts';
+import type { FixationPeriod } from '#lib/loans/amortise.ts';
 
 const period = (startsOn: string, endsOn: string | null, rate: number): FixationPeriod => ({
 	startsOn,

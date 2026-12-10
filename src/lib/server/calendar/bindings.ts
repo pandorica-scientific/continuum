@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { document, loan, tenancy } from '$lib/server/db/schema';
-import { bindingIsWritable, type OriginBinding } from '$lib/calendar/keys';
-import { recordConflict } from '$lib/server/calendar/conflicts';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { document, loan, tenancy } from '#lib/server/db/schema/index.ts';
+import { bindingIsWritable, type OriginBinding } from '#lib/calendar/keys.ts';
+import { recordConflict } from '#lib/server/calendar/conflicts.ts';
 
 // Write-back: a date moved in Google or iCloud, applied to the ledger row that
 // produced it. The one path where a calendar client edits ledger data — kept
 // narrow to DATE fields on scheduling-fact rows, and every write is recorded.
 
-// WRITABLE_BINDINGS lives in $lib/calendar/keys, not here, so the pure merge
+// WRITABLE_BINDINGS lives in #lib/calendar/keys, not here, so the pure merge
 // and this file share one source of truth for which fields are writable.
 export { bindingIsWritable };
 

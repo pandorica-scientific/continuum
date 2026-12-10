@@ -8,10 +8,10 @@
  * and the one place a passport is recorded stays the one place.
  */
 import { eq, sql } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { document, documentIdentity, documentLink } from '$lib/server/db/schema';
-import { passportStatus, type PassportState, type Readiness } from '$lib/life/readiness';
-import { visaPosition } from '$lib/life/visa';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { document, documentIdentity, documentLink } from '#lib/server/db/schema/index.ts';
+import { passportStatus, type PassportState, type Readiness } from '#lib/life/readiness.ts';
+import { visaPosition } from '#lib/life/visa/index.ts';
 
 export interface PersonReadiness extends Readiness {
 	personId: string;

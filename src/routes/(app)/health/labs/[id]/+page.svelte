@@ -8,29 +8,29 @@
 	// same code the server files with — and the server recomputes all of it on
 	// save, so the preview is a courtesy, never the record.
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import type { Column } from '$lib/components/data-table';
-	import { analyteRegistry, CATEGORY_ORDER, type HealthAnalyte } from '$lib/health/analytes';
-	import { ANALYTE_CATEGORIES } from '$lib/health/catalogue';
-	import { buildIndex, searchAnalytes } from '$lib/health/names';
-	import { parseRange, readValue } from '$lib/health/parse';
-	import { resolveRow } from '$lib/health/canonical';
+	import { refreshAll } from '$app/navigation';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import type { Column } from '#lib/components/data-table.ts';
+	import { analyteRegistry, CATEGORY_ORDER, type HealthAnalyte } from '#lib/health/analytes.ts';
+	import { ANALYTE_CATEGORIES } from '#lib/health/catalogue.ts';
+	import { buildIndex, searchAnalytes } from '#lib/health/names.ts';
+	import { parseRange, readValue } from '#lib/health/parse.ts';
+	import { resolveRow } from '#lib/health/canonical.ts';
 	import {
 		FLAG_PILL,
 		REPORT_STATUS,
 		matchNotesFor,
 		printedRange,
 		printedValue
-	} from '$lib/health/view';
-	import { documentFileHref, fileKindForExt } from '$lib/ui/file-viewer';
+	} from '#lib/health/view.ts';
+	import { documentFileHref, fileKindForExt } from '#lib/ui/file-viewer.ts';
 
 	let { data, form } = $props();
 
@@ -127,7 +127,7 @@
 	// Still being read by OCR: look again until it has been.
 	$effect(() => {
 		if (report.status !== 'reading') return;
-		const timer = setInterval(() => void invalidateAll(), 4000);
+		const timer = setInterval(() => void refreshAll(), 4000);
 		return () => clearInterval(timer);
 	});
 
@@ -361,9 +361,9 @@
 		</form>
 
 		<div class="table-head">
-			<span class="quiet mono"
-				>{matched} matched · {charted} will be charted · {rows.length} lines</span
-			>
+			<span class="quiet mono">
+				{matched} matched · {charted} will be charted · {rows.length} lines
+			</span>
 			{#if hiddenCount > 0 || !showUnmatched}
 				<label class="toggle">
 					<input type="checkbox" bind:checked={showUnmatched} />
@@ -480,8 +480,10 @@
 							type="button"
 							class="icon-btn"
 							onclick={() => removeRow(i)}
-							aria-label="Remove this line">✕</button
+							aria-label="Remove this line"
 						>
+							<Icon name="close" size={14} />
+						</button>
 					{/if}
 				</span>
 			{/snippet}

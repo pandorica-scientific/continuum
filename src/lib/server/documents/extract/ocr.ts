@@ -14,11 +14,11 @@
  * the thing that must stay responsive.
  *
  * Where the models are, which of them are on disk, and whether this machine can
- * recognise anything at all live in `$lib/server/ocr`: the statement reader asks
+ * recognise anything at all live in `#lib/server/ocr/index.ts`: the statement reader asks
  * the same questions, and while both files answered them there was one answer
  * each and they disagreed.
  */
-import { TESSDATA, missingLanguageDataMessage, usableLanguages } from '$lib/server/ocr';
+import { TESSDATA, missingLanguageDataMessage, usableLanguages } from '#lib/server/ocr/index.ts';
 
 /** One page of recognised text, and how sure the engine was of it. */
 export interface OcrPage {

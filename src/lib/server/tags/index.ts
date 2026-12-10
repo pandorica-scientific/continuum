@@ -5,7 +5,7 @@
 
 import { uuidv7 } from 'uuidv7';
 import { count, eq, inArray } from 'drizzle-orm';
-import { db, inTransaction, type Queryable } from '$lib/server/db';
+import { db, inTransaction, type Queryable } from '#lib/server/db/index.ts';
 import {
 	loan,
 	property,
@@ -14,14 +14,14 @@ import {
 	tagLink,
 	transaction,
 	transactionSplit
-} from '$lib/server/db/schema';
-import { effectiveLines, type LineSource, type SplitSource } from '$lib/transactions/lines';
-import { foldTagName } from '$lib/tags-view';
+} from '#lib/server/db/schema/index.ts';
+import { effectiveLines, type LineSource, type SplitSource } from '#lib/transactions/lines.ts';
+import { foldTagName } from '#lib/tags-view.ts';
 
 /**
  * Uniqueness key: trimmed, lowercased, inner whitespace collapsed.
  *
- * The rule itself is in `$lib/tags-view`, because the tag field and the hue
+ * The rule itself is in `#lib/tags-view.ts`, because the tag field and the hue
  * picker fold too and cannot reach server code. Re-exported under the server's
  * own name so the call sites below read as what they are.
  */

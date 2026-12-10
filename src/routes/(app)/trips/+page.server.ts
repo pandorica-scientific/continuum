@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail, redirect } from '@sveltejs/kit';
-import { asOptionalRowId, asRowId } from '$lib/ids';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { personHues } from '$lib/people';
-import { countryName } from '$lib/life/geo/countries';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { personHues } from '#lib/people.ts';
+import { countryName } from '#lib/life/geo/countries.ts';
 import {
 	addIdea,
 	createTrip,
@@ -17,11 +17,11 @@ import {
 	restoreIdea,
 	restoreTrip,
 	tripFigures
-} from '$lib/server/life/trips';
-import { writeVisitsForEndedTrips } from '$lib/server/life/visits';
-import { routingHost } from '$lib/server/life/drive';
-import { tripReadiness } from '$lib/server/life/readiness';
-import { readinessWord, worstOf } from '$lib/life/readiness';
+} from '#lib/server/life/trips.ts';
+import { writeVisitsForEndedTrips } from '#lib/server/life/visits.ts';
+import { routingHost } from '#lib/server/life/drive.ts';
+import { tripReadiness } from '#lib/server/life/readiness.ts';
+import { readinessWord, worstOf } from '#lib/life/readiness.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

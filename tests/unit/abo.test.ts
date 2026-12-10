@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseAbo } from '$lib/server/import/standards/abo';
+import { parseAbo } from '#lib/server/import/standards/abo.ts';
 
 /** Build a 128-character ABO record from its fields, padded as the spec says. */
 const num = (value: string | number, width: number) => String(value).padStart(width, '0');

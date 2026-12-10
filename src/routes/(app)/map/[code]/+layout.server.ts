@@ -7,8 +7,8 @@
  * re-parsing on every scratch.
  */
 import { error } from '@sveltejs/kit';
-import { countryName } from '$lib/life/geo/countries';
-import { geoManifest, slugForCountry, worldOutline } from '$lib/server/life/geodata';
+import { countryName } from '#lib/life/geo/countries.ts';
+import { geoManifest, slugForCountry, worldOutline } from '#lib/server/life/geodata.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ params }) => {

@@ -26,10 +26,10 @@ import {
 	property,
 	subject,
 	transaction
-} from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { ENUMS } from '$lib/enums';
-import type { Queryable } from '$lib/server/db';
+} from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { ENUMS } from '#lib/enums.ts';
+import type { Queryable } from '#lib/server/db/index.ts';
 import { rowId } from '../row-id';
 
 type Insert<T extends { $inferInsert: unknown }> = T['$inferInsert'];

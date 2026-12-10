@@ -20,10 +20,10 @@ import {
 	type PushResult,
 	type RemoteCalendar,
 	type RemoteChange
-} from '$lib/server/calendar/sync/provider';
-import type { EventSeries, SeriesException } from '$lib/server/calendar/series';
-import { mapPool, PUSH_CONCURRENCY } from '$lib/server/calendar/sync/pool';
-import { overrideRemoteId } from '$lib/calendar/keys';
+} from '#lib/server/calendar/sync/provider.ts';
+import type { EventSeries, SeriesException } from '#lib/server/calendar/series.ts';
+import { mapPool, PUSH_CONCURRENCY } from '#lib/server/calendar/sync/pool.ts';
+import { overrideRemoteId } from '#lib/calendar/keys.ts';
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const API = 'https://www.googleapis.com/calendar/v3';

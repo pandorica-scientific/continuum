@@ -7,7 +7,7 @@
 	 * screen carrying both kinds reads as one row.
 	 */
 	import { enhance } from '$app/forms';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import type { SubmitFunction } from '$app/forms';
 	import Icon from './Icon.svelte';
 
 	export interface Figure {
@@ -119,22 +119,31 @@
 		color: var(--fg3);
 	}
 	.pencil {
-		background: none;
+		/* A 24px target around a 12px glyph, its negative margin keeping the label
+		   line the height MetricTile's is, so the grid of figures stays level. */
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin: calc(-1 * var(--space-3)) 0 calc(-1 * var(--space-3)) var(--space-1);
+		padding: 0;
 		border: 0;
-		padding: 0 0 0 4px;
-		cursor: pointer;
+		border-radius: var(--radius-sm);
+		background: none;
 		color: var(--fg3);
 		vertical-align: middle;
-		opacity: 0.75;
+		cursor: pointer;
 	}
 	.pencil:hover {
-		opacity: 1;
+		background: var(--surface-2);
+		color: var(--fg1);
 	}
 	.f-form {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: 4px 0;
+		padding: var(--space-2) 0;
 	}
 	.f-actions {
 		display: flex;

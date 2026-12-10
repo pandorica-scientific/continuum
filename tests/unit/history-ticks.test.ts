@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { historyTicks } from '$lib/charts/ticks';
+import { historyTicks } from '#lib/charts/ticks.ts';
 
 function span(start: string, count: number): string[] {
 	const [y, m] = start.split('-').map(Number);

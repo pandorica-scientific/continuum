@@ -3,13 +3,13 @@
 // data or secrets. The whitelist is the contract: an imported file can touch
 // exactly these keys and nothing else.
 
-import { db, type Db, type Queryable, type Tx } from '$lib/server/db';
-import { settings } from '$lib/server/db/schema';
+import { db, type Db, type Queryable, type Tx } from '#lib/server/db/index.ts';
+import { settings } from '#lib/server/db/schema/index.ts';
 import {
 	replaceRevisionedSetting,
 	revisionedSettingPayload,
 	setSetting
-} from '$lib/server/settings';
+} from '#lib/server/settings/index.ts';
 
 // Keys stored with autosave ordering metadata rather than as a bare value.
 // Export unwraps them and import has to re-wrap them; naming the set once is

@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail, redirect } from '@sveltejs/kit';
-import { asRowId } from '$lib/ids';
-import { bottleFrom } from '$lib/server/life/bottle-form';
-import { getBaseCurrency } from '$lib/server/settings';
+import { asRowId } from '#lib/ids.ts';
+import { bottleFrom } from '#lib/server/life/bottle-form.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import {
 	CELLAR_KEY,
 	createBottle,
 	listBottles,
 	listShelves,
 	openedThisYear
-} from '$lib/server/life/cellar';
-import { openTonight, type Candidate } from '$lib/life/collections/open-tonight';
-import { drinkPhase } from '$lib/life/collections/drink-by';
-import { localToday, monthsBetween } from '$lib/dates';
-import { db } from '$lib/server/db';
-import { tasting } from '$lib/server/db/schema';
+} from '#lib/server/life/cellar.ts';
+import { openTonight, type Candidate } from '#lib/life/collections/open-tonight.ts';
+import { drinkPhase } from '#lib/life/collections/drink-by.ts';
+import { localToday, monthsBetween } from '#lib/dates.ts';
+import { db } from '#lib/server/db/index.ts';
+import { tasting } from '#lib/server/db/schema/index.ts';
 import { inArray, max } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 

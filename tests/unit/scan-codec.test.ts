@@ -9,8 +9,8 @@ import {
 	downscaleFrame,
 	encodeFrame,
 	limitFrame
-} from '$lib/server/scan/worker/codec';
-import type { Frame } from '$lib/scan/core/types';
+} from '#lib/server/scan/worker/codec.ts';
+import type { Frame } from '#lib/scan/core/types.ts';
 
 /** A frame with a known, asymmetric pattern, so an orientation error is visible. */
 function swatch(width: number, height: number): Frame {

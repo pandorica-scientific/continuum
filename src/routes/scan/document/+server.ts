@@ -10,10 +10,10 @@
 import { error } from '@sveltejs/kit';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { assemblePdf, type PageProvider } from '$lib/scan/core/pdf';
-import { decodeToFrame, encodeFrame } from '$lib/server/scan/worker/codec';
-import { readJson, scanId } from '$lib/server/scan/http';
-import { MAX_PAGES, dropScanSession, scanPagePaths } from '$lib/server/scan/session';
+import { assemblePdf, type PageProvider } from '#lib/scan/core/pdf.ts';
+import { decodeToFrame, encodeFrame } from '#lib/server/scan/worker/codec.ts';
+import { readJson, scanId } from '#lib/server/scan/http.ts';
+import { MAX_PAGES, dropScanSession, scanPagePaths } from '#lib/server/scan/session.ts';
 import type { RequestHandler } from './$types';
 
 interface Body {

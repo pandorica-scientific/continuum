@@ -1,6 +1,6 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ENTITY_KINDS } from '$lib/enums';
+import { ENTITY_KINDS } from '#lib/enums.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 /**

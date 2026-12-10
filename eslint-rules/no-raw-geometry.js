@@ -33,7 +33,7 @@
 /** @type {Record<number, string>} */
 const RADIUS = { 4: 'xs', 6: 'sm', 8: 'md', 10: 'lg', 12: 'xl', 16: '2xl', 999: 'pill' };
 /** @type {Record<number, number>} */
-const SPACE = { 2: 1, 4: 2, 6: 3, 8: 4, 10: 5, 12: 6, 14: 7, 16: 8 };
+const SPACE = { 2: 1, 4: 2, 6: 3, 8: 4, 10: 5, 12: 6, 14: 7, 16: 8, 18: 9, 20: 10, 24: 11 };
 
 const PROPERTIES = ['border-radius', 'gap', 'row-gap', 'column-gap'];
 const EXEMPT = /\/\*\s*geometry-exempt\s*:\s*([^*]*?)\s*\*\//;

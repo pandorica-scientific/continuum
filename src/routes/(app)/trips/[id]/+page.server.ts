@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error, fail, redirect } from '@sveltejs/kit';
-import { asRowId } from '$lib/ids';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { personHues } from '$lib/people';
-import { countryName } from '$lib/life/geo/countries';
-import { ENUMS, isEnumValue } from '$lib/enums';
-import { removeUpload, saveUploadAndHash } from '$lib/server/system/files';
-import { tripReadiness } from '$lib/server/life/readiness';
-import { visaCaption } from '$lib/life/visa';
+import { asRowId } from '#lib/ids.ts';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { personHues } from '#lib/people.ts';
+import { countryName } from '#lib/life/geo/countries.ts';
+import { ENUMS, isEnumValue } from '#lib/enums.ts';
+import { removeUpload, saveUploadAndHash } from '#lib/server/system/files.ts';
+import { tripReadiness } from '#lib/server/life/readiness.ts';
+import { visaCaption } from '#lib/life/visa/index.ts';
 import {
 	addBooking,
 	attachBookingFile,
@@ -23,7 +23,7 @@ import {
 	suggestedPlaces,
 	togglePlace,
 	updateTrip
-} from '$lib/server/life/trips';
+} from '#lib/server/life/trips.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

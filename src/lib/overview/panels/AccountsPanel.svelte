@@ -72,7 +72,7 @@
 		display: flex;
 		justify-content: space-between;
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 		font-size: var(--text-md);
 		font-weight: 600;
 	}

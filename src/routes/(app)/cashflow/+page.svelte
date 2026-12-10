@@ -1,15 +1,15 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import PeriodControls from '$lib/charts/PeriodControls.svelte';
-	import MonthPairs from '$lib/charts/MonthPairs.svelte';
-	import ShareBar from '$lib/charts/ShareBar.svelte';
-	import { groupIcon } from '$lib/cashflow/group-icons';
-	import { monthLabel } from '$lib/cashflow/period';
-	import { displayCurrency, formatMinor, fromMajor } from '$lib/money';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import PeriodControls from '#lib/charts/PeriodControls.svelte';
+	import MonthPairs from '#lib/charts/MonthPairs.svelte';
+	import ShareBar from '#lib/charts/ShareBar.svelte';
+	import { groupIcon } from '#lib/cashflow/group-icons.ts';
+	import { monthLabel } from '#lib/cashflow/period.ts';
+	import { displayCurrency, formatMinor, fromMajor } from '#lib/money.ts';
 
 	let { data } = $props();
 
@@ -39,7 +39,7 @@
 				key: s.key,
 				name: s.name,
 				amount: s.amount,
-				colorVar: s.colorVar ?? '--green'
+				colorVar: s.colorVar ?? '--series-income'
 			})),
 			...(drawdown > 0
 				? [{ key: 'reserves', name: 'From reserves', amount: drawdown, colorVar: '--red' }]
@@ -169,9 +169,10 @@
 						kept this period.
 					{:else}
 						Everything spent came out of the period's own income;
-						<span class="mono" style="color: var(--green);"
-							>{fmt(data.flow.totals.kept)} {unit}</span
-						>
+						<span class="mono" style="color: var(--green);">
+							{fmt(data.flow.totals.kept)}
+							{unit}
+						</span>
 						was kept.
 					{/if}
 				</p>
@@ -265,7 +266,7 @@
 	   above and the row's tile carry, so the three read as one thing. */
 	.pct {
 		font-size: var(--text-xs);
-		padding: 2px var(--space-4);
+		padding: var(--space-1) var(--space-4);
 		border-radius: var(--radius-pill);
 		background: color-mix(in srgb, var(--chip-hue) 16%, transparent);
 		color: color-mix(in srgb, var(--fg1) var(--series-ink-mix), var(--chip-hue));

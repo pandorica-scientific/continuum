@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { and, eq, inArray, or } from 'drizzle-orm';
-import { db, inTransaction, type Queryable } from '$lib/server/db';
-import { account, transaction, transferPair } from '$lib/server/db/schema';
+import { db, inTransaction, type Queryable } from '#lib/server/db/index.ts';
+import { account, transaction, transferPair } from '#lib/server/db/schema/index.ts';
 import { lockTransferPairing, pairAndCategorise } from './pairing-run';
 
 type TransferDecisionResult =

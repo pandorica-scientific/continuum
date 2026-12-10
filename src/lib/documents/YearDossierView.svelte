@@ -12,16 +12,16 @@
 	// older ones collapse to a line that says what is missing and nothing else —
 	// a shelf of identical expanded cards is a wall, and a household looking for
 	// 2021 is looking for one fact about it.
-	import Icon from '$lib/components/Icon.svelte';
-	import { countryName, flagEmoji } from '$lib/countries';
-	import { countryHues } from '$lib/tax-hues';
-	import { householdResidence } from '$lib/tax-residence';
-	import { MONTHS } from '$lib/documents/dossier-cells';
-	import { INCOME_KINDS } from '$lib/documents/templates';
-	import { cardPaper, cardState, paperCount, returnKindWords } from '$lib/documents/tax-years';
-	import ObligationPanel from '$lib/documents/ObligationPanel.svelte';
-	import type { DossierCard, DossierPayload } from '$lib/server/documents/dossier-load';
-	import type { TaxYearCardPayload, TaxYearsPayload } from '$lib/server/documents/tax-years';
+	import Icon from '#lib/components/Icon.svelte';
+	import { countryName, flagEmoji } from '#lib/countries.ts';
+	import { countryHues } from '#lib/tax-hues.ts';
+	import { householdResidence } from '#lib/tax-residence.ts';
+	import { MONTHS } from '#lib/documents/dossier-cells.ts';
+	import { INCOME_KINDS } from '#lib/documents/templates.ts';
+	import { cardPaper, cardState, paperCount, returnKindWords } from '#lib/documents/tax-years.ts';
+	import ObligationPanel from '#lib/documents/ObligationPanel.svelte';
+	import type { DossierCard, DossierPayload } from '#lib/server/documents/dossier-load.ts';
+	import type { TaxYearCardPayload, TaxYearsPayload } from '#lib/server/documents/tax-years.ts';
 
 	let {
 		dossier,
@@ -240,8 +240,10 @@
 						{#if lived.countries.length > 0}
 							<span class="res" class:unsettled={lived.state === 'unsettled'}>
 								{#each lived.countries as code, i (code)}{i > 0 ? ' → ' : ''}<span
-										aria-hidden="true">{flagEmoji(code)}</span
-									>{/each}
+										aria-hidden="true"
+									>
+										{flagEmoji(code)}
+									</span>{/each}
 								{lived.state === 'unsettled' ? 'residence?' : 'resident'}
 							</span>
 						{/if}
@@ -413,7 +415,7 @@
 		border-right: 1px solid var(--bd);
 	}
 	.year {
-		font-size: 26px;
+		font-size: var(--display-hero);
 		font-weight: 500;
 		letter-spacing: -0.02em;
 	}
@@ -438,7 +440,7 @@
 		color: var(--fg2);
 		background: var(--card3);
 		border-radius: var(--radius-pill);
-		padding: 2px 8px;
+		padding: var(--space-1) var(--space-4);
 	}
 	.res.unsettled {
 		color: var(--yellow);
@@ -475,7 +477,7 @@
 		border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
 		background: color-mix(in srgb, var(--hue) 16%, transparent);
 		border-radius: var(--radius-pill);
-		padding: var(--space-2) 11px;
+		padding: var(--space-2) var(--space-5);
 	}
 	/* Dashed says the same thing it says on the Timeline: nobody recorded when. */
 	.chip.guess {
@@ -510,7 +512,7 @@
 		white-space: nowrap;
 	}
 	.ret-note {
-		font-size: 9px;
+		font-size: var(--text-2xs);
 		color: var(--fg3);
 		white-space: nowrap;
 		overflow: hidden;
@@ -562,7 +564,7 @@
 		background: var(--card);
 	}
 	.fold-year {
-		font-size: 15px;
+		font-size: var(--text-xl);
 		color: var(--fg2);
 		width: 44px;
 	}

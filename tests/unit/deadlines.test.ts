@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { ownedByLinkedRecord, type OwnerReminders } from '$lib/server/documents/deadlines';
+import { ownedByLinkedRecord, type OwnerReminders } from '#lib/server/documents/deadlines.ts';
 
 // A document linked to a tenancy or loan whose own date equals the
 // document's expiresOn is a duplicate reminder; anything short of an exact

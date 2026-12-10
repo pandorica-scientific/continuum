@@ -1,9 +1,9 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	// `foldTagName` lives in `$lib/tags-view` (not server code) so this control
+	// `foldTagName` lives in `#lib/tags-view.ts` (not server code) so this control
 	// and the server fold case/whitespace identically — a mismatch would create
 	// two tags out of one without erroring.
-	import { foldTagName } from '$lib/tags-view';
+	import { foldTagName } from '#lib/tags-view.ts';
 
 	let {
 		tags = $bindable([]),
@@ -22,7 +22,8 @@
 		onchange?: (tags: string[]) => void;
 	} = $props();
 
-	import { tagHue } from '$lib/tag-hue';
+	import { tagHue } from '#lib/tag-hue.ts';
+	import Icon from './Icon.svelte';
 
 	let draft = $state('');
 	const listId = `tag-field-${Math.random().toString(36).slice(2, 8)}`;
@@ -60,7 +61,9 @@
 			style:border-color="color-mix(in srgb, var({tagHue(t)}) 45%, transparent)"
 		>
 			{t}
-			<button type="button" class="x" aria-label="Remove {t}" onclick={() => remove(t)}>✕</button>
+			<button type="button" class="x" aria-label="Remove {t}" onclick={() => remove(t)}>
+				<Icon name="close" size={12} />
+			</button>
 		</span>
 	{/each}
 	<input
@@ -113,12 +116,16 @@
 		white-space: nowrap;
 	}
 	.x {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 18px;
+		height: 18px;
+		padding: 0;
 		border: 0;
 		background: transparent;
 		color: var(--fg3);
-		font-size: var(--text-2xs);
 		cursor: pointer;
-		padding: 0 var(--space-2);
 	}
 	.x:hover {
 		color: var(--fg1);

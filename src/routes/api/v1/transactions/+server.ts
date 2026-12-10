@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { json, apiError, grantOf } from '$lib/server/api/respond';
-import { reaches } from '$lib/server/api/areas';
-import { money } from '$lib/api/serialise';
-import { getBaseCurrency } from '$lib/server/settings';
-import { parseFilter } from '$lib/transactions/filter';
-import { registerPage } from '$lib/server/transactions';
-import { loadSplits } from '$lib/server/splits';
-import { loadTagsFor } from '$lib/server/tags';
+import { json, apiError, grantOf } from '#lib/server/api/respond.ts';
+import { reaches } from '#lib/server/api/areas.ts';
+import { money } from '#lib/api/serialise.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { parseFilter } from '#lib/transactions/filter.ts';
+import { registerPage } from '#lib/server/transactions/index.ts';
+import { loadSplits } from '#lib/server/splits/index.ts';
+import { loadTagsFor } from '#lib/server/tags/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, locals }) => {

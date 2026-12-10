@@ -19,17 +19,17 @@
  */
 import { and, desc, eq, inArray, notInArray } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { document, documentLink, entity } from '$lib/server/db/schema';
-import { attachmentFiling, insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { documentStoredName } from '$lib/server/documents/files';
-import { removeDocumentRow } from '$lib/server/documents/lifecycle';
-import { isFileableTarget } from '$lib/server/documents/targets';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { sniffFormat } from '$lib/server/import/format';
-import { hashBytes, removeUpload, saveUploadBytes } from '$lib/server/system/files';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { document, documentLink, entity } from '#lib/server/db/schema/index.ts';
+import { attachmentFiling, insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { documentStoredName } from '#lib/server/documents/files.ts';
+import { removeDocumentRow } from '#lib/server/documents/lifecycle.ts';
+import { isFileableTarget } from '#lib/server/documents/targets.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { sniffFormat } from '#lib/server/import/format.ts';
+import { hashBytes, removeUpload, saveUploadBytes } from '#lib/server/system/files.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
 import { tableReach } from './tables';
 import { documentTypesOutOfReach, reaches, type ApiGrant } from './areas';
 import { ApiError, refusingBadRows } from './errors';

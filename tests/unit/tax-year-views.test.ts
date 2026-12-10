@@ -4,7 +4,7 @@
 // breakdown, where each person's countries are lanes on one time axis. Plus
 // the rule that keeps an earnings report from counting as the return.
 import { describe, expect, it } from 'vitest';
-import { isSupportingPaper, taxYearGrid, type CardForView } from '$lib/documents/tax-years';
+import { isSupportingPaper, taxYearGrid, type CardForView } from '#lib/documents/tax-years.ts';
 
 const R = { personId: 'p1', personName: 'Robert' };
 const P = { personId: 'p2', personName: 'Partner' };

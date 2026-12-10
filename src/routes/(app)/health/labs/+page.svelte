@@ -1,19 +1,19 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import { submitAction } from '$lib/actions/result';
-	import { ANALYTE_CATEGORIES, type AnalyteCategory } from '$lib/health/catalogue';
+	import { refreshAll } from '$app/navigation';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import { submitAction } from '#lib/actions/result.ts';
+	import { ANALYTE_CATEGORIES, type AnalyteCategory } from '#lib/health/catalogue.ts';
 	import {
 		FLAG_PILL,
 		REPORT_STATUS,
@@ -21,7 +21,7 @@
 		rangeLabel,
 		printedValue,
 		sparkPath
-	} from '$lib/health/view';
+	} from '#lib/health/view.ts';
 
 	let { data, form } = $props();
 
@@ -67,7 +67,7 @@
 	// A scan is read by OCR in the background; look again until it has been.
 	$effect(() => {
 		if (!data.reports.some((r) => r.status === 'reading')) return;
-		const timer = setInterval(() => void invalidateAll(), 5000);
+		const timer = setInterval(() => void refreshAll(), 5000);
 		return () => clearInterval(timer);
 	});
 
@@ -169,18 +169,13 @@
 									<path d={sparkPath(a.recent, 80, 24)} />
 								</svg>
 								<span class="figure">
-									<span class="mono value"
-										>{printedValue(a.latest.value, a.decimals, a.latest.comparator)}</span
-									>
+									<span class="mono value">
+										{printedValue(a.latest.value, a.decimals, a.latest.comparator)}
+									</span>
 									<span class="mono unit">{a.unit}</span>
-									<span class="mono meta"
-										>{rangeLabel(
-											a.latest.low,
-											a.latest.high,
-											a.decimals,
-											a.latest.rangeSource
-										)}</span
-									>
+									<span class="mono meta">
+										{rangeLabel(a.latest.low, a.latest.high, a.decimals, a.latest.rangeSource)}
+									</span>
 								</span>
 								<span class="flag">
 									{#if flag && flag !== 'normal'}

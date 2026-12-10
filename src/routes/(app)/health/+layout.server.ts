@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error } from '@sveltejs/kit';
-import { choosePerson, healthPeople } from '$lib/server/health';
+import { cookieSecure } from '#lib/server/auth/cookies.ts';
+import { choosePerson, healthPeople } from '#lib/server/health/index.ts';
 import type { LayoutServerLoad } from './$types';
 
 /**
@@ -22,6 +23,7 @@ export const load: LayoutServerLoad = async ({ url, cookies, locals }) => {
 		cookies.set(COOKIE, person.id, {
 			path: '/health',
 			httpOnly: true,
+			secure: cookieSecure(),
 			sameSite: 'lax',
 			maxAge: 60 * 60 * 24 * 365
 		});

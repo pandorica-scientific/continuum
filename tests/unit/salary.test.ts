@@ -9,7 +9,7 @@ import {
 	pickNet,
 	salaryStats,
 	type SalaryYear
-} from '$lib/salary';
+} from '#lib/salary.ts';
 
 describe('parsePrintedAmount', () => {
 	it('reads Czech and English printed amounts', () => {

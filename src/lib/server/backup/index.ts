@@ -7,8 +7,8 @@
 
 import { copyFile, mkdir, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { env } from '$env/dynamic/private';
-import { getSetting, setSetting } from '$lib/server/settings';
+import { UPLOAD_DIR } from '$app/env/private';
+import { getSetting, setSetting } from '#lib/server/settings/index.ts';
 import { dumpDatabase } from './dump';
 import {
 	BACKUP_CADENCES,
@@ -86,7 +86,7 @@ async function performBackup(): Promise<BackupRun> {
 		// Checked again at write time, not only where it was typed: the setting
 		// can also arrive through an imported ledger.config.json, or have been
 		// stored before this check existed.
-		const problem = backupDirProblem(resolve(config.dir), resolve(env.UPLOAD_DIR || 'data'));
+		const problem = backupDirProblem(resolve(config.dir), resolve(UPLOAD_DIR || 'data'));
 		if (problem) throw new Error(problem);
 		const dest = join(config.dir, SUBFOLDER);
 		await mkdir(dest, { recursive: true });
@@ -102,7 +102,7 @@ async function performBackup(): Promise<BackupRun> {
 		// 2. Uploaded files (documents, photos, statements). Their names are
 		// content-addressed UUIDs that never change, so copying only what is
 		// missing makes every later backup incremental.
-		const uploadDir = env.UPLOAD_DIR || 'data';
+		const uploadDir = UPLOAD_DIR || 'data';
 		const filesDest = join(dest, 'files');
 		await mkdir(filesDest, { recursive: true });
 		let copied = 0;

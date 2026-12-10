@@ -12,8 +12,8 @@
 	 * the country. That is the whole point of the separation and it is stated
 	 * under the row, because it is the one thing here that looks like a bug.
 	 */
-	import { submitAction } from '$lib/actions/result';
-	import SightCoin from '$lib/life/map/SightCoin.svelte';
+	import { submitAction } from '#lib/actions/result.ts';
+	import SightCoin from '#lib/life/map/SightCoin.svelte';
 
 	interface Sight {
 		id: string;

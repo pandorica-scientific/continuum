@@ -21,7 +21,7 @@
  * so this returns them all. That is the case the pipeline's array shape exists
  * for.
  */
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import type { ParsedRow, ParsedStatement } from '../types';
 import { at, childrenNamed, descendants, parseXml, textAt, type XmlNode } from './xml';
 

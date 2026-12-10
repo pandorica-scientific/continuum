@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error, fail, redirect } from '@sveltejs/kit';
 import { asc, eq } from 'drizzle-orm';
-import { asOptionalRowId, asRowId } from '$lib/ids';
-import { db } from '$lib/server/db';
-import { bottle, person, tastingNote } from '$lib/server/db/schema';
-import { saveUpload } from '$lib/server/system/files';
-import { bottleFrom, optionalInt } from '$lib/server/life/bottle-form';
-import { getBaseCurrency } from '$lib/server/settings';
-import { localToday } from '$lib/dates';
-import { add, openOne, remove } from '$lib/life/collections/ownership';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
+import { db } from '#lib/server/db/index.ts';
+import { bottle, person, tastingNote } from '#lib/server/db/schema/index.ts';
+import { saveUpload } from '#lib/server/system/files.ts';
+import { bottleFrom, optionalInt } from '#lib/server/life/bottle-form.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { localToday } from '#lib/dates.ts';
+import { add, openOne, remove } from '#lib/life/collections/ownership.ts';
 import {
 	currentCounts,
 	deleteBottle,
@@ -17,7 +17,7 @@ import {
 	logTasting,
 	moveCounts,
 	updateBottle
-} from '$lib/server/life/cellar';
+} from '#lib/server/life/cellar.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

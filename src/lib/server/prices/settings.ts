@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { db, type Queryable } from '$lib/server/db';
-import { getSetting, setSetting } from '$lib/server/settings';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { getSetting, setSetting } from '#lib/server/settings/index.ts';
 
 export interface PriceSettings {
 	/** Hours between quote refreshes. */

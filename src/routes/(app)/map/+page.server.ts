@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { asc } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { localToday } from '$lib/dates';
-import { mapFigures, visitedByCountry, writeVisitsForEndedTrips } from '$lib/server/life/visits';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { localToday } from '#lib/dates.ts';
+import { mapFigures, visitedByCountry, writeVisitsForEndedTrips } from '#lib/server/life/visits.ts';
 import {
 	FETCH_COMMAND,
 	geoManifest,
 	hasGeodata,
 	projectedWorld,
 	zoneCard
-} from '$lib/server/life/geodata';
+} from '#lib/server/life/geodata.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

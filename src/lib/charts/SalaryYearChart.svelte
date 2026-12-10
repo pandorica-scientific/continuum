@@ -2,18 +2,18 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// Salary by year, drawn by the shared LineChart. What's left in this file is
 	// what a salary bar MEANS — base, bonus, net, and the change line over the top.
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import LineChart from './LineChart.svelte';
 	import type { BarSlot, LineSeries } from './line';
-	import { displayCurrency, formatMinor } from '$lib/money';
+	import { displayCurrency, formatMinor } from '#lib/money.ts';
 	import {
 		barValues,
 		ceilingFor,
 		salaryBarSegments,
 		type SalaryMode,
 		type SerialisedSalaryYear
-	} from '$lib/charts/salary-chart-geometry';
+	} from '#lib/charts/salary-chart-geometry.ts';
 
 	let {
 		years,

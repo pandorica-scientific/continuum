@@ -8,7 +8,7 @@
 		roomBounds,
 		totalAreaM2,
 		type PlanDrawing
-	} from '$lib/plan';
+	} from '#lib/plan.ts';
 
 	let {
 		drawing,
@@ -119,7 +119,6 @@
 	}
 	.room-count.none {
 		fill: var(--fg3);
-		opacity: 0.7;
 	}
 	.room-group.pressable {
 		cursor: pointer;

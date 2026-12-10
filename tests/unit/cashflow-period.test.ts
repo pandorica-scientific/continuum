@@ -6,8 +6,8 @@ import {
 	periodQuery,
 	previousRange,
 	registerHref
-} from '$lib/cashflow/period';
-import { parseFilter, UNCATEGORISED } from '$lib/transactions/filter';
+} from '#lib/cashflow/period.ts';
+import { parseFilter, UNCATEGORISED } from '#lib/transactions/filter.ts';
 
 const params = (search: string) => new URLSearchParams(search);
 

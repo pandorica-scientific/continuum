@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { detectBonus, extractCandidates, pickGross, pickNet } from '$lib/salary';
+import { detectBonus, extractCandidates, pickGross, pickNet } from '#lib/salary.ts';
 
 // readPayslip needs a PDF and a database, so its PARTS are tested here;
 // wiring is covered by the integration tests.

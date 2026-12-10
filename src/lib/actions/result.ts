@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { applyAction, deserialize } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
-import type { ActionResult } from '@sveltejs/kit';
+import { refreshAll } from '$app/navigation';
+import type { ActionResult } from '$app/forms';
 
 export type ActionOutcome =
 	{ type: 'success'; message: null } | { type: 'failure' | 'error' | 'redirect'; message: string };
@@ -13,7 +13,7 @@ type ActionDependencies = {
 	applyAction: (
 		result: ActionResult<Record<string, unknown>, Record<string, unknown>>
 	) => Promise<void>;
-	invalidateAll: () => Promise<void>;
+	refreshAll: () => Promise<void>;
 };
 
 interface ActionResponseOptions {
@@ -22,7 +22,7 @@ interface ActionResponseOptions {
 	updatePage?: boolean;
 }
 
-const browserDependencies: ActionDependencies = { deserialize, applyAction, invalidateAll };
+const browserDependencies: ActionDependencies = { deserialize, applyAction, refreshAll };
 
 function messageFor<
 	Success extends Record<string, unknown> | undefined,
@@ -63,7 +63,7 @@ export async function applyActionResponse(
 	}
 
 	if (result.type === 'success' && options.updatePage !== false) {
-		await dependencies.invalidateAll();
+		await dependencies.refreshAll();
 		await dependencies.applyAction(result);
 	}
 	if (result.type !== 'success' && options.updatePage !== false) {

@@ -7,19 +7,15 @@
  * and the household filing the paper knows better by the second week.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { addLane, addOrganisation, lanesFor } from '$lib/server/organisations/mutations';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { addLane, addOrganisation, lanesFor } from '#lib/server/organisations/mutations.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 
 /** Income & Tax, resolved by key: an organisation belongs to a shelf now. */
 const incomeTaxShelf = (handle: Parameters<typeof shelfIdByKey>[1]) =>
 	shelfIdByKey('income_tax', handle);
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

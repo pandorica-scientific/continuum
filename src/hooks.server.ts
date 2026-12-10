@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { redirect, type Handle, type HandleServerError, type ServerInit } from '@sveltejs/kit';
-import { building } from '$app/environment';
+import { redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
+import { building } from '$app/env';
 // First, and before anything that reads a registry. See the file's own comment.
-import '$lib/server/extensions';
-import { validateSession } from '$lib/server/auth';
-import { csrfRefusal, sameSiteFormPost } from '$lib/server/auth/csrf';
-import { authorizeApiRequest, isApiRequest } from '$lib/server/api/respond';
-import { isPublicPath, requestGates } from '$lib/server/auth/gates';
-import { bootSteps, bootTasks } from '$lib/server/boot';
-import { isSetUp } from '$lib/server/settings';
-import { withRequest } from '$lib/server/auth/cookies';
+import '#lib/server/extensions/index.ts';
+import { validateSession } from '#lib/server/auth/index.ts';
+import { csrfRefusal, sameSiteFormPost } from '#lib/server/auth/csrf.ts';
+import { authorizeApiRequest, isApiRequest } from '#lib/server/api/respond.ts';
+import { isPublicPath, requestGates } from '#lib/server/auth/gates.ts';
+import { bootSteps, bootTasks } from '#lib/server/boot/index.ts';
+import { isSetUp } from '#lib/server/settings/index.ts';
+import { withRequest } from '#lib/server/auth/cookies.ts';
 
 // Requests must not race the boot migrations, so handle() awaits this. A
 // *failed* boot must not be cached: `ready ??= boot()` alone would memoise the
@@ -59,7 +60,7 @@ export const init: ServerInit = async () => {
 };
 
 // Every cookie written while this request is handled needs to know whether
-// the browser used https; see $lib/server/auth/cookies.
+// the browser used https; see #lib/server/auth/cookies.
 export const handle: Handle = ({ event, resolve }) =>
 	withRequest(event.request, () => handleRequest(event, resolve));
 
@@ -71,7 +72,7 @@ const handleRequest = async (
 	// waiting on the boot migrations, and this decision needs nothing from the
 	// database. SvelteKit's own origin check used to run even earlier, ahead of
 	// this hook entirely — which is why it could not be improved and had to be
-	// replaced (see vite.config.ts and $lib/server/auth/csrf).
+	// replaced (see vite.config.ts and #lib/server/auth/csrf).
 	//
 	// Not under /api, which authenticates with a bearer token and never reads a
 	// cookie — the session below is not even looked up for it: a cross-site
@@ -130,18 +131,22 @@ const handleRequest = async (
 // reaches the browser — it can name file paths and, in a query, real figures —
 // and the reference is useless on its own without the log entry it points at.
 //
-// SvelteKit routes 404s through here as well, and those are neither unexpected
-// nor worth a stack in the log: a reference invites somebody to report a typed
+// SvelteKit routes every error through here: the app's own error(...) calls
+// (`app`) and its 404s (`framework`) as well. Those are neither unexpected nor
+// worth a stack in the log: a reference invites somebody to report a typed
 // address as a fault, and a log line per bad URL buries the real errors. So
-// only a server-side failure earns one.
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
-	if (status < 500) return { message };
+// they keep their own status and message, and only a server-side failure the
+// code did not expect earns a reference.
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+	if (kind === 'app' || kind === 'validation') return;
+	const status = kind === 'framework' ? error.status : 500;
+	if (status < 500) return;
 
 	// Two four-character groups: long enough not to collide within one log file,
 	// short enough to read down a phone to somebody.
 	const reference = `${rand()}·${rand()}`;
 	console.error(`[${reference}] ${status} ${event.request.method} ${event.url.pathname}`, error);
-	return { message, reference };
+	return { reference };
 };
 
 function rand(): string {

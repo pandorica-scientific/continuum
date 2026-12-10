@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { env } from '$env/dynamic/private';
+import { DATABASE_URL } from '$app/env/private';
 import * as schema from './schema';
 
 export type Db = PostgresJsDatabase<typeof schema>;
@@ -51,8 +51,8 @@ let instance: Db | null = null;
 
 const defaultResolver: DbResolver = () => {
 	if (!instance) {
-		if (!env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
-		instance = drizzle(postgres(env.DATABASE_URL), { schema });
+		if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
+		instance = drizzle(postgres(DATABASE_URL), { schema });
 	}
 	return instance;
 };

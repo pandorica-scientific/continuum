@@ -2,8 +2,8 @@
 /**
  * Words and hues the Health screens agree on. Client-safe.
  */
-import type { EnumValue } from '$lib/enums';
-import type { Hue } from '$lib/ui/hue';
+import type { EnumValue } from '#lib/enums.ts';
+import type { Hue } from '#lib/ui/hue.ts';
 import { ANALYTE_CATEGORIES, type AnalyteCategory } from './catalogue';
 
 type LabFlag = EnumValue<'lab_result.flag'>;

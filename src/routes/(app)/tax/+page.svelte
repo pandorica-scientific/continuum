@@ -1,15 +1,15 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
-	import { invalidateAll } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import TaxStatementDialog from '$lib/components/TaxStatementDialog.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import { taxSummaryTiles } from '$lib/tax-tiles';
-	import TaxMatrix from '$lib/components/TaxMatrix.svelte';
-	import TaxYearDetail from '$lib/components/TaxYearDetail.svelte';
-	import TaxYearChart from '$lib/charts/TaxYearChart.svelte';
+	import { refreshAll } from '$app/navigation';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import TaxStatementDialog from '#lib/components/TaxStatementDialog.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import { taxSummaryTiles } from '#lib/tax-tiles.ts';
+	import TaxMatrix from '#lib/components/TaxMatrix.svelte';
+	import TaxYearDetail from '#lib/components/TaxYearDetail.svelte';
+	import TaxYearChart from '#lib/charts/TaxYearChart.svelte';
 
 	let { data, form } = $props();
 
@@ -37,7 +37,7 @@
 			headers: { 'content-type': 'application/json' },
 			body: JSON.stringify(body)
 		});
-		await invalidateAll();
+		await refreshAll();
 	}
 
 	const statementsFor = (year: number) =>
@@ -129,7 +129,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.filter {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { cpuQueueHeldForScan, holdCpuQueueForScan } from '$lib/server/jobs';
+import { cpuQueueHeldForScan, holdCpuQueueForScan } from '#lib/server/jobs/index.ts';
 
 describe('holding the CPU queue for a scan', () => {
 	it('is not held when nothing is scanning', () => {

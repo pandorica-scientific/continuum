@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 // `detect.ts` imports opencv for its TYPE only (erased), so this needs no WASM.
 // `detectOnce` itself is verified on a device, not here.
 import { readFileSync } from 'node:fs';
-import { DETECT_WIDTH } from '$lib/scan/core/detect';
-import { orderCorners } from '$lib/scan/core/geometry';
+import { DETECT_WIDTH } from '#lib/scan/core/detect.ts';
+import { orderCorners } from '#lib/scan/core/geometry.ts';
 
 describe('orderCorners', () => {
 	it('names the four points regardless of the order they arrive in', () => {

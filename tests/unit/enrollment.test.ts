@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enrollmentStatus } from '$lib/server/auth/enrollment';
+import { enrollmentStatus } from '#lib/server/auth/enrollment.ts';
 
 const now = new Date('2026-08-14T12:00:00Z');
 const later = new Date('2026-08-20T12:00:00Z');

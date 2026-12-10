@@ -9,7 +9,7 @@
 // against its database.
 
 import postgres from 'postgres';
-import { env } from '$env/dynamic/private';
+import { DATABASE_URL } from '$app/env/private';
 
 /**
  * Order tables parents-first from foreign-key edges [child, parent] so a
@@ -43,8 +43,8 @@ export function orderTables(tables: string[], fkEdges: [string, string][]): stri
 }
 
 export async function dumpDatabase(): Promise<string> {
-	if (!env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
-	const sql = postgres(env.DATABASE_URL, { max: 1 });
+	if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
+	const sql = postgres(DATABASE_URL, { max: 1 });
 	try {
 		const tableRows = await sql`
 			select tablename from pg_tables where schemaname = 'public' order by tablename`;

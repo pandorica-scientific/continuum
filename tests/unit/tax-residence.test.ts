@@ -9,7 +9,7 @@ import {
 	residenceIsProved,
 	residenceNeedsAnswer,
 	type ResidenceInput
-} from '$lib/tax-residence';
+} from '#lib/tax-residence.ts';
 
 const input = (over: Partial<ResidenceInput> = {}): ResidenceInput => ({
 	declared: [],

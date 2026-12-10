@@ -14,7 +14,7 @@
  * from this instance waits its turn behind the last one — `politely` — whoever
  * in the household asked.
  */
-import { BATCH_POINTS, type LonLat, type Measured } from '$lib/life/reach/grid';
+import { BATCH_POINTS, type LonLat, type Measured } from '#lib/life/reach/grid.ts';
 import { driveDocument, type DriveDocument } from './geodata';
 
 /** OSRM's demo server. Free, and fair use only. */

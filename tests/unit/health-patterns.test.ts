@@ -9,7 +9,7 @@ import {
 	type PatternSubject,
 	type Reading,
 	type TakenMedicine
-} from '$lib/health/patterns';
+} from '#lib/health/patterns.ts';
 
 const KNOWN = new Set(['tsh', 'ft4', 'calcium', 'albumin', 'creatinine', 'egfr', 'ferritin']);
 

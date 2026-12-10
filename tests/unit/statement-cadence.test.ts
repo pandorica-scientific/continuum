@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { cadenceWord } from '$lib/statements/cadence';
+import { cadenceWord } from '#lib/statements/cadence.ts';
 
 describe("the word for an account's import rhythm", () => {
 	it('reads the median gap between imports', () => {

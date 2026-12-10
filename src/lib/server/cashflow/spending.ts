@@ -2,19 +2,19 @@
 /**
  * What each expense group cost, month by month, over the whole record.
  *
- * `groupMonthlySpending` in `$lib/briefing` excludes `income`/`savings` by
+ * `groupMonthlySpending` in `#lib/briefing.ts` excludes `income`/`savings` by
  * NAME, which breaks once groups are household-owned rows. So the exclusion
  * happens here instead, by ROLE: only categories in an expense-role group
  * reach the map, and one the map does not hold is one the tally skips.
  */
-import { db } from '$lib/server/db';
-import { category, transaction } from '$lib/server/db/schema';
-import { groupMonthlySpending } from '$lib/briefing';
-import { expenseGroups, loadCategoryGroups } from '$lib/server/categorize/groups';
-import { convertOrFace, loadRateTable, type RateTable } from '$lib/server/fx/table';
-import { loadSplits } from '$lib/server/splits';
-import { effectiveLines } from '$lib/transactions/lines';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
+import { db } from '#lib/server/db/index.ts';
+import { category, transaction } from '#lib/server/db/schema/index.ts';
+import { groupMonthlySpending } from '#lib/briefing.ts';
+import { expenseGroups, loadCategoryGroups } from '#lib/server/categorize/groups.ts';
+import { convertOrFace, loadRateTable, type RateTable } from '#lib/server/fx/table.ts';
+import { loadSplits } from '#lib/server/splits/index.ts';
+import { effectiveLines } from '#lib/transactions/lines.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
 
 /** One group's spending in one month, in minor units of the base currency. */
 export interface GroupMonthSpend {

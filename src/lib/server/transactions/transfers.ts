@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { and, eq, isNull, type SQL } from 'drizzle-orm';
-import { transaction } from '$lib/server/db/schema';
+import { transaction } from '#lib/server/db/schema/index.ts';
 
 /**
  * Money that genuinely left or entered the household — everything except a

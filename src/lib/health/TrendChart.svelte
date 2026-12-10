@@ -74,9 +74,9 @@
 
 			{#each g.yTicks as tick (tick.value)}
 				<line x1={g.plot.x} x2={g.plot.x + g.plot.w} y1={tick.y} y2={tick.y} class="grid" />
-				<text x={g.plot.x - 10} y={tick.y + 4} class="axis mono" text-anchor="end"
-					>{tick.label}</text
-				>
+				<text x={g.plot.x - 10} y={tick.y + 4} class="axis mono" text-anchor="end">
+					{tick.label}
+				</text>
 			{/each}
 			{#each g.xTicks as tick (tick.x)}
 				<text x={tick.x} y={g.plot.y + g.plot.h + 22} class="axis mono" text-anchor="middle">
@@ -86,9 +86,9 @@
 
 			{#each g.limits as limit, i (i)}
 				<line x1={g.plot.x} x2={g.plot.x + g.plot.w} y1={limit.y} y2={limit.y} class="limit" />
-				<text x={g.plot.x + g.plot.w} y={limit.y - 5} class="limit-label" text-anchor="end"
-					>{limit.label}</text
-				>
+				<text x={g.plot.x + g.plot.w} y={limit.y - 5} class="limit-label" text-anchor="end">
+					{limit.label}
+				</text>
 			{/each}
 
 			{#each g.markers as marker, i (i)}
@@ -169,7 +169,7 @@
 	}
 	.limit-label {
 		fill: color-mix(in srgb, var(--red) 75%, var(--fg3));
-		font-size: 11px;
+		font-size: var(--text-xs);
 	}
 	.grid {
 		stroke: var(--bd);

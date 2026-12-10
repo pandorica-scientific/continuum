@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { csvLines, splitCsvLine } from '$lib/server/import/csv';
-import { parseFio } from '$lib/server/import/adapters/fio';
+import { csvLines, splitCsvLine } from '#lib/server/import/csv.ts';
+import { parseFio } from '#lib/server/import/adapters/fio.ts';
 
 const fixture = (name: string) => new URL(`../fixtures/${name}`, import.meta.url).pathname;
 

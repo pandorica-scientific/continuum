@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseRevolut } from '$lib/server/import/adapters/revolut';
-import { proveStatement } from '$lib/server/import/proof';
+import { parseRevolut } from '#lib/server/import/adapters/revolut.ts';
+import { proveStatement } from '#lib/server/import/proof.ts';
 
 // Revolut keys every pocket by the Product column in one file; each pocket
 // must be its own statement with its own closing balance chain.

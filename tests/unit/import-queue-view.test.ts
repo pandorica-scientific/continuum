@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { stillInQueue } from '$lib/import/queue-view';
+import { stillInQueue } from '#lib/import/queue-view.ts';
 
 describe('what the import queue still lists', () => {
 	it('keeps a file that is waiting or being read', () => {

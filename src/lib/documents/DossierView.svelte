@@ -7,14 +7,14 @@
 	// What a lane EXPECTS comes from when the relationship began rather than
 	// from the paper: a year before the first filed document still reads as
 	// missing, which is why a card carries a bound.
-	import { countryName, countryOptions, flagEmoji } from '$lib/countries';
-	import Icon from '$lib/components/Icon.svelte';
-	import PeriodListing from '$lib/statements/PeriodListing.svelte';
+	import { countryName, countryOptions, flagEmoji } from '#lib/countries.ts';
+	import Icon from '#lib/components/Icon.svelte';
+	import PeriodListing from '#lib/statements/PeriodListing.svelte';
 	import { enhance } from '$app/forms';
-	import { columnCount, columnStarts } from '$lib/documents/dossier-cells';
-	import { submitAction } from '$lib/actions/result';
-	import type { DossierLane, DossierPayload } from '$lib/server/documents/dossier-load';
-	import type { ProposalRow } from '$lib/server/organisations/proposals-load';
+	import { columnCount, columnStarts } from '#lib/documents/dossier-cells.ts';
+	import { submitAction } from '#lib/actions/result.ts';
+	import type { DossierLane, DossierPayload } from '#lib/server/documents/dossier-load.ts';
+	import type { ProposalRow } from '#lib/server/organisations/proposals-load.ts';
 
 	let {
 		dossier,
@@ -249,11 +249,11 @@
 						<input type="hidden" name="documentId" value={proposal.documentId} />
 						<input type="hidden" name="laneId" value={proposal.laneId} />
 						<input type="hidden" name="organisationId" value={proposal.organisationId} />
-						<button type="submit" class="btn small btn-primary">File it</button>
+						<button type="submit" class="btn btn-sm btn-primary">File it</button>
 					</form>
 					<form method="POST" action="?/dismissProposal" use:enhance>
 						<input type="hidden" name="laneId" value={proposal.laneId} />
-						<button type="submit" class="btn small">Not this one</button>
+						<button type="submit" class="btn btn-sm">Not this one</button>
 					</form>
 				</div>
 			{/each}
@@ -350,7 +350,7 @@
 									{/each}
 								</select>
 							{/if}
-							<button type="submit" class="btn small btn-primary">Save</button>
+							<button type="submit" class="btn btn-primary">Save</button>
 						</form>
 						<form
 							method="POST"
@@ -362,11 +362,11 @@
 								}}
 						>
 							<input type="hidden" name="id" value={cardId} />
-							<button type="submit" class="btn small">
+							<button type="submit" class="btn btn-sm">
 								{dossier.unit === 'organisation' ? 'Remove' : 'Archive'}
 							</button>
 						</form>
-						<button type="button" class="btn small" onclick={() => (menuFor = null)}>Close</button>
+						<button type="button" class="btn btn-sm" onclick={() => (menuFor = null)}>Close</button>
 					</div>
 				{/if}
 			</div>
@@ -415,10 +415,10 @@
 										aria-label="Started on"
 										value={role.startsOn ?? ''}
 									/>
-									<button type="submit" class="btn small btn-primary">Save</button>
-									<button type="button" class="btn small" onclick={() => (editingRoleId = null)}
-										>Cancel</button
-									>
+									<button type="submit" class="btn btn-primary">Save</button>
+									<button type="button" class="btn" onclick={() => (editingRoleId = null)}>
+										Cancel
+									</button>
 								</form>
 							{:else}
 								<div class="role-row">
@@ -427,14 +427,18 @@
 									<span class="quiet mono role-span">
 										{role.startsOn ?? 'no known start'} – {role.endsOn ?? 'ongoing'}
 									</span>
-									<button type="button" class="btn small" onclick={() => (editingRoleId = role.id)}
-										>Edit</button
+									<button
+										type="button"
+										class="btn btn-sm"
+										onclick={() => (editingRoleId = role.id)}
 									>
+										Edit
+									</button>
 									{#if !role.endsOn}
 										<form method="POST" action="?/endEngagement" use:enhance class="role-end">
 											<input type="hidden" name="id" value={role.id} />
 											<input type="date" name="endsOn" required aria-label="Last day" />
-											<button type="submit" class="btn small">Ended</button>
+											<button type="submit" class="btn">Ended</button>
 										</form>
 									{/if}
 								</div>
@@ -459,15 +463,15 @@
 								</select>
 								<input name="role" placeholder="Role (optional)" />
 								<input type="date" name="startsOn" aria-label="Started on" />
-								<button type="submit" class="btn small btn-primary">Add</button>
-								<button type="button" class="btn small" onclick={() => (addingRoleFor = null)}
-									>Cancel</button
-								>
+								<button type="submit" class="btn btn-primary">Add</button>
+								<button type="button" class="btn" onclick={() => (addingRoleFor = null)}>
+									Cancel
+								</button>
 							</form>
 						{:else}
 							<button
 								type="button"
-								class="btn small role-add-toggle"
+								class="btn btn-sm role-add-toggle"
 								onclick={() => (addingRoleFor = card.id)}
 							>
 								+ Add a role period
@@ -697,18 +701,18 @@
 														<option value={person.id}>{person.name}'s return</option>
 													{/each}
 												</select>
-												<button type="submit" class="btn small btn-primary"
-													>{doc.onTaxYear ? 'Move' : 'File'}</button
-												>
-												<button type="button" class="btn small" onclick={() => onopen(doc.id)}>
+												<button type="submit" class="btn btn-primary">
+													{doc.onTaxYear ? 'Move' : 'File'}
+												</button>
+												<button type="button" class="btn" onclick={() => onopen(doc.id)}>
 													Open document
 												</button>
-												<a class="quiet" href="?shelf={shelfKey}&view=shelf&tab=timeline"
-													>Open the Timeline</a
-												>
-												<button type="button" class="btn small" onclick={() => (movingId = null)}
-													>Cancel</button
-												>
+												<a class="quiet" href="?shelf={shelfKey}&view=shelf&tab=timeline">
+													Open the Timeline
+												</a>
+												<button type="button" class="btn" onclick={() => (movingId = null)}>
+													Cancel
+												</button>
 											</form>
 										{/if}
 									</div>
@@ -846,7 +850,7 @@
 		display: flex;
 		align-items: baseline;
 		gap: var(--space-5);
-		padding: 10px 14px;
+		padding: var(--space-5) var(--space-7);
 		border-bottom: 1px solid var(--bd);
 	}
 	.eyebrow {
@@ -865,7 +869,7 @@
 		align-items: center;
 		gap: var(--space-5);
 		flex-wrap: wrap;
-		padding: 8px 14px;
+		padding: var(--space-4) var(--space-7);
 		border-top: 1px solid var(--bd);
 	}
 	.proposal:first-of-type {
@@ -935,7 +939,7 @@
 		align-items: center;
 		gap: var(--space-5);
 		width: 100%;
-		padding: 8px 14px;
+		padding: var(--space-4) var(--space-7);
 		border: 0;
 		border-bottom: 1px solid var(--bd);
 		background: transparent;
@@ -962,7 +966,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-3);
-		padding: 8px 14px;
+		padding: var(--space-4) var(--space-7);
 		border-bottom: 1px solid var(--bd);
 	}
 	.role-row {
@@ -1035,7 +1039,7 @@
 		font-size: var(--text-xs);
 	}
 	.lane-empty.pad {
-		padding: 10px 14px;
+		padding: var(--space-5) var(--space-7);
 	}
 	.new-card {
 		display: flex;
@@ -1111,7 +1115,7 @@
 	}
 	h3 {
 		margin: 0;
-		font-size: 15px;
+		font-size: var(--text-xl);
 		font-weight: 650;
 		letter-spacing: -0.01em;
 	}
@@ -1120,7 +1124,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
-		padding: 1px 8px;
+		padding: 1px var(--space-4);
 	}
 	.card-count {
 		margin-left: auto;
@@ -1129,11 +1133,11 @@
 	}
 	/* A chip, not a sentence: a role and a date are a fact about the card. */
 	.who {
-		margin: 8px 14px 0;
+		margin: var(--space-4) var(--space-7) 0;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-4);
-		padding: 3px 10px;
+		padding: var(--space-1) var(--space-5);
 		border-radius: var(--radius-pill);
 		background: var(--blue-tint);
 		color: var(--fg1);
@@ -1148,7 +1152,7 @@
 	}
 
 	.lane {
-		padding: 10px 14px;
+		padding: var(--space-5) var(--space-7);
 		border-top: 1px solid var(--bd);
 	}
 	.lane:first-of-type {
@@ -1188,7 +1192,7 @@
 	.cells {
 		display: grid;
 		grid-template-columns: repeat(var(--columns), minmax(44px, 1fr));
-		gap: 3px;
+		gap: var(--space-1);
 		min-width: 520px;
 	}
 	.cell-head {
@@ -1247,7 +1251,7 @@
 		align-items: center;
 		gap: var(--space-6);
 		width: 100%;
-		padding: 8px 0;
+		padding: var(--space-4) 0;
 		border: 0;
 		border-top: 1px solid var(--bd);
 		background: transparent;
@@ -1272,7 +1276,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
-		padding: 1px 8px;
+		padding: 1px var(--space-4);
 		text-decoration: none;
 	}
 	.placed-chip:hover {

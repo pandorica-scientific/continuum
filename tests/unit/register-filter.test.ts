@@ -6,7 +6,7 @@ import {
 	REVIEW_LABELS,
 	REVIEW_STATES,
 	parseFilter
-} from '$lib/transactions/filter';
+} from '#lib/transactions/filter.ts';
 
 // The register's whole state lives in the URL, so parsing is the seam worth
 // testing: every screen behaviour follows from what these params turn into.

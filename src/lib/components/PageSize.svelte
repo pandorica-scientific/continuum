@@ -7,6 +7,8 @@
 </script>
 
 <script lang="ts">
+	import Segmented from './Segmented.svelte';
+
 	let {
 		size = $bindable(),
 		onchange,
@@ -19,49 +21,19 @@
 		/** What a row is, plural, for the control's accessible name. */
 		label: string;
 	} = $props();
+
+	const options = LIST_PAGE_SIZES.map((s) => ({ value: String(s), label: String(s) }));
 </script>
 
-<span class="per-page" role="group" aria-label="{label} per page">
-	{#each LIST_PAGE_SIZES as s (s)}
-		<button
-			type="button"
-			class="per"
-			class:active={s === size}
-			aria-current={s === size ? 'true' : undefined}
-			onclick={() => {
-				size = s;
-				onchange?.();
-			}}
-		>
-			{s}
-		</button>
-	{/each}
-</span>
-
-<style>
-	.per-page {
-		display: inline-flex;
-		align-items: center;
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-pill);
-		overflow: hidden;
-	}
-	.per {
-		background: none;
-		border: 0;
-		cursor: pointer;
-		font-size: var(--text-xs);
-		color: var(--fg3);
-		padding: 3px 9px;
-	}
-	.per + .per {
-		border-left: 1px solid var(--bd);
-	}
-	.per:hover {
-		color: var(--fg1);
-	}
-	.per.active {
-		background: var(--card2);
-		color: var(--fg1);
-	}
-</style>
+<!-- The compact segmented control rather than a hand-drawn pill of its own:
+     the one this replaced stood 19px tall, the smallest control in the product. -->
+<Segmented
+	{options}
+	value={String(size)}
+	size="sm"
+	label="{label} per page"
+	onchange={(next) => {
+		size = Number(next);
+		onchange?.();
+	}}
+/>

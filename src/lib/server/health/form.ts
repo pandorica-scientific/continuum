@@ -4,8 +4,8 @@
  * turn it into what a column holds, and junk into nothing rather than an error
  * from the database.
  */
-import { ENUMS, type EnumKey, type EnumValue } from '$lib/enums';
-import { asRowId, NO_SUCH_ROW } from '$lib/ids';
+import { ENUMS, type EnumKey, type EnumValue } from '#lib/enums.ts';
+import { asRowId, NO_SUCH_ROW } from '#lib/ids.ts';
 
 export function textField(form: FormData, name: string, max = 4000): string {
 	return String(form.get(name) ?? '')

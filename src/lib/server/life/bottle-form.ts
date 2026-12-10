@@ -7,8 +7,8 @@
  * differently from the other — and the edit is the dangerous one, because a
  * field it forgets to read is a field it silently clears.
  */
-import { ENUMS, type EnumValue } from '$lib/enums';
-import { isCurrencyCode, parseAmountToMinor } from '$lib/money';
+import { ENUMS, type EnumValue } from '#lib/enums.ts';
+import { isCurrencyCode, parseAmountToMinor } from '#lib/money.ts';
 
 /** A number field that may be blank. Blank is null, not zero. */
 export function optionalInt(raw: FormDataEntryValue | null): number | null {

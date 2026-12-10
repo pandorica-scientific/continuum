@@ -5,16 +5,12 @@
  * cards its paper is about, none of which survives being faked.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { shelfFacts } from '$lib/server/documents/shelf-tiles';
-import { listShelves, shelfIdByKey } from '$lib/server/documents/shelves';
+import { shelfFacts } from '#lib/server/documents/shelf-tiles.ts';
+import { listShelves, shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeDocumentLink, makePerson, makeSubject } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

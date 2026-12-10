@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { money } from '$lib/api/serialise';
+import { money } from '#lib/api/serialise.ts';
 
 describe('money', () => {
 	it('carries minor units and a currency, never a float', () => {

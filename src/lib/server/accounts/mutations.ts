@@ -2,9 +2,9 @@
 /** Correcting an account after it exists (name, bank, kind, owner, currency). */
 
 import { count, eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { account, bank, organisation, person, transaction } from '$lib/server/db/schema';
-import { asEnumValue } from '$lib/enums';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { account, bank, organisation, person, transaction } from '#lib/server/db/schema/index.ts';
+import { asEnumValue } from '#lib/enums.ts';
 
 export type AccountMutationResult =
 	{ ok: true } | { ok: false; status: 400 | 404 | 409; message: string };

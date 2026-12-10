@@ -1,11 +1,11 @@
-import type { EventSeries } from '$lib/server/calendar/series';
+import type { EventSeries } from '#lib/server/calendar/series.ts';
 import type {
 	CalendarProvider,
 	PullResult,
 	PushOp,
 	PushResult,
 	RemoteCalendar
-} from '$lib/server/calendar/sync/provider';
+} from '#lib/server/calendar/sync/provider.ts';
 
 /**
  * An in-memory calendar server, standing in for Google and iCloud, so the

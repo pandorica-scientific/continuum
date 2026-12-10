@@ -1,18 +1,18 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import LoanScenarioPreview from '$lib/components/LoanScenarioPreview.svelte';
-	import { applyFixation, project } from '$lib/loans/simulate';
-	import { paymentForRate, rateForPayment } from '$lib/loans/derive';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import LoanScenarioPreview from '#lib/components/LoanScenarioPreview.svelte';
+	import { applyFixation, project } from '#lib/loans/simulate.ts';
+	import { paymentForRate, rateForPayment } from '#lib/loans/derive.ts';
 	import {
 		decodeScenarioPayload,
 		defaultFixationStart,
 		type ScenarioPayload
-	} from '$lib/loans/scenario';
-	import { formatMinor, parseAmountToMinor } from '$lib/money';
+	} from '#lib/loans/scenario.ts';
+	import { formatMinor, parseAmountToMinor } from '#lib/money.ts';
 	let {
 		loanId,
 		currency,
@@ -99,8 +99,8 @@
 		<ActionError message={actionError} />
 		<div class="fields">
 			<label><span>From</span><input name="startsOn" type="date" bind:value={startsOn} /></label>
-			<label
-				><span>Annual rate %{derivedField === 'rate' ? ' · derived' : ''}</span><input
+			<label>
+				<span>Annual rate %{derivedField === 'rate' ? ' · derived' : ''}</span><input
 					name="rate"
 					oninput={() => {
 						if (derivedField === 'rate') derivedField = null;
@@ -110,10 +110,10 @@
 					inputmode="decimal"
 					placeholder="3.89"
 					bind:value={rate}
-				/></label
-			>
-			<label
-				><span>New monthly payment{derivedField === 'payment' ? ' · derived' : ''}</span><input
+				/>
+			</label>
+			<label>
+				<span>New monthly payment{derivedField === 'payment' ? ' · derived' : ''}</span><input
 					name="payment"
 					oninput={() => {
 						if (derivedField === 'payment') derivedField = null;
@@ -123,15 +123,15 @@
 					inputmode="decimal"
 					placeholder="52 300"
 					bind:value={payment}
-				/></label
-			>
-			<label
-				><span>Fixed until (blank = open-ended)</span><input
+				/>
+			</label>
+			<label>
+				<span>Fixed until (blank = open-ended)</span><input
 					name="endsOn"
 					type="date"
 					bind:value={endsOn}
-				/></label
-			>
+				/>
+			</label>
 		</div>
 
 		<LoanScenarioPreview
@@ -168,7 +168,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -184,9 +184,5 @@
 	.hint {
 		font-size: var(--text-xs);
 		color: var(--fg3);
-	}
-	.btn:disabled {
-		opacity: 0.5;
-		cursor: not-allowed;
 	}
 </style>

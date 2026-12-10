@@ -4,8 +4,8 @@
 // directory, so a new file is picked up without being registered anywhere.
 //
 // The enum lists this schema's CHECK constraints are generated from are NOT
-// here: they live in `$lib/enums`, because the browser reads them too and
-// anything under `$lib/server` is unreachable from there.
+// here: they live in `#lib/enums.ts`, because the browser reads them too and
+// anything under `#lib/server` is unreachable from there.
 //
 // Ordered so a file appears after everything it references.
 export * from './money';

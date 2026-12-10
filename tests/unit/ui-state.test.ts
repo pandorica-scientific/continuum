@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { selectedDayForMonth, syncedDocumentState } from '$lib/ui/state';
+import { selectedDayForMonth, syncedDocumentState } from '#lib/ui/state.ts';
 
 describe('selectedDayForMonth', () => {
 	const february = ['2026-02-01', '2026-02-02', '2026-02-03'];

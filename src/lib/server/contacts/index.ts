@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { extname } from 'node:path';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { contact, contactLink, entity } from '$lib/server/db/schema';
-import type { EntityKind } from '$lib/enums';
-import { asRowId } from '$lib/ids';
-import { removeUpload } from '$lib/server/system/files';
-import { normaliseSearch } from '$lib/contacts/search';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { contact, contactLink, entity } from '#lib/server/db/schema/index.ts';
+import type { EntityKind } from '#lib/enums.ts';
+import { asRowId } from '#lib/ids.ts';
+import { removeUpload } from '#lib/server/system/files.ts';
+import { normaliseSearch } from '#lib/contacts/search.ts';
 
 type ContactRow = typeof contact.$inferSelect;
 

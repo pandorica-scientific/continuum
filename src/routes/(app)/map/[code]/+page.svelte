@@ -1,16 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from '#lib/components/Icon.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import CountryMap from '$lib/life/map/CountryMap.svelte';
-	import SightRow from '$lib/life/map/SightRow.svelte';
-	import { submitAction } from '$lib/actions/result';
-	import { countryFlag } from '$lib/life/geo/countries';
-	import { countryColour } from '$lib/life/geo/country-colour';
-	import { COUNTRY_COLOURS } from '$lib/life/geo/country-colour-table';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import CountryMap from '#lib/life/map/CountryMap.svelte';
+	import SightRow from '#lib/life/map/SightRow.svelte';
+	import { submitAction } from '#lib/actions/result.ts';
+	import { countryFlag } from '#lib/life/geo/countries.ts';
+	import { countryColour } from '#lib/life/geo/country-colour.ts';
+	import { COUNTRY_COLOURS } from '#lib/life/geo/country-colour-table.ts';
 
 	let { data } = $props();
 
@@ -23,12 +24,12 @@
 	]);
 
 	function show(next: string) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (next) url.searchParams.set('who', next);
 		else url.searchParams.delete('who');
-		// Not `replaceState`, unlike the world map's: this one re-runs `load` to
+		// Not `replace`, unlike the world map's: this one re-runs `load` to
 		// fetch that person's visits, and the tab you arrived on is worth a Back.
-		goto(url, { keepFocus: true, noScroll: true, invalidateAll: true });
+		goto(url, { reset: false, refreshAll: true });
 	}
 
 	/** Back to the map on the tab you came from, not on Household. */
@@ -45,7 +46,7 @@
 	emoji={flag || undefined}
 >
 	{#snippet actions()}
-		<a class="btn" href={backHref}>‹ Map</a>
+		<a class="btn" href={backHref}><Icon name="chevronLeft" size={15} /> Map</a>
 	{/snippet}
 </ScreenHeader>
 

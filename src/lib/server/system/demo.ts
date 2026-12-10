@@ -9,17 +9,17 @@ import { uuidv7 } from 'uuidv7';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
-import { env } from '$env/dynamic/private';
+import { UPLOAD_DIR } from '$app/env/private';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { shelf, subject } from '$lib/server/db/schema';
-import { initialsFor } from '$lib/people';
-import { interestForMonth } from '$lib/loans/amortise';
-import { formatMinor } from '$lib/money';
+import { db } from '#lib/server/db/index.ts';
+import { shelf, subject } from '#lib/server/db/schema/index.ts';
+import { initialsFor } from '#lib/people.ts';
+import { interestForMonth } from '#lib/loans/amortise.ts';
+import { formatMinor } from '#lib/money.ts';
 // The panel registry is a plain data module — no server imports, nothing to
 // pull into the seed but the arrangement itself.
-import { SUGGESTED_LAYOUT } from '$lib/overview/panels';
-import type { EnumValue } from '$lib/enums';
+import { SUGGESTED_LAYOUT } from '#lib/overview/panels.ts';
+import type { EnumValue } from '#lib/enums.ts';
 import {
 	contact,
 	contactLink,
@@ -42,26 +42,26 @@ import {
 	taxStatementLine,
 	tenancy,
 	transaction
-} from '$lib/server/db/schema';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { addShelf, shelfIdByKey, systemShelfId } from '$lib/server/documents/shelves';
-import { createCard } from '$lib/server/documents/cards';
-import { assignLane } from '$lib/server/documents/mutations';
-import { addLane, lanesFor } from '$lib/server/organisations/mutations';
-import { upsertIdentity, type IdentityFields } from '$lib/server/documents/identity';
-import { createDocument } from '$lib/server/documents/mutations';
-import { addSubject, archiveSubject } from '$lib/server/documents/subjects';
-import { attachDocument } from '$lib/server/documents/targets';
-import { addEngagement, addOrganisation } from '$lib/server/organisations/mutations';
-import { createGrant, recordSettlement } from '$lib/server/equity';
-import { equityTranche, securityPrice } from '$lib/server/db/schema';
-import { filePayslipDocument, recordSalary } from '$lib/server/salary';
-import { hashBytes, saveUploadBytes } from '$lib/server/system/files';
-import { saveSplits } from '$lib/server/splits';
-import { FINGERPRINT_VERSION } from '$lib/server/import/fingerprint';
-import { setTransactionTags } from '$lib/server/tags';
-import { hashPassword } from '$lib/server/auth';
-import { isSetUp, setSetting } from '$lib/server/settings';
+} from '#lib/server/db/schema/index.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { addShelf, shelfIdByKey, systemShelfId } from '#lib/server/documents/shelves.ts';
+import { createCard } from '#lib/server/documents/cards.ts';
+import { assignLane } from '#lib/server/documents/mutations.ts';
+import { addLane, lanesFor } from '#lib/server/organisations/mutations.ts';
+import { upsertIdentity, type IdentityFields } from '#lib/server/documents/identity.ts';
+import { createDocument } from '#lib/server/documents/mutations.ts';
+import { addSubject, archiveSubject } from '#lib/server/documents/subjects.ts';
+import { attachDocument } from '#lib/server/documents/targets.ts';
+import { addEngagement, addOrganisation } from '#lib/server/organisations/mutations.ts';
+import { createGrant, recordSettlement } from '#lib/server/equity/index.ts';
+import { equityTranche, securityPrice } from '#lib/server/db/schema/index.ts';
+import { filePayslipDocument, recordSalary } from '#lib/server/salary/index.ts';
+import { hashBytes, saveUploadBytes } from '#lib/server/system/files.ts';
+import { saveSplits } from '#lib/server/splits/index.ts';
+import { FINGERPRINT_VERSION } from '#lib/server/import/fingerprint.ts';
+import { setTransactionTags } from '#lib/server/tags/index.ts';
+import { hashPassword } from '#lib/server/auth/index.ts';
+import { isSetUp, setSetting } from '#lib/server/settings/index.ts';
 import { seedDemoLife } from './demo-life';
 import { seedDemoHealth } from './demo-health';
 
@@ -259,7 +259,7 @@ function monthShift(base: string, offset: number): string {
  * Returns null when the asset is missing rather than failing the whole seed.
  */
 async function seedDemoPhoto(file: string): Promise<string | null> {
-	const dir = env.UPLOAD_DIR || 'data';
+	const dir = UPLOAD_DIR || 'data';
 	for (const source of [join('static', 'demo', file), join('build', 'client', 'demo', file)]) {
 		try {
 			const bytes = await readFile(source);

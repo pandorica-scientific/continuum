@@ -1,16 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { carryRoomPhotos, dropImage, placeImage } from '$lib/property/media';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { contact, contactLink, property, propertyBill, tenancy } from '$lib/server/db/schema';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { tenancyRangesOverlap } from '$lib/property/tenancy';
-import { normalise } from '$lib/rules/match';
+import { carryRoomPhotos, dropImage, placeImage } from '#lib/property/media.ts';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	contact,
+	contactLink,
+	property,
+	propertyBill,
+	tenancy
+} from '#lib/server/db/schema/index.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { tenancyRangesOverlap } from '#lib/property/tenancy.ts';
+import { normalise } from '#lib/rules/match.ts';
 import { uuidv7 } from 'uuidv7';
-import { validateDrawing } from '$lib/plan';
-import { parseAmountToMinor } from '$lib/money';
+import { validateDrawing } from '#lib/plan.ts';
+import { parseAmountToMinor } from '#lib/money.ts';
 import { and, eq } from 'drizzle-orm';
 
 type PropertyMutationResult =

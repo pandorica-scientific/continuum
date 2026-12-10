@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { asc } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { categoryGroup } from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { categoryGroup } from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 export interface GroupRow {
 	key: string;

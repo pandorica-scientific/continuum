@@ -14,7 +14,7 @@
  */
 import { uuidv7 } from 'uuidv7';
 import { and, asc, eq, gte, isNotNull, isNull, lte, sql } from 'drizzle-orm';
-import { db, inTransaction, type Queryable } from '$lib/server/db';
+import { db, inTransaction, type Queryable } from '#lib/server/db/index.ts';
 import {
 	account,
 	currencyRate,
@@ -22,12 +22,12 @@ import {
 	transaction,
 	transactionSplit,
 	transferPair
-} from '$lib/server/db/schema';
-import { convertMinorSync, type RateTable } from '$lib/server/fx/table';
-import { decideWithRules } from '$lib/rules/match';
-import { autoThreshold, loadRules } from '$lib/server/rules';
-import { addTagsToTransaction } from '$lib/server/tags';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
+} from '#lib/server/db/schema/index.ts';
+import { convertMinorSync, type RateTable } from '#lib/server/fx/table.ts';
+import { decideWithRules } from '#lib/rules/match.ts';
+import { autoThreshold, loadRules } from '#lib/server/rules/index.ts';
+import { addTagsToTransaction } from '#lib/server/tags/index.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
 import { normaliseAccountKey, proposePairs, type PairableTx } from './pairing';
 
 /** Inclusive ISO-day bounds a pairing pass may consider. */

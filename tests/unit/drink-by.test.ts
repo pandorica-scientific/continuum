@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { drinkPhase, phaseHue, phaseWord } from '$lib/life/collections/drink-by';
+import { drinkPhase, phaseHue, phaseWord } from '#lib/life/collections/drink-by.ts';
 
 const THIS_YEAR = 2026;
 

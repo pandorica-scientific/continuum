@@ -1,6 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { submitAction } from '$lib/actions/result';
+	import { submitAction } from '#lib/actions/result.ts';
+	import Icon from './Icon.svelte';
 
 	let {
 		propertyId,
@@ -107,7 +108,7 @@
 				aria-label="Replace {placeholder}"
 				onclick={() => input?.click()}
 			>
-				{busy && !confirming ? '…' : '↺'}
+				{#if busy && !confirming}…{:else}<Icon name="rotate" size={14} />{/if}
 			</button>
 			<button
 				type="button"
@@ -117,7 +118,7 @@
 				onclick={remove}
 				onblur={() => (confirming = false)}
 			>
-				{confirming ? 'Sure?' : '✕'}
+				{#if confirming}Sure?{:else}<Icon name="close" size={14} />{/if}
 			</button>
 		</div>
 	</div>
@@ -189,11 +190,11 @@
 	.ph {
 		font-size: var(--text-sm);
 		color: var(--fg3);
-		padding: 8px;
+		padding: var(--space-4);
 		text-align: center;
 	}
 	.error {
-		margin: 5px 0 0;
+		margin: var(--space-2) 0 0;
 		color: var(--red);
 		font-size: var(--text-sm);
 	}
@@ -225,7 +226,7 @@
 	/* Armed, not done: red says the next tap deletes. */
 	.slot-action.confirming {
 		width: auto;
-		padding: 0 8px;
+		padding: 0 var(--space-4);
 		border-color: var(--red);
 		color: var(--red);
 		font-size: var(--text-xs);

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { and, desc, eq, getTableColumns, isNull, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import type { IconName } from '$lib/icons';
-import { BRIEFING_STRIP_SIZE } from '$lib/briefing';
-import { displayCurrency, formatMinor, fromMajor } from '$lib/money';
-import { getBaseCurrency } from '$lib/server/settings';
-import { expenseSpendingByMonth, type GroupMonthSpend } from '$lib/server/cashflow/spending';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import type { IconName } from '#lib/icons.ts';
+import { BRIEFING_STRIP_SIZE } from '#lib/briefing.ts';
+import { displayCurrency, formatMinor, fromMajor } from '#lib/money.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { expenseSpendingByMonth, type GroupMonthSpend } from '#lib/server/cashflow/spending.ts';
 import {
 	account,
 	calendarAccount,
@@ -28,19 +28,19 @@ import {
 	taxStatement,
 	tenancy,
 	transaction
-} from '$lib/server/db/schema';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { loadRecordDates, ownedByLinkedRecord } from '$lib/server/documents/deadlines';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { listShelves, systemShelfId } from '$lib/server/documents/shelves';
-import { isDocumentTargetKind, loadTargetNames } from '$lib/server/documents/targets';
-import { loadDossier } from '$lib/server/documents/dossier-load';
-import { grantsWithTranches } from '$lib/server/equity';
-import { trancheState } from '$lib/equity';
-import { isStale } from '$lib/prices';
-import { latestPrices } from '$lib/server/prices';
-import { getPriceSettings } from '$lib/server/prices/settings';
-import { attributeSalary } from '$lib/server/salary';
+} from '#lib/server/db/schema/index.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { loadRecordDates, ownedByLinkedRecord } from '#lib/server/documents/deadlines.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { listShelves, systemShelfId } from '#lib/server/documents/shelves.ts';
+import { isDocumentTargetKind, loadTargetNames } from '#lib/server/documents/targets.ts';
+import { loadDossier } from '#lib/server/documents/dossier-load.ts';
+import { grantsWithTranches } from '#lib/server/equity/index.ts';
+import { trancheState } from '#lib/equity.ts';
+import { isStale } from '#lib/prices.ts';
+import { latestPrices } from '#lib/server/prices/index.ts';
+import { getPriceSettings } from '#lib/server/prices/settings.ts';
+import { attributeSalary } from '#lib/server/salary/index.ts';
 import { getBriefingSettings } from './settings';
 import {
 	aboutLine,

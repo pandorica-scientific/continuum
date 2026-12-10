@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentLink,
@@ -9,15 +9,15 @@ import {
 	loanFixationPeriod,
 	property,
 	tenancy
-} from '$lib/server/db/schema';
-import { periodForMonth } from '$lib/loans/amortise';
-import { getSetting, setSetting } from '$lib/server/settings';
-import { formatMinor } from '$lib/money';
-import { generatedKey, type OriginBinding } from '$lib/calendar/keys';
-import { decorate, markerForGenerated } from '$lib/calendar/markers';
-import { toIcsCalendar } from '$lib/server/calendar/sync/ical';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { loadRecordDates, ownedByLinkedRecord } from '$lib/server/documents/deadlines';
+} from '#lib/server/db/schema/index.ts';
+import { periodForMonth } from '#lib/loans/amortise.ts';
+import { getSetting, setSetting } from '#lib/server/settings/index.ts';
+import { formatMinor } from '#lib/money.ts';
+import { generatedKey, type OriginBinding } from '#lib/calendar/keys.ts';
+import { decorate, markerForGenerated } from '#lib/calendar/markers.ts';
+import { toIcsCalendar } from '#lib/server/calendar/sync/ical.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { loadRecordDates, ownedByLinkedRecord } from '#lib/server/documents/deadlines.ts';
 import { randomBytes } from 'node:crypto';
 
 // The ledger writes its own events, generated from what it already knows —

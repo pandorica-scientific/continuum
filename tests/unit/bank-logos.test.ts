@@ -3,16 +3,16 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BANK_SEED } from '$lib/banks';
+import { BANK_SEED } from '#lib/banks.ts';
 
 let dir: string;
-let logos: typeof import('$lib/server/banks/logos');
+let logos: typeof import('#lib/server/banks/logos.ts');
 
 beforeAll(async () => {
 	dir = mkdtempSync(join(tmpdir(), 'bank-logos-'));
 	writeFileSync(join(dir, 'ing.webp'), 'not really a webp, but it is present');
 	process.env.BANK_LOGOS_DIR = dir;
-	logos = await import('$lib/server/banks/logos');
+	logos = await import('#lib/server/banks/logos.ts');
 	logos.forgetLogos();
 });
 

@@ -6,7 +6,7 @@
  * build a path directly — same lesson as `/files/[name]`.
  */
 import { error } from '@sveltejs/kit';
-import { countryOutlines, hasGeodata } from '$lib/server/life/geodata';
+import { countryOutlines, hasGeodata } from '#lib/server/life/geodata.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {

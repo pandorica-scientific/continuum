@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { createHash, randomUUID } from 'node:crypto';
 import { extname } from 'node:path';
-import { UPLOAD_EXTENSIONS } from '$lib/uploads';
+import { UPLOAD_EXTENSIONS } from '#lib/uploads.ts';
 import { setStorageDriver, storageDriver } from './storage';
 import { localDisk } from './local-disk';
 

@@ -1,17 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import BookingTimeline from '$lib/life/trips/BookingTimeline.svelte';
-	import Readiness from '$lib/life/trips/Readiness.svelte';
-	import BookingDialog from '$lib/life/trips/BookingDialog.svelte';
-	import EditTripDialog from '$lib/life/trips/EditTripDialog.svelte';
-	import AttachDialog from '$lib/life/trips/AttachDialog.svelte';
-	import { countryFlag } from '$lib/life/geo/countries';
-	import { documentFileHref } from '$lib/ui/file-viewer';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import BookingTimeline from '#lib/life/trips/BookingTimeline.svelte';
+	import Readiness from '#lib/life/trips/Readiness.svelte';
+	import BookingDialog from '#lib/life/trips/BookingDialog.svelte';
+	import EditTripDialog from '#lib/life/trips/EditTripDialog.svelte';
+	import AttachDialog from '#lib/life/trips/AttachDialog.svelte';
+	import { countryFlag } from '#lib/life/geo/countries.ts';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
 
 	let { data, form } = $props();
 
@@ -51,7 +51,7 @@
 	emoji={trip.emoji || undefined}
 >
 	{#snippet actions()}
-		<a class="btn" href="/trips">‹ Trips</a>
+		<a class="btn" href="/trips"><Icon name="chevronLeft" size={15} /> Trips</a>
 		<button class="btn btn-primary" type="button" onclick={() => (addingBooking = true)}>
 			<Icon name="plus" size={16} /> Add a booking
 		</button>
@@ -88,11 +88,11 @@
 			     bookings, the places, the paper — is deleted until that has had its
 			     minute. -->
 			<form method="POST" action="?/delete" use:enhance>
-				<button class="link danger-link" type="submit">
-					<Icon name="plus" size={14} /> Delete this trip
+				<button class="link-btn danger-link" type="submit">
+					<Icon name="close" size={14} /> Delete this trip
 				</button>
 			</form>
-			<button class="link" type="button" onclick={() => (editing = true)}>
+			<button class="link-btn" type="button" onclick={() => (editing = true)}>
 				<Icon name="pencil" size={14} /> Edit trip
 			</button>
 		</div>
@@ -178,8 +178,12 @@
 						</form>
 						<form method="POST" action="?/deletePlace" use:enhance>
 							<input type="hidden" name="id" value={place.id} />
-							<button class="remove" type="submit" aria-label="Remove {place.label}">
-								<Icon name="plus" size={13} />
+							<button
+								class="icon-btn sm bare remove"
+								type="submit"
+								aria-label="Remove {place.label}"
+							>
+								<Icon name="close" size={14} />
 							</button>
 						</form>
 					</li>
@@ -249,7 +253,7 @@
 				{:else}
 					<p class="notes quiet">Nothing written down.</p>
 				{/if}
-				<button class="link" type="button" onclick={() => (editingNotes = true)}>
+				<button class="link-btn" type="button" onclick={() => (editingNotes = true)}>
 					<Icon name="pencil" size={14} /> Edit
 				</button>
 			</div>
@@ -286,13 +290,13 @@
 
 <style>
 	.pad {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-6);
 	}
 	.head {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.facts {
 		display: grid;
@@ -328,20 +332,6 @@
 	.dot {
 		margin: 0 var(--space-2);
 		color: var(--fg3);
-	}
-	.link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-3);
-		min-height: auto;
-		padding: 0;
-		border: 0;
-		background: none;
-		font-size: var(--text-sm);
-		color: var(--blue);
-	}
-	.link:hover {
-		text-decoration: underline;
 	}
 	.suggested {
 		display: flex;
@@ -427,20 +417,6 @@
 		color: var(--fg3);
 		text-decoration: line-through;
 	}
-	/* The ✕ again, rotated out of `plus` so the set needs no second glyph. */
-	.remove {
-		width: 24px;
-		height: 24px;
-		min-height: auto;
-		display: grid;
-		place-items: center;
-		flex: none;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--fg3);
-		transform: rotate(45deg);
-	}
 	.remove:hover {
 		color: var(--red);
 	}
@@ -489,9 +465,5 @@
 	}
 	.danger-link {
 		color: var(--red);
-	}
-	/* The ✕ out of `plus` again, so the set needs no second glyph for it. */
-	.danger-link :global(svg) {
-		transform: rotate(45deg);
 	}
 </style>

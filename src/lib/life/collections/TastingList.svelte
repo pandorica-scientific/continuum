@@ -5,8 +5,8 @@
 	 * Newest first. Flavour chips share series colours with the radar above.
 	 */
 	import { enhance } from '$app/forms';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 
 	interface Tasting {
 		id: string;
@@ -51,8 +51,8 @@
 						}}
 					>
 						<input type="hidden" name="tastingId" value={one.id} />
-						<button class="drop" type="submit" aria-label="Delete this tasting">
-							<Icon name="plus" size={13} />
+						<button class="icon-btn sm bare drop" type="submit" aria-label="Delete this tasting">
+							<Icon name="close" size={13} />
 						</button>
 					</form>
 				</div>
@@ -87,7 +87,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-4);
-		padding: var(--space-6) 14px;
+		padding: var(--space-6) var(--space-7);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-ctl);
 		background: var(--card2);
@@ -107,27 +107,14 @@
 		color: var(--fg1);
 	}
 	.drop {
-		display: grid;
-		place-items: center;
-		width: 22px;
-		height: 22px;
-		min-height: auto;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: none;
-		color: var(--fg3);
+		/* Shown on the row's hover, so a list of tastings reads as notes, not controls. */
 		opacity: 0;
-	}
-	/* The ✕ is the plus, turned. */
-	.drop :global(svg) {
-		transform: rotate(45deg);
 	}
 	li:hover .drop,
 	.drop:focus-visible {
 		opacity: 1;
 	}
-	.drop:hover {
+	.drop:hover:not(:disabled) {
 		color: var(--red);
 	}
 	.note {

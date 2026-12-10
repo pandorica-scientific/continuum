@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { normalise, type OverviewPlacement } from '$lib/overview/layout';
-import { PANEL_BOUNDS, PANELS } from '$lib/overview/panels';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { normalise, type OverviewPlacement } from '#lib/overview/layout.ts';
+import { PANEL_BOUNDS, PANELS } from '#lib/overview/panels.ts';
 import type { RequestHandler } from './$types';
 
 // Anything longer than the registry allows is already junk; refuse it before walking it.
@@ -32,5 +32,5 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
 	await db.update(person).set({ overviewLayout: layout }).where(eq(person.id, locals.person.id));
 
 	// Hand back the stored layout so the board can correct itself if it was clamped.
-	return json({ layout });
+	return Response.json({ layout });
 };

@@ -45,6 +45,12 @@ export interface PlacedSeries {
 	points: PlacedPoint[];
 	/** Where to print `endLabel`, or null when the series is entirely null. */
 	end: PlacedPoint | null;
+	/**
+	 * The baseline-centre y of the end label: `end.y`, unless another series'
+	 * label ends within a line of it, in which case the labels are spread a
+	 * line apart and the renderer draws a leader from the point to its label.
+	 */
+	endLabelY: number | null;
 }
 
 /**
@@ -116,6 +122,8 @@ export interface LineOptions {
 	barShare?: number;
 	/** Widest a bar may be drawn, whatever the slot pitch allows. */
 	maxBarWidth?: number;
+	/** Leave room on the left for a sideways axis title beside the tick labels. */
+	axisTitle?: boolean;
 }
 
 /**
@@ -124,6 +132,13 @@ export interface LineOptions {
  */
 export const PAD_LEFT = 56;
 export const PAD_RIGHT = 96;
+/**
+ * Extra room on the left when an axis title is printed sideways there. Without
+ * it the title sat on top of the widest tick label ("10.0 M" on retirement).
+ */
+export const TITLE_GUTTER = 16;
+/** How far apart two end labels' centres must be to read as two lines of text. */
+export const END_LABEL_GAP = 13;
 const PAD_TOP = 14;
 const PAD_BOTTOM = 38;
 
@@ -195,6 +210,29 @@ function slotPositions(count: number, x: number, w: number): number[] {
 	return Array.from({ length: count }, (_, i) => x + inset + (usable * i) / (count - 1));
 }
 
+/**
+ * Give each end label a y where it does not overlap another, in place.
+ *
+ * Labels keep their own point's y when they can. Where two would overlap they
+ * are pushed apart to `END_LABEL_GAP`, the lower one moving down, and the whole
+ * run is shifted back up if that pushed the last one past the plot's foot. The
+ * renderer then draws a short leader from each moved label to its point, so a
+ * label is moved and connected rather than stacked on its neighbour.
+ */
+export function spreadEndLabels(series: PlacedSeries[], top: number, bottom: number): void {
+	const labelled = series.filter((s) => s.end && s.endLabel).sort((a, b) => a.end!.y - b.end!.y);
+	let previous = -Infinity;
+	for (const s of labelled) {
+		const y = Math.max(s.end!.y, previous + END_LABEL_GAP);
+		s.endLabelY = y;
+		previous = y;
+	}
+	const overflow = previous - bottom;
+	if (overflow > 0) {
+		for (const s of labelled) s.endLabelY = Math.max(top, s.endLabelY! - overflow);
+	}
+}
+
 /** Lay the series, and any bars, out in a box of `width` × `height` pixels. */
 export function lineGeometry(
 	series: readonly LineSeries[],
@@ -208,10 +246,11 @@ export function lineGeometry(
 	const bars = opts.bars ?? [];
 	const barShare = bars.length ? Math.min(0.9, Math.max(0, opts.barShare ?? 0.7)) : 0;
 
+	const padLeft = PAD_LEFT + (opts.axisTitle ? TITLE_GUTTER : 0);
 	const plot = {
-		x: PAD_LEFT,
+		x: padLeft,
 		y: PAD_TOP,
-		w: Math.max(0, width - PAD_LEFT - PAD_RIGHT),
+		w: Math.max(0, width - padLeft - PAD_RIGHT),
 		h: Math.max(0, height - PAD_TOP - PAD_BOTTOM)
 	};
 	// Bars take the top band, lines the rest, with a gap so they don't touch.
@@ -257,9 +296,11 @@ export function lineGeometry(
 			endLabel: s.endLabel,
 			paths,
 			points,
-			end: points.length ? points[points.length - 1] : null
+			end: points.length ? points[points.length - 1] : null,
+			endLabelY: null
 		};
 	});
+	spreadEndLabels(placed, plot.y, plot.y + plot.h);
 
 	// The bars' own axis, over the top band.
 	const barTotals = bars.map((slot) => slot.segments.reduce((sum, seg) => sum + seg.value, 0));
@@ -306,7 +347,15 @@ export function lineGeometry(
 		// Only when the data actually straddles zero, to avoid drawing the axis twice.
 		zeroY: axis.min < 0 && axis.max > 0 ? toY(0) : null,
 		slots,
-		hits: slots.map((x) => ({ x: x - pitch / 2, w: pitch })),
+		// Midpoint to midpoint, clamped to the box: with few slots the pitch is
+		// wide, and an unclamped end strip ran past the chart — 59px past the
+		// screen edge on a two-year salary history at tablet width.
+		hits: slots.map((x, i) => {
+			const left = i === 0 ? Math.max(0, x - pitch / 2) : (slots[i - 1] + x) / 2;
+			const right =
+				i === slots.length - 1 ? Math.min(width, x + pitch / 2) : (x + slots[i + 1]) / 2;
+			return { x: left, w: right - left };
+		}),
 		bars: placedBars,
 		barTicks: barAxis
 			? barAxis.ticks.map((value) => ({

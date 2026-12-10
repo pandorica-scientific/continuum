@@ -5,8 +5,8 @@ import {
 	convertOrFace,
 	missingRateCodes,
 	type RateTable
-} from '$lib/server/fx/table';
-import { orderCurrencies } from '$lib/server/fx/currencies';
+} from '#lib/server/fx/table.ts';
+import { orderCurrencies } from '#lib/server/fx/currencies.ts';
 
 const rates = (entries: [string, { day: string; rate: number }[]][]): RateTable => new Map(entries);
 

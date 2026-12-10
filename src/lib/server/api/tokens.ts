@@ -4,11 +4,11 @@
 
 import { randomBytes } from 'node:crypto';
 import { desc, eq, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { apiToken } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { apiToken } from '#lib/server/db/schema/index.ts';
 // Same hashing as sessions and enrollment links, and the same symbol rather
 // than a third copy of it.
-import { hashToken } from '$lib/server/auth/token-hash';
+import { hashToken } from '#lib/server/auth/token-hash.ts';
 import type { ApiAccess, ApiArea, ApiGrant } from './areas';
 
 /**

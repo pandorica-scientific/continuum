@@ -12,7 +12,7 @@ import {
 	quadAspect,
 	scaleCorners,
 	turnCorners
-} from '$lib/scan/core/geometry';
+} from '#lib/scan/core/geometry.ts';
 
 const rect = (w: number, h: number) => ({
 	tl: { x: 0, y: 0 },

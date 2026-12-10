@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fail, redirect } from '@sveltejs/kit';
-import { localToday } from '$lib/dates';
-import { runCpuQueue } from '$lib/server/jobs';
-import { MAX_UPLOAD_BYTES } from '$lib/server/import/safety';
+import { localToday } from '#lib/dates.ts';
+import { runCpuQueue } from '#lib/server/jobs/index.ts';
+import { MAX_UPLOAD_BYTES } from '#lib/server/import/safety.ts';
 import {
 	advanceReading,
 	analyteSummaries,
@@ -13,8 +13,8 @@ import {
 	postedPerson,
 	uploadReport,
 	type SeriesPoint
-} from '$lib/server/health';
-import { CATEGORY_ORDER } from '$lib/health/analytes';
+} from '#lib/server/health/index.ts';
+import { CATEGORY_ORDER } from '#lib/health/analytes.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** What a lab report can arrive as: its PDF, or a photograph or scan of the paper. */

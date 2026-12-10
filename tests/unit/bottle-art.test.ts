@@ -7,8 +7,8 @@
  * photograph goes over the top.
  */
 import { describe, expect, it } from 'vitest';
-import { BOTTLE_ASPECT, assertInertSvg, bottleLabelBox, bottleSvg } from '$lib/life/art';
-import { ENUMS } from '$lib/enums';
+import { BOTTLE_ASPECT, assertInertSvg, bottleLabelBox, bottleSvg } from '#lib/life/art/index.ts';
+import { ENUMS } from '#lib/enums.ts';
 
 const subject = {
 	id: '01a09002-32ba-70d0-86e0-5dda355fea04',

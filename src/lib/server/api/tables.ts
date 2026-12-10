@@ -21,11 +21,11 @@
 import { and, asc, count, eq, getTableColumns, inArray, is, not, sql, type SQL } from 'drizzle-orm';
 import { getTableConfig, PgTable, type PgColumn } from 'drizzle-orm/pg-core';
 import { uuidv7 } from 'uuidv7';
-import { db, type Queryable } from '$lib/server/db';
-import * as schema from '$lib/server/db/schema';
-import { isSafeBigint, safeInteger } from '$lib/api/serialise';
-import { NO_SUCH_ROW } from '$lib/ids';
-import { ENUMS } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { isSafeBigint, safeInteger } from '#lib/api/serialise.ts';
+import { NO_SUCH_ROW } from '#lib/ids.ts';
+import { ENUMS } from '#lib/enums.ts';
 import {
 	documentTypesOutOfReach,
 	ENDPOINT_REACH,
@@ -718,7 +718,7 @@ function matches(column: ApiColumn, raw: string): SQL {
  *
  * Converted by the column's declared kind, never by whatever value turns up:
  * a bigint anywhere else is a JSON.stringify error during development rather
- * than a figure quietly coerced (see `$lib/api/serialise`).
+ * than a figure quietly coerced (see `#lib/api/serialise.ts`).
  */
 export function toJson(table: ApiTable, row: Record<string, unknown>): Record<string, unknown> {
 	const out: Record<string, unknown> = {};

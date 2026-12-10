@@ -3,8 +3,8 @@
 // is owed for having lived somewhere, not for having earned there, so the year
 // nobody worked is the year this has to get right.
 import { describe, expect, it } from 'vitest';
-import { taxResidences, taxYearCards, type TaxYearInput } from '$lib/documents/tax-years';
-import { foldFilingAge } from '$lib/server/settings';
+import { taxResidences, taxYearCards, type TaxYearInput } from '#lib/documents/tax-years.ts';
+import { foldFilingAge } from '#lib/server/settings/index.ts';
 
 const ROBERT = { id: 'p1', name: 'Robert' };
 

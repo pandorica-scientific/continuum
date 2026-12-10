@@ -4,24 +4,24 @@
 
 import { uuidv7 } from 'uuidv7';
 import { eq } from 'drizzle-orm';
-import { foldCountry } from '$lib/countries';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { foldCountry } from '#lib/countries.ts';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentLink,
 	person,
 	taxStatement,
 	taxStatementLine
-} from '$lib/server/db/schema';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { attachDocument, documentsAbout } from '$lib/server/documents/targets';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
+} from '#lib/server/db/schema/index.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { attachDocument, documentsAbout } from '#lib/server/documents/targets.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
 // Naming a filed document needs no database, and the screen renders the same
 // kinds this module files under — so both live in the pure module. Re-exported
 // because callers have always reached for it here.
-import { attachmentKind, statementDocumentName, type AttachmentKind } from '$lib/tax';
+import { attachmentKind, statementDocumentName, type AttachmentKind } from '#lib/tax.ts';
 
 export { statementDocumentName };
 

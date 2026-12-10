@@ -8,13 +8,9 @@ import { join, resolve } from 'node:path';
 import { PDFDocument } from 'pdf-lib';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-// $env/dynamic/private snapshots process.env when Vite builds the virtual
+// $app/env/private snapshots process.env when Vite builds the virtual
 // module, which is before this suite picks the directory its scans live in.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 import { POST as uploadPage } from '../../src/routes/scan/page/+server';
 import { POST as renderPage } from '../../src/routes/scan/page/[id]/render/+server';
@@ -24,7 +20,7 @@ import { GET as getOriginal } from '../../src/routes/scan/page/[id]/original/+se
 import { POST as makeDocument } from '../../src/routes/scan/document/+server';
 import { DELETE as dropSession } from '../../src/routes/scan/session/[id]/+server';
 import { DELETE as dropPage } from '../../src/routes/scan/page/[id]/+server';
-import { shutdownScanChild } from '$lib/server/scan/child';
+import { shutdownScanChild } from '#lib/server/scan/child.ts';
 
 const DIRECTORY = resolve('scratch-workspace/scan-route-uploads');
 let previousDirectory: string | undefined;

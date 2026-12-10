@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectCurrency, payslipCurrency } from '$lib/salary';
+import { detectCurrency, payslipCurrency } from '#lib/salary.ts';
 
 // What the app can convert. Everything the detector may answer comes from here.
 const AVAILABLE = ['CZK', 'EUR', 'USD', 'PLN', 'GBP', 'CHF'];

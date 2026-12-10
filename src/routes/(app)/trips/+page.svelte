@@ -2,19 +2,19 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import IdeaCard from '$lib/life/trips/IdeaCard.svelte';
-	import TripRow from '$lib/life/trips/TripRow.svelte';
-	import StampWall from '$lib/life/trips/StampWall.svelte';
-	import TripDialog from '$lib/life/trips/TripDialog.svelte';
-	import IdeaDialog from '$lib/life/trips/IdeaDialog.svelte';
-	import ReachDialog from '$lib/life/reach/ReachDialog.svelte';
-	import type { Tile } from '$lib/components/tiles';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import IdeaCard from '#lib/life/trips/IdeaCard.svelte';
+	import TripRow from '#lib/life/trips/TripRow.svelte';
+	import StampWall from '#lib/life/trips/StampWall.svelte';
+	import TripDialog from '#lib/life/trips/TripDialog.svelte';
+	import IdeaDialog from '#lib/life/trips/IdeaDialog.svelte';
+	import ReachDialog from '#lib/life/reach/ReachDialog.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
 
 	let { data, form } = $props();
 
@@ -299,10 +299,15 @@
 			}}
 		>
 			<input type="hidden" name="id" value={undo.id} />
-			<button class="undo-do" type="submit">Undo</button>
+			<button class="link-btn undo-do" type="submit">Undo</button>
 		</form>
-		<button class="undo-x" type="button" onclick={() => (undo = null)} aria-label="Dismiss">
-			<Icon name="plus" size={14} />
+		<button
+			class="icon-btn sm bare"
+			type="button"
+			onclick={() => (undo = null)}
+			aria-label="Dismiss"
+		>
+			<Icon name="close" size={14} />
 		</button>
 	</div>
 {:else if form?.on === 'undo' && !lateDismissed}
@@ -311,12 +316,12 @@
 	<div class="undo late">
 		<ActionError message={form.message} />
 		<button
-			class="undo-x"
+			class="icon-btn sm bare"
 			type="button"
 			onclick={() => (lateDismissed = true)}
 			aria-label="Dismiss"
 		>
-			<Icon name="plus" size={14} />
+			<Icon name="close" size={14} />
 		</button>
 	</div>
 {/if}
@@ -354,7 +359,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-5);
-		padding: var(--space-5) 18px;
+		padding: var(--space-5) var(--space-9);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
 		background: var(--bg2);
@@ -369,27 +374,7 @@
 		padding: 0;
 	}
 	.undo-do {
-		min-height: auto;
-		padding: 0;
-		border: 0;
-		background: none;
 		font-size: var(--text-md);
-		color: var(--blue);
-	}
-	.undo-do:hover {
-		text-decoration: underline;
-	}
-	.undo-x {
-		min-height: auto;
-		width: 22px;
-		height: 22px;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--fg3);
-		transform: rotate(45deg);
 	}
 
 	@media (max-width: 719px) {

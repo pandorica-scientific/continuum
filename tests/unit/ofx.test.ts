@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseOfx } from '$lib/server/import/standards/ofx';
-import { proveStatement } from '$lib/server/import/proof';
+import { parseOfx } from '#lib/server/import/standards/ofx.ts';
+import { proveStatement } from '#lib/server/import/proof.ts';
 
 /**
  * OFX arrives in two dialects under one extension: OFX 1.x is SGML (unclosed tags,

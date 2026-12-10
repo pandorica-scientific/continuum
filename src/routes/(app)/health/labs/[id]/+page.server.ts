@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error, fail, redirect } from '@sveltejs/kit';
-import { asRowId, NO_SUCH_ROW } from '$lib/ids';
-import { localToday } from '$lib/dates';
-import { runCpuQueue } from '$lib/server/jobs';
+import { asRowId, NO_SUCH_ROW } from '#lib/ids.ts';
+import { localToday } from '#lib/dates.ts';
+import { runCpuQueue } from '#lib/server/jobs/index.ts';
 import {
 	confirmReport,
 	createCustomAnalyte,
@@ -17,9 +17,9 @@ import {
 	saveReview,
 	textField,
 	type RowEdit
-} from '$lib/server/health';
-import { ANALYTE_CATEGORIES } from '$lib/health/catalogue';
-import { parseUnit } from '$lib/health/units';
+} from '#lib/server/health/index.ts';
+import { ANALYTE_CATEGORIES } from '#lib/health/catalogue.ts';
+import { parseUnit } from '#lib/health/units.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {

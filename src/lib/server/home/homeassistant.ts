@@ -4,7 +4,7 @@
 // expose areas). All payload interpretation lives in ha-map.ts, pure and
 // unit-tested.
 
-import { displayCurrency, toMajor } from '$lib/money';
+import { displayCurrency, toMajor } from '#lib/money.ts';
 
 import {
 	dailyDeltas,

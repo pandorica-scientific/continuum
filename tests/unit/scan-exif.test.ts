@@ -6,10 +6,10 @@ import {
 	readOrientation,
 	readStoredSize,
 	turnsAQuarter
-} from '$lib/scan/core/exif';
-import { looksLikeHeic } from '$lib/scan/core/heic';
-import { admitsImages, admitsPdf } from '$lib/scan/core/accept';
-import type { Frame } from '$lib/scan/core/types';
+} from '#lib/scan/core/exif.ts';
+import { looksLikeHeic } from '#lib/scan/core/heic.ts';
+import { admitsImages, admitsPdf } from '#lib/scan/core/accept.ts';
+import type { Frame } from '#lib/scan/core/types.ts';
 
 /** A minimal JPEG: SOI, an APP1/Exif segment holding one IFD0 tag, EOI. */
 function jpegWithOrientation(value: number, endian: 'big' | 'little' = 'big'): Uint8Array {

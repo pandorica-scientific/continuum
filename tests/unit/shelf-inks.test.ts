@@ -2,8 +2,8 @@
 // A shelf's colour is an identifier, so two shelves must not share a token
 // while one is free, and the first few must be distinguishable by eye.
 import { describe, expect, it } from 'vitest';
-import { inkForShelf } from '$lib/server/life/recipes';
-import { RESERVE_COLOR_TOKENS } from '$lib/categories';
+import { inkForShelf } from '#lib/server/life/recipes.ts';
+import { RESERVE_COLOR_TOKENS } from '#lib/categories.ts';
 
 describe('inkForShelf', () => {
 	it('gives the first four shelves four colours nobody would confuse', () => {

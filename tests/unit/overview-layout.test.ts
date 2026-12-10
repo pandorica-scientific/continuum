@@ -6,7 +6,7 @@ import {
 	compact,
 	visible,
 	type OverviewPlacement
-} from '$lib/overview/layout';
+} from '#lib/overview/layout.ts';
 
 const known = {
 	a: { minW: 4, minH: 3 },

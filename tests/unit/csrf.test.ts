@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { csrfRefusal, sameSiteFormPost } from '$lib/server/auth/csrf';
+import { csrfRefusal, sameSiteFormPost } from '#lib/server/auth/csrf.ts';
 
 const post = (headers: Record<string, string>, method = 'POST') =>
 	new Request('http://continuum.local/login', {

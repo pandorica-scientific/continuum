@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { linkDiff } from '$lib/documents/links';
+import { linkDiff } from '#lib/documents/links.ts';
 
 // Guards against a save deleting every link and re-inserting only what the
 // form knew about, which used to drop links of kinds the form didn't post.

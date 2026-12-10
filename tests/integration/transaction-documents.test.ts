@@ -3,18 +3,14 @@ import { resolve } from 'node:path';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeTransaction } from './fixtures';
-import { loadTransactionDocuments } from '$lib/server/transactions/documents';
-import { createDocument } from '$lib/server/documents/mutations';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { loadTransactionDocuments } from '#lib/server/transactions/documents.ts';
+import { createDocument } from '#lib/server/documents/mutations.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * Receipts go through the same `DocumentsCard` every other screen uses, via

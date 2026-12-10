@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { flowData, monthlyHistory } from '$lib/server/cashflow';
-import { parsePeriodParams, periodRange } from '$lib/cashflow/period';
-import { getBaseCurrency } from '$lib/server/settings';
+import { flowData, monthlyHistory } from '#lib/server/cashflow/index.ts';
+import { parsePeriodParams, periodRange } from '#lib/cashflow/period.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import type { PageServerLoad } from './$types';
 
 /**

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { uuidv7 } from 'uuidv7';
 import { fail } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { account, loan, property, tenancy } from '$lib/server/db/schema';
-import { removeUpload, saveUpload } from '$lib/server/system/files';
+import { db } from '#lib/server/db/index.ts';
+import { account, loan, property, tenancy } from '#lib/server/db/schema/index.ts';
+import { removeUpload, saveUpload } from '#lib/server/system/files.ts';
 import {
 	createContact,
 	deleteContact,
@@ -16,13 +16,13 @@ import {
 	updateContact,
 	type ContactInput,
 	type ContactLinks
-} from '$lib/server/contacts';
+} from '#lib/server/contacts/index.ts';
 import {
 	attachDocument,
 	candidateDocumentsFor,
 	detachDocument,
 	documentsAbout
-} from '$lib/server/documents/targets';
+} from '#lib/server/documents/targets.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

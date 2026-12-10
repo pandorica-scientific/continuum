@@ -27,7 +27,7 @@ describe('src/lib/server', () => {
 
 		const unused = directories()
 			.filter((dir) => readdirSync(join(SERVER, dir)).includes('index.ts'))
-			.filter((dir) => !text.includes(`$lib/server/${dir}'`));
+			.filter((dir) => !text.includes(`#lib/server/${dir}/index.ts'`));
 		expect(unused, 'delete these, or import the domain through them').toEqual([]);
 	});
 });

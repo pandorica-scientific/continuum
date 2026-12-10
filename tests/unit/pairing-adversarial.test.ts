@@ -5,7 +5,7 @@ import {
 	proposePairs,
 	type PairableTx,
 	type PairingContext
-} from '$lib/server/import/pairing';
+} from '#lib/server/import/pairing.ts';
 
 // The eight adversarial scenarios from the pairing review: substring name
 // hits, greedy matching, order dependence, and the fee false-negative.

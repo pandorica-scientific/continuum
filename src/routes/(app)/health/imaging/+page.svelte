@@ -1,21 +1,21 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import ImageViewer from '$lib/health/ImageViewer.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import { submitAction } from '$lib/actions/result';
-	import { MODALITY } from '$lib/health/view';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import ImageViewer from '#lib/health/ImageViewer.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import { submitAction } from '#lib/actions/result.ts';
+	import { MODALITY } from '#lib/health/view.ts';
 
 	let { data } = $props();
 
@@ -121,8 +121,9 @@
 								>
 									<input type="hidden" name="personId" value={data.healthPerson.id} />
 									<input type="hidden" name="imageId" value={image.id} />
-									<button class="icon-btn small" type="submit" aria-label="Delete picture">✕</button
-									>
+									<button class="icon-btn sm" type="submit" aria-label="Delete picture">
+										<Icon name="close" size={14} />
+									</button>
 								</form>
 							</figcaption>
 						</figure>
@@ -225,15 +226,17 @@
 			<div class="actions">
 				{#if s}
 					<button
-						class="btn danger"
+						class="btn btn-danger"
 						type="submit"
 						formaction="?/removeStudy"
 						onclick={(e) => {
 							if (!confirm(`Delete ${s.title} and its ${s.images.length} pictures?`)) {
 								e.preventDefault();
 							}
-						}}>Delete</button
+						}}
 					>
+						Delete
+					</button>
 				{/if}
 				<span class="spacer"></span>
 				<button class="btn" type="button" onclick={() => (editing = null)}>Cancel</button>
@@ -316,14 +319,9 @@
 	}
 	.caption {
 		width: 100%;
-		min-height: auto;
+		min-height: var(--control-h-sm);
 		padding: var(--space-2) var(--space-4);
 		font-size: var(--text-sm);
-	}
-	.small {
-		width: 28px;
-		height: 28px;
-		min-height: auto;
 	}
 	.findings {
 		margin: 0;
@@ -359,8 +357,5 @@
 	}
 	.spacer {
 		flex: 1;
-	}
-	.danger {
-		color: var(--red);
 	}
 </style>

@@ -14,7 +14,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-lg);
-		padding: 9px 12px;
+		padding: var(--space-4) var(--space-6);
 		font-size: var(--text-md);
 	}
 </style>

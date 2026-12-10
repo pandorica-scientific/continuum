@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { exchangeCode, startAuth, stateMatches } from '$lib/server/calendar/sync/google-oauth';
+import { exchangeCode, startAuth, stateMatches } from '#lib/server/calendar/sync/google-oauth.ts';
 
 const REDIRECT = 'https://continuum.example.test/settings/google/callback';
 

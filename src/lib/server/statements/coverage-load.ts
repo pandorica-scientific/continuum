@@ -10,8 +10,8 @@
  * that the ribbon would call an account's whole first year missing.
  */
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { activeAccount } from '$lib/server/accounts';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { activeAccount } from '#lib/server/accounts/index.ts';
 import {
 	account,
 	document,
@@ -21,7 +21,7 @@ import {
 	loan,
 	shelf,
 	transaction
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import {
 	bandFor,
 	bandsForAccount,
@@ -30,7 +30,7 @@ import {
 	countGaps,
 	decadeStart,
 	type CoverageBox
-} from '$lib/statements/coverage';
+} from '#lib/statements/coverage.ts';
 
 export interface CoverageRow {
 	accountId: string;

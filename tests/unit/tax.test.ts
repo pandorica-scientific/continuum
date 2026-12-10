@@ -5,8 +5,8 @@ import {
 	salaryYearGrossTotalConverted,
 	taxSeries,
 	type SalaryGrossMonth
-} from '$lib/tax';
-import { saveStatement } from '$lib/server/tax';
+} from '#lib/tax.ts';
+import { saveStatement } from '#lib/server/tax/index.ts';
 
 const stmt = (over: Partial<Parameters<typeof taxSeries>[0][number]> = {}) => ({
 	personId: 'p1',

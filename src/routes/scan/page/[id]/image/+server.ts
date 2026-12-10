@@ -9,8 +9,8 @@
 import { error } from '@sveltejs/kit';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { scanId } from '$lib/server/scan/http';
-import { scanPagePaths } from '$lib/server/scan/session';
+import { scanId } from '#lib/server/scan/http.ts';
+import { scanPagePaths } from '#lib/server/scan/session.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, url }) => {

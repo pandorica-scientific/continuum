@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { fromCanonical, parseUnit, toCanonical, unitKey } from '$lib/health/units';
-import { CATALOGUE, catalogueAnalyte } from '$lib/health/catalogue';
+import { fromCanonical, parseUnit, toCanonical, unitKey } from '#lib/health/units.ts';
+import { CATALOGUE, catalogueAnalyte } from '#lib/health/catalogue.ts';
 
 const analyte = (key: string) => {
 	const found = catalogueAnalyte(key);

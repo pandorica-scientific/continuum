@@ -10,7 +10,7 @@
  * traffic light: green, amber and red mean state in this system, and a tag is
  * a data series — the same class of thing a category is.
  */
-import { foldTagName } from '$lib/tags-view';
+import { foldTagName } from '#lib/tags-view.ts';
 
 const RESERVE = 10;
 

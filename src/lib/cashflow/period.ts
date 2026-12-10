@@ -10,7 +10,7 @@
 // the same reason, since the loader and the control have to agree on which
 // months a window covers or the caption stops matching the figures.
 
-import type { Direction } from '$lib/transactions/filter';
+import type { Direction } from '#lib/transactions/filter.ts';
 
 /** Where the register lives. */
 const REGISTER = '/transactions';

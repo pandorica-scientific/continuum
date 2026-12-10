@@ -2,22 +2,18 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { and, eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { document, documentLink, subject } from '$lib/server/db/schema';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { document, documentLink, subject } from '#lib/server/db/schema/index.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
-import { buildBriefing } from '$lib/server/briefing';
-import { generateEvents } from '$lib/server/calendar';
+import { buildBriefing } from '#lib/server/briefing/index.ts';
+import { generateEvents } from '#lib/server/calendar/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 
 // `documentExpiry` reads the module-level `db` singleton, so it must be
 // pointed at this harness; `generateEvents` takes an explicit handle instead.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 /**
  * Archived subjects demote their own paper and nothing else.

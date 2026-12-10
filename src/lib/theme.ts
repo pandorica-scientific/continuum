@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 export type Theme = EnumValue<'person.theme'>;
 
@@ -17,10 +17,18 @@ export type Theme = EnumValue<'person.theme'>;
  */
 export const THEME_COOKIE = 'continuum_theme';
 
-export function themeCookieOptions() {
+/**
+ * `secure` comes from the request (the server's `cookieSecure()`), never from
+ * SvelteKit's default: that default is `Secure` on every host but `localhost`,
+ * and a browser drops a `Secure` cookie sent over plain http — which is how a
+ * household reaches `continuum.local`. The page would then paint dark first on
+ * every load for anyone who chose light.
+ */
+export function themeCookieOptions(secure: boolean) {
 	return {
 		path: '/',
 		httpOnly: false,
+		secure,
 		sameSite: 'lax' as const,
 		maxAge: 60 * 60 * 24 * 365
 	};

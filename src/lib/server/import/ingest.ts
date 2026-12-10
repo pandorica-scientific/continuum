@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { and, eq, inArray, isNull, lt, lte, notInArray, or, sql } from 'drizzle-orm';
-import { db, inTransaction, type Db, type Queryable } from '$lib/server/db';
+import { db, inTransaction, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	account,
 	importFile,
 	transaction,
 	transactionFingerprintAlias
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import { extname } from 'node:path';
-import { hashBytes, saveUpload } from '$lib/server/system/files';
-import { insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { formatMinor } from '$lib/money';
-import { firstOfMonth, lastOfMonth } from '$lib/statements/coverage';
+import { hashBytes, saveUpload } from '#lib/server/system/files.ts';
+import { insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { formatMinor } from '#lib/money.ts';
+import { firstOfMonth, lastOfMonth } from '#lib/statements/coverage.ts';
 import { detectAndParseAll } from './detect';
 import { PROOF_RANK, type ProofClass } from './proof';
 import { loadProfiles } from './profiles';

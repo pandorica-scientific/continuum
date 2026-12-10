@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { syncDue } from '$lib/server/calendar/sync';
+import { syncDue } from '#lib/server/calendar/sync/index.ts';
 
 const at = (iso: string) => new Date(iso);
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ENTITY_KINDS, ENUMS, ENUM_COLUMNS, asEnumValue, isEnumValue } from '$lib/enums';
-import { EXPIRY_VERBS } from '$lib/documents';
-import { DAY_COUNTS } from '$lib/loans';
-import { REVIEW_STATES } from '$lib/transactions/filter';
+import { ENTITY_KINDS, ENUMS, ENUM_COLUMNS, asEnumValue, isEnumValue } from '#lib/enums.ts';
+import { EXPIRY_VERBS } from '#lib/documents/index.ts';
+import { DAY_COUNTS } from '#lib/loans/index.ts';
+import { REVIEW_STATES } from '#lib/transactions/filter.ts';
 
 // Guards against a hand-written list drifting from the schema, e.g.
 // REVIEW_STATES once missed 'filed' and silently broke register filtering.

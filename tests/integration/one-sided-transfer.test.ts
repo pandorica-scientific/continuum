@@ -2,18 +2,18 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeTransaction } from './fixtures';
 import {
 	clearOneSidedTransfer,
 	markOneSidedTransfer,
 	markUntrackedTransfer
-} from '$lib/server/import/transfer-decisions';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
-import { fileTransaction, registerPage } from '$lib/server/transactions';
-import { parseFilter } from '$lib/transactions/filter';
-import { pairAndCategorise } from '$lib/server/import/pairing-run';
+} from '#lib/server/import/transfer-decisions.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
+import { fileTransaction, registerPage } from '#lib/server/transactions/index.ts';
+import { parseFilter } from '#lib/transactions/filter.ts';
+import { pairAndCategorise } from '#lib/server/import/pairing-run.ts';
 
 let harness: Harness;
 let testDb: TestDb;

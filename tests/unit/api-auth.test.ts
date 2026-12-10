@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { authorizeApiRequest, readBearerToken } from '$lib/server/api/respond';
+import { authorizeApiRequest, readBearerToken } from '#lib/server/api/respond.ts';
 
 describe('API route-boundary authorization', () => {
 	it('fails closed for a newly added /api/v1 endpoint', async () => {

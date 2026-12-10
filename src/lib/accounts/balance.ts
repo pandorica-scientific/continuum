@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { convertMinorSync, convertOrFace, type RateTable } from '$lib/server/fx/table';
+import { convertMinorSync, convertOrFace, type RateTable } from '#lib/server/fx/table.ts';
 
 /** One account conversion for both display and arithmetic. The exact value is
  * nullable so the row can show a warning, while totals always use the same

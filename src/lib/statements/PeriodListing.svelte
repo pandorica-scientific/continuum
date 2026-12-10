@@ -13,6 +13,8 @@
 	// Its own component because two things now open it — the Statements ribbon
 	// and the Income & Tax cards. Copied instead, the two would be one design
 	// until the first time somebody improved one of them.
+	import Icon from '#lib/components/Icon.svelte';
+
 	interface ListedDocument {
 		id: string;
 		name: string;
@@ -46,12 +48,14 @@
 			· {documents.length}
 			{documents.length === 1 ? 'document' : 'documents'}
 		</span>
-		<!-- The same glyph the inspector's close uses; there is no close icon in
-		     the set, and inventing one for a single button would leave two ways to
-		     draw one gesture. -->
-		<button type="button" class="listing-close" aria-label="Close the list" onclick={onclose}
-			>✕</button
+		<button
+			type="button"
+			class="icon-btn sm listing-close"
+			aria-label="Close the list"
+			onclick={onclose}
 		>
+			<Icon name="close" size={16} />
+		</button>
 	</div>
 	{#each documents as doc (doc.id)}
 		<button type="button" class="listing-row" onclick={() => onopen(doc.id)}>
@@ -76,7 +80,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-5);
-		padding: 10px 12px;
+		padding: var(--space-5) var(--space-6);
 		border-bottom: 1px solid var(--bd);
 	}
 	.period {
@@ -93,25 +97,13 @@
 	}
 	.listing-close {
 		margin-left: auto;
-		display: grid;
-		place-items: center;
-		width: 26px;
-		height: 26px;
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-sm);
-		background: transparent;
-		color: var(--fg3);
-		cursor: pointer;
-	}
-	.listing-close:hover {
-		color: var(--fg1);
 	}
 	.listing-row {
 		display: flex;
 		align-items: center;
 		gap: var(--space-6);
 		width: 100%;
-		padding: 10px 12px;
+		padding: var(--space-5) var(--space-6);
 		border: 0;
 		border-top: 1px solid var(--bd);
 		background: transparent;

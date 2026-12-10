@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import Icon from './Icon.svelte';
-	import type { IconName } from '$lib/icons';
+	import type { IconName } from '#lib/icons.ts';
 
 	/**
 	 * A hue mixed into the ground behind a stroke icon or an emoji.

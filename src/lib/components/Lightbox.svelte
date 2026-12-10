@@ -1,7 +1,8 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// Full-size image viewer: X, Escape, or a click outside the image closes it.
-	import { overlayFocus } from '$lib/actions/overlay';
+	import { overlayFocus } from '#lib/actions/overlay.ts';
 	let { image, alt, onclose }: { image: string; alt: string; onclose: () => void } = $props();
 </script>
 
@@ -18,7 +19,9 @@
 	}}
 >
 	<img src="/files/{image}" {alt} />
-	<button type="button" class="close" onclick={onclose} aria-label="Close">✕</button>
+	<button type="button" class="close icon-btn" onclick={onclose} aria-label="Close">
+		<Icon name="close" size={18} />
+	</button>
 </div>
 
 <style>
@@ -41,18 +44,11 @@
 		position: fixed;
 		top: 14px;
 		right: 16px;
-		width: 36px;
-		height: 36px;
-		border-radius: var(--radius-lg);
-		border: 1px solid var(--bd2);
+		/* Opaque: it floats over a photograph whose brightness is unknown. */
 		background: var(--bg);
 		color: var(--fg1);
-		font-size: var(--text-xl);
-		cursor: pointer;
-		display: grid;
-		place-items: center;
 	}
 	.close:hover {
-		color: var(--red);
+		background: var(--bg2);
 	}
 </style>

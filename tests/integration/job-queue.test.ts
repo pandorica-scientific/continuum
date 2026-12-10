@@ -132,7 +132,7 @@ describe('the CPU dispatcher', () => {
 		// The whole reason the queue exists: two CPU-bound jobs at once starve
 		// the web server on the box this is self-hosted on. Two kinds share ONE
 		// slot rather than getting a queue each.
-		const { registerHandler, runCpuQueue } = await import('$lib/server/jobs');
+		const { registerHandler, runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await harness.sql`insert into job (id, kind, state) values ('i1', 'import', 'queued')`;
 		await harness.sql`insert into job (id, kind, state) values ('x1', 'extract_text', 'queued')`;
 
@@ -157,7 +157,7 @@ describe('the CPU dispatcher', () => {
 
 	it('leaves calendar_sync alone', async () => {
 		// Network-bound, and claimed by the calendar engine on its own schedule.
-		const { runCpuQueue } = await import('$lib/server/jobs');
+		const { runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await harness.sql`insert into job (id, kind, state) values ('c1', 'calendar_sync', 'queued')`;
 		await runCpuQueue(harness.db);
 		const [row] = await harness.sql<{ state: string }[]>`select state from job where id = 'c1'`;
@@ -166,7 +166,7 @@ describe('the CPU dispatcher', () => {
 
 	it('re-offers a job whose worker died', async () => {
 		// The lease, unchanged. Kept as a test because the claim moved files.
-		const { registerHandler, runCpuQueue } = await import('$lib/server/jobs');
+		const { registerHandler, runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		await harness.sql`insert into job (id, kind, state, claimed_at)
 			values ('x2', 'extract_text', 'running', now() - interval '20 minutes')`;
 		let claimed = 0;
@@ -181,7 +181,7 @@ describe('the CPU dispatcher', () => {
 	it('fails a job whose kind nobody registered rather than stranding it', async () => {
 		// Leaving it `running` would strand it until the lease expired, and then
 		// again, for ever. It fails once and says why.
-		const { registerHandler, runCpuQueue } = await import('$lib/server/jobs');
+		const { registerHandler, runCpuQueue } = await import('#lib/server/jobs/index.ts');
 		registerHandler('extract_text', undefined as never);
 		await harness.sql`insert into job (id, kind, state) values ('x3', 'extract_text', 'queued')`;
 		await runCpuQueue(harness.db);

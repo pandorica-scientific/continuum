@@ -19,7 +19,7 @@ beforeAll(async () => {
 
 	// Handed this suite's own database, rather than the app's module-level
 	// connection, which in a test has no DATABASE_URL to open.
-	const { seedDemoLife } = await import('$lib/server/system/demo-life');
+	const { seedDemoLife } = await import('#lib/server/system/demo-life.ts');
 	const jana = uuidv7();
 	const petr = uuidv7();
 	await harness.sql`insert into person (id, name, initials, role)

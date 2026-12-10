@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { axisTicks, lineGeometry, niceStep, PAD_LEFT, PAD_RIGHT } from '../../src/lib/charts/line';
+import {
+	axisTicks,
+	END_LABEL_GAP,
+	lineGeometry,
+	niceStep,
+	PAD_LEFT,
+	PAD_RIGHT,
+	TITLE_GUTTER
+} from '../../src/lib/charts/line';
 
 describe('nice steps', () => {
 	it('rounds up to 1, 2, 2.5 or 5 times a power of ten', () => {
@@ -247,5 +255,63 @@ describe('the two protections a stacked bar needs', () => {
 		});
 		const [first, second] = g.bars[0].segments;
 		expect(second.y + second.h).toBeCloseTo(first.y, 5);
+	});
+});
+
+describe('label room', () => {
+	const flat = (key: string, value: number, endLabel = key) => ({
+		key,
+		colorVar: '--blue',
+		endLabel,
+		points: [{ value: value - 1 }, { value }]
+	});
+
+	it('widens the left gutter only when a sideways axis title is printed', () => {
+		const plain = lineGeometry([flat('a', 5)], 800, 300);
+		const titled = lineGeometry([flat('a', 5)], 800, 300, { axisTitle: true });
+		expect(titled.plot.x).toBe(plain.plot.x + TITLE_GUTTER);
+		expect(titled.plot.w).toBe(plain.plot.w - TITLE_GUTTER);
+	});
+
+	it('keeps an end label on its point when nothing is near it', () => {
+		const g = lineGeometry([flat('low', 1), flat('high', 100)], 800, 300);
+		for (const s of g.series) expect(s.endLabelY).toBe(s.end!.y);
+	});
+
+	it('spreads end labels that would overlap at least a line apart', () => {
+		const g = lineGeometry([flat('a', 100), flat('b', 99.5)], 800, 300);
+		const [a, b] = g.series;
+		expect(Math.abs(a.endLabelY! - b.endLabelY!)).toBeGreaterThanOrEqual(END_LABEL_GAP - 1e-9);
+		// The upper label stays on its own point; only the other one moves.
+		const upper = a.end!.y < b.end!.y ? a : b;
+		expect(upper.endLabelY).toBe(upper.end!.y);
+	});
+
+	it('never pushes a label below the plot', () => {
+		const g = lineGeometry([flat('a', 0.2), flat('b', 0.1), flat('c', 0)], 800, 300);
+		for (const s of g.series) expect(s.endLabelY!).toBeLessThanOrEqual(g.plot.y + g.plot.h);
+	});
+
+	it('gives an unlabelled series no label position', () => {
+		const g = lineGeometry([{ key: 'a', colorVar: '--blue', points: [{ value: 1 }] }], 800, 300);
+		expect(g.series[0].endLabelY).toBeNull();
+	});
+});
+
+describe('hover targets', () => {
+	const two = [{ key: 'a', colorVar: '--blue', points: [{ value: 1 }, { value: 2 }] }];
+
+	it('stay inside the box even when two slots make the pitch wide', () => {
+		const g = lineGeometry(two, 800, 300);
+		for (const hit of g.hits) {
+			expect(hit.x).toBeGreaterThanOrEqual(0);
+			expect(hit.x + hit.w).toBeLessThanOrEqual(800);
+		}
+	});
+
+	it('meet at the midpoint between neighbouring slots', () => {
+		const g = lineGeometry(two, 800, 300);
+		expect(g.hits[0].x + g.hits[0].w).toBeCloseTo((g.slots[0] + g.slots[1]) / 2, 9);
+		expect(g.hits[1].x).toBeCloseTo((g.slots[0] + g.slots[1]) / 2, 9);
 	});
 });

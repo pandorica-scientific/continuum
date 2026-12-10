@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import FlowCard from '$lib/charts/FlowCard.svelte';
+	import FlowCard from '#lib/charts/FlowCard.svelte';
 
 	let {
 		data,

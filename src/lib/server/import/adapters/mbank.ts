@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { parseAmountToMinor } from '$lib/money';
+import { parseAmountToMinor } from '#lib/money.ts';
 import { csvLines, splitCsvLine } from '../csv';
 import type { ParsedRow, ParsedStatement } from '../types';
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { signTone } from '$lib/charts/tone';
+import { signTone } from '#lib/charts/tone.ts';
 
 // "Kept" is the only signed figure in the totals row. It was painted green
 // unconditionally, so a month that spent more than it earned reported its

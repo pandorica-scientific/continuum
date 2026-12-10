@@ -5,7 +5,7 @@
  *
  * Here rather than beside the sources because both readers need it and one of
  * them is a component: the panel does the slicing, and a component may not
- * import from `$lib/server`. Two spellings of "four" would be a caption that
+ * import from `#lib/server`. Two spellings of "four" would be a caption that
  * describes five cards while four are on screen.
  */
 export const BRIEFING_STRIP_SIZE = 4;

@@ -16,7 +16,7 @@ import {
 	parseTable,
 	parseTimesRequest,
 	RoutingUnavailable
-} from '$lib/server/life/drive';
+} from '#lib/server/life/drive.ts';
 
 const origin = { lon: 14.42, lat: 50.09 };
 const points = [

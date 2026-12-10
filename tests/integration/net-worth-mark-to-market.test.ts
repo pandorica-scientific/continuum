@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { rowId } from '../row-id';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { computeNetWorth } from '$lib/server/networth';
+import { computeNetWorth } from '#lib/server/networth/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 /**

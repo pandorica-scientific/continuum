@@ -9,9 +9,9 @@
  * Gross leads every figure and net sits in the note beneath it — a headline
  * that didn't say which it was would confuse the two.
  */
-import type { Tile } from '$lib/components/tiles';
-import { displayCurrency, formatMinor } from '$lib/money';
-import { lastBaseIncrease, type SalaryYear } from '$lib/salary';
+import type { Tile } from '#lib/components/tiles.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
+import { lastBaseIncrease, type SalaryYear } from '#lib/salary.ts';
 
 export interface SerialisedSalaryYear {
 	year: number;

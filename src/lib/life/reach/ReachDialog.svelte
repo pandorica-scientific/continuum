@@ -12,23 +12,23 @@
 	 * app's own server, which answers with drive times. The map itself is drawn
 	 * from what the instance holds.
 	 *
-	 * The work is `survey` in `$lib/life/reach`; this file is the controls, the
+	 * The work is `survey` in `#lib/life/reach`; this file is the controls, the
 	 * three fetches and the legend.
 	 */
 	import { onMount } from 'svelte';
 	import type { FeatureCollection, Geometry } from 'geojson';
 	import type { Topology } from 'topojson-specification';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ReachMap from '$lib/life/reach/ReachMap.svelte';
-	import { countriesFrom, moveCrimea } from '$lib/life/map/projection';
-	import { boxAround, boxOf, durationLabel, type GeoBox } from '$lib/life/reach/draw';
-	import { evModel, type EvCar } from '$lib/life/reach/ev';
-	import { FINE_STEP_KM, type LonLat, type Measured } from '$lib/life/reach/grid';
-	import { survey, type ReachPicture } from '$lib/life/reach/survey';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ReachMap from '#lib/life/reach/ReachMap.svelte';
+	import { countriesFrom, moveCrimea } from '#lib/life/map/projection.ts';
+	import { boxAround, boxOf, durationLabel, type GeoBox } from '#lib/life/reach/draw.ts';
+	import { evModel, type EvCar } from '#lib/life/reach/ev.ts';
+	import { FINE_STEP_KM, type LonLat, type Measured } from '#lib/life/reach/grid.ts';
+	import { survey, type ReachPicture } from '#lib/life/reach/survey.ts';
 
 	let {
 		routingHost,

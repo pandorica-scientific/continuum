@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { viewerSourceFor, viewerTitle, type ViewerSource } from '$lib/ui/file-viewer';
+import { viewerSourceFor, viewerTitle, type ViewerSource } from '#lib/ui/file-viewer.ts';
 
 /**
  * Opening an uploaded file in the app rather than in a new browser tab, for

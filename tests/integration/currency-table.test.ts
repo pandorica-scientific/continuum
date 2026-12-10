@@ -1,11 +1,11 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { refreshCurrencies } from '$lib/server/db/currency-refresh';
+import { refreshCurrencies } from '#lib/server/db/currency-refresh.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 /**
  * The `currency` table exists for integrity PostgreSQL can enforce, not as a
- * source of truth about currencies — `$lib/money` remains that, and it reads
+ * source of truth about currencies — `#lib/money.ts` remains that, and it reads
  * CLDR. So the table is MATERIALISED from CLDR at boot rather than seeded by
  * hand: a hand-written list would be a second answer free to drift from the
  * first, and the two genuinely disagree about real currencies.

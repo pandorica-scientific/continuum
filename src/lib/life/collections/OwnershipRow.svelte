@@ -7,8 +7,8 @@
 	 * with the `opened <= owned` CHECK.
 	 */
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import { stateOf } from '$lib/life/collections/ownership';
+	import Icon from '#lib/components/Icon.svelte';
+	import { stateOf } from '#lib/life/collections/ownership.ts';
 
 	let { owned, opened }: { owned: number; opened: number } = $props();
 
@@ -23,17 +23,23 @@
 		     number being changed rather than as two buttons beside a figure. -->
 		<div class="stepper">
 			<button
-				class="step"
+				class="icon-btn sm bare step"
 				type="submit"
 				name="move"
 				value="remove"
 				disabled={owned <= 0}
 				aria-label="One fewer bottle"
 			>
-				<Icon name="plus" size={14} />
+				<Icon name="minus" size={14} />
 			</button>
 			<span class="count mono">{owned}</span>
-			<button class="step plus" type="submit" name="move" value="add" aria-label="One more bottle">
+			<button
+				class="icon-btn sm bare step"
+				type="submit"
+				name="move"
+				value="add"
+				aria-label="One more bottle"
+			>
 				<Icon name="plus" size={14} />
 			</button>
 		</div>
@@ -67,30 +73,15 @@
 	.stepper {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-4);
-		padding: var(--space-3) var(--space-4);
+		gap: var(--space-3);
+		/* 28px steps in a 36px track: the stepper stands at the control height. */
+		padding: var(--space-1) var(--space-2);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-ctl);
 		background: var(--card2);
 	}
-	.step {
-		width: 26px;
-		height: 26px;
-		min-height: auto;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: none;
-		color: var(--fg2);
-	}
 	.step:hover:not(:disabled) {
-		background: var(--surface-3);
 		color: var(--rose);
-	}
-	.step:disabled {
-		opacity: 0.4;
 	}
 	.count {
 		min-width: 20px;
@@ -124,10 +115,5 @@
 		align-items: center;
 		gap: var(--space-5);
 		flex-wrap: wrap;
-	}
-	/* The minus is the plus with one stroke hidden, so the set needs no second
-	   glyph for it. */
-	.step:not(.plus) :global(svg line:first-child) {
-		display: none;
 	}
 </style>

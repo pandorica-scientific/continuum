@@ -2,7 +2,7 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import type { Snippet } from 'svelte';
 	import IconTile from './IconTile.svelte';
-	import type { IconName } from '$lib/icons';
+	import type { IconName } from '#lib/icons.ts';
 
 	/**
 	 * The head of a section: an icon tile, a name, and a quiet line beside it.

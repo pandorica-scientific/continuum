@@ -31,11 +31,11 @@
 			{@const hInterest = (y.interest / max) * innerH}
 			{@const yTop = PAD.top + innerH - hPrincipal - hInterest}
 			<g>
-				<title
-					>{y.year} · interest {y.interestLabel}
+				<title>
+					{y.year} · interest {y.interestLabel}
 					{currency} · principal {y.principalLabel}
-					{currency}</title
-				>
+					{currency}
+				</title>
 				<rect {x} y={yTop} width={barW} height={hInterest} class="interest" rx="2" />
 				<rect {x} y={yTop + hInterest} width={barW} height={hPrincipal} class="principal" rx="2" />
 				{#if i % labelEvery === 0}
@@ -73,13 +73,13 @@
 	}
 	.legend {
 		display: flex;
-		gap: 18px;
+		gap: var(--space-9);
 		flex-wrap: wrap;
 	}
 	.key {
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-3);
 		font-size: var(--text-xs);
 		color: var(--fg3);
 	}

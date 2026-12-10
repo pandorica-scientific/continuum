@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import type { FixationPeriod } from '$lib/loans/amortise';
-import { splitLoanPayment, type LoanPaymentEvent, type SplitLoan } from '$lib/loans/payment-split';
+import type { FixationPeriod } from '#lib/loans/amortise.ts';
+import {
+	splitLoanPayment,
+	type LoanPaymentEvent,
+	type SplitLoan
+} from '#lib/loans/payment-split.ts';
 
 // The mortgage the amortisation tests use: 4 120 000 CZK owed as of August 2026,
 // fixed at 4.29% with a 35 000 instalment.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseCamt053 } from '$lib/server/import/standards/camt053';
-import { parseXml, textAt, descendants } from '$lib/server/import/standards/xml';
+import { parseCamt053 } from '#lib/server/import/standards/camt053.ts';
+import { parseXml, textAt, descendants } from '#lib/server/import/standards/xml.ts';
 
 const entry = (o: {
 	amount: string;

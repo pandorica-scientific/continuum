@@ -17,8 +17,8 @@
  * being stranded in `running`.
  */
 import { and, asc, eq, inArray, lt, or, sql } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { job } from '$lib/server/db/schema';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { job } from '#lib/server/db/schema/index.ts';
 
 /** The kinds that compete for the single CPU slot. */
 export const CPU_KINDS = ['import', 'extract_text'] as const;
@@ -46,7 +46,7 @@ const handlers = new Map<CpuKind, JobHandler>();
  *
  * Registration rather than a switch: the dispatcher must not import the modules
  * it dispatches to, or the import queue and the extraction engine would each
- * pull the other in through it. `$lib/server/jobs` is the composition root that
+ * pull the other in through it. `#lib/server/jobs/index.ts` is the composition root that
  * wires both.
  */
 export function registerHandler(kind: CpuKind, handler: JobHandler): void {

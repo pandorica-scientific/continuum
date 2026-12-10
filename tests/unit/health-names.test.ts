@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { CATALOGUE } from '$lib/health/catalogue';
+import { CATALOGUE } from '#lib/health/catalogue.ts';
 import {
 	buildIndex,
 	editDistance,
@@ -8,7 +8,7 @@ import {
 	matchName,
 	normalizeName,
 	searchAnalytes
-} from '$lib/health/names';
+} from '#lib/health/names.ts';
 
 const index = buildIndex(CATALOGUE);
 const key = (raw: string, unit?: string) => matchName(raw, index, { unit })?.key ?? null;
@@ -155,7 +155,7 @@ describe('editDistance', () => {
 
 describe('customKey', () => {
 	it('spells a Latin name and keeps names it cannot spell apart', async () => {
-		const { customKey } = await import('$lib/health/analytes');
+		const { customKey } = await import('#lib/health/analytes.ts');
 		expect(customKey('Cystatin C')).toBe('custom_cystatin_c');
 		expect(customKey('Kyselina močová')).toBe('custom_kyselina_mocova');
 		const ferritin = customKey('Ферритин');

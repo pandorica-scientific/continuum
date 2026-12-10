@@ -1,19 +1,19 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import { CONDITION_STATUS } from '$lib/health/view';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import { CONDITION_STATUS } from '#lib/health/view.ts';
 
 	let { data } = $props();
 
@@ -148,14 +148,16 @@
 			<div class="actions">
 				{#if c}
 					<button
-						class="btn danger"
+						class="btn btn-danger"
 						type="submit"
 						formaction="?/remove"
 						onclick={(e) => {
 							if (!confirm(`Delete ${c.name}? Its documents stay in Documents.`))
 								e.preventDefault();
-						}}>Delete</button
+						}}
 					>
+						Delete
+					</button>
 				{/if}
 				<span class="spacer"></span>
 				<button class="btn" type="button" onclick={() => (editing = null)}>Cancel</button>
@@ -166,14 +168,19 @@
 {/if}
 
 <style>
+	/* `minmax(0, 1fr)` and `min-width: 0`: a grid track is otherwise as wide
+	   as its longest unbreakable line, and a card ran 24px off a phone. */
 	.list {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-6);
 		margin-top: var(--space-8);
 	}
 	.condition {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-5);
+		min-width: 0;
 	}
 	header {
 		display: flex;
@@ -203,6 +210,7 @@
 	}
 	.notes {
 		margin: 0;
+		overflow-wrap: anywhere;
 		font-size: var(--text-md);
 		color: var(--fg2);
 		white-space: pre-line;
@@ -243,8 +251,5 @@
 	}
 	.spacer {
 		flex: 1;
-	}
-	.danger {
-		color: var(--red);
 	}
 </style>

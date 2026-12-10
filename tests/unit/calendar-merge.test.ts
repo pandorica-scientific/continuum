@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { merge, type MergeInput } from '$lib/calendar/merge';
-import type { OriginBinding } from '$lib/calendar/keys';
+import { merge, type MergeInput } from '#lib/calendar/merge.ts';
+import type { OriginBinding } from '#lib/calendar/keys.ts';
 
 const LOAN: OriginBinding = { table: 'loan', rowId: 'l1', field: 'paymentDay' };
 

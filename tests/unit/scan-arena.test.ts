@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 // Imported from the module, not the barrel — the barrel re-exports opencv.ts,
 // and pulling its WASM bundle through Vite's transform hangs the run.
-import { withMats } from '$lib/scan/core/arena';
+import { withMats } from '#lib/scan/core/arena.ts';
 
 function fake() {
 	return {

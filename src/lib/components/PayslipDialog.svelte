@@ -4,12 +4,12 @@
 	// figures still in the fields.
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
-	import { messageFromActionResult, shouldCloseAfterAction } from '$lib/actions/result';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import { currencyLabel } from '$lib/currencies';
+	import { messageFromActionResult, shouldCloseAfterAction } from '#lib/actions/result.ts';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import { currencyLabel } from '#lib/currencies.ts';
 
 	let {
 		people,
@@ -325,7 +325,7 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}

@@ -8,7 +8,7 @@
  * end of the list mean "whatever the others did not take".
  */
 import { describe, expect, it } from 'vitest';
-import { matchesLane, type Condition, type LaneCandidate } from '$lib/organisations/lane-match';
+import { matchesLane, type Condition, type LaneCandidate } from '#lib/organisations/lane-match.ts';
 
 const doc = (over: Partial<LaneCandidate> = {}): LaneCandidate => ({
 	id: over.id ?? 'd1',

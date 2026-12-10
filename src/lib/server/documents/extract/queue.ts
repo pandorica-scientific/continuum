@@ -14,8 +14,8 @@
  */
 import { and, eq, isNotNull, isNull, notInArray, or } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { document, documentText, job } from '$lib/server/db/schema';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { document, documentText, job } from '#lib/server/db/schema/index.ts';
 import { isExtractable } from './index';
 
 /** Ask for a document's text to be read. Nothing happens until the queue runs. */

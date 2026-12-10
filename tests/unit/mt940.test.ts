@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseMt940 } from '$lib/server/import/standards/mt940';
+import { parseMt940 } from '#lib/server/import/standards/mt940.ts';
 
 const FILE = [
 	':20:STMT-2025-03',

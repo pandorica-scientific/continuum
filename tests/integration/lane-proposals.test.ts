@@ -10,15 +10,15 @@
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { lane } from '$lib/server/db/schema';
+import { lane } from '#lib/server/db/schema/index.ts';
 import {
 	acceptProposal,
 	dismissProposal,
 	loadProposals
-} from '$lib/server/organisations/proposals-load';
-import { addOrganisation, lanesFor } from '$lib/server/organisations/mutations';
-import { documentsAbout } from '$lib/server/documents/targets';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+} from '#lib/server/organisations/proposals-load.ts';
+import { addOrganisation, lanesFor } from '#lib/server/organisations/mutations.ts';
+import { documentsAbout } from '#lib/server/documents/targets.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeDocumentLink } from './fixtures';
 
@@ -26,11 +26,7 @@ import { makeDocument, makeDocumentLink } from './fixtures';
 const incomeTaxShelf = (handle: Parameters<typeof shelfIdByKey>[1]) =>
 	shelfIdByKey('income_tax', handle);
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

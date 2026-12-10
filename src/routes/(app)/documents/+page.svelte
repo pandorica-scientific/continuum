@@ -2,31 +2,31 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// A filing cabinet with search, not a document management system: one rail,
 	// one list, one document per row, inspector beside the list, not over it.
-	// Testable decisions live in `$lib/documents-view`, since there's no
+	// Testable decisions live in `#lib/documents-view`, since there's no
 	// browser test suite here.
 	import { untrack } from 'svelte';
 	import { SvelteSet, SvelteURLSearchParams } from 'svelte/reactivity';
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import SnippetMark from '$lib/components/SnippetMark.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import { DOCUMENT_ACCEPT } from '$lib/uploads';
-	import TagField from '$lib/components/TagField.svelte';
-	import TagsPanel from '$lib/components/TagsPanel.svelte';
-	import CoverageView from '$lib/statements/CoverageView.svelte';
-	import DossierView from '$lib/documents/DossierView.svelte';
-	import QueueView from '$lib/documents/QueueView.svelte';
-	import TimelineView from '$lib/documents/TimelineView.svelte';
-	import YearDossierView from '$lib/documents/YearDossierView.svelte';
-	import WalletView from '$lib/documents/WalletView.svelte';
-	import DocumentsRail from '$lib/documents/DocumentsRail.svelte';
-	import { documentFileHref, fileKindForExt } from '$lib/ui/file-viewer';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import SnippetMark from '#lib/components/SnippetMark.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import { DOCUMENT_ACCEPT } from '#lib/uploads.ts';
+	import TagField from '#lib/components/TagField.svelte';
+	import TagsPanel from '#lib/components/TagsPanel.svelte';
+	import CoverageView from '#lib/statements/CoverageView.svelte';
+	import DossierView from '#lib/documents/DossierView.svelte';
+	import QueueView from '#lib/documents/QueueView.svelte';
+	import TimelineView from '#lib/documents/TimelineView.svelte';
+	import YearDossierView from '#lib/documents/YearDossierView.svelte';
+	import WalletView from '#lib/documents/WalletView.svelte';
+	import DocumentsRail from '#lib/documents/DocumentsRail.svelte';
+	import { documentFileHref, fileKindForExt } from '#lib/ui/file-viewer.ts';
 	import {
 		ALL_TYPES,
 		EXPIRY_VERBS,
@@ -34,10 +34,10 @@
 		identityKindLabel,
 		mayProposeType,
 		typeOptionsFor
-	} from '$lib/documents';
-	import { countryName, countryOptions, flagEmoji } from '$lib/countries';
-	import IdentityFields from '$lib/documents/IdentityFields.svelte';
-	import { ENGINE_LABELS } from '$lib/documents/templates';
+	} from '#lib/documents/index.ts';
+	import { countryName, countryOptions, flagEmoji } from '#lib/countries.ts';
+	import IdentityFields from '#lib/documents/IdentityFields.svelte';
+	import { ENGINE_LABELS } from '#lib/documents/templates.ts';
 	import {
 		aboutOptionLabel,
 		documentChips,
@@ -58,10 +58,10 @@
 		type DocChip,
 		type GroupKey,
 		type SortKey
-	} from '$lib/documents/view';
+	} from '#lib/documents/view.ts';
 	import { navigating, page } from '$app/state';
-	import { tagHue } from '$lib/tag-hue';
-	import { fitChips } from '$lib/actions/fit-chips';
+	import { tagHue } from '#lib/tag-hue.ts';
+	import { fitChips } from '#lib/actions/fit-chips.ts';
 
 	let { data, form } = $props();
 
@@ -171,7 +171,7 @@
 			if (Array.isArray(value)) for (const v of value) params.append(key, v);
 			else if (value !== null && value !== '') params.set(key, value);
 		}
-		goto(`?${params.toString()}`, { keepFocus: true, noScroll: true });
+		goto(`?${params.toString()}`, { reset: false });
 	}
 
 	/** The params that decide WHICH documents the centre column holds; everything
@@ -203,7 +203,7 @@
 	/** The URL a fact chip points at, so it is a real link and not a div. */
 	function chipHref(chip: DocChip): string {
 		if (!chip.filter) return '#';
-		const next = new URL(page.url);
+		const next = new URL(page.url.href);
 		next.searchParams.set(chip.filter.key, chip.filter.value);
 		next.searchParams.delete('doc');
 		return `${next.pathname}${next.search}`;
@@ -328,13 +328,13 @@
 		{#if form.addedIds.length === 1}
 			<button
 				type="button"
-				class="link"
+				class="link-btn"
 				onclick={() => navigate({ doc: form.addedIds[0], add: null })}
 			>
 				File it now
 			</button>
 		{:else}
-			<a class="link" href="/documents?shelf=inbox">Review them now</a>
+			<a class="link-btn" href="/documents?shelf=inbox">Review them now</a>
 		{/if}
 	</div>
 {/if}
@@ -501,7 +501,7 @@
 						</span>
 						<button
 							type="button"
-							class="btn small"
+							class="btn btn-sm"
 							class:active={data.includeArchived}
 							onclick={() => navigate({ archived: data.includeArchived ? null : '1' })}
 						>
@@ -602,26 +602,28 @@
 						     chip is where somebody already is when they want it. -->
 						<button
 							type="button"
-							class="btn small active"
+							class="btn btn-sm active"
 							onclick={() => navigate({ period: null, doc: null })}
 						>
-							{data.filters.period} ✕
+							{data.filters.period}
+							<Icon name="close" size={12} />
 						</button>
 					{/if}
 					{#if data.filters.country}
 						<button
 							type="button"
-							class="btn small active"
+							class="btn btn-sm active"
 							onclick={() => navigate({ country: null, doc: null })}
 						>
 							{flagEmoji(data.filters.country)}
-							{countryName(data.filters.country)} ✕
+							{countryName(data.filters.country)}
+							<Icon name="close" size={12} />
 						</button>
 					{/if}
 					{#if filtered}
 						<button
 							type="button"
-							class="link"
+							class="link-btn"
 							onclick={() =>
 								navigate({ tag: null, type: null, entity: null, period: null, country: null })}
 						>
@@ -655,8 +657,10 @@
 						onclick={() => {
 							selection = [];
 							selecting = false;
-						}}>Cancel selection</button
+						}}
 					>
+						Cancel selection
+					</button>
 				</form>
 			{/if}
 
@@ -847,19 +851,22 @@
 									onclick={() => toggleGroup(g.key)}
 								>
 									<span class="group-label">
-										<span class="chevron" class:open>{open ? '▼' : '▶'}</span>
+										<span class="chevron" class:open aria-hidden="true">
+											<Icon name="chevronRight" size={12} />
+										</span>
 										{g.label}
 									</span>
 									<span class="cell right"><span class="mono c-main">{summary.count}</span></span>
 									<span class="cell right">
 										{#if summary.expired}
-											<span class="c-main mono" style:color="var(--red)"
-												>{summary.expired} expired</span
-											>
+											<span class="c-main mono" style:color="var(--red)">
+												{summary.expired} expired
+											</span>
 										{/if}
 										{#if summary.soon}
-											<span class="c-sub mono" style:color="var(--yellow)">{summary.soon} soon</span
-											>
+											<span class="c-sub mono" style:color="var(--yellow)">
+												{summary.soon} soon
+											</span>
 										{/if}
 										{#if !summary.expired && !summary.soon}<span class="absent">·</span>{/if}
 									</span>
@@ -899,8 +906,9 @@
 										<span class="names">
 											<span class="row-name">
 												{#if nameParts}
-													{nameParts.before}<SnippetMark>{nameParts.match}</SnippetMark
-													>{nameParts.after}
+													{nameParts.before}<SnippetMark>
+														{nameParts.match}
+													</SnippetMark>{nameParts.after}
 												{:else}
 													{d.name}
 												{/if}
@@ -925,14 +933,18 @@
 															onclick={(e) => {
 																e.preventDefault();
 																if (chip.filter) navigate({ [chip.filter.key]: chip.filter.value });
-															}}>{chip.text}</a
-														>{/each}{#each d.tags as tagName (tagName)}<span
+															}}
+														>
+															{chip.text}
+														</a>{/each}{#each d.tags as tagName (tagName)}<span
 															class="chip tag"
 															data-chip
 															style:color="var({tagHue(tagName)})"
 															style:border-color="color-mix(in srgb, var({tagHue(tagName)}) 45%,
-															transparent)">{tagName}</span
-														>{/each}
+															transparent)"
+														>
+															{tagName}
+														</span>{/each}
 													<span class="chip tag" data-more hidden></span>
 												</span>
 											</span>
@@ -996,11 +1008,13 @@
 				<div class="ins-overflow">
 					<button
 						type="button"
-						class="ins-more"
+						class="icon-btn"
 						aria-label="More for {d.name}"
 						aria-expanded={overflowOpen}
-						onclick={() => (overflowOpen = !overflowOpen)}>⋯</button
+						onclick={() => (overflowOpen = !overflowOpen)}
 					>
+						<Icon name="dots" size={16} />
+					</button>
 					{#if overflowOpen}
 						<!-- Pinned order, never contextual: Replace file · Re-extract ·
 						     Download · Delete. Re-extract is GREYED for members rather
@@ -1015,8 +1029,10 @@
 									onclick={() => {
 										replacing = true;
 										overflowOpen = false;
-									}}>Replace file</button
+									}}
 								>
+									Replace file
+								</button>
 							{/if}
 							<form method="POST" action="?/reExtract" use:enhance>
 								<input type="hidden" name="id" value={d.id} />
@@ -1025,8 +1041,10 @@
 									class="menu-row"
 									role="menuitem"
 									disabled={!data.isAdmin}
-									title={data.isAdmin ? undefined : 'Admins only'}>Re-extract</button
+									title={data.isAdmin ? undefined : 'Admins only'}
 								>
+									Re-extract
+								</button>
 							</form>
 							{#if d.hasFile}
 								<a class="menu-row" role="menuitem" href={documentFileHref(d.id)} download>
@@ -1045,8 +1063,10 @@
 									type="button"
 									class="menu-row danger"
 									role="menuitem"
-									onclick={() => (confirmingDelete = true)}>Delete</button
+									onclick={() => (confirmingDelete = true)}
 								>
+									Delete
+								</button>
 							{/if}
 						</div>
 					{/if}
@@ -1055,10 +1075,12 @@
 				     panel expects a way out on the panel itself. -->
 				<button
 					type="button"
-					class="ins-more"
+					class="icon-btn"
 					aria-label="Close"
-					onclick={() => navigate({ doc: null })}>✕</button
+					onclick={() => navigate({ doc: null })}
 				>
+					<Icon name="close" size={16} />
+				</button>
 			</header>
 
 			<!-- 2. Preview. A tall receipt letterboxes rather than crops — cropping
@@ -1071,8 +1093,9 @@
 				     Saving it is a deliberate act and lives in the ⋯ menu. -->
 				<div class="ins-preview ins-preview-plain">
 					<span class="ins-ext mono">{d.ext.toUpperCase()}</span>
-					<span class="quiet">Nothing can show this kind of file. Download it from the ⋯ menu.</span
-					>
+					<span class="quiet">
+						Nothing can show this kind of file. Download it from the ⋯ menu.
+					</span>
 				</div>
 			{:else if d.hasFile}
 				<!-- The preview IS the link: a click opens the same overlay viewer
@@ -1172,7 +1195,7 @@
 					</p>
 					<form method="POST" action="?/continueExtraction" use:enhance>
 						<input type="hidden" name="id" value={d.id} />
-						<button type="submit" class="link">Continue extracting</button>
+						<button type="submit" class="link-btn">Continue extracting</button>
 					</form>
 				</div>
 			{:else if d.hasFile && !d.extraction}
@@ -1184,7 +1207,7 @@
 					{#if data.isAdmin}
 						<form method="POST" action="?/reExtract" use:enhance>
 							<input type="hidden" name="id" value={d.id} />
-							<button type="submit" class="link">Retry</button>
+							<button type="submit" class="link-btn">Retry</button>
 						</form>
 					{/if}
 				</div>
@@ -1305,8 +1328,10 @@
 														type="button"
 														class="chip-x"
 														aria-label="Unlink {target.name}"
-														onclick={() => (unlinked = [...unlinked, target.id])}>✕</button
+														onclick={() => (unlinked = [...unlinked, target.id])}
 													>
+														<Icon name="close" size={12} />
+													</button>
 												</span>
 											{/if}
 										{/each}
@@ -1339,9 +1364,9 @@
 						<span class="eyebrow">Expiry</span>
 						<div class="expiry-grid">
 							<select name="expiryVerb" value={d.expiryVerb}>
-								{#each EXPIRY_VERBS as verb (verb)}<option value={verb}
-										>{verb} — {EXPIRY_VERB_MEANINGS[verb]}</option
-									>{/each}
+								{#each EXPIRY_VERBS as verb (verb)}<option value={verb}>
+										{verb} — {EXPIRY_VERB_MEANINGS[verb]}
+									</option>{/each}
 							</select>
 							<!-- Native date input, never a text mask: 12/01/2027 is a
 							     DD/MM-vs-MM/DD bug waiting to happen in a Czech household. -->
@@ -1492,7 +1517,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	/* Something was left as it was, on purpose. Amber is work, not an error —
@@ -1544,7 +1569,7 @@
 		border-radius: var(--radius-md);
 		background: var(--card);
 		color: var(--fg1);
-		padding: 0 10px;
+		padding: 0 var(--space-5);
 		font-size: var(--text-md);
 	}
 	/* Selects take the shared skin from app.css; only the height is this
@@ -1670,7 +1695,7 @@
 		grid-template-columns: minmax(0, 1fr) 90px 130px 130px;
 		align-items: center;
 		gap: var(--space-5);
-		padding: 10px var(--space-6);
+		padding: var(--space-5) var(--space-6);
 	}
 	.mhead {
 		background: var(--card2);
@@ -1724,12 +1749,14 @@
 		white-space: nowrap;
 	}
 	.chevron {
-		font-size: 9px;
+		display: inline-flex;
 		color: var(--fg3);
 		flex: none;
+		transition: transform var(--dur) var(--ease);
 	}
 	.chevron.open {
 		color: var(--teal);
+		transform: rotate(90deg);
 	}
 	.cell {
 		display: flex;
@@ -1780,7 +1807,7 @@
 		grid-template-columns: 38px minmax(0, 1fr) 140px;
 		align-items: center;
 		gap: var(--space-5);
-		padding: 9px var(--space-4);
+		padding: var(--space-4) var(--space-4);
 		border: 0;
 		background: transparent;
 		color: inherit;
@@ -1795,7 +1822,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-xs);
-		padding: 2px 0;
+		padding: var(--space-1) 0;
 		text-align: center;
 	}
 	/* A two-line row centred against a one-line badge reads as a misalignment
@@ -1829,7 +1856,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-xl);
-		padding: 0 7px;
+		padding: 0 var(--space-3);
 	}
 	.sub {
 		display: flex;
@@ -1967,14 +1994,6 @@
 	.quiet {
 		margin: 0;
 	}
-	.link {
-		border: 0;
-		background: transparent;
-		color: var(--brand);
-		font-size: var(--text-sm);
-		cursor: pointer;
-		padding: 0;
-	}
 	.inspector {
 		position: sticky;
 		top: 14px;
@@ -2023,22 +2042,6 @@
 	.ins-overflow {
 		position: relative;
 		flex: none;
-	}
-	.ins-head > .ins-more {
-		flex: none;
-	}
-	.ins-more {
-		width: 36px;
-		height: 36px;
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-md);
-		background: transparent;
-		color: var(--fg2);
-		font-size: var(--text-md);
-		cursor: pointer;
-	}
-	.ins-more:hover {
-		background: var(--card3);
 	}
 	.menu {
 		position: absolute;
@@ -2168,7 +2171,7 @@
 		min-height: var(--control-h);
 		display: flex;
 		align-items: center;
-		padding: 0 10px;
+		padding: 0 var(--space-5);
 		font-size: var(--text-md);
 		color: var(--fg1);
 	}
@@ -2183,7 +2186,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 		justify-content: center;
-		gap: 3px;
+		gap: var(--space-1);
 		padding-top: var(--space-4);
 		padding-bottom: var(--space-4);
 	}

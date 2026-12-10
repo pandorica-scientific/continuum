@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { balanceAge, balanceAgeLabel } from '$lib/statements/balance-age';
+import { balanceAge, balanceAgeLabel } from '#lib/statements/balance-age.ts';
 
 describe('how old a shown balance is', () => {
 	it('says nothing for an account that has never had a statement', () => {

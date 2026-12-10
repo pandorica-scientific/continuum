@@ -1,16 +1,16 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { normalise } from '$lib/overview/layout';
+import { normalise } from '#lib/overview/layout.ts';
 import {
 	SUGGESTED_LAYOUT,
 	PANELS,
 	PANEL_BOUNDS,
 	panelAvailable,
 	panelDefinition
-} from '$lib/overview/panels';
-import { MODULE_KEYS, pathDisabled, type ModuleToggles } from '$lib/modules/registry';
-import { ICONS } from '$lib/icons';
+} from '#lib/overview/panels.ts';
+import { MODULE_KEYS, pathDisabled, type ModuleToggles } from '#lib/modules/registry.ts';
+import { ICONS } from '#lib/icons.ts';
 
 const allModules = (on: boolean): ModuleToggles =>
 	Object.fromEntries(MODULE_KEYS.map((key) => [key, on])) as ModuleToggles;

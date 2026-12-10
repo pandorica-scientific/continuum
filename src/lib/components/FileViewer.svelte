@@ -1,9 +1,10 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// An uploaded file, shown over the screen that linked to it. X, Escape or a
 	// click on the backdrop closes it and returns focus to the link.
-	import { overlayFocus } from '$lib/actions/overlay';
-	import type { FileKind } from '$lib/ui/file-viewer';
+	import { overlayFocus } from '#lib/actions/overlay.ts';
+	import type { FileKind } from '#lib/ui/file-viewer.ts';
 
 	// Source resolved by the caller: `/files/<name>` carries its extension, a
 	// document's file is addressed by id and states its extension separately.
@@ -41,7 +42,9 @@
 			<span class="title">{title}</span>
 			<a class="act" href={src} {download}>Download</a>
 			<a class="act" href={src} target="_blank" rel="noopener">Open in tab</a>
-			<button type="button" class="close" onclick={onclose} aria-label="Close">✕</button>
+			<button type="button" class="close icon-btn sm bare" onclick={onclose} aria-label="Close">
+				<Icon name="close" size={16} />
+			</button>
 		</div>
 		<div class="body" class:image={kind === 'image'}>
 			{#if kind === 'image'}
@@ -60,7 +63,7 @@
 		background: rgb(0 0 0 / 0.72);
 		display: grid;
 		place-items: center;
-		padding: 20px;
+		padding: var(--space-10);
 		z-index: 70;
 	}
 	.panel {
@@ -78,7 +81,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
-		padding: 12px 14px 12px 18px;
+		padding: var(--space-6) var(--space-7) var(--space-6) var(--space-9);
 		border-bottom: 1px solid var(--bd2);
 	}
 	.title {
@@ -106,15 +109,6 @@
 	}
 	.close {
 		flex: none;
-		border: 0;
-		background: transparent;
-		color: var(--fg3);
-		font-size: var(--text-lg);
-		cursor: pointer;
-		padding: 4px;
-	}
-	.close:hover {
-		color: var(--fg1);
 	}
 	.body {
 		flex: 1;
@@ -125,7 +119,7 @@
 	.body.image {
 		display: grid;
 		place-items: center;
-		padding: 16px;
+		padding: var(--space-8);
 		overflow: auto;
 	}
 	iframe {

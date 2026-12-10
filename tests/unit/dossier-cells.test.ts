@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { monthlyCells, onceCell, yearlyCells } from '$lib/documents/dossier-cells';
-import { coverageRow } from '$lib/statements/coverage';
+import { monthlyCells, onceCell, yearlyCells } from '#lib/documents/dossier-cells.ts';
+import { coverageRow } from '#lib/statements/coverage.ts';
 
 describe('dossier cells', () => {
 	it('a yearly lane draws one cell per year between first evidence and now', () => {

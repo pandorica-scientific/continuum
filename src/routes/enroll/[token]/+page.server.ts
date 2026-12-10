@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
 import { fail, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { completeEnrollment, lookupEnrollmentToken } from '$lib/server/auth/enrollment';
-import { passwordMinLength } from '$lib/server/system/policy';
-import { passwordLengthError, passwordsMatchError } from '$lib/password-policy';
-import { blockedForSeconds, recordFailure } from '$lib/server/auth/ratelimit';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { completeEnrollment, lookupEnrollmentToken } from '#lib/server/auth/enrollment.ts';
+import { passwordMinLength } from '#lib/server/system/policy.ts';
+import { passwordLengthError, passwordsMatchError } from '#lib/password-policy.ts';
+import { blockedForSeconds, recordFailure } from '#lib/server/auth/ratelimit.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Every unusable token reads the same to the visitor. Distinguishing "expired"

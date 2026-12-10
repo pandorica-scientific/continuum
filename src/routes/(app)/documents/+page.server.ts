@@ -7,19 +7,25 @@
  * live in chunks nobody would ship to a screen.
  */
 import { uuidv7 } from 'uuidv7';
-import { asEnumValue, type DocumentTypeKey } from '$lib/enums';
-import { templateEngine, type ShelfEngine } from '$lib/documents/templates';
-import { archiveTiles, shelfTiles } from '$lib/documents/shelf-tiles';
+import { asEnumValue, type DocumentTypeKey } from '#lib/enums.ts';
+import { templateEngine, type ShelfEngine } from '#lib/documents/templates.ts';
+import { archiveTiles, shelfTiles } from '#lib/documents/shelf-tiles.ts';
 import { extname } from 'node:path';
 import { fail } from '@sveltejs/kit';
 import { and, eq, inArray } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { document, documentLink, documentText, entity, tagLink } from '$lib/server/db/schema';
-import { saveUploadAndHash, saveUploadBytes, uploadSize } from '$lib/server/system/files';
-import { readDocumentsScreen } from '$lib/server/documents/screen';
-import { archiveFacts, shelfFacts } from '$lib/server/documents/shelf-tiles';
-import { createCard } from '$lib/server/documents/cards';
-import { loadQueue } from '$lib/server/documents/queue-load';
+import { db } from '#lib/server/db/index.ts';
+import {
+	document,
+	documentLink,
+	documentText,
+	entity,
+	tagLink
+} from '#lib/server/db/schema/index.ts';
+import { saveUploadAndHash, saveUploadBytes, uploadSize } from '#lib/server/system/files.ts';
+import { readDocumentsScreen } from '#lib/server/documents/screen.ts';
+import { archiveFacts, shelfFacts } from '#lib/server/documents/shelf-tiles.ts';
+import { createCard } from '#lib/server/documents/cards.ts';
+import { loadQueue } from '#lib/server/documents/queue-load.ts';
 import {
 	assignToTaxYear,
 	clearResidenceDeclaration,
@@ -29,18 +35,18 @@ import {
 	splitResidenceYear,
 	type TaxYearsPayload,
 	setTaxFilingExpected
-} from '$lib/server/documents/tax-years';
+} from '#lib/server/documents/tax-years.ts';
 import {
 	dossierMissing,
 	lanesForDocument,
 	loadDossier,
 	type DossierPayload
-} from '$lib/server/documents/dossier-load';
+} from '#lib/server/documents/dossier-load.ts';
 import {
 	acceptProposal,
 	dismissProposal,
 	loadProposals
-} from '$lib/server/organisations/proposals-load';
+} from '#lib/server/organisations/proposals-load.ts';
 import {
 	addEngagement,
 	addOrganisation,
@@ -54,39 +60,39 @@ import {
 	setOrganisationEmoji,
 	setOrganisationKind,
 	updateEngagement
-} from '$lib/server/organisations/mutations';
+} from '#lib/server/organisations/mutations.ts';
 import {
 	coverageAccountCount,
 	gapsAcrossYears,
 	loadCoverage
-} from '$lib/server/statements/coverage-load';
-import { firstOfMonth, lastOfMonth } from '$lib/statements/coverage';
+} from '#lib/server/statements/coverage-load.ts';
+import { firstOfMonth, lastOfMonth } from '#lib/statements/coverage.ts';
 import {
 	assignLane,
 	autoAssignLane,
 	createDocument,
 	replaceDocumentFile
-} from '$lib/server/documents/mutations';
+} from '#lib/server/documents/mutations.ts';
 import {
 	identityNumbersFor,
 	readIdentityFields,
 	readIdentityNumbers,
 	replaceIdentityNumbers,
 	upsertIdentity
-} from '$lib/server/documents/identity';
+} from '#lib/server/documents/identity.ts';
 import {
 	removeDocument,
 	salaryGuardedDocuments,
 	SALARY_ENTRY_REFUSAL
-} from '$lib/server/documents/lifecycle';
+} from '#lib/server/documents/lifecycle.ts';
 import {
 	addDocumentType,
 	asDocumentType,
 	documentTypeKeys,
 	listDocumentTypes,
 	removeDocumentType
-} from '$lib/server/documents/types';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
+} from '#lib/server/documents/types.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
 import {
 	addShelf,
 	listShelves,
@@ -98,7 +104,7 @@ import {
 	shelfTypesByKey,
 	systemShelfId,
 	type ShelfRow
-} from '$lib/server/documents/shelves';
+} from '#lib/server/documents/shelves.ts';
 import {
 	addSubject,
 	archiveSubject,
@@ -106,7 +112,7 @@ import {
 	renameSubject,
 	setSubjectEmoji,
 	unarchiveSubject
-} from '$lib/server/documents/subjects';
+} from '#lib/server/documents/subjects.ts';
 import {
 	attachDocument,
 	documentTargetSpec,
@@ -117,21 +123,21 @@ import {
 	pickableTargetsForShelf,
 	type DocumentTargetKind,
 	type TargetRow
-} from '$lib/server/documents/targets';
-import { linkDiff } from '$lib/documents/links';
-import { coversPeriod, periodLabel } from '$lib/documents/view';
-import { foldCountry, isCountryCode } from '$lib/countries';
-import { deleteTag, upsertTag } from '$lib/server/tags';
-import { loadTagsScreen } from '$lib/server/tags/screen';
+} from '#lib/server/documents/targets.ts';
+import { linkDiff } from '#lib/documents/links.ts';
+import { coversPeriod, periodLabel } from '#lib/documents/view.ts';
+import { foldCountry, isCountryCode } from '#lib/countries.ts';
+import { deleteTag, upsertTag } from '#lib/server/tags/index.ts';
+import { loadTagsScreen } from '#lib/server/tags/screen.ts';
 import {
 	archiveScopePredicate,
 	assertDocumentExists,
 	existingDocumentIds,
 	NO_SUCH_DOCUMENT
-} from '$lib/server/documents/visibility';
-import { searchDocuments } from '$lib/server/documents/search';
-import { enqueueExtraction } from '$lib/server/documents/extract/queue';
-import { runCpuQueue } from '$lib/server/jobs';
+} from '#lib/server/documents/visibility.ts';
+import { searchDocuments } from '#lib/server/documents/search.ts';
+import { enqueueExtraction } from '#lib/server/documents/extract/queue.ts';
+import { runCpuQueue } from '#lib/server/jobs/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

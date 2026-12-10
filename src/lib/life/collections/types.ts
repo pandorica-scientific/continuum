@@ -3,7 +3,7 @@
  * The type chips above the bottle grid. Derived from the rows that exist,
  * never from the enum — a chip for an empty type would filter to nothing.
  */
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 /** How many chips stay on the row before the rest collapse behind `+n`. */
 export const CHIPS_SHOWN = 4;

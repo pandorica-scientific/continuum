@@ -17,8 +17,8 @@ import {
 	turnCorners,
 	turnEdges,
 	type CV
-} from '$lib/scan/core/index';
-import type { Frame, Line, Outline, PageMode, Rotation } from '$lib/scan/core/types';
+} from '#lib/scan/core/index.ts';
+import type { Frame, Line, Outline, PageMode, Rotation } from '#lib/scan/core/types.ts';
 import type { DetectRequest, OriginalRequest, RenderRequest } from '../protocol';
 import { decodeToFrame, downscaleFrame, encodeFrame } from './codec';
 

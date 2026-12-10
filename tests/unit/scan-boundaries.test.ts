@@ -7,7 +7,7 @@ import { join } from 'node:path';
 // `Segmented`, app.css tokens) but never the domain, server, db, form actions,
 // or SvelteKit's app modules.
 const ROOT = join('src', 'lib', 'scan');
-const FOREIGN = /from\s+['"](\$lib\/(server|actions|db|stores)|\$app\/|\$env\/)/;
+const FOREIGN = /from\s+['"](#lib\/(server|actions|db|stores)|\$app\/|\$env\/)/;
 
 // Comments are prose, not dependencies — strip them so a file merely
 // mentioning a forbidden name isn't flagged.
@@ -73,7 +73,7 @@ describe('the scan engine', () => {
 		const unused = ['core', 'client'].filter(
 			(half) =>
 				readdirSync(join(ROOT, half)).includes('index.ts') &&
-				!text.includes(`$lib/scan/${half}'`) &&
+				!text.includes(`#lib/scan/${half}/index.ts'`) &&
 				!text.includes(`${half}/index`)
 		);
 		expect(unused, 'delete these, or import the half through them').toEqual([]);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BIRTH_YEAR_ERROR, EARLIEST_BIRTH_YEAR, initialsFor, parseBirthYear } from '$lib/people';
+import { BIRTH_YEAR_ERROR, EARLIEST_BIRTH_YEAR, initialsFor, parseBirthYear } from '#lib/people.ts';
 
 const now = new Date('2026-08-14T12:00:00Z');
 

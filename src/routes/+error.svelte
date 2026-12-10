@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { page } from '$app/state';
-	import ErrorScreen from '$lib/components/ErrorScreen.svelte';
+	import ErrorScreen from '#lib/components/ErrorScreen.svelte';
 </script>
 
 <svelte:head>

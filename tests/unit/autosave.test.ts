@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createSerializedAutosave } from '$lib/actions/autosave';
+import { createSerializedAutosave } from '#lib/actions/autosave.ts';
 
 describe('createSerializedAutosave', () => {
 	it('serializes in-app saves so a later snapshot cannot overtake an earlier write', async () => {

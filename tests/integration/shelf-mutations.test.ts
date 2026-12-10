@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { count, eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { shelf } from '$lib/server/db/schema';
+import { shelf } from '#lib/server/db/schema/index.ts';
 import {
 	addShelf,
 	documentsOnShelf,
@@ -12,7 +12,7 @@ import {
 	reorderShelves,
 	shelfIdByKey,
 	systemShelfId
-} from '$lib/server/documents/shelves';
+} from '#lib/server/documents/shelves.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
 

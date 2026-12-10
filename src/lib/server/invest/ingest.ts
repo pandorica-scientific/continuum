@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { desc, eq, sql } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	brokerImportState,
 	brokerOperation,
 	brokerPosition,
 	holding,
 	portfolioSnapshot
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import { brokerAdapters, detectBroker, type BrokerReport } from './adapter';
 import './xtb'; // adapters register themselves on import
 

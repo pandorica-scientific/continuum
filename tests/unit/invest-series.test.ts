@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { seriesFor } from '$lib/invest/series';
-import { markedTail } from '$lib/server/invest/series';
+import { seriesFor } from '#lib/invest/series.ts';
+import { markedTail } from '#lib/server/invest/series.ts';
 
 describe('holding colours', () => {
 	it('gives each holding one colour, in list order, and repeats after the palette', () => {

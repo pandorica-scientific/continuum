@@ -10,8 +10,8 @@
  * that is not there.
  */
 import { eq, inArray, sql, type SQL } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { document, documentLink, subject } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { document, documentLink, subject } from '#lib/server/db/schema/index.ts';
 
 /** The sentence a document that is not there gets, here rather than per caller. */
 export const NO_SUCH_DOCUMENT = 'That document is not there.';

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { rowId } from '../row-id';
-import { document, documentLink, salaryEntry } from '$lib/server/db/schema';
+import { document, documentLink, salaryEntry } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
-import { latestSalaryByPerson, loadSalaryHistory } from '$lib/server/salary';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import { latestSalaryByPerson, loadSalaryHistory } from '#lib/server/salary/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
 let harness: Harness;
 let testDb: TestDb;

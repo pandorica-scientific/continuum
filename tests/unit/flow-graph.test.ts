@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { depthFor, flowGraph, KEPT_COLOR, type FlowGraphInput } from '$lib/charts/flow-graph';
+import { depthFor, flowGraph, KEPT_COLOR, type FlowGraphInput } from '#lib/charts/flow-graph.ts';
 
 const flow: FlowGraphInput = {
 	sources: [

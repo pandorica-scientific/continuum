@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ENTITY_KINDS, ENUM_COLUMNS } from '$lib/enums';
-import { SHELF_SEED_ROWS } from '$lib/server/db/schema/documents';
-import { assertSchemaIsCurrent } from '$lib/server/db/migrate';
+import { ENTITY_KINDS, ENUM_COLUMNS } from '#lib/enums.ts';
+import { SHELF_SEED_ROWS } from '#lib/server/db/schema/documents.ts';
+import { assertSchemaIsCurrent } from '#lib/server/db/migrate.ts';
 import { rowId } from '../row-id';
 import { ALL_MIGRATIONS, migrationFiles, startPostgres, type Harness } from './harness';
 

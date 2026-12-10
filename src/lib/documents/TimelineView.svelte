@@ -19,28 +19,28 @@
 	// shelf already had; the tax half is the tax-year payload. What is new is that
 	// they are on one screen, in one colour scheme, keyed by country.
 	import { enhance } from '$app/forms';
-	import Icon from '$lib/components/Icon.svelte';
-	import { countryName, countryOptions, flagEmoji } from '$lib/countries';
-	import { countryHues } from '$lib/tax-hues';
+	import Icon from '#lib/components/Icon.svelte';
+	import { countryName, countryOptions, flagEmoji } from '#lib/countries.ts';
+	import { countryHues } from '#lib/tax-hues.ts';
 	import {
 		householdResidence,
 		type HouseholdResidence,
 		type ResidenceEvidence
-	} from '$lib/tax-residence';
-	import { submitAction } from '$lib/actions/result';
+	} from '#lib/tax-residence.ts';
+	import { submitAction } from '#lib/actions/result.ts';
 	import {
 		cardPaper,
 		paperCount,
 		returnKindWords,
 		STATE_WORDS,
 		yearsOf
-	} from '$lib/documents/tax-years';
-	import { MONTHS } from '$lib/documents/dossier-cells';
-	import { INCOME_KINDS } from '$lib/documents/templates';
-	import EmploymentRecord from '$lib/documents/EmploymentRecord.svelte';
-	import ObligationPanel from '$lib/documents/ObligationPanel.svelte';
-	import type { DossierCard, DossierPayload } from '$lib/server/documents/dossier-load';
-	import type { TaxYearCardPayload, TaxYearsPayload } from '$lib/server/documents/tax-years';
+	} from '#lib/documents/tax-years.ts';
+	import { MONTHS } from '#lib/documents/dossier-cells.ts';
+	import { INCOME_KINDS } from '#lib/documents/templates.ts';
+	import EmploymentRecord from '#lib/documents/EmploymentRecord.svelte';
+	import ObligationPanel from '#lib/documents/ObligationPanel.svelte';
+	import type { DossierCard, DossierPayload } from '#lib/server/documents/dossier-load.ts';
+	import type { TaxYearCardPayload, TaxYearsPayload } from '#lib/server/documents/tax-years.ts';
 
 	let {
 		dossier,
@@ -399,9 +399,9 @@
 	     a missing return look like nothing is missing. -->
 	<p class="quiet unplaced">
 		No country yet for
-		{#each years.unplacedOrganisations as org, i (org.id)}{i > 0 ? ', ' : ''}<strong
-				>{org.name}</strong
-			>{/each}
+		{#each years.unplacedOrganisations as org, i (org.id)}{i > 0 ? ', ' : ''}<strong>
+				{org.name}
+			</strong>{/each}
 		— open its row below and set the country there. Until it has one it raises no tax year at all, which
 		is a quieter failure than a year in the wrong country.
 	</p>
@@ -569,13 +569,13 @@
 					</span>
 					<span class="tiers">
 						<span class="quiet">Every year stands on its own evidence — nothing carries over:</span>
-						<span class="tier"
-							><span class="swatch solid" aria-hidden="true"></span>a filed statement</span
-						>
+						<span class="tier">
+							<span class="swatch solid" aria-hidden="true"></span>a filed statement
+						</span>
 						<span class="quiet" aria-hidden="true">→</span>
-						<span class="tier"
-							><span class="swatch dashed" aria-hidden="true"></span>where you worked</span
-						>
+						<span class="tier">
+							<span class="swatch dashed" aria-hidden="true"></span>where you worked
+						</span>
 						<span class="quiet" aria-hidden="true">→</span>
 						<span class="tier">
 							<span class="swatch dotted" aria-hidden="true"></span>
@@ -754,9 +754,9 @@
 {#snippet plainRow(card: DossierCard)}
 	<div class="plain">
 		{@render chevron(card)}
-		<span class="tile" style:--hue="var({hueFor(card.country)})" aria-hidden="true"
-			>{card.emoji}</span
-		>
+		<span class="tile" style:--hue="var({hueFor(card.country)})" aria-hidden="true">
+			{card.emoji}
+		</span>
 		<span class="row-name">{card.name}</span>
 		{#if card.country}<span class="quiet">{countryName(card.country)}</span>{/if}
 		<span class="mono count quiet">{card.documentCount}</span>
@@ -884,7 +884,7 @@
 					</label>
 				</span>
 			{/if}
-			<button type="submit" class="btn small btn-primary">{replacing ? 'Replace' : 'Save'}</button>
+			<button type="submit" class="btn btn-primary">{replacing ? 'Replace' : 'Save'}</button>
 		</form>
 		{#if replacing}
 			<p class="quiet res-hint">
@@ -906,11 +906,11 @@
 				<span class="quiet">
 					{nameOf(said.personId)} · {countryName(said.country)}{said.span}
 				</span>
-				<button type="submit" class="btn small">Withdraw</button>
+				<button type="submit" class="btn btn-sm">Withdraw</button>
 			</form>
 		{/each}
 		<div class="res-foot">
-			<button type="button" class="btn small" onclick={() => (declaring = null)}>Close</button>
+			<button type="button" class="btn btn-sm" onclick={() => (declaring = null)}>Close</button>
 		</div>
 	</div>
 {/snippet}
@@ -948,7 +948,7 @@
 		color: var(--red);
 		background: var(--red-tint);
 		border-radius: var(--radius-pill);
-		padding: 5px 11px;
+		padding: var(--space-2) var(--space-5);
 	}
 	.dot {
 		width: 6px;
@@ -1047,7 +1047,7 @@
 		background: var(--bd);
 	}
 	.group {
-		padding-left: 25px;
+		padding-left: var(--space-11);
 	}
 	.row-head {
 		display: flex;
@@ -1056,7 +1056,7 @@
 		min-width: 0;
 	}
 	.row-head.indent {
-		padding-left: 25px;
+		padding-left: var(--space-11);
 	}
 	.row-name {
 		font-size: var(--text-sm);
@@ -1216,7 +1216,7 @@
 		text-overflow: ellipsis;
 	}
 	.cell-note {
-		font-size: 9px;
+		font-size: var(--text-2xs);
 		color: var(--fg3);
 		white-space: nowrap;
 		overflow: hidden;
@@ -1253,7 +1253,7 @@
 		color: var(--yellow);
 		border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent);
 		border-radius: var(--radius-pill);
-		padding: 1px 7px;
+		padding: 1px var(--space-3);
 		flex: none;
 	}
 	.due {
@@ -1303,7 +1303,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--space-4);
-		margin-left: 25px;
+		margin-left: var(--space-11);
 		padding: var(--space-4) var(--space-5);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-md);
@@ -1379,7 +1379,7 @@
 		gap: var(--space-3);
 	}
 	.res-panel {
-		margin-left: 25px;
+		margin-left: var(--space-11);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-lg);
 		padding: var(--space-6) var(--space-7);

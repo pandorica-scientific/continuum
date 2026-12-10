@@ -19,8 +19,8 @@ import {
 	snapToLines,
 	worstCornerSkew,
 	type Segment
-} from '$lib/scan/core/lines';
-import type { Corners } from '$lib/scan/core/types';
+} from '#lib/scan/core/lines.ts';
+import type { Corners } from '#lib/scan/core/types.ts';
 
 const P = (x: number, y: number) => ({ x, y });
 

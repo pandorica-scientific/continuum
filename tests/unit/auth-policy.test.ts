@@ -6,7 +6,7 @@ import {
 	mayActFor,
 	requireAdmin,
 	type PolicyTarget
-} from '$lib/server/auth/policy';
+} from '#lib/server/auth/policy.ts';
 
 const admin = { id: 'a', role: 'admin' as const };
 const member = { id: 'c', role: 'member' as const };

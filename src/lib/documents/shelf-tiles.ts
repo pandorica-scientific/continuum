@@ -8,7 +8,7 @@
  * A figure takes a colour only when it is a task. `0 gaps` is the state the
  * archive is for, and a red nought is an alarm about nothing.
  */
-import type { Tile } from '$lib/components/tiles';
+import type { Tile } from '#lib/components/tiles.ts';
 import type { ShelfEngine } from './templates';
 
 export interface ShelfFacts {

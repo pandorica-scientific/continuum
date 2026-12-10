@@ -4,12 +4,12 @@
 	// created and rescheduled on Salary; this card handles what happens to the
 	// shares — settlement, sale, or a close typed by hand when no feed has one.
 	import { enhance } from '$app/forms';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import type { Column } from '$lib/components/data-table';
-	import type { Hue } from '$lib/ui/hue';
-	import type { EquityGrantRow, EquityTrancheRow } from '$lib/invest/equity-rows';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import type { Column } from '#lib/components/data-table.ts';
+	import type { Hue } from '#lib/ui/hue.ts';
+	import type { EquityGrantRow, EquityTrancheRow } from '#lib/invest/equity-rows.ts';
 
 	let { rows, unit }: { rows: EquityGrantRow[]; unit: string } = $props();
 	let open = $state<string | null>(null);
@@ -85,9 +85,9 @@
 					<form method="POST" action="/investments?/setPrice" use:enhance class="wide price-prompt">
 						<input type="hidden" name="ticker" value={r.ticker} />
 						<input type="hidden" name="currency" value={r.currency} />
-						<span class="quiet"
-							>{r.priceDay ? `Last price ${r.priceDay}` : 'No price yet'} · type today's close</span
-						>
+						<span class="quiet">
+							{r.priceDay ? `Last price ${r.priceDay}` : 'No price yet'} · type today's close
+						</span>
 						<input
 							name="close"
 							inputmode="decimal"
@@ -105,8 +105,9 @@
 								<div class="tranche">
 									<span class="mono">{t.vestsOn}</span>
 									<span class="mono">{t.units} units</span>
-									<Pill hue={STATE_HUE[t.state]}>{t.state}{t.onPayslip ? ' · on payslip' : ''}</Pill
-									>
+									<Pill hue={STATE_HUE[t.state]}>
+										{t.state}{t.onPayslip ? ' · on payslip' : ''}
+									</Pill>
 									{#if t.delivered !== null}
 										<span class="muted">{t.delivered} delivered · {t.withheld} withheld</span>
 									{/if}
@@ -121,21 +122,24 @@
 													type="button"
 													class="btn"
 													onclick={() => (settling = settling === t.id ? null : t.id)}
-													>Record settlement</button
 												>
+													Record settlement
+												</button>
 											{/if}
 											<button
 												type="button"
 												class="btn"
 												onclick={() => (moving = moving === t.id ? null : t.id)}
-												>Moved to broker</button
 											>
+												Moved to broker
+											</button>
 											<button
 												type="button"
 												class="btn"
 												onclick={() => (selling = selling === t.id ? null : t.id)}
-												>Record sale</button
 											>
+												Record sale
+											</button>
 										</span>
 									{/if}
 								</div>
@@ -168,18 +172,18 @@
 											aria-label="Units withheld for tax"
 											value="0"
 										/>
-										<label class="check"
-											><input type="checkbox" name="onPayslip" /> on payslip</label
-										>
+										<label class="check">
+											<input type="checkbox" name="onPayslip" /> on payslip
+										</label>
 										<button type="submit" class="btn btn-primary">Save</button>
 									</form>
 								{/if}
 								{#if moving === t.id}
 									<form method="POST" action="/salary?/recordMove" use:enhance class="inline-form">
 										<input type="hidden" name="trancheId" value={t.id} />
-										<span class="quiet"
-											>Still yours — the broker's report counts them from now on.</span
-										>
+										<span class="quiet">
+											Still yours — the broker's report counts them from now on.
+										</span>
 										<input
 											name="movedUnits"
 											inputmode="decimal"

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { person } from '$lib/server/db/schema';
-import { normaliseTaxView } from '$lib/tax';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { getBaseCurrency } from '$lib/server/settings';
+import { db } from '#lib/server/db/index.ts';
+import { person } from '#lib/server/db/schema/index.ts';
+import { normaliseTaxView } from '#lib/tax.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -37,5 +37,5 @@ export const PUT: RequestHandler = async ({ request, locals }) => {
 	await db.update(person).set({ taxView: prefs }).where(eq(person.id, locals.person.id));
 
 	// Return the stored value so the screen can correct itself if it posted something invalid.
-	return json(prefs);
+	return Response.json(prefs);
 };

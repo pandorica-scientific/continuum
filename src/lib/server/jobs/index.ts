@@ -9,8 +9,8 @@
  * is what guarantees a handler exists by the time a job is claimed.
  */
 import { registerHandler } from './dispatcher';
-import { runImportJob } from '$lib/server/import/queue';
-import { extractDocumentText } from '$lib/server/documents/extract';
+import { runImportJob } from '#lib/server/import/queue.ts';
+import { extractDocumentText } from '#lib/server/documents/extract/index.ts';
 
 registerHandler('import', runImportJob);
 

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
-import { disableOpenMode, enableOpenMode, isOpenMode } from '$lib/server/auth/open-mode';
-import { hashPassword } from '$lib/server/auth';
+import { disableOpenMode, enableOpenMode, isOpenMode } from '#lib/server/auth/open-mode.ts';
+import { hashPassword } from '#lib/server/auth/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

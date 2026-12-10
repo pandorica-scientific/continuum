@@ -23,7 +23,7 @@
  * belongs where it can be read, not in five conditions across two components.
  */
 export const INCOME_KINDS: ReadonlySet<string> = new Set(['employer', 'broker']);
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 export type ShelfTemplate = EnumValue<'shelf.template'>;
 export type ShelfUnit = EnumValue<'shelf.unit'>;

@@ -4,8 +4,8 @@
 // rather than per-person, which is why they are environment variables and not
 // rows in `setting` — there is no sensible per-household-member answer.
 
-import { env } from '$env/dynamic/private';
-import { DEFAULT_ENROLLMENT_LINK_DAYS, DEFAULT_PASSWORD_MIN_LENGTH } from '$lib/password-policy';
+import { ENROLLMENT_LINK_DAYS, PASSWORD_MIN_LENGTH } from '$app/env/private';
+import { DEFAULT_ENROLLMENT_LINK_DAYS, DEFAULT_PASSWORD_MIN_LENGTH } from '#lib/password-policy.ts';
 
 /** A positive whole number from the environment, or the default when it is not. */
 function positiveInt(raw: string | undefined, fallback: number): number {
@@ -15,9 +15,9 @@ function positiveInt(raw: string | undefined, fallback: number): number {
 }
 
 export function passwordMinLength(): number {
-	return positiveInt(env.PASSWORD_MIN_LENGTH, DEFAULT_PASSWORD_MIN_LENGTH);
+	return positiveInt(PASSWORD_MIN_LENGTH, DEFAULT_PASSWORD_MIN_LENGTH);
 }
 
 export function enrollmentLinkDays(): number {
-	return positiveInt(env.ENROLLMENT_LINK_DAYS, DEFAULT_ENROLLMENT_LINK_DAYS);
+	return positiveInt(ENROLLMENT_LINK_DAYS, DEFAULT_ENROLLMENT_LINK_DAYS);
 }

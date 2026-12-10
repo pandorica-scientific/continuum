@@ -6,8 +6,8 @@
  * has been arriving. A lane counts from the second, a card names the first.
  */
 import { asc, eq } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { engagement } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { engagement } from '#lib/server/db/schema/index.ts';
 
 export interface EngagementRow {
 	id: string;

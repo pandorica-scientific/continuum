@@ -12,7 +12,7 @@
  *
  * Names: English, Czech, Polish, German and Spanish, plus every abbreviation a
  * lab is known to print. A name does not have to be here to be matched —
- * `$lib/health/names` also accepts a shortened form whose words are prefixes of
+ * `#lib/health/names.ts` also accepts a shortened form whose words are prefixes of
  * a name's words ("Chol. celk." for "Cholesterol celkový") and a one-letter
  * slip in a long name — so the aliases are the spellings those rules cannot
  * reach: the acronyms, and names that are a different word altogether.

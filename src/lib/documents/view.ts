@@ -8,8 +8,8 @@
  * functions with a test each, and the component that uses them is thin enough
  * to verify by looking at it.
  */
-import { daysBetween } from '$lib/dates';
-import { flagEmoji } from '$lib/countries';
+import { daysBetween } from '#lib/dates.ts';
+import { flagEmoji } from '#lib/countries.ts';
 
 /**
  * How an expiry reads on a row.

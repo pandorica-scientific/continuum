@@ -5,7 +5,7 @@ import {
 	ceilingFor,
 	salaryBarSegments,
 	type SerialisedSalaryYear
-} from '$lib/charts/salary-chart-geometry';
+} from '#lib/charts/salary-chart-geometry.ts';
 
 /**
  * Tests only what a salary bar's segments mean; drawing geometry (stacking,

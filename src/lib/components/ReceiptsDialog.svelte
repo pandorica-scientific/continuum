@@ -3,10 +3,10 @@
 	// The candidates fetch stays in the page (tied to which row is open there);
 	// this dialog only renders the resulting props.
 	import { enhance } from '$app/forms';
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import type { AboutDocument, CandidateDocument } from '$lib/server/documents/targets';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import type { AboutDocument, CandidateDocument } from '#lib/server/documents/targets.ts';
 
 	let {
 		transaction,

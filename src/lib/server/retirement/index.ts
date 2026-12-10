@@ -4,7 +4,7 @@
 // the Overview panel don't drift on their own copies of a 40-year amortisation.
 
 import { asc, desc } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	account,
 	loan,
@@ -13,15 +13,15 @@ import {
 	portfolioSnapshot,
 	property,
 	tenancy
-} from '$lib/server/db/schema';
-import { monthlyHistory } from '$lib/server/cashflow';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { amortise } from '$lib/loans/amortise';
-import { DAY_COUNTS, type DayCount } from '$lib/loans';
-import { anchorMonthFor } from '$lib/loans/simulate';
-import { activeTenanciesByProperty } from '$lib/property/tenancy';
-import { toMajor } from '$lib/money';
-import type { RetireInputs } from '$lib/retire';
+} from '#lib/server/db/schema/index.ts';
+import { monthlyHistory } from '#lib/server/cashflow/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { amortise } from '#lib/loans/amortise.ts';
+import { DAY_COUNTS, type DayCount } from '#lib/loans/index.ts';
+import { anchorMonthFor } from '#lib/loans/simulate.ts';
+import { activeTenanciesByProperty } from '#lib/property/tenancy.ts';
+import { toMajor } from '#lib/money.ts';
+import type { RetireInputs } from '#lib/retire.ts';
 
 /** How many years ahead the projection samples mortgage balances. */
 const HORIZON = 40;

@@ -10,7 +10,7 @@
 	 * been to Prague is having been to Czechia; New York is not the whole US.
 	 */
 	import { geoCentroid, geoMercator, geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo';
-	import { FOIL } from '$lib/life/map/materials';
+	import { FOIL } from '#lib/life/map/materials.ts';
 	import type { Geometry } from 'geojson';
 
 	interface Loaded {
@@ -230,7 +230,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-7);
-		padding: 14px 16px;
+		padding: var(--space-7) var(--space-8);
 	}
 	header {
 		display: flex;

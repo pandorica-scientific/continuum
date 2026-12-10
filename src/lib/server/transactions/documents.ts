@@ -10,9 +10,16 @@
  */
 
 import { eq, inArray } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { document, documentLink, documentType, shelf, tag, tagLink } from '$lib/server/db/schema';
-import type { AboutDocument } from '$lib/server/documents/targets';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	document,
+	documentLink,
+	documentType,
+	shelf,
+	tag,
+	tagLink
+} from '#lib/server/db/schema/index.ts';
+import type { AboutDocument } from '#lib/server/documents/targets.ts';
 
 /**
  * Attachments for a page of transactions, in one query, keyed by row id.

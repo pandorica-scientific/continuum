@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { db, type Queryable } from '$lib/server/db';
-import { currencyRate } from '$lib/server/db/schema';
-import { minorDigits } from '$lib/money';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { currencyRate } from '#lib/server/db/schema/index.ts';
+import { minorDigits } from '#lib/money.ts';
 
 /** All known rates, newest first per code: code → [{day, czkPerUnit}]. */
 export type RateTable = Map<string, { day: string; rate: number }[]>;

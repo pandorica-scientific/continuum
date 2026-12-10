@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { eq } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { bank, category, categoryGroup, rule } from '$lib/server/db/schema';
-import { CATEGORY_GROUP_SEED, CATEGORY_SEED } from '$lib/categories';
-import { BANK_SEED } from '$lib/banks';
-import { DEFAULT_RULE_PRIOR, normalise, type RowLike, type ValueCondition } from '$lib/rules/match';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { bank, category, categoryGroup, rule } from '#lib/server/db/schema/index.ts';
+import { CATEGORY_GROUP_SEED, CATEGORY_SEED } from '#lib/categories.ts';
+import { BANK_SEED } from '#lib/banks.ts';
+import {
+	DEFAULT_RULE_PRIOR,
+	normalise,
+	type RowLike,
+	type ValueCondition
+} from '#lib/rules/match.ts';
 
 // Re-exported: normalise lives in the pure rules module so matching has no
 // server dependency, but importers here still expect it from this module.

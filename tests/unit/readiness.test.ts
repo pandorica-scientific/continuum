@@ -14,7 +14,7 @@ import {
 	passportStatus,
 	readinessWord,
 	worstOf
-} from '$lib/life/readiness';
+} from '#lib/life/readiness.ts';
 
 describe('adding months to a day', () => {
 	it('lands on the same day of the month', () => {

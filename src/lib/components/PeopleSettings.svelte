@@ -1,8 +1,8 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { DEFAULT_ENROLLMENT_LINK_DAYS, daysPhrase } from '$lib/password-policy';
-	import { countryName, countryOptions } from '$lib/countries';
+	import { DEFAULT_ENROLLMENT_LINK_DAYS, daysPhrase } from '#lib/password-policy.ts';
+	import { countryName, countryOptions } from '#lib/countries.ts';
 
 	// Everything past the name is null for a non-admin — the server withholds it.
 	interface PersonRow {
@@ -170,7 +170,7 @@
 		align-items: center;
 		flex-wrap: wrap;
 		gap: var(--space-4) var(--space-6);
-		padding: 11px 0;
+		padding: var(--space-5) 0;
 		border-top: 1px solid var(--bd);
 	}
 	.person-row:first-child {
@@ -213,7 +213,7 @@
 		font-size: var(--text-xs);
 		background: var(--card2);
 		border-radius: var(--radius-xs);
-		padding: 1px 5px;
+		padding: 1px var(--space-2);
 		/* A long address or a compose command should wrap inside the card rather
 		   than push it wider on a phone. */
 		overflow-wrap: anywhere;
@@ -231,7 +231,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) 90px minmax(0, 1fr) auto;
 		gap: var(--space-3);
-		padding-top: 11px;
+		padding-top: var(--space-5);
 	}
 	@media (max-width: 640px) {
 		.add-form {
@@ -242,8 +242,8 @@
 		display: block;
 		word-break: break-all;
 		font-size: var(--text-sm);
-		margin-top: 8px;
-		padding: 9px 11px;
+		margin-top: var(--space-4);
+		padding: var(--space-4) var(--space-5);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-md);
 		background: var(--card2);

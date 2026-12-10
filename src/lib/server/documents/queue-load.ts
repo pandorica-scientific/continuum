@@ -8,14 +8,14 @@
  * the lane decides what type the paper probably is.
  */
 import { asc, eq } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { document, documentIdentity, shelf } from '$lib/server/db/schema';
-import { daysBetween } from '$lib/dates';
-import { templateEngine, unitMakesCards, type ShelfEngine } from '$lib/documents/templates';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { document, documentIdentity, shelf } from '#lib/server/db/schema/index.ts';
+import { daysBetween } from '#lib/dates.ts';
+import { templateEngine, unitMakesCards, type ShelfEngine } from '#lib/documents/templates.ts';
 import { listShelves, shelfTypesByKey, type ShelfRow } from './shelves';
-import { lanesFor } from '$lib/server/organisations/mutations';
+import { lanesFor } from '#lib/server/organisations/mutations.ts';
 import { cardsFor } from './dossier-load';
-import { loadProposals } from '$lib/server/organisations/proposals-load';
+import { loadProposals } from '#lib/server/organisations/proposals-load.ts';
 import { identityNumbersFor, type IdentityFields, type IdentityNumber } from './identity';
 
 export interface QueueDocument {

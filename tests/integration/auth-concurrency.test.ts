@@ -1,18 +1,18 @@
 import { rowId } from '../row-id';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import {
 	claimInitialSetup,
 	createSessionAtGeneration,
 	initialSetupPeopleLimitError,
 	runInitialSetup,
 	revokeAuthenticationGeneration
-} from '$lib/server/auth/generation';
-import { completeEnrollment } from '$lib/server/auth/enrollment';
-import { pruneExpiredSessions, validateSession } from '$lib/server/auth';
-import { verifyToken } from '$lib/server/api/tokens';
-import { hashToken } from '$lib/server/auth/token-hash';
+} from '#lib/server/auth/generation.ts';
+import { completeEnrollment } from '#lib/server/auth/enrollment.ts';
+import { pruneExpiredSessions, validateSession } from '#lib/server/auth/index.ts';
+import { verifyToken } from '#lib/server/api/tokens.ts';
+import { hashToken } from '#lib/server/auth/token-hash.ts';
 import type { Cookies } from '@sveltejs/kit';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
@@ -27,7 +27,10 @@ function testCookies(): Cookies {
 		getAll: () => [...values].map(([name, value]) => ({ name, value })),
 		set: (name: string, value: string) => values.set(name, value),
 		delete: (name: string) => values.delete(name),
-		serialize: () => ''
+		serialize: () => '',
+		parse: () => {
+			throw new Error('not used by these tests');
+		}
 	} as Cookies;
 }
 

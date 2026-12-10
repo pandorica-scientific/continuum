@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { deleteRow, insertRows, listRows, updateRow } from '$lib/server/api/tables';
-import { ApiError } from '$lib/server/api/errors';
-import { createToken, setTokenAccess, setTokenAreas, verifyToken } from '$lib/server/api/tokens';
-import { hashToken } from '$lib/server/auth/token-hash';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { deleteRow, insertRows, listRows, updateRow } from '#lib/server/api/tables.ts';
+import { ApiError } from '#lib/server/api/errors.ts';
+import { createToken, setTokenAccess, setTokenAreas, verifyToken } from '#lib/server/api/tokens.ts';
+import { hashToken } from '#lib/server/auth/token-hash.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makeDocumentLink, makePerson, makeTransaction } from './fixtures';
 

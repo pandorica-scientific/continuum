@@ -18,7 +18,7 @@
  * package through `require` returns in 88 ms and initialises in 158 ms.
  */
 import { createRequire } from 'node:module';
-import type { CV } from '$lib/scan/core/index';
+import type { CV } from '#lib/scan/core/index.ts';
 import type { ScanRequest } from '../protocol';
 import { runDetect, runOriginal, runRender } from './pipeline';
 

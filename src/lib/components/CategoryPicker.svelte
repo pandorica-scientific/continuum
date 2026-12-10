@@ -1,5 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	import { tick, untrack } from 'svelte';
 
 	// Replaces a native <select> only to control where its list opens (a native
@@ -253,7 +254,7 @@
 		onclick={() => (open ? hide() : show())}
 	>
 		<span class="label">{chosen ? chosen.name : placeholder}</span>
-		<span class="caret" aria-hidden="true">▾</span>
+		<span class="caret" aria-hidden="true"><Icon name="chevronDown" size={14} /></span>
 	</button>
 
 	{#if open}
@@ -338,7 +339,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-md);
-		padding: 0 11px;
+		padding: 0 var(--space-5);
 		font: inherit;
 		font-size: var(--text-md);
 		cursor: pointer;
@@ -353,6 +354,7 @@
 		white-space: nowrap;
 	}
 	.caret {
+		display: inline-flex;
 		color: var(--fg3);
 		flex: 0 0 auto;
 	}
@@ -407,7 +409,7 @@
 		color: var(--fg1);
 		font: inherit;
 		font-size: var(--text-md);
-		padding: var(--space-4) 11px;
+		padding: var(--space-4) var(--space-5);
 	}
 	.search:focus {
 		outline: none;

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
-import { asEnumValue, isEnumValue, type EnumValue } from '$lib/enums';
+import { asEnumValue, isEnumValue, type EnumValue } from '#lib/enums.ts';
 import { and, asc, eq, gt, inArray, isNull, lt, or } from 'drizzle-orm';
 
-import { PAYMENT_KINDS } from '$lib/loans';
-import { splitLoanPayment } from '$lib/loans/payment-split';
-import { parseAmountToMinor } from '$lib/money';
-import { addRatios, tryRatioFromPercent, type Ratio } from '$lib/property/finance';
-import { db, type Db } from '$lib/server/db';
+import { PAYMENT_KINDS } from '#lib/loans/index.ts';
+import { splitLoanPayment } from '#lib/loans/payment-split.ts';
+import { parseAmountToMinor } from '#lib/money.ts';
+import { addRatios, tryRatioFromPercent, type Ratio } from '#lib/property/finance.ts';
+import { db, type Db } from '#lib/server/db/index.ts';
 import {
 	loan,
 	loanEvent,
@@ -15,7 +15,7 @@ import {
 	loanProperty,
 	property,
 	transaction
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 
 type LoanMutationResult = { ok: true } | { ok: false; status: number; message: string };
 
@@ -300,7 +300,7 @@ export async function recordLinkedPayment(
 		const happenedOn = movement.valueOn ?? movement.bookedOn;
 
 		// What the statement did not say, worked out here rather than on every
-		// render. The five rules in `$lib/loans/payment-split` are unchanged and
+		// render. The five rules in `#lib/loans/payment-split.ts` are unchanged and
 		// still the only place that decides it; deciding it ONCE is what lets the
 		// register express the same two lines in SQL, where an amortisation
 		// schedule per row is not something a query can run. Null stays null: a

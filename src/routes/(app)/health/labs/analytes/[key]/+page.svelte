@@ -1,17 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import TrendChart from '$lib/health/TrendChart.svelte';
-	import FindingList from '$lib/health/FindingList.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import type { TrendMarker } from '$lib/health/trend';
-	import { FLAG_PILL, change, printedRange, printedValue, rangeLabel } from '$lib/health/view';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import TrendChart from '#lib/health/TrendChart.svelte';
+	import FindingList from '#lib/health/FindingList.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import type { TrendMarker } from '#lib/health/trend.ts';
+	import { FLAG_PILL, change, printedRange, printedValue, rangeLabel } from '#lib/health/view.ts';
 
 	let { data } = $props();
 
@@ -151,10 +151,10 @@
 			<p class="critical-note">
 				Critical-value lists put {a.name}
 				{data.critical.map((c) => c.text).join(' and ')}
-				<span class="quiet"
-					>— the levels at which laboratories phone a doctor; lists differ by country, patients and
-					method, so this is for orientation.</span
-				>
+				<span class="quiet">
+					— the levels at which laboratories phone a doctor; lists differ by country, patients and
+					method, so this is for orientation.
+				</span>
 			</p>
 		{/if}
 	</section>
@@ -171,8 +171,9 @@
 						{#each data.effects as e (e.medicine + e.generic)}
 							<li>
 								<strong>{e.medicine}</strong>
-								{#if e.medicine.toLowerCase() !== e.generic}<span class="quiet">({e.generic})</span
-									>{/if}
+								{#if e.medicine.toLowerCase() !== e.generic}<span class="quiet">
+										({e.generic})
+									</span>{/if}
 								— {e.how}
 							</li>
 						{/each}
@@ -201,9 +202,9 @@
 									{printedValue(p.value, a.decimals, p.comparator)}
 									<span class="quiet">{a.unit}</span>
 								</span>
-								<span class="mono quiet range"
-									>{rangeLabel(p.low, p.high, a.decimals, p.rangeSource)}</span
-								>
+								<span class="mono quiet range">
+									{rangeLabel(p.low, p.high, a.decimals, p.rangeSource)}
+								</span>
 								{#if p.flag && p.flag !== 'normal'}
 									<Pill hue={FLAG_PILL[p.flag].hue}>{FLAG_PILL[p.flag].label}</Pill>
 								{/if}
@@ -213,7 +214,7 @@
 					{/each}
 				</ul>
 				{#if data.series.length > READINGS_SHOWN}
-					<button class="more" type="button" onclick={() => (allReadings = !allReadings)}>
+					<button class="link-btn more" type="button" onclick={() => (allReadings = !allReadings)}>
 						{allReadings ? 'Show fewer' : `Show all ${data.series.length}`}
 					</button>
 				{/if}
@@ -232,24 +233,24 @@
 								<summary>
 									<span class="partner">
 										<span class="name">{p.name}</span>
-										<span class="quiet"
-											>{p.relation === 'positive' ? 'same way' : 'opposite way'}</span
-										>
+										<span class="quiet">
+											{p.relation === 'positive' ? 'same way' : 'opposite way'}
+										</span>
 									</span>
 									{#if p.latest}
 										<span class="mono latest">
 											{p.latest.text}
 											<span class="quiet">{p.latest.unit}</span>
 										</span>
-										{#if p.latest.side}<Pill hue={FLAG_PILL[p.latest.side].hue}
-												>{FLAG_PILL[p.latest.side].label}</Pill
-											>{/if}
+										{#if p.latest.side}<Pill hue={FLAG_PILL[p.latest.side].hue}>
+												{FLAG_PILL[p.latest.side].label}
+											</Pill>{/if}
 									{:else}
 										<span class="quiet">not measured</span>
 									{/if}
-									<span class="chevron" aria-hidden="true"
-										><Icon name="chevronDown" size={14} /></span
-									>
+									<span class="chevron" aria-hidden="true">
+										<Icon name="chevronDown" size={14} />
+									</span>
 								</summary>
 								<p class="why">
 									{p.why}
@@ -288,9 +289,9 @@
 					<ul class="quiet">
 						{#each data.reference.sources as source (source)}
 							<li>
-								{#if source.startsWith('http')}<a href={source} rel="noreferrer" target="_blank"
-										>{source}</a
-									>{:else}{source}{/if}
+								{#if source.startsWith('http')}<a href={source} rel="noreferrer" target="_blank">
+										{source}
+									</a>{:else}{source}{/if}
 							</li>
 						{/each}
 					</ul>
@@ -451,13 +452,6 @@
 	}
 	.more {
 		justify-self: start;
-		background: none;
-		border: none;
-		padding: 0;
-		color: var(--blue);
-		font: inherit;
-		font-size: var(--text-sm);
-		cursor: pointer;
 	}
 	.readings {
 		list-style: none;

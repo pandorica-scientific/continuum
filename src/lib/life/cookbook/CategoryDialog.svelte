@@ -6,12 +6,12 @@
 	 * edit screen would be the same fields with a different title.
 	 */
 	import { enhance } from '$app/forms';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import EmojiPicker from '$lib/components/EmojiPicker.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import { DISH_EMOJI } from '$lib/life/cookbook/emoji';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import EmojiPicker from '#lib/components/EmojiPicker.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import { DISH_EMOJI } from '#lib/life/cookbook/emoji.ts';
 
 	interface Existing {
 		id: string;
@@ -120,7 +120,7 @@
 							Nothing stands here
 						{/if}
 					</span>
-					<button class="btn danger" type="submit" disabled={category.count > 0}>
+					<button class="btn btn-danger" type="submit" disabled={category.count > 0}>
 						Take the shelf away
 					</button>
 				</form>
@@ -169,13 +169,7 @@
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
-	.danger {
-		color: var(--red);
-	}
-	.danger:hover:not(:disabled) {
-		border-color: color-mix(in srgb, var(--red) 55%, transparent);
-	}
 	.more button:disabled {
-		opacity: 0.4;
+		opacity: 0.45;
 	}
 </style>

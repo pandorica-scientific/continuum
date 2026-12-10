@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { retModel, RETIRE_DEFAULTS, type RetireInputs } from '$lib/retire';
+import { retModel, RETIRE_DEFAULTS, type RetireInputs } from '#lib/retire.ts';
 
 const INPUTS: RetireInputs = {
 	liquid: 2_593_900, // cash + portfolio

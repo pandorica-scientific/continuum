@@ -50,9 +50,9 @@ describe('globToRegExp', () => {
 
 describe('parseTestFile', () => {
 	it('collects the module specifiers a test imports', () => {
-		const source = `import { a } from '$lib/server/salary';
+		const source = `import { a } from '#lib/server/salary/index.ts';
 import { b } from './harness';`;
-		expect(parseTestFile(source).imports).toEqual(['$lib/server/salary', './harness']);
+		expect(parseTestFile(source).imports).toEqual(['#lib/server/salary/index.ts', './harness']);
 	});
 
 	it('pairs each test with the describe that encloses it', () => {
@@ -105,16 +105,22 @@ describe('resolveModule', () => {
 	]);
 	const exists = (path: string) => present.has(path);
 
-	it('resolves a directory module to its entry point', () => {
-		expect(resolveModule('$lib/server/salary', exists)).toBe('src/lib/server/salary/index.ts');
+	it('resolves a specifier that names the file', () => {
+		expect(resolveModule('#lib/server/salary/index.ts', exists)).toBe(
+			'src/lib/server/salary/index.ts'
+		);
+	});
+
+	it('resolves an extensionless directory module to its entry point', () => {
+		expect(resolveModule('#lib/server/salary', exists)).toBe('src/lib/server/salary/index.ts');
 	});
 
 	it('resolves a file module to the file', () => {
-		expect(resolveModule('$lib/server/csrf', exists)).toBe('src/lib/server/csrf.ts');
+		expect(resolveModule('#lib/server/csrf', exists)).toBe('src/lib/server/csrf.ts');
 	});
 
 	it('resolves a component', () => {
-		expect(resolveModule('$lib/Chart.svelte', exists)).toBe('src/lib/Chart.svelte');
+		expect(resolveModule('#lib/Chart.svelte', exists)).toBe('src/lib/Chart.svelte');
 	});
 
 	it('ignores a specifier that does not name a project module', () => {
@@ -123,7 +129,7 @@ describe('resolveModule', () => {
 		expect(resolveModule('vitest', exists)).toBeNull();
 	});
 
-	it('keeps an unresolvable $lib specifier rather than dropping the edge', () => {
-		expect(resolveModule('$lib/server/ghost', exists)).toBe('src/lib/server/ghost');
+	it('keeps an unresolvable #lib specifier rather than dropping the edge', () => {
+		expect(resolveModule('#lib/server/ghost', exists)).toBe('src/lib/server/ghost');
 	});
 });

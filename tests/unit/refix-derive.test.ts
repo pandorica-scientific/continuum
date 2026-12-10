@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { paymentForRate, rateForPayment } from '$lib/loans/derive';
-import { project } from '$lib/loans/simulate';
-import type { FixationPeriod, LoanTerms } from '$lib/loans/amortise';
+import { paymentForRate, rateForPayment } from '#lib/loans/derive.ts';
+import { project } from '#lib/loans/simulate.ts';
+import type { FixationPeriod, LoanTerms } from '#lib/loans/amortise.ts';
 
 // A twenty-year mortgage, mid-life, on one fixation.
 const terms: LoanTerms = {

@@ -10,7 +10,7 @@ import {
 	labAlias,
 	labReport,
 	labResult
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import {
 	analyteSeries,
 	analyteSummaries,
@@ -25,9 +25,9 @@ import {
 	saveReview,
 	uploadReport,
 	type RowEdit
-} from '$lib/server/health';
-import { catalogueAnalyte } from '$lib/health/catalogue';
-import { typicalRange } from '$lib/health/ranges';
+} from '#lib/server/health/index.ts';
+import { catalogueAnalyte } from '#lib/health/catalogue.ts';
+import { typicalRange } from '#lib/health/ranges.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 

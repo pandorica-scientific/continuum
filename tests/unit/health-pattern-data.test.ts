@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { CATALOGUE } from '$lib/health/catalogue';
-import { PATTERN_DATA } from '$lib/health/pattern-data';
-import { compile, matchMedicine } from '$lib/health/patterns';
-import { typicalRange } from '$lib/health/ranges';
+import { CATALOGUE } from '#lib/health/catalogue.ts';
+import { PATTERN_DATA } from '#lib/health/pattern-data.ts';
+import { compile, matchMedicine } from '#lib/health/patterns.ts';
+import { typicalRange } from '#lib/health/ranges.ts';
 
 const known = new Set(CATALOGUE.map((analyte) => analyte.key));
 const derivedKeys = new Set(PATTERN_DATA.derived.map((d) => d.key));

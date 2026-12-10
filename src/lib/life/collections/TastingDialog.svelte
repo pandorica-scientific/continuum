@@ -5,9 +5,9 @@
 	 * bottle (rather than a separate button), since nobody tastes one unopened;
 	 * the dialog says so out loud so the count change isn't a surprise.
 	 */
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
 
 	interface Person {
 		id: string;

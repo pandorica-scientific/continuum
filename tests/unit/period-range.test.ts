@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { periodRange } from '$lib/server/cashflow';
+import { periodRange } from '#lib/server/cashflow/index.ts';
 
 const TODAY = new Date('2026-08-20T12:00:00.000Z');
 

@@ -17,7 +17,7 @@
 	 * phone, and a horizontal accordion squeezed to 400px is a worse version of
 	 * the ordinary list it replaced.
 	 */
-	import TripStamp from '$lib/life/trips/TripStamp.svelte';
+	import TripStamp from '#lib/life/trips/TripStamp.svelte';
 
 	interface Trip {
 		id: string;
@@ -175,8 +175,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-content: flex-start;
-		gap: 22px 18px;
-		padding: var(--space-6) 18px;
+		gap: var(--space-10) var(--space-9);
+		padding: var(--space-6) var(--space-9);
 		min-width: 0;
 		/* Wide content scrolls inside its own container, and a year with twenty
 		   stamps is wide content. */
@@ -201,7 +201,7 @@
 			width: 100%;
 			justify-content: flex-start;
 			gap: var(--space-5);
-			padding: var(--space-5) 14px;
+			padding: var(--space-5) var(--space-7);
 		}
 		.pill {
 			order: 2;

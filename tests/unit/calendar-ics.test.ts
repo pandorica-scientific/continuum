@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { icsUid } from '$lib/server/calendar';
+import { icsUid } from '#lib/server/calendar/index.ts';
 
 /**
  * The published feed's event identity.

@@ -6,7 +6,7 @@
 // arrive knowing any one of them.
 //
 //   npm run test:where account
-//   npm run test:where '$lib/server/salary'
+//   npm run test:where '#lib/server/salary'
 //   npm run test:where reconcil
 import { buildIndex } from './test-index.mjs';
 
@@ -16,7 +16,7 @@ if (!term) {
 	process.exit(2);
 }
 
-const needle = term.toLowerCase().replace(/^\$lib/, 'src/lib');
+const needle = term.toLowerCase().replace(/^#lib/, 'src/lib');
 const matches = (text) => text.toLowerCase().includes(needle);
 
 const index = buildIndex();

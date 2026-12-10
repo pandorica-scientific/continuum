@@ -109,9 +109,9 @@
 >
 	<div class="dt-head">
 		{#each visible as c (c.key)}
-			<span class="dt-th" class:end={c.align === 'end'} class:center={c.align === 'center'}
-				>{c.label}</span
-			>
+			<span class="dt-th" class:end={c.align === 'end'} class:center={c.align === 'center'}>
+				{c.label}
+			</span>
 		{/each}
 	</div>
 
@@ -135,8 +135,7 @@
 				class="dt-group"
 				class:open={group.open}
 				href={href(group)}
-				data-sveltekit-noscroll
-				data-sveltekit-keepfocus
+				data-sveltekit-reset="false"
 				aria-expanded={group.open}
 			>
 				{@render head?.(group, visibleKeys)}

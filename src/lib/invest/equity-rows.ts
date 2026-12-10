@@ -10,9 +10,9 @@ import {
 	unitsAtClose,
 	type TrancheFigures,
 	type TrancheState
-} from '$lib/equity';
-import { formatMinor } from '$lib/money';
-import { isStale } from '$lib/prices';
+} from '#lib/equity.ts';
+import { formatMinor } from '#lib/money.ts';
+import { isStale } from '#lib/prices.ts';
 
 export interface EquityGrantSource {
 	id: string;

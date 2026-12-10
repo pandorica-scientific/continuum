@@ -3,7 +3,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { count, eq } from 'drizzle-orm';
-import { document, job, shelf, tag, tagLink } from '$lib/server/db/schema';
+import { document, job, shelf, tag, tagLink } from '#lib/server/db/schema/index.ts';
 import { DEFAULT_MAPPING, importDirectory, ruleFor } from '../../scripts/import-documents.mjs';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 

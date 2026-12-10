@@ -4,7 +4,7 @@
 // editor's preview. There is deliberately no SQL translation of these rules —
 // a second implementation would be free to drift from this one.
 
-import { confidence } from '$lib/rules/confidence';
+import { confidence } from '#lib/rules/confidence.ts';
 
 /** Starter evidence a learned rule begins with. See DEFAULT_AUTO_THRESHOLD. */
 export const DEFAULT_RULE_PRIOR = 6;

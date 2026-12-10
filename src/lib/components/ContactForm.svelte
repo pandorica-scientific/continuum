@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import DocumentsCard from '$lib/components/DocumentsCard.svelte';
-	import type { AboutDocument, CandidateDocument } from '$lib/server/documents/targets';
+	import DocumentsCard from '#lib/components/DocumentsCard.svelte';
+	import type { AboutDocument, CandidateDocument } from '#lib/server/documents/targets.ts';
 
 	interface Option {
 		id: string;
@@ -133,7 +133,7 @@
 				{#if contact?.photo && !clearPhoto}
 					<span class="photo-current">
 						<img class="thumb" src="/files/{contact.photo}" alt="" />
-						<button class="btn tick-add" type="button" onclick={() => (clearPhoto = true)}>
+						<button class="btn btn-sm" type="button" onclick={() => (clearPhoto = true)}>
 							Remove photo
 						</button>
 					</span>
@@ -162,9 +162,9 @@
 				{/if}
 			{/each}
 			{#if groups.every((group) => group.list.length === 0)}
-				<span class="nothing"
-					>Nothing to attach to yet — add a property, loan or account first.</span
-				>
+				<span class="nothing">
+					Nothing to attach to yet — add a property, loan or account first.
+				</span>
 			{/if}
 		</div>
 
@@ -172,7 +172,7 @@
 			<button class="btn btn-primary" type="submit">Save</button>
 			<button class="btn" type="button" onclick={onclose}>Cancel</button>
 			{#if contact?.id}
-				<button class="btn danger" type="submit" formaction="?/delete">Delete</button>
+				<button class="btn btn-danger" type="submit" formaction="?/delete">Delete</button>
 			{/if}
 		</div>
 	</form>
@@ -213,7 +213,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
-		margin-top: 5px;
+		margin-top: var(--space-2);
 	}
 
 	.thumb {
@@ -252,12 +252,6 @@
 		width: auto;
 	}
 
-	.tick-add {
-		min-height: auto;
-		padding: 5px 10px;
-		font-size: var(--text-sm);
-	}
-
 	.nothing {
 		color: var(--fg3);
 	}
@@ -268,9 +262,8 @@
 	}
 
 	/* Destructive, but still a .btn — the app has exactly two button shapes. */
-	.danger {
+	.btn-danger {
 		margin-left: auto;
-		color: var(--red);
 	}
 
 	@media (max-width: 40rem) {

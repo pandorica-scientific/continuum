@@ -7,17 +7,17 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdir, readdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { eq } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
-import { attachFile, listAttached, removeFile, storedFileOf } from '$lib/server/api/files';
-import { ApiError } from '$lib/server/api/errors';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { attachFile, listAttached, removeFile, storedFileOf } from '#lib/server/api/files.ts';
+import { ApiError } from '#lib/server/api/errors.ts';
 import {
 	attachDocument,
 	candidateDocuments,
 	fileableTargetIds,
 	loadPickableTargets
-} from '$lib/server/documents/targets';
-import { resolveStamp, stampSvg } from '$lib/life/art';
-import { replaceContactLinks } from '$lib/server/contacts';
+} from '#lib/server/documents/targets.ts';
+import { resolveStamp, stampSvg } from '#lib/life/art/index.ts';
+import { replaceContactLinks } from '#lib/server/contacts/index.ts';
 import {
 	addIdea,
 	attachBookingFile,
@@ -33,7 +33,7 @@ import {
 	restoreTrip,
 	createTrip,
 	tripFigures
-} from '$lib/server/life/trips';
+} from '#lib/server/life/trips.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import {
 	makeContact,
@@ -44,11 +44,7 @@ import {
 	makeSubject
 } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

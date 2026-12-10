@@ -1,51 +1,55 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import { gt } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { loadCategories } from '$lib/server/categorize/leaves';
-import { account, loan, tag } from '$lib/server/db/schema';
-import { getBaseCurrency, getModules } from '$lib/server/settings';
-import { recordLinkedPayment, unlinkLoanPayment } from '$lib/server/loans/mutations';
-import { loanPaymentByTransaction } from '$lib/server/loans/payments';
-import { fileTransaction, registerMonths, registerPage } from '$lib/server/transactions';
-import { deleteSplits, loadSplits, saveSplits } from '$lib/server/splits';
+import { db } from '#lib/server/db/index.ts';
+import { loadCategories } from '#lib/server/categorize/leaves.ts';
+import { account, loan, tag } from '#lib/server/db/schema/index.ts';
+import { getBaseCurrency, getModules } from '#lib/server/settings/index.ts';
+import { recordLinkedPayment, unlinkLoanPayment } from '#lib/server/loans/mutations.ts';
+import { loanPaymentByTransaction } from '#lib/server/loans/payments.ts';
+import { fileTransaction, registerMonths, registerPage } from '#lib/server/transactions/index.ts';
+import { deleteSplits, loadSplits, saveSplits } from '#lib/server/splits/index.ts';
 import {
 	loadSplitTagsFor,
 	loadTagsFor,
 	setSplitTagSets,
 	updateTransactionTags
-} from '$lib/server/tags';
+} from '#lib/server/tags/index.ts';
 import {
 	DEFAULT_PAGE_SIZE,
 	PAGE_SIZES,
 	parseFilter,
 	REVIEW_STATES
-} from '$lib/transactions/filter';
+} from '#lib/transactions/filter.ts';
 import {
 	INFERRED_SOURCES,
 	PROOF_LABELS,
 	SOURCE_LABELS,
 	sourceLabel
-} from '$lib/transactions/provenance';
-import { loadCategoryGroups } from '$lib/server/categorize/groups';
-import { loadTransactionDocuments } from '$lib/server/transactions/documents';
-import { attachDocument, candidateDocuments, detachDocument } from '$lib/server/documents/targets';
-import { createDocument } from '$lib/server/documents/mutations';
-import { removeDocument } from '$lib/server/documents/lifecycle';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { saveUploadAndHash } from '$lib/server/system/files';
+} from '#lib/transactions/provenance.ts';
+import { loadCategoryGroups } from '#lib/server/categorize/groups.ts';
+import { loadTransactionDocuments } from '#lib/server/transactions/documents.ts';
+import {
+	attachDocument,
+	candidateDocuments,
+	detachDocument
+} from '#lib/server/documents/targets.ts';
+import { createDocument } from '#lib/server/documents/mutations.ts';
+import { removeDocument } from '#lib/server/documents/lifecycle.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { saveUploadAndHash } from '#lib/server/system/files.ts';
 import { uuidv7 } from 'uuidv7';
 import { extname } from 'node:path';
 import {
 	clearOneSidedTransfer,
 	markOneSidedTransfer,
 	markUntrackedTransfer
-} from '$lib/server/import/transfer-decisions';
-import { UNTRACKED_ACCOUNT } from '$lib/import/transfer-target';
-import { activeAccount } from '$lib/server/accounts';
-import { displayCurrency, formatMinor, parseAmountToMinor } from '$lib/money';
+} from '#lib/server/import/transfer-decisions.ts';
+import { UNTRACKED_ACCOUNT } from '#lib/import/transfer-target.ts';
+import { activeAccount } from '#lib/server/accounts/index.ts';
+import { displayCurrency, formatMinor, parseAmountToMinor } from '#lib/money.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** A month as a person reads it — "July 2026", not "2026-07". */

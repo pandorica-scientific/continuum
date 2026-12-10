@@ -1,6 +1,6 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { normaliseSearch } from '$lib/contacts/search';
+import { normaliseSearch } from '#lib/contacts/search.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 /**

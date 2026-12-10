@@ -11,18 +11,14 @@
  * the interface and this is the rule.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { visit, visitMember } from '$lib/server/db/schema';
+import { visit, visitMember } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
 
 // The route module reads `db` at import time, so it has to find the harness's
 // database rather than the developer's — a live getter is the only way, since
-// `$env/dynamic/private` snapshots process.env at build time.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+// `$app/env/private` snapshots process.env at build time.
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

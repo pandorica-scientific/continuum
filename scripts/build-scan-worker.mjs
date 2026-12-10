@@ -3,7 +3,7 @@
  * Bundle the scan child into one file the runtime image actually has.
  *
  * The child is a SEPARATE NODE PROCESS, so nothing SvelteKit does for the
- * server bundle reaches it: no `$lib` alias, no TypeScript, no module graph. And
+ * server bundle reaches it: no Vite resolution, no TypeScript, no module graph. And
  * `src/` is not copied into the runtime image — only `build/`, `node_modules`,
  * `drizzle` and `tessdata` are — so the child cannot load its own sources
  * there either.
@@ -41,6 +41,6 @@ await build({
 	// its own .wasm beside itself, and libheif is an Emscripten build that
 	// resolves its .wasm relative to its own file.
 	external: ['@techstark/opencv-js', 'mupdf', 'libheif-js'],
-	alias: { $lib: `${root}src/lib` },
+	// No alias: esbuild reads `#lib` from the `imports` field in package.json.
 	logLevel: 'info'
 });

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { deltaPct, deltaTone } from '$lib/charts/delta';
+import { deltaPct, deltaTone } from '#lib/charts/delta.ts';
 
 describe('deltaPct', () => {
 	it('reports the change as a whole percent of the window before', () => {

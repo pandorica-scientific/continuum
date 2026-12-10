@@ -35,7 +35,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-md);
-		padding: 7px 11px;
+		padding: var(--space-3) var(--space-5);
 		font-size: var(--text-md);
 		width: 130px;
 	}

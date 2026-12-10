@@ -4,7 +4,7 @@
  * produced it, so a household can disagree with the reasoning, not the taste.
  * Two at most — more would just be a second bottle grid.
  */
-import { drinkPhase, type DrinkWindow } from '$lib/life/collections/drink-by';
+import { drinkPhase, type DrinkWindow } from '#lib/life/collections/drink-by.ts';
 
 export const MOST_SUGGESTIONS = 2;
 

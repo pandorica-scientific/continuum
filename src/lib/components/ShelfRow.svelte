@@ -2,7 +2,7 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// The only sortable row in the app: dragging takes `--card3` and keeps its
 	// 1px border. No lift, no shadow, no transition.
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 
 	let {
 		shelf,
@@ -68,10 +68,12 @@
 		{:else}
 			<button
 				type="button"
-				class="menu"
+				class="icon-btn sm bare"
 				aria-label="More for {shelf.label}"
-				onclick={() => ondelete?.()}>⋯</button
+				onclick={() => ondelete?.()}
 			>
+				<Icon name="dots" size={16} />
+			</button>
 		{/if}
 	</span>
 </div>

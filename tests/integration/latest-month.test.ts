@@ -3,7 +3,7 @@ import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeTransaction } from './fixtures';
-import { latestMonthWithData } from '$lib/server/cashflow';
+import { latestMonthWithData } from '#lib/server/cashflow/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

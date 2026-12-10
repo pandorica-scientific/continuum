@@ -16,8 +16,8 @@ import {
 	uniqueIndex,
 	uuid
 } from 'drizzle-orm/pg-core';
-// Relative, not aliased: drizzle-kit loads these files outside Vite and
-// does not resolve SvelteKit's $lib.
+// Relative, not aliased: drizzle-kit loads these files outside Vite, so they
+// do not lean on the `#lib` import map.
 import type { EnumValue } from '../../../enums';
 import { transaction } from './accounts';
 import { person } from './auth';

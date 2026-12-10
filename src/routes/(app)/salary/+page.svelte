@@ -2,19 +2,19 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import SalaryMatrix from '$lib/components/SalaryMatrix.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import { salarySummaryTiles } from '$lib/salary-tiles';
-	import PayslipDialog from '$lib/components/PayslipDialog.svelte';
-	import GrantDialog from '$lib/components/GrantDialog.svelte';
-	import BulkPayslipDialog from '$lib/components/BulkPayslipDialog.svelte';
-	import PersonTag from '$lib/components/PersonTag.svelte';
-	import SalaryYearChart from '$lib/charts/SalaryYearChart.svelte';
-	import type { SalaryMode } from '$lib/charts/salary-chart-geometry';
-	import { documentFileHref } from '$lib/ui/file-viewer';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import SalaryMatrix from '#lib/components/SalaryMatrix.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import { salarySummaryTiles } from '#lib/salary-tiles.ts';
+	import PayslipDialog from '#lib/components/PayslipDialog.svelte';
+	import GrantDialog from '#lib/components/GrantDialog.svelte';
+	import BulkPayslipDialog from '#lib/components/BulkPayslipDialog.svelte';
+	import PersonTag from '#lib/components/PersonTag.svelte';
+	import SalaryYearChart from '#lib/charts/SalaryYearChart.svelte';
+	import type { SalaryMode } from '#lib/charts/salary-chart-geometry.ts';
+	import { documentFileHref } from '#lib/ui/file-viewer.ts';
 
 	let { data } = $props();
 
@@ -201,8 +201,10 @@
 									class="s-file"
 									data-file-ext={s.fileExt}
 									data-file-name="Payslip {s.periodMonth} · {s.personName}"
-									aria-label="Open the payslip for {s.periodMonth}">📎</a
+									aria-label="Open the payslip for {s.periodMonth}"
 								>
+									📎
+								</a>
 							{:else}
 								<span class="s-file quiet" title="No file was uploaded for this month">—</span>
 							{/if}
@@ -316,8 +318,10 @@
 									class="figure dots"
 									aria-label="More for {s.periodMonth}"
 									aria-expanded={confirming === s.id}
-									onclick={() => (confirming = confirming === s.id ? null : s.id)}>···</button
+									onclick={() => (confirming = confirming === s.id ? null : s.id)}
 								>
+									···
+								</button>
 								{#if confirming === s.id}
 									<div class="menu">
 										<!-- Corrects the currency label, not a conversion — the digits stay as printed. -->
@@ -429,9 +433,10 @@
 							same as saying zero.
 						</p>
 					{/if}
-					<span class="count mono"
-						>{slips.length} {slips.length === 1 ? 'payslip' : 'payslips'}</span
-					>
+					<span class="count mono">
+						{slips.length}
+						{slips.length === 1 ? 'payslip' : 'payslips'}
+					</span>
 				</div>
 			{:else}
 				<div class="slips-foot">
@@ -484,7 +489,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-5);
-		padding: 8px var(--space-6) 12px;
+		padding: var(--space-4) var(--space-6) var(--space-6);
 	}
 	.slips-foot .hint {
 		flex: 1;
@@ -505,7 +510,7 @@
 		grid-template-columns: var(--row-cols);
 		align-items: center;
 		gap: var(--space-5);
-		padding: 6px var(--space-6);
+		padding: var(--space-3) var(--space-6);
 		min-width: var(--row-min);
 		border-bottom: 1px solid var(--bd2);
 	}
@@ -588,7 +593,6 @@
 	}
 	.quiet {
 		color: var(--fg3);
-		opacity: 0.7;
 	}
 	/* A month evidenced more than once. Neutral, not a warning: two jobs is an
 	   ordinary thing for a month to be, and the row is only saying which. */
@@ -597,7 +601,7 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-xl);
-		padding: 1px 7px;
+		padding: 1px var(--space-3);
 		line-height: 1.4;
 		white-space: nowrap;
 	}
@@ -613,7 +617,7 @@
 	/* Dimmer/smaller than its figure: the unit is the same on all four figures in the
 	   row, so it must not compete with the one thing that differs. */
 	.cur {
-		margin-left: 4px;
+		margin-left: var(--space-2);
 		font-size: var(--text-xs);
 		font-weight: 400;
 		color: var(--fg3);
@@ -625,7 +629,7 @@
 		border-radius: var(--radius-md);
 		color: var(--fg1);
 		cursor: pointer;
-		padding: 3px 8px;
+		padding: var(--space-1) var(--space-4);
 		font-size: var(--text-sm);
 		font-family: var(--font-mono);
 		white-space: nowrap;

@@ -4,17 +4,13 @@
 // a person pressing a button twice rather than a constraint violation — which
 // only works because the unique index is NULLS NOT DISTINCT.
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as schema from '$lib/server/db/schema';
-import { loadTaxYears, setTaxFilingExpected } from '$lib/server/documents/tax-years';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { loadTaxYears, setTaxFilingExpected } from '#lib/server/documents/tax-years.ts';
 import { rowId } from '../row-id';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeEngagement, makeOrganisation, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

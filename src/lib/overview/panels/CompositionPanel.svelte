@@ -115,7 +115,7 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: var(--space-2) var(--space-6);
 		border-top: 1px solid var(--bd);
-		padding-top: 12px;
+		padding-top: var(--space-6);
 	}
 	.net-line .c-label {
 		font-weight: 600;

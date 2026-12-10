@@ -1,6 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import Icon from '$lib/components/Icon.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import { createCamera } from './camera.svelte.ts';
 	import { stillFileFromTrack } from './frame.ts';
 	import ScanPermission from './ScanPermission.svelte';
@@ -312,7 +312,7 @@
 		right: -4px;
 		bottom: -4px;
 		min-width: 20px;
-		padding: 1px 5px;
+		padding: 1px var(--space-2);
 		border-radius: var(--radius-pill);
 		background: var(--detect-stable);
 		color: var(--fg-inverse);
@@ -348,7 +348,7 @@
 		display: block;
 		width: calc(var(--shutter-size) - 16px);
 		height: calc(var(--shutter-size) - 16px);
-		margin: 8px;
+		margin: var(--space-4);
 		border-radius: var(--radius-pill);
 		background: var(--scan-ink);
 	}

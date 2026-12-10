@@ -16,7 +16,7 @@
  * recency breaking ties.
  */
 import { sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import { documentTargetSpec, DOCUMENT_TARGET_KINDS } from './targets';
 
 /**

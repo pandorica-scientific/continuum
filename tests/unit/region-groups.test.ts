@@ -8,7 +8,7 @@
  * are dropped entirely.
  */
 import { describe, expect, it } from 'vitest';
-import { REGION_ADMIN_OVERRIDES, REGION_GROUPS, regionGroupFor } from '$lib/life/geo/aliases';
+import { REGION_ADMIN_OVERRIDES, REGION_GROUPS, regionGroupFor } from '#lib/life/geo/aliases.ts';
 
 describe('regionGroupFor', () => {
 	it('leaves a region alone when the country needs no regrouping', () => {

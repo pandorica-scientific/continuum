@@ -5,7 +5,7 @@
  * lesson as `/files/[name]` and the place engravings.
  */
 import { error } from '@sveltejs/kit';
-import { bankLogo } from '$lib/server/banks/logos';
+import { bankLogo } from '#lib/server/banks/logos.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {

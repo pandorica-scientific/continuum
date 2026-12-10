@@ -10,18 +10,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { eq } from 'drizzle-orm';
-import { document } from '$lib/server/db/schema';
-import { ingestFile } from '$lib/server/import/ingest';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { coverageRow } from '$lib/statements/coverage';
+import { document } from '#lib/server/db/schema/index.ts';
+import { ingestFile } from '#lib/server/import/ingest.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { coverageRow } from '#lib/statements/coverage.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeDocument, makeDocumentLink } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

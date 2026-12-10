@@ -1,8 +1,8 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// Shared between the Customise tray and the first-run picker; the description is what the picker adds on top.
-	import IconTile from '$lib/components/IconTile.svelte';
-	import type { IconName } from '$lib/icons';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import type { IconName } from '#lib/icons.ts';
 
 	let {
 		icon,
@@ -38,7 +38,7 @@
 		border-radius: var(--radius-pill);
 		color: var(--fg2);
 		font-size: var(--text-sm);
-		padding: 4px var(--space-6) 4px 5px;
+		padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2);
 		cursor: pointer;
 		text-align: left;
 	}

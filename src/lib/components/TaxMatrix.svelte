@@ -1,16 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// Year down, jurisdiction across — so "what did 2024 cost me" reads as one
 	// row instead of scattered across a person·country grouping.
-	import { compactMinor, displayCurrency, formatMinor } from '$lib/money';
+	import { compactMinor, displayCurrency, formatMinor } from '#lib/money.ts';
 	import type { Snippet } from 'svelte';
-	import ListPager from '$lib/components/ListPager.svelte';
+	import ListPager from '#lib/components/ListPager.svelte';
 	import PageSize, {
 		DEFAULT_LIST_PAGE_SIZE,
 		LIST_PAGE_SIZES
-	} from '$lib/components/PageSize.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import type { Column, Group } from '$lib/components/data-table';
+	} from '#lib/components/PageSize.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import type { Column, Group } from '#lib/components/data-table.ts';
 
 	interface Country {
 		code: string;
@@ -173,7 +174,9 @@
 		{#snippet head(group, visible)}
 			{@const row = byYear.get(group.key)!}
 			<span class="year mono">
-				<span class="chevron" class:open={group.open}>{group.open ? '▼' : '▶'}</span>
+				<span class="chevron" class:open={group.open} aria-hidden="true">
+					<Icon name="chevronRight" size={12} />
+				</span>
 				{row.year}
 			</span>
 
@@ -244,11 +247,15 @@
 		gap: var(--space-3);
 	}
 	.chevron {
-		font-size: 9px;
+		/* One disclosure glyph product-wide: the stroke set's chevron, turned a
+		   quarter when the group is open. */
+		display: inline-flex;
 		color: var(--fg3);
+		transition: transform var(--dur) var(--ease);
 	}
 	.chevron.open {
 		color: var(--teal);
+		transform: rotate(90deg);
 	}
 	.cell,
 	.f-cell {
@@ -293,7 +300,7 @@
 		background: var(--card3);
 		border-radius: var(--radius-xs);
 		overflow: hidden;
-		margin-top: 3px;
+		margin-top: var(--space-1);
 	}
 	.fill {
 		display: block;

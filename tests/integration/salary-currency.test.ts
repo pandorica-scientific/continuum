@@ -4,11 +4,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { and, eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { documentLink, salaryEntry } from '$lib/server/db/schema';
+import { documentLink, salaryEntry } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
-import { learnPayslipCurrency, loadSalaryHistory, recordSalary } from '$lib/server/salary';
-import { getSetting } from '$lib/server/settings';
+import { learnPayslipCurrency, loadSalaryHistory, recordSalary } from '#lib/server/salary/index.ts';
+import { getSetting } from '#lib/server/settings/index.ts';
 
 let harness: Harness;
 let testDb: TestDb;

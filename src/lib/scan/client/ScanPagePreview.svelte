@@ -2,8 +2,8 @@
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	// Three answers and a way to the editor.
 
-	import Icon from '$lib/components/Icon.svelte';
-	import Segmented from '$lib/components/Segmented.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import type { PageMode, PageSource } from '../core/index.ts';
 
 	let {
@@ -83,9 +83,9 @@
 		</p>
 
 		<div class="actions">
-			<button type="button" class="btn btn-primary" onclick={onkeep} disabled={busy}
-				>{picture ? 'Use this' : 'Keep page'}</button
-			>
+			<button type="button" class="btn btn-primary" onclick={onkeep} disabled={busy}>
+				{picture ? 'Use this' : 'Keep page'}
+			</button>
 			<button type="button" class="btn" onclick={onreplace}>{replaceLabel}</button>
 			<button type="button" class="btn rotate" aria-label="Rotate this page" onclick={onrotate}>
 				<Icon name="rotate" size={19} />

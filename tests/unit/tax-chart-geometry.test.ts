@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { maxGross, taxBarSegments, type SerialisedYear } from '$lib/charts/tax-chart-geometry';
+import { maxGross, taxBarSegments, type SerialisedYear } from '#lib/charts/tax-chart-geometry.ts';
 
 // Layout arithmetic (spacing, width cap, hairline floor) lives in the shared
 // chart engine and is tested there. This file's business is the ORDER of the

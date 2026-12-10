@@ -2,10 +2,10 @@
 import { rowId } from '../row-id';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeProperty } from './fixtures';
-import { createLoan, updateLoan, type CreateLoanInput } from '$lib/server/loans/mutations';
+import { createLoan, updateLoan, type CreateLoanInput } from '#lib/server/loans/mutations.ts';
 
 /**
  * The "how it works" half of an edit, which every case here leaves alone.

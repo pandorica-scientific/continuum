@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import BrandMark from '$lib/components/BrandMark.svelte';
-	import { passwordHint } from '$lib/password-policy';
+	import BrandMark from '#lib/components/BrandMark.svelte';
+	import { passwordHint } from '#lib/password-policy.ts';
 
 	let { data, form } = $props();
 </script>
@@ -52,7 +52,7 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 9px;
+		gap: var(--space-4);
 	}
 	.wordmark {
 		font-size: var(--text-xl);
@@ -64,14 +64,14 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	.form {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-7);
-		padding: 18px;
+		padding: var(--space-9);
 	}
 	.lead {
 		font-size: var(--text-md);
@@ -83,7 +83,7 @@
 		background: var(--card);
 		color: var(--fg1);
 		border-radius: var(--radius-md);
-		padding: 9px 11px;
+		padding: var(--space-4) var(--space-5);
 		font-size: var(--text-md);
 	}
 </style>

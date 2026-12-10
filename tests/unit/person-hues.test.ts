@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { personHues } from '$lib/people';
+import { personHues } from '#lib/people.ts';
 
 // uuidv7 in the order they would have been created.
 const FIRST = '019880aa-0000-7000-8000-000000000001';

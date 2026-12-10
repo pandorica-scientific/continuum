@@ -5,19 +5,15 @@
 // logic, which could pass against broken output.
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { rowId } from '../row-id';
-import * as schema from '$lib/server/db/schema';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
 
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 
-// $env/dynamic/private snapshots process.env at build time, before this suite
+// $app/env/private snapshots process.env at build time, before this suite
 // picks its port — a live getter is the only way to point dumpDatabase at it.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;
@@ -32,7 +28,7 @@ beforeAll(async () => {
 	testDb = harness.db;
 	// Read through the proxy above, so this reaches dumpDatabase.
 	process.env.DATABASE_URL = harness.url;
-	({ dumpDatabase } = await import('$lib/server/backup/dump'));
+	({ dumpDatabase } = await import('#lib/server/backup/dump.ts'));
 
 	await harness.applyMigrations(ALL_MIGRATIONS);
 }, 180_000);

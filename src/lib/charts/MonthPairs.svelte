@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import { formatMinor, fromMajor } from '$lib/money';
-	import { monthLabel } from '$lib/cashflow/period';
+	import { formatMinor, fromMajor } from '#lib/money.ts';
+	import { monthLabel } from '#lib/cashflow/period.ts';
 
 	/**
 	 * Six months, two bars each: what came in beside what went out.

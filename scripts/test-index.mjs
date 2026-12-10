@@ -65,17 +65,18 @@ export function testFiles(roots = ['src', 'tests']) {
 		.sort();
 }
 
-// `$lib/server/documents/shelves` names a module; on disk it is either that
-// file or that directory's index. Resolving here keeps the map keyed by real
-// paths, so a reader can open what it names.
+// `#lib/server/documents/shelves/index.ts` names its file directly. An
+// extensionless spelling (`#lib/server/documents/shelves`) still resolves to
+// that file or that directory's index. Resolving here keeps the map keyed by
+// real paths, so a reader can open what it names.
 /**
  * @param {string} specifier
  * @param {(path: string) => boolean} exists
  * @returns {string | null}
  */
 export function resolveModule(specifier, exists = (path) => fileExists(path)) {
-	if (!specifier.startsWith('$lib/')) return null;
-	const base = specifier.replace(/^\$lib/, 'src/lib');
+	if (!specifier.startsWith('#lib/')) return null;
+	const base = specifier.replace(/^#lib/, 'src/lib');
 	for (const candidate of [base, `${base}.ts`, `${base}/index.ts`, `${base}.svelte`]) {
 		if (exists(candidate)) return candidate;
 	}

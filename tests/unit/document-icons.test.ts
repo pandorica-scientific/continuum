@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 
-import { ICONS } from '$lib/icons';
+import { ICONS } from '#lib/icons.ts';
 
 const ADDED = ['lock', 'search'] as const;
 

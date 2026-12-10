@@ -7,7 +7,7 @@
  * all. So the child reads its input from disk and writes its output there, and
  * the message carries names.
  */
-import type { Line, Outline, PageMode, Rotation } from '$lib/scan/core/types';
+import type { Line, Outline, PageMode, Rotation } from '#lib/scan/core/types.ts';
 
 export interface DetectRequest {
 	id: string;

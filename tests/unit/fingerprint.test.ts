@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fingerprintAll, keyWithoutCounterparty } from '$lib/server/import/fingerprint';
-import type { ParsedRow } from '$lib/server/import/types';
+import { fingerprintAll, keyWithoutCounterparty } from '#lib/server/import/fingerprint.ts';
+import type { ParsedRow } from '#lib/server/import/types.ts';
 
 // The occurrence counter is the hardest-to-reason-about mechanism in dedup —
 // these tests pin the properties a seven-year backfill relies on.

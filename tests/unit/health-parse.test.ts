@@ -7,11 +7,11 @@ import {
 	parseNumber,
 	parseRange,
 	parseReport
-} from '$lib/health/parse';
-import { CATALOGUE, catalogueAnalyte, type RangeRule } from '$lib/health/catalogue';
-import { buildIndex, matchName } from '$lib/health/names';
-import { flagAgainst, resolveRow } from '$lib/health/canonical';
-import { ageOn, typicalRange } from '$lib/health/ranges';
+} from '#lib/health/parse.ts';
+import { CATALOGUE, catalogueAnalyte, type RangeRule } from '#lib/health/catalogue.ts';
+import { buildIndex, matchName } from '#lib/health/names.ts';
+import { flagAgainst, resolveRow } from '#lib/health/canonical.ts';
+import { ageOn, typicalRange } from '#lib/health/ranges.ts';
 
 const row = (text: string) => parseLine({ text, page: 1 });
 

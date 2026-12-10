@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { machineName, reachableAddresses, readNetworkFacts } from '$lib/server/system/addresses';
+import { machineName, reachableAddresses, readNetworkFacts } from '#lib/server/system/addresses.ts';
 
 const OPTS = { name: 'continuum', port: 80 };
 

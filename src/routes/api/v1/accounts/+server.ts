@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { db } from '$lib/server/db';
-import { account } from '$lib/server/db/schema';
-import { json } from '$lib/server/api/respond';
-import { money } from '$lib/api/serialise';
+import { db } from '#lib/server/db/index.ts';
+import { account } from '#lib/server/db/schema/index.ts';
+import { json } from '#lib/server/api/respond.ts';
+import { money } from '#lib/api/serialise.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

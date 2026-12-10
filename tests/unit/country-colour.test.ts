@@ -11,8 +11,8 @@ import {
 	countryFill,
 	regionFill,
 	type CountryCentroid
-} from '$lib/life/geo/country-colour';
-import { COUNTRY_COLOURS } from '$lib/life/geo/country-colour-table';
+} from '#lib/life/geo/country-colour.ts';
+import { COUNTRY_COLOURS } from '#lib/life/geo/country-colour-table.ts';
 
 const stylesheet = readFileSync('src/lib/styles/app.css', 'utf8');
 

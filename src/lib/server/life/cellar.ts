@@ -4,16 +4,16 @@
  *
  * The screens call these; no `+page.server.ts` writes SQL of its own. The two
  * things that can be wrong in a way somebody notices — the ownership counts and
- * the drink-by window — are pure arithmetic in `$lib/life/collections/`, and
+ * the drink-by window — are pure arithmetic in `#lib/life/collections/`, and
  * this layer only stores what they decide.
  */
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
-import { bottle, collection, person, tasting, tastingNote } from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
-import { openOne, type Counts } from '$lib/life/collections/ownership';
-import { bottleSvg, labelInitials } from '$lib/life/art';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { bottle, collection, person, tasting, tastingNote } from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
+import { openOne, type Counts } from '#lib/life/collections/ownership.ts';
+import { bottleSvg, labelInitials } from '#lib/life/art/index.ts';
 
 /** The one shelf this ships. Books and records are the next two. */
 export const CELLAR_KEY = 'cellar';
@@ -336,7 +336,7 @@ export async function updateBottle(
 /**
  * Read the counts, decide the new pair, write it — with the row held.
  *
- * The arithmetic still lives in `$lib/life/collections/ownership` and is passed
+ * The arithmetic still lives in `#lib/life/collections/ownership.ts` and is passed
  * in: splitting it the other way — an `openOne` here that did its own
  * arithmetic — is how the counts and the CHECK drift apart.
  *

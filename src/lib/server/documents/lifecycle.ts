@@ -23,11 +23,11 @@
 
 import { inArray, is, sql, type SQL } from 'drizzle-orm';
 import { getTableConfig, PgTable, type PgColumn } from 'drizzle-orm/pg-core';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import * as schema from '$lib/server/db/schema';
-import { forgetPayslip, salaryEntryPeople } from '$lib/server/salary';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { forgetPayslip, salaryEntryPeople } from '#lib/server/salary/index.ts';
 import { deleteDocumentRow, IMPORT_STATEMENT_REFUSAL } from './mutations';
-import { removeUpload } from '$lib/server/system/files';
+import { removeUpload } from '#lib/server/system/files.ts';
 import { assertDocumentExists, NO_SUCH_DOCUMENT } from './visibility';
 
 type RemoveDocumentResult = { ok: true } | { ok: false; status: 404 | 409; message: string };

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { isCurrencyCode } from '$lib/money';
+import { isCurrencyCode } from '#lib/money.ts';
 import { sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	brokerOperation,
 	brokerPosition,
@@ -12,7 +12,7 @@ import {
 	settings,
 	taxStatement,
 	transaction
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import { loadRateTable, missingRateCodes } from './table';
 
 // The Czech National Bank publishes a daily fixing of ~30 currencies against

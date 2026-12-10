@@ -1,17 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ShelfRail from '$lib/life/collections/ShelfRail.svelte';
-	import BottleCard from '$lib/life/collections/BottleCard.svelte';
-	import TypeChips from '$lib/life/collections/TypeChips.svelte';
-	import OpenTonight from '$lib/life/collections/OpenTonight.svelte';
-	import BottleDialog from '$lib/life/collections/BottleDialog.svelte';
-	import { typeChips } from '$lib/life/collections/types';
-	import type { EnumValue } from '$lib/enums';
-	import type { Tile } from '$lib/components/tiles';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ShelfRail from '#lib/life/collections/ShelfRail.svelte';
+	import BottleCard from '#lib/life/collections/BottleCard.svelte';
+	import TypeChips from '#lib/life/collections/TypeChips.svelte';
+	import OpenTonight from '#lib/life/collections/OpenTonight.svelte';
+	import BottleDialog from '#lib/life/collections/BottleDialog.svelte';
+	import { typeChips } from '#lib/life/collections/types.ts';
+	import type { EnumValue } from '#lib/enums.ts';
+	import type { Tile } from '#lib/components/tiles.ts';
 
 	let { data, form } = $props();
 

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq, sql } from 'drizzle-orm';
-import { db, type Db, type Queryable, type Tx } from '$lib/server/db';
-import { person, settings } from '$lib/server/db/schema';
-import { defaultModules, type ModuleToggles } from '$lib/modules/registry';
-import { DEFAULT_FILING_AGE } from '$lib/documents/tax-years';
+import { db, type Db, type Queryable, type Tx } from '#lib/server/db/index.ts';
+import { person, settings } from '#lib/server/db/schema/index.ts';
+import { defaultModules, type ModuleToggles } from '#lib/modules/registry.ts';
+import { DEFAULT_FILING_AGE } from '#lib/documents/tax-years.ts';
 
 /** `handle` mirrors setSetting: a caller inside a transaction, or a test with
  *  its own database, has to be able to read through the same connection. */

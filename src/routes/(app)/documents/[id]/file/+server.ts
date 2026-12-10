@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { error } from '@sveltejs/kit';
-import { documentStoredName } from '$lib/server/documents/files';
-import { openUpload } from '$lib/server/system/files';
+import { documentStoredName } from '#lib/server/documents/files.ts';
+import { openUpload } from '#lib/server/system/files.ts';
 import type { RequestHandler } from './$types';
 
 /** A document's file, resolved through the document, not the filename. */

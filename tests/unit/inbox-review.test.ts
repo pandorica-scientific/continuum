@@ -9,7 +9,7 @@ import {
 	setField,
 	skip,
 	startSession
-} from '$lib/inbox-review';
+} from '#lib/inbox-review.ts';
 
 // Skip must never file or delete — a quiet side effect would make a fast lap dangerous.
 describe('the review session', () => {

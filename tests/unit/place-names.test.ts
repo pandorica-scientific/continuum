@@ -6,7 +6,7 @@
  * as a coin labelled in a script they cannot read.
  */
 import { describe, expect, it } from 'vitest';
-import { readableName } from '$lib/life/geo/place-name';
+import { readableName } from '#lib/life/geo/place-name.ts';
 
 describe('readableName', () => {
 	it('takes the Latin name the dataset already carries', () => {

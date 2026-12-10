@@ -1,23 +1,23 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import { submitAction } from '$lib/actions/result';
-	import CategoryPicker from '$lib/components/CategoryPicker.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import InfoHint from '$lib/components/InfoHint.svelte';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import { DATE_ORDER_CHOICES, DECIMAL_CHOICES, ROLE_CHOICES } from '$lib/transactions/roles';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import { stillInQueue } from '$lib/import/queue-view';
-	import { UNTRACKED_ACCOUNT } from '$lib/import/transfer-target';
-	import { LANE_LEGEND, laneStyle } from '$lib/import/review-lane';
+	import { refreshAll } from '$app/navigation';
+	import { submitAction } from '#lib/actions/result.ts';
+	import CategoryPicker from '#lib/components/CategoryPicker.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import InfoHint from '#lib/components/InfoHint.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import { DATE_ORDER_CHOICES, DECIMAL_CHOICES, ROLE_CHOICES } from '#lib/transactions/roles.ts';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import { stillInQueue } from '#lib/import/queue-view.ts';
+	import { UNTRACKED_ACCOUNT } from '#lib/import/transfer-target.ts';
+	import { LANE_LEGEND, laneStyle } from '#lib/import/review-lane.ts';
 
 	let { data, form } = $props();
 
@@ -83,13 +83,13 @@
 	// accepted, so the page must find out for itself when each is read.
 	const busy = $derived(data.queue.waiting + data.queue.running > 0);
 
-	// The rule lives in `$lib/import/queue-view`, where it can be read and
+	// The rule lives in `#lib/import/queue-view.ts`, where it can be read and
 	// tested as one sentence. `data.queue.files` keeps the full list: the
 	// account-picker effect above reads results off it, settled ones included.
 	const inFlight = $derived(data.queue.files.filter(stillInQueue));
 	$effect(() => {
 		if (!busy) return;
-		const timer = setInterval(() => void invalidateAll(), 1500);
+		const timer = setInterval(() => void refreshAll(), 1500);
 		return () => clearInterval(timer);
 	});
 
@@ -191,7 +191,7 @@
 						<input type="hidden" name="jobId" value={job.id} />
 						<button
 							type="submit"
-							class="r-dismiss"
+							class="icon-btn sm bare"
 							disabled={job.state === 'running'}
 							title={job.state === 'running'
 								? 'Being read right now — it can go once it finishes'
@@ -200,7 +200,7 @@
 									: 'Clear this failure'}
 							aria-label="Dismiss {job.filename}"
 						>
-							✕
+							<Icon name="close" size={14} />
 						</button>
 					</form>
 				</div>
@@ -332,8 +332,12 @@
 						     and the content hash still makes a re-upload a duplicate. -->
 						<form method="POST" action="?/acknowledgeImport" use:enhance class="inline-form">
 							<input type="hidden" name="fileId" value={file.id} />
-							<button type="submit" class="r-dismiss" aria-label="Acknowledge {file.filename}">
-								✕
+							<button
+								type="submit"
+								class="icon-btn sm bare"
+								aria-label="Acknowledge {file.filename}"
+							>
+								<Icon name="close" size={14} />
 							</button>
 						</form>
 					</summary>
@@ -526,7 +530,9 @@
 							     queue to be categorised separately, and either may still be a
 							     transfer to somewhere else. "Not a transfer" read as a claim
 							     about the one row on screen. -->
-									<button type="submit" class="btn">✕ Not the same</button>
+									<button type="submit" class="btn">
+										<Icon name="close" size={14} /> Not the same
+									</button>
 								</form>
 							{:else}
 								<form method="POST" action="?/categorize" use:enhance class="cat-form">
@@ -565,8 +571,9 @@
 												<span>Whose?</span>
 												<select name="salaryPersonId" required>
 													<option value="" disabled selected>Pick a person</option>
-													{#each data.people as p (p.id)}<option value={p.id}>{p.name}</option
-														>{/each}
+													{#each data.people as p (p.id)}<option value={p.id}>
+															{p.name}
+														</option>{/each}
 												</select>
 											</label>
 											<label class="whose remember">
@@ -791,7 +798,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-7);
-		padding: 18px;
+		padding: var(--space-9);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-tile);
 		background: var(--green-wash);
@@ -817,7 +824,7 @@
 		font-weight: 600;
 	}
 	.filed-note {
-		font-size: 12.5px;
+		font-size: var(--text-sm);
 		color: var(--fg3);
 		line-height: 1.5;
 	}
@@ -838,7 +845,7 @@
 		background: var(--red-tint);
 		color: var(--red);
 		border-radius: var(--radius-xl);
-		padding: 9px 14px;
+		padding: var(--space-4) var(--space-7);
 		font-size: var(--text-md);
 	}
 	/* Taller and more prominent, but still a ROW: a column layout drops the
@@ -900,7 +907,7 @@
 
 	.w-sample {
 		font-size: var(--text-sm);
-		opacity: 0.7;
+		color: var(--fg3);
 		overflow-wrap: anywhere;
 	}
 
@@ -943,14 +950,14 @@
 		text-align: right;
 		/* Four digits without reflowing; a wider count simply takes more. */
 		min-width: 4ch;
-		opacity: 0.75;
+		color: var(--fg2);
 	}
 
 	.i-meta {
-		opacity: 0.75;
+		color: var(--fg2);
 		font-size: var(--text-md);
 		/* Sits between the count and the ✕, with room before the button. */
-		margin-right: 0.5rem;
+		margin-right: var(--space-4);
 	}
 
 	.i-body {
@@ -971,7 +978,7 @@
 	}
 
 	.i-checks .c-name {
-		opacity: 0.7;
+		color: var(--fg3);
 	}
 
 	.i-checks li.failed .c-detail {
@@ -979,9 +986,9 @@
 	}
 
 	.queue-depth {
-		margin: 0 0 0.5rem;
+		margin: 0 0 var(--space-4);
 		font-size: var(--text-md);
-		opacity: 0.75;
+		color: var(--fg2);
 	}
 
 	.results {
@@ -994,7 +1001,7 @@
 		gap: var(--space-7);
 		/* A refused row carries a sentence and a button, not a word, so it needs to wrap. */
 		flex-wrap: wrap;
-		padding: 8px 0;
+		padding: var(--space-4) 0;
 		border-top: 1px solid var(--bd);
 		font-size: var(--text-md);
 	}
@@ -1006,22 +1013,6 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-	}
-	.r-dismiss {
-		background: none;
-		border: 0;
-		color: var(--fg3);
-		cursor: pointer;
-		padding: 0 var(--space-3);
-		font-size: var(--text-md);
-		line-height: 1;
-	}
-	.r-dismiss:hover:not(:disabled) {
-		color: var(--fg1);
-	}
-	.r-dismiss:disabled {
-		opacity: 0.35;
-		cursor: not-allowed;
 	}
 	.r-meta {
 		color: var(--fg3);
@@ -1126,7 +1117,7 @@
 	.cat-modal label {
 		display: flex;
 		flex-direction: column;
-		gap: 5px;
+		gap: var(--space-2);
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
@@ -1134,7 +1125,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-		padding-top: 10px;
+		padding-top: var(--space-5);
 		border-top: 1px solid var(--bd);
 	}
 	.cat-note {
@@ -1260,7 +1251,7 @@
 		gap: var(--space-4);
 		flex-wrap: wrap;
 		border-top: 1px solid var(--bd);
-		padding-top: 10px;
+		padding-top: var(--space-5);
 	}
 	/* Filing sits left, the transfer answer sits right — opposite ends read as alternatives. */
 	.one-sided {

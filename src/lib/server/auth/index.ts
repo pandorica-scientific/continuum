@@ -2,14 +2,14 @@
 import { randomBytes } from 'node:crypto';
 import { hash as argonHash, verify as argonVerify } from '@node-rs/argon2';
 import { eq, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { person, session } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { person, session } from '#lib/server/db/schema/index.ts';
 import { createSessionAtGeneration } from './generation';
 import { cookieSecure } from './cookies';
 import { hashToken } from './token-hash';
 import type { Cookies } from '@sveltejs/kit';
 import type { PersonRole } from './policy';
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 const SESSION_COOKIE = 'continuum_session';
 const SESSION_DAYS = 30;
@@ -140,13 +140,13 @@ export async function createSession(
 	}
 	if (generation === undefined) {
 		if (previous) await db.delete(session).where(eq(session.id, previous));
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return false;
 	}
 
 	const grant = await createSessionGrant(db, personId, generation, previous);
 	if (!grant) {
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return false;
 	}
 	applySessionCookie(cookies, grant);
@@ -192,23 +192,23 @@ export async function validateSession(
 		.where(eq(session.id, hashToken(token)));
 	const row = rows[0];
 	if (!row) {
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return null;
 	}
 	if (row.expiresAt < new Date()) {
 		await handle.delete(session).where(eq(session.id, row.sessionId));
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return null;
 	}
 	// A person deactivated mid-session loses access on their next request.
 	if (row.deactivatedAt) {
 		await handle.delete(session).where(eq(session.id, row.sessionId));
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return null;
 	}
 	if (row.sessionAuthGeneration !== row.personAuthGeneration) {
 		await handle.delete(session).where(eq(session.id, row.sessionId));
-		cookies.delete(SESSION_COOKIE, { path: '/' });
+		cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 		return null;
 	}
 	return {
@@ -225,5 +225,5 @@ export async function destroySession(cookies: Cookies): Promise<void> {
 	if (token) {
 		await db.delete(session).where(eq(session.id, hashToken(token)));
 	}
-	cookies.delete(SESSION_COOKIE, { path: '/' });
+	cookies.delete(SESSION_COOKIE, { path: '/', secure: cookieSecure() });
 }

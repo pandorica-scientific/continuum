@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { detectAndParseAll } from '$lib/server/import/detect';
-import { accountsForWholeFile } from '$lib/server/import/proof';
-import type { ParsedRow, ParsedStatement } from '$lib/server/import/types';
+import { detectAndParseAll } from '#lib/server/import/detect.ts';
+import { accountsForWholeFile } from '#lib/server/import/proof.ts';
+import type { ParsedRow, ParsedStatement } from '#lib/server/import/types.ts';
 
 const file = (text: string) => new TextEncoder().encode(text);
 

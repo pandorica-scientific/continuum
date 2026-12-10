@@ -7,7 +7,8 @@
 	//
 	// The backdrop is a fixed scrim over whatever the theme is, like `Lightbox`:
 	// a film is read on black whichever theme the household chose.
-	import { overlayFocus } from '$lib/actions/overlay';
+	import { overlayFocus } from '#lib/actions/overlay.ts';
+	import Icon from '#lib/components/Icon.svelte';
 
 	interface ViewImage {
 		id: string;
@@ -115,7 +116,7 @@
 		</label>
 		<button
 			type="button"
-			class="tool"
+			class="btn btn-sm"
 			class:on={invert}
 			aria-pressed={invert}
 			onclick={() => (invert = !invert)}
@@ -124,22 +125,30 @@
 		</button>
 		<button
 			type="button"
-			class="tool"
+			class="icon-btn sm"
 			onclick={() => (zoom = Math.min(8, zoom * 1.25))}
-			aria-label="Zoom in">+</button
+			aria-label="Zoom in"
 		>
+			<Icon name="plus" size={14} />
+		</button>
 		<button
 			type="button"
-			class="tool"
+			class="icon-btn sm"
 			onclick={() => {
 				zoom = Math.max(1, zoom / 1.25);
 				if (zoom === 1) panX = panY = 0;
 			}}
-			aria-label="Zoom out">−</button
+			aria-label="Zoom out"
 		>
-		<button type="button" class="tool" onclick={reset}>Reset</button>
-		<a class="tool" href="/files/{image.storedName}" download={image.originalName}>Original</a>
-		<button type="button" class="tool close" onclick={onclose} aria-label="Close">✕</button>
+			<Icon name="minus" size={14} />
+		</button>
+		<button type="button" class="btn btn-sm" onclick={reset}>Reset</button>
+		<a class="btn btn-sm" href="/files/{image.storedName}" download={image.originalName}>
+			Original
+		</a>
+		<button type="button" class="icon-btn sm close" onclick={onclose} aria-label="Close">
+			<Icon name="close" size={16} />
+		</button>
 	</header>
 
 	<div
@@ -166,12 +175,12 @@
 			style:filter="brightness({brightness}%) contrast({contrast}%) {invert ? 'invert(1)' : ''}"
 		/>
 		{#if images.length > 1}
-			<button type="button" class="nav prev" onclick={() => go(-1)} aria-label="Previous picture"
-				>‹</button
-			>
-			<button type="button" class="nav next" onclick={() => go(1)} aria-label="Next picture"
-				>›</button
-			>
+			<button type="button" class="nav prev" onclick={() => go(-1)} aria-label="Previous picture">
+				<Icon name="chevronLeft" size={22} />
+			</button>
+			<button type="button" class="nav next" onclick={() => go(1)} aria-label="Next picture">
+				<Icon name="chevronRight" size={22} />
+			</button>
 		{/if}
 	</div>
 
@@ -230,22 +239,12 @@
 		width: 110px;
 		min-height: auto;
 	}
-	.tool {
-		min-height: 30px;
-		padding: var(--space-2) var(--space-5);
-		border: 1px solid var(--bd2);
-		border-radius: var(--radius-ctl);
-		background: var(--bg2);
-		color: var(--fg1);
-		font-size: var(--text-sm);
-		cursor: pointer;
-		text-decoration: none;
-	}
-	.tool.on {
+	/* Invert is a toggle: pressed reads as the blue edge, like a chosen chip. */
+	.btn.on {
 		border-color: var(--blue);
 		color: var(--blue);
 	}
-	.close:hover {
+	.close:hover:not(:disabled) {
 		color: var(--red);
 	}
 	.stage {
@@ -265,17 +264,21 @@
 		user-select: none;
 		transition: transform var(--dur) var(--ease);
 	}
+	/* Larger than `.icon-btn`: a step floating over the film, reached for with
+	   the eyes still on the picture. */
 	.nav {
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
+		display: grid;
+		place-items: center;
 		width: 44px;
 		height: 64px;
+		padding: 0;
 		border: 1px solid var(--bd2);
 		border-radius: var(--radius-lg);
 		background: var(--bg);
 		color: var(--fg1);
-		font-size: var(--text-3xl);
 		cursor: pointer;
 	}
 	.prev {

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
-import { registerMonths, registerPage } from '$lib/server/transactions';
-import { loanPaymentByTransaction } from '$lib/server/loans/payments';
-import { DEFAULT_PAGE_SIZE, type RegisterFilter } from '$lib/transactions/filter';
+import { registerMonths, registerPage } from '#lib/server/transactions/index.ts';
+import { loanPaymentByTransaction } from '#lib/server/loans/payments.ts';
+import { DEFAULT_PAGE_SIZE, type RegisterFilter } from '#lib/transactions/filter.ts';
 import { rowId } from '../row-id';
 
 /**

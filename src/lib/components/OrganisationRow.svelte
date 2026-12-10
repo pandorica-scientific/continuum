@@ -1,5 +1,6 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
+	import Icon from './Icon.svelte';
 	// Shares layout with `ShelfRow`/`SubjectRow`; unlike a subject, an
 	// organisation is deleted rather than archived — it has no paper to demote.
 	let {
@@ -32,10 +33,12 @@
 		{/if}
 		<button
 			type="button"
-			class="menu"
+			class="icon-btn sm bare"
 			aria-label="More for {organisation.name}"
-			onclick={() => onmenu?.()}>⋯</button
+			onclick={() => onmenu?.()}
 		>
+			<Icon name="dots" size={16} />
+		</button>
 	</span>
 </div>
 
@@ -88,17 +91,6 @@
 		color: var(--fg3);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-pill);
-		padding: 1px 6px;
-	}
-	.menu {
-		border: 0;
-		background: transparent;
-		color: var(--fg3);
-		cursor: pointer;
-		padding: 0 var(--space-2);
-		line-height: 1;
-	}
-	.menu:hover {
-		color: var(--fg1);
+		padding: 1px var(--space-3);
 	}
 </style>

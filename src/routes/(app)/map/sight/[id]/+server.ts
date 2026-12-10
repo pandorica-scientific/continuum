@@ -5,7 +5,7 @@
  * lesson as `/files/[name]`.
  */
 import { error } from '@sveltejs/kit';
-import { sightArt } from '$lib/server/life/places';
+import { sightArt } from '#lib/server/life/places.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {

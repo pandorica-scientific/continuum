@@ -5,22 +5,18 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { eq } from 'drizzle-orm';
 import * as XLSX from 'xlsx';
 import { rowId } from '../row-id';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount } from './fixtures';
-import { ingestReport } from '$lib/server/invest/ingest';
-import { brokerReports, uploadBrokerReport } from '$lib/server/invest/reports';
-import { hashBytes, readUpload } from '$lib/server/system/files';
-import type { BrokerReport } from '$lib/server/invest/adapter';
+import { ingestReport } from '#lib/server/invest/ingest.ts';
+import { brokerReports, uploadBrokerReport } from '#lib/server/invest/reports.ts';
+import { hashBytes, readUpload } from '#lib/server/system/files.ts';
+import type { BrokerReport } from '#lib/server/invest/adapter.ts';
 
-// $env/dynamic/private snapshots process.env at build time, before this suite
+// $app/env/private snapshots process.env at build time, before this suite
 // picks its upload directory — a live getter is the only way
 // `saveUploadBytes`/`readUpload` see it.
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

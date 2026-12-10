@@ -6,7 +6,7 @@
  * began — the last stops a car bought in 2021 reading as missing five years
  * of insurance.
  */
-import type { CoverageBox } from '$lib/statements/coverage';
+import type { CoverageBox } from '#lib/statements/coverage.ts';
 
 /**
  * The ribbon's four words, with `before-account` shortened: a card is not an

@@ -9,8 +9,8 @@
  * re-reads a link that seems fine.
  */
 import { describe, expect, it } from 'vitest';
-import { proposeFor, type ProposingLane } from '$lib/organisations/proposals';
-import type { LaneCandidate } from '$lib/organisations/lane-match';
+import { proposeFor, type ProposingLane } from '#lib/organisations/proposals.ts';
+import type { LaneCandidate } from '#lib/organisations/lane-match.ts';
 
 const doc = (over: Partial<LaneCandidate> = {}): LaneCandidate => ({
 	id: over.id ?? 'd1',

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBars, decodeScenarioPayload, defaultFixationStart } from '$lib/loans/scenario';
+import {
+	comparisonBars,
+	decodeScenarioPayload,
+	defaultFixationStart
+} from '#lib/loans/scenario.ts';
 
 describe('decodeScenarioPayload', () => {
 	it('converts a serialized scenario into the same minor-unit terms used by both dialogs', () => {

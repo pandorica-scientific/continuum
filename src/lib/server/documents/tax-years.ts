@@ -13,11 +13,11 @@
  */
 import { and, eq, inArray, isNotNull } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { foldCountry } from '$lib/countries';
-import { derivedNameFor } from '$lib/tax';
-import { db, inTransaction, type Queryable } from '$lib/server/db';
-import { getFilingAge } from '$lib/server/settings';
-import { dayBefore } from '$lib/dates';
+import { foldCountry } from '#lib/countries.ts';
+import { derivedNameFor } from '#lib/tax.ts';
+import { db, inTransaction, type Queryable } from '#lib/server/db/index.ts';
+import { getFilingAge } from '#lib/server/settings/index.ts';
+import { dayBefore } from '#lib/dates.ts';
 import {
 	document,
 	documentLink,
@@ -30,7 +30,7 @@ import {
 	taxFilingOverride,
 	taxResidence,
 	taxStatement
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema/index.ts';
 import {
 	isSupportingPaper,
 	taxRowState,
@@ -42,7 +42,7 @@ import {
 	type TaxRowState,
 	type TaxYearGrid,
 	type TaxYearReason
-} from '$lib/documents/tax-years';
+} from '#lib/documents/tax-years.ts';
 
 export interface TaxYearDocument {
 	id: string;

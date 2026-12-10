@@ -18,7 +18,7 @@ import {
 	moveCrimea,
 	shapesFrom,
 	worldProjection
-} from '$lib/life/map/projection';
+} from '#lib/life/map/projection.ts';
 
 /** A country straddling the antimeridian, like Russia and Fiji. */
 const straddler: Feature<Geometry> = {

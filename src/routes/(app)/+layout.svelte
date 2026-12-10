@@ -1,15 +1,15 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import Sidebar from '$lib/components/Sidebar.svelte';
-	import BottomBar from '$lib/components/BottomBar.svelte';
-	import BrandMark from '$lib/components/BrandMark.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import FileViewer from '$lib/components/FileViewer.svelte';
-	import type { ViewerSource } from '$lib/ui/file-viewer';
-	import type { IconName } from '$lib/icons';
-	import { overlayFocus } from '$lib/actions/overlay';
-	import { filePreview } from '$lib/actions/file-preview';
+	import Sidebar from '#lib/components/Sidebar.svelte';
+	import BottomBar from '#lib/components/BottomBar.svelte';
+	import BrandMark from '#lib/components/BrandMark.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import FileViewer from '#lib/components/FileViewer.svelte';
+	import type { ViewerSource } from '#lib/ui/file-viewer.ts';
+	import type { IconName } from '#lib/icons.ts';
+	import { overlayFocus } from '#lib/actions/overlay.ts';
+	import { filePreview } from '#lib/actions/file-preview.ts';
 
 	let { data, children } = $props();
 
@@ -211,7 +211,7 @@
 		color: var(--brand);
 	}
 	.phone-word {
-		font-size: 17px;
+		font-size: var(--display-xs);
 		font-weight: 650;
 		letter-spacing: -0.015em;
 	}

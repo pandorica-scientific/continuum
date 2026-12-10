@@ -5,10 +5,10 @@
  * `salary_entry`, because a vest is not a payslip and must not be mistaken for
  * one when the two are compared.
  */
-import { db, type Queryable } from '$lib/server/db';
-import { grantsWithTranches } from '$lib/server/equity';
-import { closesOnOrBefore, latestPrices } from '$lib/server/prices';
-import { heldUnits, trancheState, unitsAtClose, type TrancheFigures } from '$lib/equity';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { grantsWithTranches } from '#lib/server/equity/index.ts';
+import { closesOnOrBefore, latestPrices } from '#lib/server/prices/index.ts';
+import { heldUnits, trancheState, unitsAtClose, type TrancheFigures } from '#lib/equity.ts';
 import type { ConvertMinor } from './history';
 
 export interface VestValue {

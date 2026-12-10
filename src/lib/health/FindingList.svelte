@@ -8,10 +8,10 @@
 	 * push everything else off the screen. Shared by the Overview and a test's
 	 * own page.
 	 */
-	import Pill from '$lib/components/Pill.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import { SEVERITY_PILL } from './view';
-	import type { ShownFinding, ShownValue } from '$lib/server/health/patterns';
+	import type { ShownFinding, ShownValue } from '#lib/server/health/patterns.ts';
 
 	let { findings, limit = 4 }: { findings: ShownFinding[]; limit?: number } = $props();
 
@@ -73,7 +73,7 @@
 	{/each}
 </ul>
 {#if hidden > 0 || (all && findings.length > limit)}
-	<button class="more" type="button" onclick={() => (all = !all)}>
+	<button class="link-btn more" type="button" onclick={() => (all = !all)}>
 		{all ? 'Show fewer' : `Show ${hidden} more`}
 	</button>
 {/if}
@@ -176,13 +176,7 @@
 	}
 	.more {
 		justify-self: start;
-		background: none;
-		border: none;
-		padding: var(--space-2) 0 0;
-		color: var(--blue);
-		font: inherit;
-		font-size: var(--text-sm);
-		cursor: pointer;
+		padding-top: var(--space-2);
 	}
 	@media (max-width: 520px) {
 		.date {

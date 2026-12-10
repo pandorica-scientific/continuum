@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { groupKeyFor, groupReviewRows, takeGroups } from '$lib/import/review-groups';
+import { groupKeyFor, groupReviewRows, takeGroups } from '#lib/import/review-groups.ts';
 
 const row = (over: Partial<Parameters<typeof groupKeyFor>[0]> & { id: string }) => ({
 	merchant: 'Somewhere',

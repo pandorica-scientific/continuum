@@ -13,16 +13,12 @@ import {
 	currentEngagement,
 	engagementSpan,
 	engagementsFor
-} from '$lib/server/organisations/engagements';
-import { promoteEngagement, updateEngagement } from '$lib/server/organisations/mutations';
+} from '#lib/server/organisations/engagements.ts';
+import { promoteEngagement, updateEngagement } from '#lib/server/organisations/mutations.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeEngagement, makeOrganisation, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let db: TestDb;

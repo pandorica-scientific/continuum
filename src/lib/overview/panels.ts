@@ -3,8 +3,8 @@
 // Overview board. It holds no data and no arithmetic: adding another panel is
 // one entry here plus one component in ./panels/, and nothing else.
 
-import type { IconName } from '$lib/icons';
-import type { ModuleKey, ModuleToggles } from '$lib/modules/registry';
+import type { IconName } from '#lib/icons.ts';
+import type { ModuleKey, ModuleToggles } from '#lib/modules/registry.ts';
 import type { OverviewPlacement, PanelBounds } from './layout';
 
 export interface PanelDefinition {

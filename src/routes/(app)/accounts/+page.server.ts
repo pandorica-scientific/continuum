@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
-import { asEnumValue } from '$lib/enums';
-import { asOptionalRowId, asRowId } from '$lib/ids';
+import { asEnumValue } from '#lib/enums.ts';
+import { asOptionalRowId, asRowId } from '#lib/ids.ts';
 import {
 	archiveAccount,
 	deleteAccount,
 	parseAccountNumbers,
 	unarchiveAccount,
 	updateAccount
-} from '$lib/server/accounts';
+} from '#lib/server/accounts/index.ts';
 import { fail } from '@sveltejs/kit';
 import { desc, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	account,
 	bank,
@@ -19,22 +19,22 @@ import {
 	person,
 	transaction,
 	transferPair
-} from '$lib/server/db/schema';
-import { loadRateTable } from '$lib/server/fx/table';
-import { balanceAge, balanceAgeLabel } from '$lib/statements/balance-age';
-import { logoHref } from '$lib/server/banks/logos';
-import { availableCurrencies } from '$lib/server/fx/currencies';
-import { getBaseCurrency } from '$lib/server/settings';
-import { displayCurrency, formatMinor } from '$lib/money';
-import { positiveDonutSlices } from '$lib/charts/donut';
-import { accountBalanceInBase } from '$lib/accounts/balance';
-import { bankKeyFor, orderBanksForChoosing } from '$lib/banks';
+} from '#lib/server/db/schema/index.ts';
+import { loadRateTable } from '#lib/server/fx/table.ts';
+import { balanceAge, balanceAgeLabel } from '#lib/statements/balance-age.ts';
+import { logoHref } from '#lib/server/banks/logos.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { displayCurrency, formatMinor } from '#lib/money.ts';
+import { positiveDonutSlices } from '#lib/charts/donut.ts';
+import { accountBalanceInBase } from '#lib/accounts/balance.ts';
+import { bankKeyFor, orderBanksForChoosing } from '#lib/banks.ts';
 import {
 	attachDocument,
 	candidateDocumentsFor,
 	detachDocument,
 	documentsAbout
-} from '$lib/server/documents/targets';
+} from '#lib/server/documents/targets.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

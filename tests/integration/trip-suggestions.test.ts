@@ -9,9 +9,9 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { tripPlace } from '$lib/server/db/schema';
-import { applyPlaces, type PlaceSeed } from '$lib/server/life/places';
-import { addPlace, createTrip, suggestedPlaces } from '$lib/server/life/trips';
+import { tripPlace } from '#lib/server/db/schema/index.ts';
+import { applyPlaces, type PlaceSeed } from '#lib/server/life/places.ts';
+import { addPlace, createTrip, suggestedPlaces } from '#lib/server/life/trips.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
 
 let harness: Harness;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Which face a wallet card is drawn on.
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 /**
  * The card faces, keyed by file name without extension.
@@ -9,7 +9,7 @@ import type { EnumValue } from '$lib/enums';
  * twice can't drift when a country is added. Vite resolves and fingerprints
  * each URL at build time.
  */
-const CARDS = import.meta.glob<string>('$lib/assets/doc-placeholders/cards/*.webp', {
+const CARDS = import.meta.glob<string>('../assets/doc-placeholders/cards/*.webp', {
 	eager: true,
 	query: '?url',
 	import: 'default'

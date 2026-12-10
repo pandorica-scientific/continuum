@@ -13,18 +13,14 @@ import { resolve } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { documentIdentity, documentIdentityNumber } from '$lib/server/db/schema';
-import { loadQueue } from '$lib/server/documents/queue-load';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { NO_SUCH_DOCUMENT } from '$lib/server/documents/visibility';
+import { documentIdentity, documentIdentityNumber } from '#lib/server/db/schema/index.ts';
+import { loadQueue } from '#lib/server/documents/queue-load.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { NO_SUCH_DOCUMENT } from '#lib/server/documents/visibility.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument, makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;

@@ -6,11 +6,11 @@
  * ONLY encode the page ever receives: the artefact written here is embedded
  * into the PDF as it stands. Every earlier pass was a preview.
  */
-import { error, json } from '@sveltejs/kit';
-import { DRAFT_WIDTH } from '$lib/server/scan/protocol';
-import { readJson, scanId, scanWork } from '$lib/server/scan/http';
-import { dropOtherArtefact, scanPagePaths, scanSourceExt } from '$lib/server/scan/session';
-import type { Outline, PageMode, Rotation } from '$lib/scan/core/types';
+import { error } from '@sveltejs/kit';
+import { DRAFT_WIDTH } from '#lib/server/scan/protocol.ts';
+import { readJson, scanId, scanWork } from '#lib/server/scan/http.ts';
+import { dropOtherArtefact, scanPagePaths, scanSourceExt } from '#lib/server/scan/session.ts';
+import type { Outline, PageMode, Rotation } from '#lib/scan/core/types.ts';
 import type { RequestHandler } from './$types';
 
 const MODES: PageMode[] = ['bw', 'grayscale', 'color', 'original'];
@@ -51,5 +51,5 @@ export const POST: RequestHandler = async ({ params, request }) => {
 	// the mode just chosen survives.
 	await dropOtherArtefact(sessionId, pageId, body.mode);
 
-	return json({ kept: true, width: result.width, height: result.height });
+	return Response.json({ kept: true, width: result.width, height: result.height });
 };

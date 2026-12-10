@@ -10,7 +10,7 @@
 // back by recurringEventId. Making the unit "the series" maps CalDAV one-to-one
 // and turns Google's fan-out into the Google adapter's private problem.
 
-import type { EventSeries } from '$lib/server/calendar/series';
+import type { EventSeries } from '#lib/server/calendar/series.ts';
 
 export interface RemoteCalendar {
 	id: string;

@@ -9,15 +9,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { rowId } from '../row-id';
-import { equityGrant, equityTranche, securityPrice } from '$lib/server/db/schema';
+import { equityGrant, equityTranche, securityPrice } from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makePerson } from './fixtures';
 
-vi.mock('$env/dynamic/private', () => ({
-	env: new Proxy({} as Record<string, string | undefined>, {
-		get: (_target, key: string) => process.env[key]
-	})
-}));
+vi.mock('$app/env/private', async () => (await import('../live-env')).liveEnv());
 
 let harness: Harness;
 let testDb: TestDb;
@@ -261,7 +257,7 @@ describe('a manual price', () => {
 			currency: 'USD',
 			source: 'manual'
 		});
-		const { refreshPrices } = await import('$lib/server/prices');
+		const { refreshPrices } = await import('#lib/server/prices/index.ts');
 		await post('addGrant', EVEN_GRANT, asPerson(PETRA, 'member'));
 		// 1_789_243_200 is 2026-09-12 20:00 UTC.
 		const fetchFn = (async () =>

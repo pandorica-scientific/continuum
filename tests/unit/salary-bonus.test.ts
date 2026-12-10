@@ -6,7 +6,7 @@ import {
 	extractCandidates,
 	mergeSalaryYears,
 	salaryStats
-} from '$lib/salary';
+} from '#lib/salary.ts';
 
 const czech = [
 	'Hrubá mzda 62 000,00',

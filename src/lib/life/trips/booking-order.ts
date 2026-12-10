@@ -15,7 +15,7 @@
  * Pure, and tested on its own: it is the only arithmetic on the trip page, and
  * the component around it is markup.
  */
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 type BookingKind = EnumValue<'booking.kind'>;
 

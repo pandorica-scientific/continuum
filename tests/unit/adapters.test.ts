@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import iconv from 'iconv-lite';
-import { parseFio } from '$lib/server/import/adapters/fio';
-import { parseRevolut } from '$lib/server/import/adapters/revolut';
-import { parseMbank } from '$lib/server/import/adapters/mbank';
-import { parseRbLines } from '$lib/server/import/adapters/rb';
-import { parseCsLines } from '$lib/server/import/adapters/cs';
-import { fingerprintAll } from '$lib/server/import/fingerprint';
-import type { PdfLine } from '$lib/server/import/types';
+import { parseFio } from '#lib/server/import/adapters/fio.ts';
+import { parseRevolut } from '#lib/server/import/adapters/revolut.ts';
+import { parseMbank } from '#lib/server/import/adapters/mbank.ts';
+import { parseRbLines } from '#lib/server/import/adapters/rb.ts';
+import { parseCsLines } from '#lib/server/import/adapters/cs.ts';
+import { fingerprintAll } from '#lib/server/import/fingerprint.ts';
+import type { PdfLine } from '#lib/server/import/types.ts';
 
 const fixture = (name: string) => new URL(`../fixtures/${name}`, import.meta.url).pathname;
 

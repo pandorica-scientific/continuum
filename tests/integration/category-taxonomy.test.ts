@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import * as schema from '$lib/server/db/schema';
-import { CATEGORY_GROUP_SEED } from '$lib/categories';
+import * as schema from '#lib/server/db/schema/index.ts';
+import { CATEGORY_GROUP_SEED } from '#lib/categories.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeAccount, makeTransaction } from './fixtures';
 import {
@@ -11,7 +11,7 @@ import {
 	deleteCategory,
 	deleteCategoryGroup,
 	renameCategoryGroup
-} from '$lib/server/categorize/taxonomy';
+} from '#lib/server/categorize/taxonomy.ts';
 
 let harness: Harness;
 let testDb: TestDb;

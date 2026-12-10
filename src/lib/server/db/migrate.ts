@@ -4,7 +4,7 @@ import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { db, type Queryable } from './index';
 import * as schema from './schema';
-import { installFacts } from '$lib/server/system/status';
+import { installFacts } from '#lib/server/system/status.ts';
 
 /**
  * Every column this build expects, read from the schema itself.

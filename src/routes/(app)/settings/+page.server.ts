@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { asRowId } from '$lib/ids';
+import { asRowId } from '#lib/ids.ts';
 import { uuidv7 } from 'uuidv7';
 import { constants } from 'node:fs';
 import { access } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fail, redirect } from '@sveltejs/kit';
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
-import { db, type Tx } from '$lib/server/db';
-import { loadCategories } from '$lib/server/categorize/leaves';
-import { calendarAccount, person, session } from '$lib/server/db/schema';
-import { currentSessionId } from '$lib/server/auth';
-import { changeOwnPassword } from '$lib/server/auth/password';
-import { canChangeRole, canDeactivate, canSignIn, requireAdmin } from '$lib/server/auth/policy';
-import { createEnrollmentToken, revokeEnrollmentTokens } from '$lib/server/auth/enrollment';
-import { BIRTH_YEAR_ERROR, initialsFor, parseBirthYear } from '$lib/people';
-import { loadCategoryGroups } from '$lib/server/categorize/groups';
+import { db, type Tx } from '#lib/server/db/index.ts';
+import { loadCategories } from '#lib/server/categorize/leaves.ts';
+import { calendarAccount, person, session } from '#lib/server/db/schema/index.ts';
+import { currentSessionId } from '#lib/server/auth/index.ts';
+import { changeOwnPassword } from '#lib/server/auth/password.ts';
+import { canChangeRole, canDeactivate, canSignIn, requireAdmin } from '#lib/server/auth/policy.ts';
+import { createEnrollmentToken, revokeEnrollmentTokens } from '#lib/server/auth/enrollment.ts';
+import { BIRTH_YEAR_ERROR, initialsFor, parseBirthYear } from '#lib/people.ts';
+import { loadCategoryGroups } from '#lib/server/categorize/groups.ts';
 import {
 	createCategory,
 	createCategoryGroup,
@@ -23,14 +23,14 @@ import {
 	deleteCategoryGroup,
 	renameCategoryGroup,
 	reorderCategories
-} from '$lib/server/categorize/taxonomy';
-import { CATEGORY_GROUP_SEED, RESERVE_COLOR_TOKENS } from '$lib/categories';
-import { passwordsMatchError } from '$lib/password-policy';
-import { disableOpenMode, enableOpenMode, isOpenMode } from '$lib/server/auth/open-mode';
-import { asEnumValue, ENUMS, isEnumValue } from '$lib/enums';
-import { isCountryCode } from '$lib/countries';
-import { enrollmentLinkDays, passwordMinLength } from '$lib/server/system/policy';
-import { env } from '$env/dynamic/private';
+} from '#lib/server/categorize/taxonomy.ts';
+import { CATEGORY_GROUP_SEED, RESERVE_COLOR_TOKENS } from '#lib/categories.ts';
+import { passwordsMatchError } from '#lib/password-policy.ts';
+import { disableOpenMode, enableOpenMode, isOpenMode } from '#lib/server/auth/open-mode.ts';
+import { asEnumValue, ENUMS, isEnumValue } from '#lib/enums.ts';
+import { isCountryCode } from '#lib/countries.ts';
+import { enrollmentLinkDays, passwordMinLength } from '#lib/server/system/policy.ts';
+import { UPLOAD_DIR } from '$app/env/private';
 import {
 	BACKUP_CADENCES,
 	backupDirProblem,
@@ -41,9 +41,9 @@ import {
 	runBackup,
 	setBackupConfig,
 	type BackupCadence
-} from '$lib/server/backup';
-import { importConfig as importConfigFile } from '$lib/server/system/config-file';
-import { availableCurrencies } from '$lib/server/fx/currencies';
+} from '#lib/server/backup/index.ts';
+import { importConfig as importConfigFile } from '#lib/server/system/config-file.ts';
+import { availableCurrencies } from '#lib/server/fx/currencies.ts';
 import {
 	foldFilingAge,
 	getBaseCurrency,
@@ -51,10 +51,10 @@ import {
 	getModules,
 	getSetting,
 	setSetting
-} from '$lib/server/settings';
-import { DEFAULT_FILING_AGE } from '$lib/documents/tax-years';
-import { DEFAULT_GAINS_POLICY, parseGainsPolicy, type GainsPolicy } from '$lib/invest/gains';
-import { getCalendarMarkers } from '$lib/server/calendar';
+} from '#lib/server/settings/index.ts';
+import { DEFAULT_FILING_AGE } from '#lib/documents/tax-years.ts';
+import { DEFAULT_GAINS_POLICY, parseGainsPolicy, type GainsPolicy } from '#lib/invest/gains.ts';
+import { getCalendarMarkers } from '#lib/server/calendar/index.ts';
 import {
 	calendarProviderKinds,
 	credentialIsPending,
@@ -64,21 +64,21 @@ import {
 	makeCalendarProvider as makeCalendarProviderChecked,
 	providerFor,
 	runSync
-} from '$lib/server/calendar/sync';
-import { startAuth } from '$lib/server/calendar/sync/google-oauth';
-import { serverStatus } from '$lib/server/system/status';
-import { ocrLanguages } from '$lib/server/documents/extract';
-import { OCR_LANGUAGES, OCR_LANGUAGE_LABELS } from '$lib/server/ocr';
-import { MODULE_KEYS, type ModuleKey } from '$lib/modules/registry';
+} from '#lib/server/calendar/sync/index.ts';
+import { startAuth } from '#lib/server/calendar/sync/google-oauth.ts';
+import { serverStatus } from '#lib/server/system/status.ts';
+import { ocrLanguages } from '#lib/server/documents/extract/index.ts';
+import { OCR_LANGUAGES, OCR_LANGUAGE_LABELS } from '#lib/server/ocr/index.ts';
+import { MODULE_KEYS, type ModuleKey } from '#lib/modules/registry.ts';
 import {
 	createToken,
 	listTokens,
 	revokeToken,
 	setTokenAccess,
 	setTokenAreas
-} from '$lib/server/api/tokens';
-import { areasFromForm } from '$lib/api/areas';
-import { areasWithData } from '$lib/server/api/tables';
+} from '#lib/server/api/tokens.ts';
+import { areasFromForm } from '#lib/api/areas.ts';
+import { areasWithData } from '#lib/server/api/tables.ts';
 import type { Action } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -710,7 +710,7 @@ export const actions = administered({
 		const dir = String(form.get('dir') ?? '').trim();
 		// The dump is plaintext SQL carrying every password hash and access token,
 		// so where it lands is checked here, before it is stored.
-		const problem = dir ? backupDirProblem(resolve(dir), resolve(env.UPLOAD_DIR || 'data')) : null;
+		const problem = dir ? backupDirProblem(resolve(dir), resolve(UPLOAD_DIR || 'data')) : null;
 		if (problem) return fail(400, { message: problem });
 		if (dir) {
 			// The folder need not exist yet — the backup creates it — so walk up to the nearest ancestor that does.

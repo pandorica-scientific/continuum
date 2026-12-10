@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { eq } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { rule, ruleTag } from '$lib/server/db/schema';
-import { lockTransferPairing } from '$lib/server/import/pairing-run';
-import { upsertTag } from '$lib/server/tags';
-import type { Condition } from '$lib/rules/match';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { rule, ruleTag } from '#lib/server/db/schema/index.ts';
+import { lockTransferPairing } from '#lib/server/import/pairing-run.ts';
+import { upsertTag } from '#lib/server/tags/index.ts';
+import type { Condition } from '#lib/rules/match.ts';
 
 interface RuleDefinitionInput {
 	id: string;

@@ -6,16 +6,16 @@
 
 import { randomBytes } from 'node:crypto';
 import { and, eq, gt, isNull } from 'drizzle-orm';
-import { db, type Db, type Queryable } from '$lib/server/db';
-import { enrollmentToken, person } from '$lib/server/db/schema';
-import { hashToken } from '$lib/server/auth/token-hash';
-import { enrollmentLinkDays } from '$lib/server/system/policy';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
+import { enrollmentToken, person } from '#lib/server/db/schema/index.ts';
+import { hashToken } from '#lib/server/auth/token-hash.ts';
+import { enrollmentLinkDays } from '#lib/server/system/policy.ts';
 import {
 	applySessionCookie,
 	createSessionGrant,
 	currentSessionId,
 	hashPassword
-} from '$lib/server/auth';
+} from '#lib/server/auth/index.ts';
 import type { Cookies } from '@sveltejs/kit';
 
 type EnrollmentStatus = 'valid' | 'expired' | 'used' | 'unknown';

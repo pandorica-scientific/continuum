@@ -1,6 +1,6 @@
 <script lang="ts" module>
-	import { renderIcon } from '$lib/life/art/stamps/index.mjs';
-	import { assertInertSvg } from '$lib/life/art';
+	import { renderIcon } from '#lib/life/art/stamps/index.mjs';
+	import { assertInertSvg } from '#lib/life/art/index.ts';
 
 	/** One symbol at chip size, inked from the context like everything else. */
 	export function symbolSvg(id: string): string {
@@ -36,8 +36,13 @@
 	 * arrives, which runs the inertness check, and falls back to resolving one
 	 * itself if anything is off.
 	 */
-	import Icon from '$lib/components/Icon.svelte';
-	import { resolveStamp, stampSvg, stampSymbolChoices, type ArtDefinition } from '$lib/life/art';
+	import Icon from '#lib/components/Icon.svelte';
+	import {
+		resolveStamp,
+		stampSvg,
+		stampSymbolChoices,
+		type ArtDefinition
+	} from '#lib/life/art/index.ts';
 
 	let {
 		name,
@@ -119,7 +124,7 @@
 		<div class="controls">
 			<span class="caption">The idea's stamp comes with it.</span>
 			<div class="buttons">
-				<button class="link" type="button" onclick={() => (redrawing = true)}>
+				<button class="link-btn" type="button" onclick={() => (redrawing = true)}>
 					<Icon name="rotate" size={14} /> Draw a new one
 				</button>
 			</div>
@@ -129,7 +134,7 @@
 			{#if svg}
 				<!-- Checked, not trusted: `assertInertSvg` runs inside `stampSvg` and
 			     refuses a drawing carrying a script, a handler or an external
-			     reference. See $lib/life/art. -->
+			     reference. See #lib/life/art. -->
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html svg}
 			{:else}
@@ -141,14 +146,14 @@
 			<span class="caption">Drawn from the name and the country.</span>
 			<div class="buttons">
 				<button
-					class="link"
+					class="link-btn"
 					type="button"
 					onclick={() => (seed = Math.floor(Math.random() * 4_294_967_295))}
 				>
 					<Icon name="rotate" size={14} /> Try another
 				</button>
 				<button
-					class="link"
+					class="link-btn"
 					type="button"
 					onclick={() => (picking = !picking)}
 					aria-expanded={picking}
@@ -191,7 +196,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-5);
-		padding: var(--space-6) 18px;
+		padding: var(--space-6) var(--space-9);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
 		background: var(--rose-wash);
@@ -224,20 +229,6 @@
 	.buttons {
 		display: flex;
 		gap: var(--space-6);
-	}
-	.link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-3);
-		min-height: auto;
-		padding: 0;
-		border: 0;
-		background: none;
-		font-size: var(--text-sm);
-		color: var(--blue);
-	}
-	.link:hover {
-		text-decoration: underline;
 	}
 	.symbols {
 		display: grid;

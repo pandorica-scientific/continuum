@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { decorate, markerForGenerated, SOURCE_TAG, strip } from '$lib/calendar/markers';
-import { EVENT_CATEGORIES, MODULES } from '$lib/modules/registry';
-import type { OriginBinding } from '$lib/calendar/keys';
+import { decorate, markerForGenerated, SOURCE_TAG, strip } from '#lib/calendar/markers.ts';
+import { EVENT_CATEGORIES, MODULES } from '#lib/modules/registry.ts';
+import type { OriginBinding } from '#lib/calendar/keys.ts';
 
 describe('decorating a summary', () => {
 	it('puts the emoji in front and the source tag behind', () => {

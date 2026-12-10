@@ -2,9 +2,9 @@
 // Salary history, assembled from the two places salary is evidenced.
 
 import { eq } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { document, documentLink, person, salaryEntry } from '$lib/server/db/schema';
-import { salaryStats, type SalaryYear, type VestSummary } from '$lib/salary';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { document, documentLink, person, salaryEntry } from '#lib/server/db/schema/index.ts';
+import { salaryStats, type SalaryYear, type VestSummary } from '#lib/salary.ts';
 
 /**
  * How an amount crosses currencies. Spelled once: three callers here take the

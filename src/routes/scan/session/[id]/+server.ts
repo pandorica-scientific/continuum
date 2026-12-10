@@ -6,12 +6,11 @@
  * person said so, and there is no reason to keep their originals for the two
  * hours after they closed the screen.
  */
-import { json } from '@sveltejs/kit';
-import { scanId } from '$lib/server/scan/http';
-import { dropScanSession } from '$lib/server/scan/session';
+import { scanId } from '#lib/server/scan/http.ts';
+import { dropScanSession } from '#lib/server/scan/session.ts';
 import type { RequestHandler } from './$types';
 
 export const DELETE: RequestHandler = async ({ params }) => {
 	await dropScanSession(scanId(params.id, 'scan session'));
-	return json({ dropped: true });
+	return Response.json({ dropped: true });
 };

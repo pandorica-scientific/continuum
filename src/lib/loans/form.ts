@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import type { SecuredPropertyInput } from '$lib/server/loans/mutations';
+import type { SecuredPropertyInput } from '#lib/server/loans/mutations.ts';
 
 /** Preserve blank shares as automatic allocation and every nonblank share for
  * domain validation. Form parsing must not turn invalid user input into a

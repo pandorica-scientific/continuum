@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bindingIsWritable, writeBackValue } from '$lib/server/calendar/bindings';
-import type { OriginBinding } from '$lib/calendar/keys';
+import { bindingIsWritable, writeBackValue } from '#lib/server/calendar/bindings.ts';
+import type { OriginBinding } from '#lib/calendar/keys.ts';
 
 const loan: OriginBinding = { table: 'loan', rowId: 'l1', field: 'paymentDay' };
 const leaseEnd: OriginBinding = { table: 'tenancy', rowId: 't1', field: 'endsOn' };

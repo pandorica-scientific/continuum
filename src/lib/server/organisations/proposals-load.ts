@@ -7,9 +7,9 @@
  * evidence (`accepted_count`/`corrected_count`), a fact about what happened.
  */
 import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
-import { assignLane } from '$lib/server/documents/mutations';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { db, type Queryable } from '$lib/server/db';
+import { assignLane } from '#lib/server/documents/mutations.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	document,
 	documentLink,
@@ -19,10 +19,10 @@ import {
 	shelf,
 	tag,
 	tagLink
-} from '$lib/server/db/schema';
-import { attachDocument } from '$lib/server/documents/targets';
-import { proposeFor, type ProposingLane } from '$lib/organisations/proposals';
-import type { LaneCandidate } from '$lib/organisations/lane-match';
+} from '#lib/server/db/schema/index.ts';
+import { attachDocument } from '#lib/server/documents/targets.ts';
+import { proposeFor, type ProposingLane } from '#lib/organisations/proposals.ts';
+import type { LaneCandidate } from '#lib/organisations/lane-match.ts';
 import { recordLaneOutcome } from './mutations';
 
 export interface ProposalRow {

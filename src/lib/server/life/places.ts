@@ -13,9 +13,9 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { and, asc, eq, notInArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db } from '$lib/server/db';
-import { place, sightVisit } from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { place, sightVisit } from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 /** Where the geodata build writes. Relative to the working directory, as tessdata is. */
 const GEODATA_DIR = process.env.GEODATA_DIR ?? 'geodata';

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<!-- The BrandMark (src/lib/components/BrandMark.svelte) on a filled tile:
+	     its own paths, scaled and centred, with the faint outer arc dropped as
+	     BrandMark drops it below 16px. Filled rather than tinted because a tab
+	     strip's colour is the browser's, not ours, and a pale tile vanishes on
+	     it. One look in both themes: the app picks its theme from a cookie, so
+	     an icon following the OS scheme would disagree with it.
+	     apple-touch-icon.png beside it is this tile rendered at 180px with
+	     rx="0": redraw it from here if the mark ever changes. -->
+	<rect width="64" height="64" rx="14" fill="#1b4f8a" />
+	<g transform="translate(4.7 2.6) scale(1.05)">
+		<g fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round">
+			<path d="M18 18 A10 10 0 0 1 18 38" />
+			<path d="M18 10 A18 18 0 0 1 18 46" opacity="0.7" />
+		</g>
+		<circle cx="18" cy="28" r="3.6" fill="#ffffff" />
+	</g>
+</svg>

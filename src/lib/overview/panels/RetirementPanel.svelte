@@ -1,7 +1,7 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import Pill from '$lib/components/Pill.svelte';
-	import type { Hue } from '$lib/ui/hue';
+	import Pill from '#lib/components/Pill.svelte';
+	import type { Hue } from '#lib/ui/hue.ts';
 
 	let { data }: { data: { hue: Hue; pill: string; headline: string; detail: string } } = $props();
 </script>

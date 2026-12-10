@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { asc, desc, lt, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
+import { db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	holding,
 	loanProperty,
 	netWorthComponent,
 	netWorthSnapshot,
 	portfolioSnapshot
-} from '$lib/server/db/schema';
-import { convertMinorSync, convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { latestPrices } from '$lib/server/prices';
-import { getBaseCurrency } from '$lib/server/settings';
-import { deltaShareOfBiggest, deltaSinceMonthStart, monthlyDeltas } from '$lib/networth/history';
+} from '#lib/server/db/schema/index.ts';
+import { convertMinorSync, convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { latestPrices } from '#lib/server/prices/index.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { deltaShareOfBiggest, deltaSinceMonthStart, monthlyDeltas } from '#lib/networth/history.ts';
 
 interface NetWorthGroup {
 	key: string;
@@ -214,7 +214,7 @@ export async function computeNetWorth(handle: Queryable = db): Promise<NetWorth>
 		label: 'Cash across accounts',
 		assetMinor: cash,
 		liabilityMinor: 0n,
-		colorVar: '--green',
+		colorVar: '--rose',
 		detail: `${cashAccounts} accounts, statement balances`
 	});
 	if (otherLoans > 0n) {
@@ -223,7 +223,7 @@ export async function computeNetWorth(handle: Queryable = db): Promise<NetWorth>
 			label: 'Other loans',
 			assetMinor: 0n,
 			liabilityMinor: otherLoans,
-			colorVar: '--orange',
+			colorVar: '--indigo',
 			detail: 'car and consumer debt'
 		});
 	}
@@ -233,7 +233,8 @@ export async function computeNetWorth(handle: Queryable = db): Promise<NetWorth>
 			label: 'Other',
 			assetMinor: unnamedAssets,
 			liabilityMinor: unnamedLiabilities,
-			colorVar: '--purple',
+			// Grey: a catch-all is neutral, and purple is already Equity's.
+			colorVar: '--fg3',
 			detail: [...unnamedKinds].sort().join(', ')
 		});
 	}

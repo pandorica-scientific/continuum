@@ -1,22 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uuidv7 } from 'uuidv7';
 import { and, eq, isNull, lt, ne, or, sql } from 'drizzle-orm';
-import { db, type Db, type Queryable, type Tx } from '$lib/server/db';
+import { db, type Db, type Queryable, type Tx } from '#lib/server/db/index.ts';
 import {
 	calendarAccount,
 	calendarEvent,
 	calendarEventException,
 	calendarSyncLink,
 	job
-} from '$lib/server/db/schema';
-import { generateEvents, getCalendarMarkers } from '$lib/server/calendar';
-import { hashSeries, type EventSeries } from '$lib/server/calendar/series';
-import { decorate, markerForCategory, markerForGenerated, strip } from '$lib/calendar/markers';
-import { merge, type MergeOutcome } from '$lib/calendar/merge';
-import { fromRemoteId, isGeneratedKey, toRemoteId, type OriginBinding } from '$lib/calendar/keys';
-import { applyWriteBack } from '$lib/server/calendar/bindings';
-import { recordConflict } from '$lib/server/calendar/conflicts';
-import type { CalendarProvider, PushOp, RemoteChange } from '$lib/server/calendar/sync/provider';
+} from '#lib/server/db/schema/index.ts';
+import { generateEvents, getCalendarMarkers } from '#lib/server/calendar/index.ts';
+import { hashSeries, type EventSeries } from '#lib/server/calendar/series.ts';
+import { decorate, markerForCategory, markerForGenerated, strip } from '#lib/calendar/markers.ts';
+import { merge, type MergeOutcome } from '#lib/calendar/merge.ts';
+import {
+	fromRemoteId,
+	isGeneratedKey,
+	toRemoteId,
+	type OriginBinding
+} from '#lib/calendar/keys.ts';
+import { applyWriteBack } from '#lib/server/calendar/bindings.ts';
+import { recordConflict } from '#lib/server/calendar/conflicts.ts';
+import type { CalendarProvider, PushOp, RemoteChange } from '#lib/server/calendar/sync/provider.ts';
 
 /**
  * How far either side of today generated events are published.

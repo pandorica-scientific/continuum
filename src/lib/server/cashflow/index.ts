@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { db, type Queryable } from '$lib/server/db';
-import { category, loan, loanEvent, transaction } from '$lib/server/db/schema';
-import { LOAN_PRINCIPAL_CATEGORY } from '$lib/categories';
-import { PAYMENT_KINDS } from '$lib/loans';
-import { effectiveDate } from '$lib/server/transactions';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
-import { convertOrFace, loadRateTable, type RateTable } from '$lib/server/fx/table';
-import { toMajor } from '$lib/money';
-import { getBaseCurrency } from '$lib/server/settings';
-import { loadSplits } from '$lib/server/splits';
-import { effectiveLines } from '$lib/transactions/lines';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { category, loan, loanEvent, transaction } from '#lib/server/db/schema/index.ts';
+import { LOAN_PRINCIPAL_CATEGORY } from '#lib/categories.ts';
+import { PAYMENT_KINDS } from '#lib/loans/index.ts';
+import { effectiveDate } from '#lib/server/transactions/index.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
+import { convertOrFace, loadRateTable, type RateTable } from '#lib/server/fx/table.ts';
+import { toMajor } from '#lib/money.ts';
+import { getBaseCurrency } from '#lib/server/settings/index.ts';
+import { loadSplits } from '#lib/server/splits/index.ts';
+import { effectiveLines } from '#lib/transactions/lines.ts';
 import {
 	expenseGroups as stagesOf,
 	loadCategoryGroups,
 	type GroupRow
-} from '$lib/server/categorize/groups';
+} from '#lib/server/categorize/groups.ts';
 import {
 	KEPT_COLOR,
 	KEPT_KEY,
@@ -23,7 +23,7 @@ import {
 	RESERVES_KEY,
 	ROUNDING,
 	type FlowFigures
-} from '$lib/charts/flow-graph';
+} from '#lib/charts/flow-graph.ts';
 import {
 	periodRange,
 	previousRange,
@@ -31,11 +31,11 @@ import {
 	type MonthSpan,
 	type Period,
 	type RegisterHrefParams
-} from '$lib/cashflow/period';
-import { UNCATEGORISED } from '$lib/transactions/filter';
+} from '#lib/cashflow/period.ts';
+import { UNCATEGORISED } from '#lib/transactions/filter.ts';
 
 // The period vocabulary and its arithmetic are pure and are shared with the
-// controls that navigate between windows, so they live in $lib/cashflow. They
+// controls that navigate between windows, so they live in #lib/cashflow. They
 // are re-exported here because every server caller already reaches for this
 // module, and a second import path for the same thing is how two callers end up
 // disagreeing about what a window covers.
@@ -264,7 +264,7 @@ interface LoanShare {
  * carried it.
  *
  * Read from `loan_event.interest_minor` rather than worked out here — the
- * split rules in `$lib/loans/payment-split` decide it once, at record time,
+ * split rules in `#lib/loans/payment-split.ts` decide it once, at record time,
  * since the register cannot run an amortisation schedule per row. A ratio
  * rather than two amounts: the line is already converted to household
  * currency, and converting the loan's minor units again could disagree.

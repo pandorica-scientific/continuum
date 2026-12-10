@@ -17,8 +17,8 @@ import {
 } from 'drizzle-orm/pg-core';
 import { person } from './auth';
 import { currency } from './money';
-// Relative, not aliased: drizzle-kit loads these files outside Vite and
-// does not resolve SvelteKit's $lib.
+// Relative, not aliased: drizzle-kit loads these files outside Vite, so they
+// do not lean on the `#lib` import map.
 import type { EnumValue } from '../../../enums';
 
 // What a yearly tax statement said, per person per country. Nothing here is
@@ -84,7 +84,7 @@ export const taxStatementLine = pgTable(
  * invisible, which is why this exists.
  *
  * A HAND CORRECTION, like `tax_filing_override` beside it, and it holds only
- * what the derivation cannot reach. `residenceForYear` in `$lib/tax-residence`
+ * what the derivation cannot reach. `residenceForYear` in `#lib/tax-residence.ts`
  * resolves a year through four tiers — a row here, then a statement marked
  * `role = 'residence'`, then the countries worked in, then citizenship — and
  * the first three are all read from tables that already exist. Nothing derived
@@ -99,7 +99,7 @@ export const taxStatementLine = pgTable(
  * Deliberately per YEAR rather than a continuous residence timeline: residence
  * is proved a year at a time, and a period spanning five years would prove all
  * five from one piece of evidence. Nothing carries forward — see the module
- * note in `$lib/tax-residence`, where the absence of a previous-year parameter
+ * note in `#lib/tax-residence.ts`, where the absence of a previous-year parameter
  * is the enforcement.
  */
 export const taxResidence = pgTable(

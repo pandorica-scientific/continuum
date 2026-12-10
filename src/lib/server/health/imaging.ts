@@ -17,10 +17,15 @@ import { ownLink } from './records';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { extname } from 'node:path';
-import { db, type Queryable } from '$lib/server/db';
-import { healthCondition, healthVisit, imagingImage, imagingStudy } from '$lib/server/db/schema';
-import { removeUpload, saveUploadBytes } from '$lib/server/system/files';
-import type { EnumValue } from '$lib/enums';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import {
+	healthCondition,
+	healthVisit,
+	imagingImage,
+	imagingStudy
+} from '#lib/server/db/schema/index.ts';
+import { removeUpload, saveUploadBytes } from '#lib/server/system/files.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 /** What the screen may draw as is. Everything else gets a PNG preview. */
 const BROWSER_DRAWS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);

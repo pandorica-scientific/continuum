@@ -8,15 +8,15 @@
  * its own arrays are initialised, since an import declaration hoists and
  * would otherwise run these calls into a temporal dead zone.
  */
-import { env } from '$env/dynamic/private';
-import { db } from '$lib/server/db';
-import { runMigrations } from '$lib/server/db/migrate';
-import { refreshCurrencies } from '$lib/server/db/currency-refresh';
-import { seedBanks, seedCategories } from '$lib/server/categorize';
-import { runCpuQueue } from '$lib/server/jobs';
-import { refreshRates } from '$lib/server/fx';
-import { maybeRunScheduledBackup } from '$lib/server/backup';
-import { isSetUp } from '$lib/server/settings';
+import { DEMO } from '$app/env/private';
+import { db } from '#lib/server/db/index.ts';
+import { runMigrations } from '#lib/server/db/migrate.ts';
+import { refreshCurrencies } from '#lib/server/db/currency-refresh.ts';
+import { seedBanks, seedCategories } from '#lib/server/categorize/index.ts';
+import { runCpuQueue } from '#lib/server/jobs/index.ts';
+import { refreshRates } from '#lib/server/fx/index.ts';
+import { maybeRunScheduledBackup } from '#lib/server/backup/index.ts';
+import { isSetUp } from '#lib/server/settings/index.ts';
 import { registerBootStep, registerBootTask } from './index';
 
 const MINUTE = 60 * 1000;
@@ -45,7 +45,7 @@ export function registerCoreBoot(): void {
 	registerBootStep({
 		id: 'places',
 		run: async () => {
-			const { seedPlaces } = await import('$lib/server/life/places');
+			const { seedPlaces } = await import('#lib/server/life/places.ts');
 			await seedPlaces();
 		}
 	});
@@ -56,8 +56,8 @@ export function registerCoreBoot(): void {
 	registerBootStep({
 		id: 'demo',
 		run: async () => {
-			if (!env.DEMO || (await isSetUp())) return;
-			const { seedDemo } = await import('$lib/server/system/demo');
+			if (!DEMO || (await isSetUp())) return;
+			const { seedDemo } = await import('#lib/server/system/demo.ts');
 			await seedDemo();
 			console.log('Demo data seeded (DEMO=1).');
 		}
@@ -83,7 +83,7 @@ export function registerCoreBoot(): void {
 		label: 'Scan sweep',
 		every: 5 * MINUTE,
 		run: async () => {
-			const { sweepScanSessions } = await import('$lib/server/scan/session');
+			const { sweepScanSessions } = await import('#lib/server/scan/session.ts');
 			await sweepScanSessions();
 		}
 	});
@@ -98,7 +98,7 @@ export function registerCoreBoot(): void {
 			await refreshRates();
 			// Backfill the years the household's history reaches into, once each;
 			// after the first boot this finds nothing to do.
-			const { backfillRates } = await import('$lib/server/fx');
+			const { backfillRates } = await import('#lib/server/fx/index.ts');
 			await backfillRates();
 		}
 	});
@@ -112,10 +112,10 @@ export function registerCoreBoot(): void {
 		label: 'Price refresh',
 		every: HOUR,
 		run: async () => {
-			const { getPriceSettings } = await import('$lib/server/prices/settings');
+			const { getPriceSettings } = await import('#lib/server/prices/settings.ts');
 			const { refreshEveryHours } = await getPriceSettings();
 			if (Date.now() - lastPriceRun < refreshEveryHours * HOUR) return;
-			const { refreshPrices } = await import('$lib/server/prices');
+			const { refreshPrices } = await import('#lib/server/prices/index.ts');
 			await refreshPrices();
 			lastPriceRun = Date.now();
 		}
@@ -141,7 +141,7 @@ export function registerCoreBoot(): void {
 		label: 'Meter bill sync',
 		every: HOUR,
 		run: async () => {
-			const { syncMeterBill } = await import('$lib/server/home');
+			const { syncMeterBill } = await import('#lib/server/home/index.ts');
 			await syncMeterBill();
 		}
 	});
@@ -154,7 +154,7 @@ export function registerCoreBoot(): void {
 		label: 'Calendar sync',
 		every: MINUTE,
 		run: async () => {
-			const { syncAllAccounts } = await import('$lib/server/calendar/sync');
+			const { syncAllAccounts } = await import('#lib/server/calendar/sync/index.ts');
 			await syncAllAccounts();
 		}
 	});
@@ -167,7 +167,7 @@ export function registerCoreBoot(): void {
 		label: 'Removed trips and ideas',
 		every: MINUTE,
 		run: async () => {
-			const { purgeRemovedTrips } = await import('$lib/server/life/trips');
+			const { purgeRemovedTrips } = await import('#lib/server/life/trips.ts');
 			await purgeRemovedTrips();
 		}
 	});
@@ -178,7 +178,7 @@ export function registerCoreBoot(): void {
 		label: 'Net worth snapshot',
 		every: HOUR,
 		run: async () => {
-			const { recordNetWorthSnapshot } = await import('$lib/server/networth');
+			const { recordNetWorthSnapshot } = await import('#lib/server/networth/index.ts');
 			await recordNetWorthSnapshot();
 		}
 	});

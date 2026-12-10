@@ -4,15 +4,15 @@
  */
 import { asc, eq, inArray } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Queryable } from '$lib/server/db';
-import { labAlias, labAnalyte } from '$lib/server/db/schema';
+import { db, type Queryable } from '#lib/server/db/index.ts';
+import { labAlias, labAnalyte } from '#lib/server/db/schema/index.ts';
 import {
 	analyteRegistry,
 	customKey,
 	type CustomAnalyte,
 	type HealthAnalyte
-} from '$lib/health/analytes';
-import { normalizeName } from '$lib/health/names';
+} from '#lib/health/analytes.ts';
+import { normalizeName } from '#lib/health/names.ts';
 
 export async function listCustomAnalytes(handle: Queryable = db): Promise<CustomAnalyte[]> {
 	return handle

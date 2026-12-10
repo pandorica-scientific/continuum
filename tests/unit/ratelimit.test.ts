@@ -5,7 +5,7 @@ import {
 	loginLimitSubject,
 	recordFailure,
 	recordSuccess
-} from '$lib/server/auth/ratelimit';
+} from '#lib/server/auth/ratelimit.ts';
 
 const MAX_FAILURES = 8;
 

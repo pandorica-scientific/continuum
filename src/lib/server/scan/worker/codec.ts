@@ -14,8 +14,8 @@
  * `Frame` is packed RGBA, so walking the buffer linearly shears the picture on
  * any width mupdf pads.
  */
-import { looksLikeHeic } from '$lib/scan/core/heic';
-import type { Frame } from '$lib/scan/core/types';
+import { looksLikeHeic } from '#lib/scan/core/heic.ts';
+import type { Frame } from '#lib/scan/core/types.ts';
 
 type Mupdf = typeof import('mupdf');
 type MupdfPixmap = import('mupdf').Pixmap;

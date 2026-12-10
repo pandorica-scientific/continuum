@@ -5,10 +5,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import * as schema from '$lib/server/db/schema';
+import * as schema from '#lib/server/db/schema/index.ts';
 import { ALL_MIGRATIONS, startPostgres, type Harness, type TestDb } from './harness';
 import { makeDocument } from './fixtures';
-import { assignToTaxYear } from '$lib/server/documents/tax-years';
+import { assignToTaxYear } from '#lib/server/documents/tax-years.ts';
 
 let harness: Harness;
 let testDb: TestDb;

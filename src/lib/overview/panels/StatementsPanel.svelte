@@ -1,10 +1,10 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	// The staleness threshold is per account and lives in $lib/statements/cadence
+	// The staleness threshold is per account and lives in #lib/statements/cadence
 	// — a weekly current account and a quarterly mortgage account need different numbers.
-	import Pill from '$lib/components/Pill.svelte';
-	import type { Hue } from '$lib/ui/hue';
-	import { readableDate } from '$lib/documents/view';
+	import Pill from '#lib/components/Pill.svelte';
+	import type { Hue } from '#lib/ui/hue.ts';
+	import { readableDate } from '#lib/documents/view.ts';
 
 	interface Row {
 		id: string;
@@ -53,7 +53,7 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
 		gap: var(--space-1) var(--space-5);
-		padding: 7px 0;
+		padding: var(--space-3) 0;
 		border-bottom: 1px solid var(--bd);
 	}
 	.label {

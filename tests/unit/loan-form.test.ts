@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { securedPropertiesFromForm } from '$lib/loans/form';
+import { securedPropertiesFromForm } from '#lib/loans/form.ts';
 
 describe('securedPropertiesFromForm', () => {
 	it('keeps blank shares automatic but preserves invalid explicit text for rejection', () => {

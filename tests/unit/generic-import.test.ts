@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { detectAndParseAll } from '$lib/server/import/detect';
-import { profileFromReading } from '$lib/server/import/tabular/profile';
+import { detectAndParseAll } from '#lib/server/import/detect.ts';
+import { profileFromReading } from '#lib/server/import/tabular/profile.ts';
 
 const file = (text: string) => new TextEncoder().encode(text);
 
@@ -154,13 +154,13 @@ describe('a bank with no adapter at all', () => {
 
 describe('PDF geometry', () => {
 	it('rejoins an amount the text layer split across items', async () => {
-		const { joinSplitNumbers } = await import('$lib/server/import/tabular/frompdf');
+		const { joinSplitNumbers } = await import('#lib/server/import/tabular/frompdf.ts');
 		// CaixaBank prints "-1 000,00 €" as three text items; a cell-wise reader sees "-1".
 		expect(joinSplitNumbers(['-1', '000,00', '€'], [100, 112, 150]).cells).toEqual(['-1 000,00 €']);
 	});
 
 	it('does NOT fuse two adjacent money columns', async () => {
-		const { joinSplitNumbers } = await import('$lib/server/import/tabular/frompdf');
+		const { joinSplitNumbers } = await import('#lib/server/import/tabular/frompdf.ts');
 		// "300,00" then "377,93" is an amount and a balance, not one thousands-grouped number —
 		// the left part already carrying a decimal is what tells them apart.
 		expect(joinSplitNumbers(['300,00', '377,93'], [100, 200]).cells).toEqual(['300,00', '377,93']);
@@ -169,7 +169,7 @@ describe('PDF geometry', () => {
 
 describe('documents that are not bank statements', () => {
 	it('names a portfolio statement rather than reporting no transactions', async () => {
-		const { looksLikeHoldings } = await import('$lib/server/import/holdings');
+		const { looksLikeHoldings } = await import('#lib/server/import/holdings.ts');
 		const snapshot = [
 			'RHEU Statement June 2026',
 			'OPENING BALANCE €622.72',
@@ -184,7 +184,7 @@ describe('documents that are not bank statements', () => {
 	});
 
 	it('does not divert a bank statement that merely mentions shares', async () => {
-		const { looksLikeHoldings } = await import('$lib/server/import/holdings');
+		const { looksLikeHoldings } = await import('#lib/server/import/holdings.ts');
 		const withShares = [
 			'Opening balance 1000,00',
 			'Closing balance 900,00',

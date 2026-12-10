@@ -3,7 +3,7 @@
 // computed — the loader asks for the visible keys and nothing else runs.
 
 import { and, count, desc, eq, isNotNull, ne, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	account,
 	bank,
@@ -23,34 +23,34 @@ import {
 	subject,
 	taxStatement,
 	transaction
-} from '$lib/server/db/schema';
-import { buildBriefing } from '$lib/server/briefing';
-import { effectiveDate } from '$lib/server/transactions';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { systemShelfId } from '$lib/server/documents/shelves';
-import { groupSummary } from '$lib/documents/view';
-import { statementStatus } from '$lib/statements/cadence';
-import { latestSalaryByPerson } from '$lib/server/salary/history';
-import { deltaPct, deltaTone } from '$lib/charts/delta';
-import { monthLabel } from '$lib/cashflow/period';
-import { periodForMonth, type FixationPeriod } from '$lib/loans/amortise';
-import { fixationPill } from '$lib/loans/pill';
-import type { GroupMonthSpend } from '$lib/server/cashflow/spending';
-import { expenseGroups, loadCategoryGroups } from '$lib/server/categorize/groups';
-import { budgetRows, comparedMonth } from '$lib/budget';
-import { next30Days } from '$lib/server/calendar';
-import { flowData, monthlyHistory, type Period } from '$lib/server/cashflow';
-import type { NetWorth } from '$lib/server/networth';
-import { retirementInputs } from '$lib/server/retirement';
-import { configuredHomeProvider } from '$lib/server/home';
-import { convertOrFace, loadRateTable } from '$lib/server/fx/table';
-import { accountBalanceInBase } from '$lib/accounts/balance';
-import { annualisedReturn } from '$lib/server/invest/series';
-import { getRevisionedSetting } from '$lib/server/settings';
-import { RETIRE_DEFAULTS, retModel, type RetireConfig } from '$lib/retire';
-import { compactAxis, displayCurrency, formatMinor, fromMajor, toMajor } from '$lib/money';
-import { notOwnTransfer } from '$lib/server/transactions/transfers';
+} from '#lib/server/db/schema/index.ts';
+import { buildBriefing } from '#lib/server/briefing/index.ts';
+import { effectiveDate } from '#lib/server/transactions/index.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { systemShelfId } from '#lib/server/documents/shelves.ts';
+import { groupSummary } from '#lib/documents/view.ts';
+import { statementStatus } from '#lib/statements/cadence.ts';
+import { latestSalaryByPerson } from '#lib/server/salary/history.ts';
+import { deltaPct, deltaTone } from '#lib/charts/delta.ts';
+import { monthLabel } from '#lib/cashflow/period.ts';
+import { periodForMonth, type FixationPeriod } from '#lib/loans/amortise.ts';
+import { fixationPill } from '#lib/loans/pill.ts';
+import type { GroupMonthSpend } from '#lib/server/cashflow/spending.ts';
+import { expenseGroups, loadCategoryGroups } from '#lib/server/categorize/groups.ts';
+import { budgetRows, comparedMonth } from '#lib/budget.ts';
+import { next30Days } from '#lib/server/calendar/index.ts';
+import { flowData, monthlyHistory, type Period } from '#lib/server/cashflow/index.ts';
+import type { NetWorth } from '#lib/server/networth/index.ts';
+import { retirementInputs } from '#lib/server/retirement/index.ts';
+import { configuredHomeProvider } from '#lib/server/home/index.ts';
+import { convertOrFace, loadRateTable } from '#lib/server/fx/table.ts';
+import { accountBalanceInBase } from '#lib/accounts/balance.ts';
+import { annualisedReturn } from '#lib/server/invest/series.ts';
+import { getRevisionedSetting } from '#lib/server/settings/index.ts';
+import { RETIRE_DEFAULTS, retModel, type RetireConfig } from '#lib/retire.ts';
+import { compactAxis, displayCurrency, formatMinor, fromMajor, toMajor } from '#lib/money.ts';
+import { notOwnTransfer } from '#lib/server/transactions/transfers.ts';
 
 /** Deterministic series colours, in the order V2 assigns them. */
 const SERIES = ['--blue', '--green', '--purple', '--orange', '--teal', '--yellow'];

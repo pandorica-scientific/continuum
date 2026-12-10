@@ -5,16 +5,16 @@
 	// one: a single choice is a label pretending to be a control.
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import Segmented from '$lib/components/Segmented.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 
 	let { people, current }: { people: { id: string; name: string }[]; current: string } = $props();
 
 	const options = $derived(people.map((p) => ({ value: p.id, label: p.name })));
 
 	function choose(id: string) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.set('person', id);
-		void goto(url, { noScroll: true, keepFocus: true });
+		void goto(url, { reset: false });
 	}
 </script>
 

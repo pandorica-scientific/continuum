@@ -1,9 +1,10 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import { countryName } from '$lib/life/geo/countries';
+	import Icon from '#lib/components/Icon.svelte';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import { countryName } from '#lib/life/geo/countries.ts';
 
 	let { data, form } = $props();
 
@@ -26,7 +27,7 @@
 	caption="Dates and where. Everything else can wait until it is booked."
 >
 	{#snippet actions()}
-		<a class="btn" href="/trips">‹ Trips</a>
+		<a class="btn" href="/trips"><Icon name="chevronLeft" size={15} /> Trips</a>
 	{/snippet}
 </ScreenHeader>
 
@@ -92,7 +93,7 @@
 
 <style>
 	.pad {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-7);

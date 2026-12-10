@@ -6,8 +6,8 @@
  * nothing is filed under is a filter that leads to an empty screen.
  */
 import { describe, expect, it } from 'vitest';
-import { CHIPS_SHOWN, splitChips, typeChips, typeWord } from '$lib/life/collections/types';
-import type { EnumValue } from '$lib/enums';
+import { CHIPS_SHOWN, splitChips, typeChips, typeWord } from '#lib/life/collections/types.ts';
+import type { EnumValue } from '#lib/enums.ts';
 
 const cellar = (...types: EnumValue<'bottle.type'>[]) => types.map((type) => ({ type }));
 

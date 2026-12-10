@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 
-import { railSubjects, type RailSubject } from '$lib/documents/view';
+import { railSubjects, type RailSubject } from '#lib/documents/view.ts';
 
 const subject = (over: Partial<RailSubject> = {}): RailSubject => ({
 	id: over.id ?? 's1',

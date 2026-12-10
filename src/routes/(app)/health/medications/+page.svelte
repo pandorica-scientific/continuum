@@ -1,17 +1,17 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import { spanBars } from '$lib/health/view';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import { spanBars } from '#lib/health/view.ts';
 
 	let { data } = $props();
 
@@ -72,7 +72,7 @@
 			<form method="POST" action="?/stop" use:enhance>
 				<input type="hidden" name="personId" value={data.healthPerson.id} />
 				<input type="hidden" name="id" value={m.id} />
-				<button class="btn small" type="submit">Stop today</button>
+				<button class="btn btn-sm" type="submit">Stop today</button>
 			</form>
 		{/if}
 		{#if barOf[m.id]}
@@ -180,7 +180,7 @@
 			<div class="actions">
 				{#if m}
 					<button
-						class="btn danger"
+						class="btn btn-danger"
 						type="submit"
 						formaction="?/remove"
 						onclick={(e) => {
@@ -190,8 +190,10 @@
 								)
 							)
 								e.preventDefault();
-						}}>Delete</button
+						}}
 					>
+						Delete
+					</button>
 				{/if}
 				<span class="spacer"></span>
 				<button class="btn" type="button" onclick={() => (editing = null)}>Cancel</button>
@@ -264,11 +266,6 @@
 	.bar.ongoing {
 		background: var(--orange);
 	}
-	.small {
-		min-height: auto;
-		padding: var(--space-2) var(--space-5);
-		font-size: var(--text-sm);
-	}
 	.quiet {
 		color: var(--fg3);
 		font-size: var(--text-sm);
@@ -297,9 +294,6 @@
 	}
 	.spacer {
 		flex: 1;
-	}
-	.danger {
-		color: var(--red);
 	}
 	@media (max-width: 640px) {
 		.item {

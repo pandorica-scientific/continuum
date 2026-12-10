@@ -7,7 +7,7 @@
  * bank issued the file — an ABO export names no issuer at all. Where the
  * issuer is unknown the format itself is the honest label.
  */
-import type { EnumValue } from '$lib/enums';
+import type { EnumValue } from '#lib/enums.ts';
 
 export type BankId = string;
 

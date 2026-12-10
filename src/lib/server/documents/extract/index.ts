@@ -15,11 +15,11 @@
  * quietly made extraction a thing that edits records.
  */
 import { eq, sql } from 'drizzle-orm';
-import { db, type Db } from '$lib/server/db';
-import { document, documentText, documentTextChunk } from '$lib/server/db/schema';
-import { hashBytes, readUpload } from '$lib/server/system/files';
-import { getSetting } from '$lib/server/settings';
-import { RENDER_DPI, pageToPng } from '$lib/server/ocr';
+import { db, type Db } from '#lib/server/db/index.ts';
+import { document, documentText, documentTextChunk } from '#lib/server/db/schema/index.ts';
+import { hashBytes, readUpload } from '#lib/server/system/files.ts';
+import { getSetting } from '#lib/server/settings/index.ts';
+import { RENDER_DPI, pageToPng } from '#lib/server/ocr/index.ts';
 import { DEFAULT_LIMITS, MAX_CHUNK_BYTES, type ExtractionLimits } from './limits';
 import { tesseractProvider, type OcrProvider } from './ocr';
 

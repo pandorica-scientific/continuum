@@ -13,7 +13,7 @@
 // with a known payment reuse that payment and are estimates, not bookings —
 // actual history belongs in loan_event rows.
 
-import type { DayCount } from '$lib/loans';
+import type { DayCount } from '#lib/loans/index.ts';
 
 export interface FixationPeriod {
 	startsOn: string; // ISO date

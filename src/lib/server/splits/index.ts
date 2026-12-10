@@ -5,8 +5,8 @@
 
 import { uuidv7 } from 'uuidv7';
 import { asc, eq, inArray } from 'drizzle-orm';
-import { db, type Db, type Queryable, type Tx } from '$lib/server/db';
-import { transaction, transactionSplit } from '$lib/server/db/schema';
+import { db, type Db, type Queryable, type Tx } from '#lib/server/db/index.ts';
+import { transaction, transactionSplit } from '#lib/server/db/schema/index.ts';
 
 interface SplitInput {
 	/**

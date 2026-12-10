@@ -1,23 +1,23 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import SummaryBand from '$lib/components/SummaryBand.svelte';
-	import ControlRow from '$lib/components/ControlRow.svelte';
-	import Eyebrow from '$lib/components/Eyebrow.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import Field from '$lib/components/Field.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import PersonSwitch from '$lib/health/PersonSwitch.svelte';
-	import FindingList from '$lib/health/FindingList.svelte';
-	import type { Tile } from '$lib/components/tiles';
-	import type { IconName } from '$lib/icons';
-	import { BLOOD_TYPES, CONDITION_STATUS, FLAG_PILL, rangeLabel } from '$lib/health/view';
-	import { ageOn } from '$lib/health/ranges';
-	import type { TimelineKind } from '$lib/server/health/overview';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import SummaryBand from '#lib/components/SummaryBand.svelte';
+	import ControlRow from '#lib/components/ControlRow.svelte';
+	import Eyebrow from '#lib/components/Eyebrow.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import Field from '#lib/components/Field.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import PersonSwitch from '#lib/health/PersonSwitch.svelte';
+	import FindingList from '#lib/health/FindingList.svelte';
+	import type { Tile } from '#lib/components/tiles.ts';
+	import type { IconName } from '#lib/icons.ts';
+	import { BLOOD_TYPES, CONDITION_STATUS, FLAG_PILL, rangeLabel } from '#lib/health/view.ts';
+	import { ageOn } from '#lib/health/ranges.ts';
+	import type { TimelineKind } from '#lib/server/health/overview.ts';
 
 	let { data, form } = $props();
 
@@ -126,11 +126,12 @@
 							<a class="row" href="/health/labs/analytes/{row.key}">
 								<span class="name">{row.name}</span>
 								<span class="mono value">{row.value} <span class="quiet">{row.unit}</span></span>
-								<span class="mono quiet range"
-									>{rangeLabel(row.low, row.high, row.decimals, row.rangeSource)}</span
-								>
-								{#if row.flag}<Pill hue={FLAG_PILL[row.flag].hue}>{FLAG_PILL[row.flag].label}</Pill
-									>{/if}
+								<span class="mono quiet range">
+									{rangeLabel(row.low, row.high, row.decimals, row.rangeSource)}
+								</span>
+								{#if row.flag}<Pill hue={FLAG_PILL[row.flag].hue}>
+										{FLAG_PILL[row.flag].label}
+									</Pill>{/if}
 								<span class="mono quiet">{row.on}</span>
 							</a>
 						</li>
@@ -168,10 +169,10 @@
 				<ul class="rows">
 					{#each o.conditions as c (c.id)}
 						<li class="row static">
-							<span class="name"
-								>{c.name}
-								{#if c.code}<span class="mono quiet">{c.code}</span>{/if}</span
-							>
+							<span class="name">
+								{c.name}
+								{#if c.code}<span class="mono quiet">{c.code}</span>{/if}
+							</span>
 							<Pill hue={CONDITION_STATUS[c.status].hue}>{CONDITION_STATUS[c.status].label}</Pill>
 							{#if c.onsetOn}<span class="mono quiet">since {c.onsetOn}</span>{/if}
 						</li>
@@ -246,7 +247,11 @@
 					{/each}
 				</ol>
 				{#if o.timeline.length > HISTORY_SHOWN}
-					<button class="more" type="button" onclick={() => (wholeHistory = !wholeHistory)}>
+					<button
+						class="link-btn more"
+						type="button"
+						onclick={() => (wholeHistory = !wholeHistory)}
+					>
 						{wholeHistory ? 'Show fewer' : `Show all ${o.timeline.length}`}
 					</button>
 				{/if}
@@ -309,13 +314,6 @@
 <style>
 	.more {
 		justify-self: start;
-		background: none;
-		border: none;
-		padding: 0;
-		color: var(--blue);
-		font: inherit;
-		font-size: var(--text-sm);
-		cursor: pointer;
 	}
 	.board {
 		display: grid;

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { getTableConfig } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
-import { EXPORTABLE_KEYS } from '$lib/server/system/config-file';
-import { calendarAccount } from '$lib/server/db/schema';
+import { EXPORTABLE_KEYS } from '#lib/server/system/config-file.ts';
+import { calendarAccount } from '#lib/server/db/schema/index.ts';
 
 /**
  * Calendar credentials must not be able to leave in a config export.

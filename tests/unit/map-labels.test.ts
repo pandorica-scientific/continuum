@@ -5,7 +5,7 @@
  * at all, so nothing here tests it.
  */
 import { describe, expect, it } from 'vitest';
-import { placeRegionLabels, wrapLabel, type RegionPlaceable } from '$lib/life/map/labels';
+import { placeRegionLabels, wrapLabel, type RegionPlaceable } from '#lib/life/map/labels.ts';
 
 /** A region whose biggest piece is `width` × `height`, centred at (x, y). */
 const region = (

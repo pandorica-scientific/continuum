@@ -1,13 +1,13 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { untrack } from 'svelte';
-	import { invalidateAll } from '$app/navigation';
-	import Icon from '$lib/components/Icon.svelte';
+	import { refreshAll } from '$app/navigation';
+	import Icon from '#lib/components/Icon.svelte';
 	import FirstRunPicker from './FirstRunPicker.svelte';
 	import Panel from './Panel.svelte';
 	import PanelChip from './PanelChip.svelte';
 	import PanelContent from './PanelContent.svelte';
-	import PeriodControls from '$lib/charts/PeriodControls.svelte';
+	import PeriodControls from '#lib/charts/PeriodControls.svelte';
 	import {
 		COLUMNS,
 		compact,
@@ -192,7 +192,7 @@
 		const slot = firstFreeSlot(working, panel.defaultW, panel.defaultH);
 		save(compact([...working, { k: key, ...slot, w: panel.defaultW, h: panel.defaultH }])).then(
 			// The panel has no data until the loader knows it is placed.
-			() => invalidateAll()
+			() => refreshAll()
 		);
 	}
 
@@ -214,7 +214,7 @@
 
 	function reset() {
 		untouched = false;
-		save(structuredClone(SUGGESTED_LAYOUT)).then(() => invalidateAll());
+		save(structuredClone(SUGGESTED_LAYOUT)).then(() => refreshAll());
 	}
 </script>
 
@@ -231,8 +231,9 @@
 			{/if}
 		{/if}
 		{#if failed}
-			<span class="failed">That change has not been saved. It will be retried on the next one.</span
-			>
+			<span class="failed">
+				That change has not been saved. It will be retried on the next one.
+			</span>
 		{/if}
 	</div>
 {/if}
@@ -322,6 +323,7 @@
 								anchor={panels[placement.k].anchor}
 								bounds={panels[placement.k].bounds}
 								caption={panels[placement.k].caption}
+								size="sm"
 							/>
 						{/if}
 					{/snippet}
@@ -345,7 +347,7 @@
 		align-items: center;
 		gap: var(--space-5);
 		flex-wrap: wrap;
-		margin-bottom: 16px;
+		margin-bottom: var(--space-8);
 	}
 	.bar button {
 		background: var(--card2);
@@ -353,7 +355,7 @@
 		border-radius: var(--radius-md);
 		color: var(--fg2);
 		font-size: var(--text-md);
-		padding: 6px 13px;
+		padding: var(--space-3) var(--space-6);
 		cursor: pointer;
 	}
 	.bar button:hover {
@@ -445,6 +447,6 @@
 		color: var(--fg3);
 	}
 	.first-run {
-		margin-bottom: 16px;
+		margin-bottom: var(--space-8);
 	}
 </style>

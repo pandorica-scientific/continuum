@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Geometry with no DOM in it, tested beside the other chart arithmetic.
 import { describe, expect, it } from 'vitest';
-import { LEAST_AXES, RINGS, tastingRadar } from '$lib/charts/tasting-radar';
+import { LEAST_AXES, RINGS, tastingRadar } from '#lib/charts/tasting-radar.ts';
 
 const mention = (note: string, count: number) => ({ note, count, series: 'series-r1' });
 

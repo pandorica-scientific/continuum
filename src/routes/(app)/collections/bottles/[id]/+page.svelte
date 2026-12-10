@@ -1,20 +1,20 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import { enhance } from '$app/forms';
-	import ScreenHeader from '$lib/components/ScreenHeader.svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import ActionError from '$lib/components/ActionError.svelte';
-	import UploadDropzone from '$lib/components/UploadDropzone.svelte';
-	import TastingRadar from '$lib/charts/TastingRadar.svelte';
-	import OwnershipRow from '$lib/life/collections/OwnershipRow.svelte';
-	import TastingList from '$lib/life/collections/TastingList.svelte';
-	import TastingDialog from '$lib/life/collections/TastingDialog.svelte';
-	import BottleDialog from '$lib/life/collections/BottleDialog.svelte';
-	import { drinkPhase, phaseHue, phaseWord } from '$lib/life/collections/drink-by';
-	import { typeWord } from '$lib/life/collections/types';
-	import { countryFlag, countryName } from '$lib/life/geo/countries';
-	import { personHues } from '$lib/people';
-	import { displayCurrency, formatMinor } from '$lib/money';
+	import ScreenHeader from '#lib/components/ScreenHeader.svelte';
+	import Icon from '#lib/components/Icon.svelte';
+	import ActionError from '#lib/components/ActionError.svelte';
+	import UploadDropzone from '#lib/components/UploadDropzone.svelte';
+	import TastingRadar from '#lib/charts/TastingRadar.svelte';
+	import OwnershipRow from '#lib/life/collections/OwnershipRow.svelte';
+	import TastingList from '#lib/life/collections/TastingList.svelte';
+	import TastingDialog from '#lib/life/collections/TastingDialog.svelte';
+	import BottleDialog from '#lib/life/collections/BottleDialog.svelte';
+	import { drinkPhase, phaseHue, phaseWord } from '#lib/life/collections/drink-by.ts';
+	import { typeWord } from '#lib/life/collections/types.ts';
+	import { countryFlag, countryName } from '#lib/life/geo/countries.ts';
+	import { personHues } from '#lib/people.ts';
+	import { displayCurrency, formatMinor } from '#lib/money.ts';
 
 	let { data, form } = $props();
 
@@ -78,7 +78,7 @@
 
 <ScreenHeader title={bottle.name} caption={subtitle || typeWord(bottle.type)}>
 	{#snippet actions()}
-		<a class="btn" href="/collections">‹ Collections</a>
+		<a class="btn" href="/collections"><Icon name="chevronLeft" size={15} /> Collections</a>
 		<button class="btn" type="button" onclick={() => (editing = true)}>
 			<Icon name="pencil" size={15} /> Edit
 		</button>
@@ -90,8 +90,8 @@
 				return async ({ update }) => update();
 			}}
 		>
-			<button class="btn danger" type="submit" aria-label="Delete this bottle">
-				<Icon name="plus" size={15} />
+			<button class="icon-btn btn-danger" type="submit" aria-label="Delete this bottle">
+				<Icon name="close" size={16} />
 			</button>
 		</form>
 	{/snippet}
@@ -133,8 +133,9 @@
 						reportErrors={false}
 					/>
 					<div class="drop-actions">
-						<button class="btn" type="button" onclick={() => (changingPhoto = false)}>Cancel</button
-						>
+						<button class="btn" type="button" onclick={() => (changingPhoto = false)}>
+							Cancel
+						</button>
 						<button class="btn btn-primary" type="submit">Use it</button>
 					</div>
 				</form>
@@ -156,8 +157,9 @@
 				<h2 class="label"><Icon name="receipt" size={13} /> Bought</h2>
 				<p class="where">
 					{#if bottle.boughtWhere}{bottle.boughtWhere}{/if}
-					{#if bottle.boughtWhere && bottle.boughtOn}<span class="dot" aria-hidden="true">·</span
-						>{/if}
+					{#if bottle.boughtWhere && bottle.boughtOn}<span class="dot" aria-hidden="true">
+							·
+						</span>{/if}
 					{#if bottle.boughtOn}<span class="mono">{bottle.boughtOn}</span>{/if}
 				</p>
 				{#if bottle.boughtMinor !== null && bottle.boughtCurrency}
@@ -167,7 +169,7 @@
 					</p>
 				{/if}
 				{#if bottle.transactionId}
-					<a class="link" href="/money/transactions/{bottle.transactionId}">
+					<a class="link-btn receipt-link" href="/money/transactions/{bottle.transactionId}">
 						The transaction that paid for it →
 					</a>
 				{/if}
@@ -243,17 +245,6 @@
 {/if}
 
 <style>
-	.danger {
-		color: var(--red);
-	}
-	/* The ✕ is the plus, turned. */
-	.danger :global(svg) {
-		transform: rotate(45deg);
-	}
-	.danger:hover {
-		border-color: color-mix(in srgb, var(--red) 55%, transparent);
-	}
-
 	.columns {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -343,7 +334,7 @@
 		flex-direction: column;
 		gap: var(--space-5);
 		width: 100%;
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.drop-actions {
 		display: flex;
@@ -352,7 +343,7 @@
 	}
 
 	.panel {
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 	}
 	.head {
 		display: flex;
@@ -395,21 +386,6 @@
 		font-size: var(--text-sm);
 		color: var(--fg3);
 	}
-	.link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-3);
-		min-height: auto;
-		margin-top: var(--space-4);
-		padding: 0;
-		border: 0;
-		background: none;
-		font-size: var(--text-sm);
-		color: var(--blue);
-	}
-	.link:hover {
-		text-decoration: underline;
-	}
 	.footnote {
 		margin: var(--space-6) 0 0;
 		font-size: var(--text-sm);
@@ -426,7 +402,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
-		padding: var(--space-5) 14px;
+		padding: var(--space-5) var(--space-7);
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-ctl);
 		background: var(--card);
@@ -492,5 +468,8 @@
 		.columns {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+	.receipt-link {
+		margin-top: var(--space-4);
 	}
 </style>

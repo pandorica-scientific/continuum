@@ -14,7 +14,7 @@ import {
 	quantityForInput,
 	scaleQuantity,
 	servingsLabel
-} from '$lib/life/cookbook/scale';
+} from '#lib/life/cookbook/scale.ts';
 
 describe('scaling a quantity', () => {
 	it('leaves it alone when the servings do not change', () => {

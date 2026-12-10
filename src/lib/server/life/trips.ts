@@ -9,7 +9,7 @@
  */
 import { and, asc, desc, eq, gte, inArray, isNull, lt, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
-import { db, type Db, type Queryable } from '$lib/server/db';
+import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
 	place,
 	person,
@@ -20,26 +20,26 @@ import {
 	tripIdeaHeart,
 	tripMember,
 	tripPlace
-} from '$lib/server/db/schema';
-import { contactLink, document, documentLink, tagLink } from '$lib/server/db/schema';
-import type { EnumValue } from '$lib/enums';
-import type { PlaceRow } from '$lib/server/life/places';
+} from '#lib/server/db/schema/index.ts';
+import { contactLink, document, documentLink, tagLink } from '#lib/server/db/schema/index.ts';
+import type { EnumValue } from '#lib/enums.ts';
+import type { PlaceRow } from '#lib/server/life/places.ts';
 import {
 	parseStoredStamp,
 	resolveStamp,
 	stampHue,
 	stampSvg,
 	type ArtDefinition
-} from '$lib/life/art';
-import { orderBookings, type OrderableBooking } from '$lib/life/trips/booking-order';
-import { attachmentFiling, insertDocumentAggregate } from '$lib/server/documents/mutations';
-import { shelfIdByKey } from '$lib/server/documents/shelves';
-import { SYSTEM_SHELF_KEYS } from '$lib/documents/shelves';
-import { claimedDocuments, removeDocumentRow } from '$lib/server/documents/lifecycle';
-import { isFileableTarget } from '$lib/server/documents/targets';
-import { archiveScopePredicate } from '$lib/server/documents/visibility';
-import { documentTypesOutOfReach } from '$lib/server/api/areas';
-import { removeUpload } from '$lib/server/system/files';
+} from '#lib/life/art/index.ts';
+import { orderBookings, type OrderableBooking } from '#lib/life/trips/booking-order.ts';
+import { attachmentFiling, insertDocumentAggregate } from '#lib/server/documents/mutations.ts';
+import { shelfIdByKey } from '#lib/server/documents/shelves.ts';
+import { SYSTEM_SHELF_KEYS } from '#lib/documents/shelves.ts';
+import { claimedDocuments, removeDocumentRow } from '#lib/server/documents/lifecycle.ts';
+import { isFileableTarget } from '#lib/server/documents/targets.ts';
+import { archiveScopePredicate } from '#lib/server/documents/visibility.ts';
+import { documentTypesOutOfReach } from '#lib/server/api/areas.ts';
+import { removeUpload } from '#lib/server/system/files.ts';
 
 export interface TripPerson {
 	id: string;

@@ -1,8 +1,9 @@
 <script lang="ts">
 	// SPDX-License-Identifier: AGPL-3.0-or-later
 	import type { Snippet } from 'svelte';
-	import IconTile from '$lib/components/IconTile.svelte';
-	import type { IconName } from '$lib/icons';
+	import Icon from '#lib/components/Icon.svelte';
+	import IconTile from '#lib/components/IconTile.svelte';
+	import type { IconName } from '#lib/icons.ts';
 
 	let {
 		title,
@@ -66,20 +67,31 @@
 				{#if narrow}
 					<button
 						type="button"
+						class="icon-btn sm"
 						onclick={onmoveup}
 						disabled={!canMoveUp}
-						aria-label="Move {title} up">↑</button
+						aria-label="Move {title} up"
 					>
+						<Icon name="arrowUp" size={14} />
+					</button>
 					<button
 						type="button"
+						class="icon-btn sm"
 						onclick={onmovedown}
 						disabled={!canMoveDown}
-						aria-label="Move {title} down">↓</button
+						aria-label="Move {title} down"
 					>
+						<Icon name="arrowDown" size={14} />
+					</button>
 				{/if}
-				<button type="button" class="remove" onclick={onremove} aria-label="Remove {title}"
-					>✕</button
+				<button
+					type="button"
+					class="icon-btn sm remove"
+					onclick={onremove}
+					aria-label="Remove {title}"
 				>
+					<Icon name="close" size={14} />
+				</button>
 			</span>
 		{:else}
 			{#if controls && headControls}
@@ -120,7 +132,7 @@
 		border: 1px solid var(--bd);
 		border-radius: var(--radius-card);
 		box-shadow: var(--shadow-card);
-		padding: 18px 20px;
+		padding: var(--space-9) var(--space-10);
 		/* The stored height is a floor: content may exceed it. */
 		height: 100%;
 		min-height: 0;
@@ -191,23 +203,6 @@
 	.badge {
 		font-size: var(--text-xs);
 		color: var(--fg3);
-	}
-	.controls button {
-		background: var(--card2);
-		border: 1px solid var(--bd);
-		border-radius: var(--radius-sm);
-		color: var(--fg2);
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: 4px 7px;
-		cursor: pointer;
-	}
-	.controls button:disabled {
-		opacity: 0.4;
-		cursor: default;
-	}
-	.controls button:hover:not(:disabled) {
-		background: var(--card3);
 	}
 	.remove {
 		color: var(--fg3);

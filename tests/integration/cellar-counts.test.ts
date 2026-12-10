@@ -13,8 +13,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { uuidv7 } from 'uuidv7';
 import { ALL_MIGRATIONS, startPostgres, type Harness } from './harness';
-import { add, openOne, remove } from '$lib/life/collections/ownership';
-import { currentCounts, logTasting, moveCounts } from '$lib/server/life/cellar';
+import { add, openOne, remove } from '#lib/life/collections/ownership.ts';
+import { currentCounts, logTasting, moveCounts } from '#lib/server/life/cellar.ts';
 
 let harness: Harness;
 let cellarId: string;

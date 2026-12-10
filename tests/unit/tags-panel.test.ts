@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
 
-import { reach } from '$lib/tags-view';
+import { reach } from '#lib/tags-view.ts';
 
 // `reach` is what the delete confirmation renders ("untags N · M rules stop
 // applying it"), pulled out as a pure function because the branch it drives

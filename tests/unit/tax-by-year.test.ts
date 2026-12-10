@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { blendedRatePct, flaggedThresholdMinor, taxByYear } from '$lib/tax';
+import { blendedRatePct, flaggedThresholdMinor, taxByYear } from '#lib/tax.ts';
 
 // A deliberately lopsided table, so a wrong day silently using another year's
 // rate shows up as a wrong number rather than the same number.

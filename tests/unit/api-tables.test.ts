@@ -2,9 +2,15 @@
 import { describe, expect, it } from 'vitest';
 import { is } from 'drizzle-orm';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
-import * as schema from '$lib/server/db/schema';
-import { apiTables, areasWithData, describeTables, fromJson, toJson } from '$lib/server/api/tables';
-import { ApiError } from '$lib/server/api/errors';
+import * as schema from '#lib/server/db/schema/index.ts';
+import {
+	apiTables,
+	areasWithData,
+	describeTables,
+	fromJson,
+	toJson
+} from '#lib/server/api/tables.ts';
+import { ApiError } from '#lib/server/api/errors.ts';
 
 const EVERYTHING = { access: 'read', areas: null } as const;
 
