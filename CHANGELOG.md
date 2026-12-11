@@ -2,6 +2,14 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.14.2 — Unreleased
+
+> A scanned document is saved once, as its PDF.
+
+### 🐛 Fixed
+
+- 📄 **Scanning a document with the phone's camera app saves one PDF, not the photograph beside it** — the photo joined the list of files to add before the scan editor turned it into the PDF
+
 ## 0.14.1 — Unreleased
 
 > Buttons, fields and spacing match on every screen, and charts no longer colour data in warning colours.

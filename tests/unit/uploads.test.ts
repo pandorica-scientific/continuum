@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from 'vitest';
-import { DOCUMENT_ACCEPT, UPLOAD_EXTENSIONS, mergePicked } from '#lib/uploads.ts';
+import { DOCUMENT_ACCEPT, UPLOAD_EXTENSIONS, gatherArrival, mergePicked } from '#lib/uploads.ts';
 import { admitsImages, admitsPdf } from '#lib/scan/core/accept.ts';
 
 describe('what a document upload accepts', () => {
@@ -74,5 +74,49 @@ describe('gathering files across several visits to the picker', () => {
 		const held = [file('a.pdf')];
 		mergePicked(held, [file('b.pdf')]);
 		expect(held).toHaveLength(1);
+	});
+});
+
+describe('a photograph on its way to the scan editor', () => {
+	const file = (name: string, size = 10, lastModified = 1) => ({ name, size, lastModified });
+	/** What the dropzone asks: one picture, and the editor is on offer. */
+	const oneImage = (fresh: readonly { name: string }[]) =>
+		fresh.length === 1 && /\.(jpe?g|png|heic)$/.test(fresh[0].name);
+	const fromEditor = () => false;
+
+	it('is not gathered, so one scan is one document', () => {
+		// The camera's photo used to join the field before it went to the
+		// editor, and the PDF the editor made then joined beside it: one scan,
+		// two documents.
+		const photo = gatherArrival([], [file('IMG_0001.jpg')], oneImage);
+		expect(photo).toEqual({ held: [], editor: [file('IMG_0001.jpg')] });
+
+		const scan = gatherArrival(photo.held, [file('scan.pdf')], fromEditor);
+		expect(scan).toEqual({ held: [file('scan.pdf')], editor: null });
+	});
+
+	it('goes to the editor when the field already holds something', () => {
+		// A second scan is a scan too, not a raw photograph beside the first.
+		const out = gatherArrival([file('scan.pdf')], [file('IMG_0002.jpg')], oneImage);
+		expect(out).toEqual({ held: [file('scan.pdf')], editor: [file('IMG_0002.jpg')] });
+	});
+
+	it('is only something new: a picture the field already holds stays put', () => {
+		// Removing a file re-announces the rest. A picture left on its own is
+		// not new, and must not open the editor.
+		const out = gatherArrival([file('receipt.jpg')], [file('receipt.jpg')], oneImage);
+		expect(out).toEqual({ held: [file('receipt.jpg')], editor: null });
+	});
+
+	it('is not several pictures at once, which are gathered as they are', () => {
+		const out = gatherArrival([], [file('a.jpg'), file('b.jpg')], oneImage);
+		expect(out).toEqual({ held: [file('a.jpg'), file('b.jpg')], editor: null });
+	});
+
+	it('does not mutate what it was given', () => {
+		const held = [file('a.pdf')];
+		gatherArrival(held, [file('b.jpg')], oneImage);
+		gatherArrival(held, [file('c.pdf')], fromEditor);
+		expect(held).toEqual([file('a.pdf')]);
 	});
 });

@@ -3,7 +3,7 @@
 	import type { ActionOutcome } from '#lib/actions/result.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import { admitsImages, admitsPdf, isImageFile } from '#lib/scan/core/accept.ts';
-	import { mergePicked } from '#lib/uploads.ts';
+	import { gatherArrival } from '#lib/uploads.ts';
 	import { isSecureForCamera } from '#lib/scan/client/camera.svelte.ts';
 
 	let {
@@ -99,7 +99,7 @@
 	/** A dropped photograph goes through the same editor pipeline as a
 	 *  captured one. Only one at a time — several images becoming one PDF
 	 *  needs a review screen that doesn't exist yet. */
-	const wantsEditor = (picked: File[]): boolean =>
+	const wantsEditor = (picked: readonly File[]): boolean =>
 		offersCrop && picked.length === 1 && isImageFile(picked[0]);
 
 	/** Set while a file the editor just produced is being put on the field —
@@ -147,11 +147,7 @@
 	async function receive(files: FileList | File[]) {
 		const picked = list(files);
 
-		if (!fromEditor && wantsEditor(picked)) {
-			incoming = picked;
-			await openScanner();
-			return;
-		}
+		if (!fromEditor && wantsEditor(picked)) return toEditor(picked);
 
 		chosen = picked.map((file) => file.name);
 		if (!onfiles) return; // field mode: the form posts it, nothing to do now
@@ -166,6 +162,12 @@
 			held = [];
 			if (input) input.value = '';
 		}
+	}
+
+	/** Hands a photograph to the editor; what it makes comes back through `ondone`. */
+	async function toEditor(picked: File[]) {
+		incoming = picked;
+		await openScanner();
 	}
 
 	/** Puts the uncropped photograph on the `<name>Original` companion field,
@@ -321,19 +323,21 @@
 		aria-label={idleText}
 		onchange={() => {
 			if (!input) return;
-			const incoming = [...(input.files ?? [])];
+			const arrived = [...(input.files ?? [])];
 			if (!accumulates) {
-				if (incoming.length) void receive(incoming);
+				if (arrived.length) void receive(arrived);
 				return;
 			}
 			// Merge before anything else reads the input: this handler runs on
 			// the target, ancestors (an enclosing form's onchange) run after, so
 			// they see the gathered list rather than the browser's replacement.
-			const merged = mergePicked(held, incoming);
-			held = merged;
-			putOnInput(merged);
-			if (merged.length) void receive(merged);
-			else chosen = [];
+			// A photograph bound for the editor is not merged: the PDF it becomes
+			// joins the field instead, or one scan would be saved twice.
+			const arrival = gatherArrival(held, arrived, (fresh) => !fromEditor && wantsEditor(fresh));
+			held = arrival.held;
+			putOnInput(arrival.held);
+			if (arrival.editor) void toEditor(arrival.editor);
+			else chosen = held.map((file) => file.name);
 		}}
 	/>
 </div>

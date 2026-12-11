@@ -85,3 +85,35 @@ export function mergePicked<T extends PickedFile>(held: readonly T[], incoming: 
 	}
 	return merged;
 }
+
+/** Where an arrival at a gathering field goes. */
+export interface Arrival<T> {
+	/** What the field holds now. */
+	held: T[];
+	/** The new file handed to the scan editor instead, or null. */
+	editor: T[] | null;
+}
+
+/**
+ * Files arriving at a multi-file field, where one may be bound for the editor.
+ *
+ * A photograph on its way to the scan editor is raw material, not a pick: what
+ * joins the field is the PDF the editor makes from it. Merged first, the photo
+ * stayed on the field and the PDF joined beside it, so one scan was saved as
+ * two documents, a picture and a PDF.
+ *
+ * Only what is new is a candidate. Removing a file re-announces the rest, and a
+ * picture already on the field must not open the editor again. `forEditor`
+ * answers for the dropzone: is the editor offered here, is this one picture,
+ * and did it not just come out of the editor?
+ */
+export function gatherArrival<T extends PickedFile>(
+	held: readonly T[],
+	arrived: readonly T[],
+	forEditor: (fresh: readonly T[]) => boolean
+): Arrival<T> {
+	const merged = mergePicked(held, arrived);
+	const fresh = merged.slice(held.length);
+	if (fresh.length && forEditor(fresh)) return { held: [...held], editor: fresh };
+	return { held: merged, editor: null };
+}

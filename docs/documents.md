@@ -422,6 +422,10 @@ not lying flat — cleans it up and writes it as a PDF. A
 laptop with a camera opens a viewfinder; on a plain-http address — which is
 every ordinary install — the browser refuses camera access, so the phone's own
 camera app opens instead and the photograph comes back into the same pipeline.
+Either way only the finished PDF is added; the photograph it was made from is
+not kept beside it. A single picture dropped on the zone, or chosen with the
+file browser, goes through the scanner too, even when other files are already
+gathered; several pictures chosen at once are added as they are.
 
 The work happens **on your server**, not on the phone. The photograph is sent up
 and the cropped page comes back, which is why an old or busy phone scans exactly
