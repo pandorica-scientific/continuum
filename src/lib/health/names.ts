@@ -16,8 +16,11 @@
  *
  * When more than one analyte answers, the printed unit decides: neutrophils as
  * a percentage and neutrophils as a count are printed under the same word, and
- * only the `%` beside the figure says which. Whatever cannot be decided is left
- * for the review form rather than guessed.
+ * only the `%` beside the figure says which. Blood and urine share words too —
+ * glucose, protein, bilirubin — and a name printed without its `U-` is blood
+ * unless its result is a word: blood glucose is a figure, urine glucose is
+ * "negat.". Whatever cannot be decided is left for the review form rather than
+ * guessed.
  */
 import type { AnalyteNames } from './catalogue';
 import { convertible, type ConversionFacts } from './units';
@@ -27,6 +30,7 @@ export interface NamedAnalyte extends ConversionFacts {
 	key: string;
 	names: AnalyteNames;
 	aliases: readonly string[];
+	specimen?: 'urine';
 }
 
 export type MatchedBy = 'learned' | 'exact' | 'abbreviation' | 'fuzzy';
@@ -68,8 +72,8 @@ const SPECIMEN = new Set([
 	'ab'
 ]);
 // Urine. A urine glucose is not a blood glucose, and charting one as the other
-// is worse than not charting it, so these names are never matched to the
-// catalogue's (blood) analytes — only to what a household confirmed itself.
+// is worse than not charting it, so these names are matched only to urine
+// tests, the catalogue's and the household's own.
 const URINE = new Set(['u', 'du', 'mu', 'moc', 'urine', 'urin', 'harn', 'mocz', 'orina', 'spu']);
 
 // How or when the sample was taken, not what was measured: "TSH basal",
@@ -162,10 +166,13 @@ export function normalizeName(raw: string): NormalizedName {
 /**
  * The key a learned wording is stored under: the normalised words, with urine
  * kept apart so a household teaching "U-glukóza" does not teach "glukóza".
+ * A urine test chosen for a name printed without its `U-` is kept apart too
+ * (`urine`), so "Glukóza" filed as urine never turns the blood glucose
+ * printed under the same word into urine.
  */
-export function learnedKey(raw: string): string {
+export function learnedKey(raw: string, urine = false): string {
 	const normalized = normalizeName(raw);
-	return normalized.urine ? `urine:${normalized.text}` : normalized.text;
+	return normalized.urine || urine ? `urine:${normalized.text}` : normalized.text;
 }
 
 /** The name with any parenthetical removed: `Glukóza (enzymaticky)` → `Glukóza`. */
@@ -248,15 +255,25 @@ function isAbbreviationOf(printed: string[], known: string[]): boolean {
 	return shortened;
 }
 
+const isUrine = (key: string, index: NameIndex) => index.analytes.get(key)?.specimen === 'urine';
+
 function choose(
 	keys: Set<string>,
 	by: MatchedBy,
 	normalized: NormalizedName,
-	unit: string | null | undefined,
+	options: { unit?: string | null; word?: boolean },
 	index: NameIndex
 ): NameMatch | null {
+	const unit = options.unit;
 	let candidates = [...keys];
+	if (normalized.urine) candidates = candidates.filter((key) => isUrine(key, index));
 	if (candidates.length === 0) return null;
+	// One word for a blood test and a urine one: a word result is urine.
+	const urine = candidates.filter((key) => isUrine(key, index));
+	if (urine.length > 0 && urine.length < candidates.length) {
+		const wanted = options.word === true;
+		candidates = candidates.filter((key) => isUrine(key, index) === wanted);
+	}
 	// A unit left out (undefined) says nothing; a line read with none printed
 	// (null or empty) fits only a test that has none, such as aPTT as a ratio.
 	if (candidates.length > 1 && unit !== undefined) {
@@ -288,7 +305,12 @@ function choose(
 export function matchName(
 	raw: string,
 	index: NameIndex,
-	options: { unit?: string | null; learned?: ReadonlyMap<string, string> } = {}
+	options: {
+		unit?: string | null;
+		learned?: ReadonlyMap<string, string>;
+		/** The result is a word ("negat.", "1+") rather than a figure. */
+		word?: boolean;
+	} = {}
 ): NameMatch | null {
 	const learned = options.learned?.get(learnedKey(raw));
 	if (learned && index.analytes.has(learned)) {
@@ -297,17 +319,22 @@ export function matchName(
 
 	for (const variant of new Set([raw, withoutParentheses(raw)])) {
 		const normalized = normalizeName(variant);
-		if (!normalized.text || normalized.urine) continue;
+		if (!normalized.text) continue;
+		const entries = normalized.urine
+			? index.entries.filter((entry) => isUrine(entry.key, index))
+			: index.entries;
 
-		const exact = index.exact.get(normalized.text);
-		if (exact) return choose(exact, 'exact', normalized, options.unit, index);
+		const exact = [...(index.exact.get(normalized.text) ?? [])].filter(
+			(key) => !normalized.urine || isUrine(key, index)
+		);
+		if (exact.length > 0) return choose(new Set(exact), 'exact', normalized, options, index);
 
 		const abbreviated = new Set<string>();
-		for (const entry of index.entries) {
+		for (const entry of entries) {
 			if (isAbbreviationOf(normalized.tokens, entry.tokens)) abbreviated.add(entry.key);
 		}
 		if (abbreviated.size > 0) {
-			return choose(abbreviated, 'abbreviation', normalized, options.unit, index);
+			return choose(abbreviated, 'abbreviation', normalized, options, index);
 		}
 
 		// A slip, only in a name long enough that one wrong letter cannot turn
@@ -317,7 +344,7 @@ export function matchName(
 			const limit = length >= 10 ? 2 : 1;
 			let best = limit + 1;
 			let fuzzy = new Set<string>();
-			for (const entry of index.entries) {
+			for (const entry of entries) {
 				if (entry.text.length < 6) continue;
 				const distance = editDistance(normalized.text, entry.text, limit);
 				if (distance < best) {
@@ -327,7 +354,7 @@ export function matchName(
 					fuzzy.add(entry.key);
 				}
 			}
-			if (best <= limit) return choose(fuzzy, 'fuzzy', normalized, options.unit, index);
+			if (best <= limit) return choose(fuzzy, 'fuzzy', normalized, options, index);
 		}
 	}
 
@@ -337,7 +364,7 @@ export function matchName(
 	const marked = normalizeName(raw);
 	const bare = marked.tokens.filter((token) => token !== 'pct' && token !== 'abs');
 	if (!marked.urine && bare.length > 0 && bare.length < marked.tokens.length) {
-		return matchName(bare.join(' '), index, { unit: options.unit });
+		return matchName(bare.join(' '), index, { unit: options.unit, word: options.word });
 	}
 	return null;
 }

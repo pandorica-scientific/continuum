@@ -195,7 +195,10 @@ export function parseUnit(raw: string | null | undefined): ParsedUnit | null {
 		key === 'ratio' ||
 		key === 'r' ||
 		key === 'index' ||
-		key === 'inr'
+		key === 'inr' ||
+		// Czech "jedn." (jednotky, units): a calculated index's lack of one
+		key === 'jedn.' ||
+		key === 'jedn'
 	) {
 		return { dim: 'unitless', scale: 1 };
 	}

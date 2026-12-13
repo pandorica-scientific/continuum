@@ -128,7 +128,8 @@ async function derivationContext(
 function rowValues(row: ParsedRow, sort: number, context: DerivationContext) {
 	const match = matchName(row.rawName, context.index, {
 		unit: row.rawUnit,
-		learned: context.learned
+		learned: context.learned,
+		word: row.value === null && row.valueText !== null
 	});
 	const analyte = match ? (context.registry.get(match.key) ?? null) : null;
 	const resolved = resolveRow(
@@ -672,6 +673,8 @@ export async function confirmReport(
 			.select({
 				rawName: labResult.rawName,
 				rawUnit: labResult.rawUnit,
+				value: labResult.value,
+				valueText: labResult.valueText,
 				analyteKey: labResult.analyteKey,
 				matchedBy: labResult.matchedBy,
 				canonicalValue: labResult.canonicalValue
@@ -691,9 +694,13 @@ export async function confirmReport(
 		let taught = 0;
 		for (const row of rows) {
 			if (!row.analyteKey || row.matchedBy === 'manual') continue;
-			const automatic = matchName(row.rawName, index, { unit: row.rawUnit });
+			const automatic = matchName(row.rawName, index, {
+				unit: row.rawUnit,
+				word: row.value === null && row.valueText !== null
+			});
 			if (automatic?.key === row.analyteKey && !automatic.ambiguous) continue;
-			await teachAlias(learnedKey(row.rawName), lab, row.analyteKey, tx);
+			const urine = registry.get(row.analyteKey)?.specimen === 'urine';
+			await teachAlias(learnedKey(row.rawName, urine), lab, row.analyteKey, tx);
 			taught++;
 		}
 

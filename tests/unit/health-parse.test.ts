@@ -207,6 +207,34 @@ describe('parseLine', () => {
 		});
 	});
 
+	it('reads a range printed after the value with its dash at the end', () => {
+		expect(row('01153\tBilirubin celkový\t!\t49\tμmol/l\tL\t|\t| | * |\t2 17\t-')).toMatchObject({
+			rawName: 'Bilirubin celkový',
+			value: 49,
+			rawUnit: 'μmol/l',
+			rangeLow: 2,
+			rangeHigh: 17,
+			extraValues: 0
+		});
+		expect(row('00581\tALT\t!\t0,56\tμkat/l\tL\t|\t|*|\t|\t0,17\t-\t0,78')).toMatchObject({
+			rawName: 'ALT',
+			value: 0.56,
+			rangeLow: 0.17,
+			rangeHigh: 0.78
+		});
+		expect(row('03409\tpH\t!\t6\t-\tL\t|\t| |* |\t4,5 5,5\t-')).toMatchObject({
+			rawName: 'pH',
+			value: 6,
+			rawUnit: null,
+			rangeLow: 4.5,
+			rangeHigh: 5.5
+		});
+		expect(row('12303\tGlukóza\t!\tnegat.')).toMatchObject({
+			rawName: 'Glukóza',
+			valueText: 'negat.'
+		});
+	});
+
 	it('does not take an address for a result', () => {
 		expect(row('Nádražní 12 , 110 00 Praha 1')?.hasEvidence ?? false).toBe(false);
 	});
@@ -312,8 +340,8 @@ describe('parseReport', () => {
 		expect(byKey.cholesterol.flag).toBe('high');
 		expect(byKey.neut_pct.canonicalValue).toBe(58.1);
 		expect(byKey.neut_abs.canonicalValue).toBe(3.78);
-		// The urine glucose stays unmatched rather than becoming a blood glucose.
-		expect(resolved.at(-1)?.key).toBeNull();
+		// The urine glucose is filed as urine, never as a blood glucose.
+		expect(resolved.at(-1)?.key).toBe('urine_glucose');
 	});
 });
 
@@ -440,6 +468,127 @@ describe('parseReport, range before value', () => {
 		expect(resolved.Neutrofily).toMatchObject({ canonicalValue: 62.9, flag: 'normal' });
 		expect(resolved.Eozinofily).toMatchObject({ canonicalValue: 0.7, flag: 'normal' });
 		expect(resolved['Hemolýza-index'].flag).toBe('normal');
+	});
+});
+
+// The older layout of the same practice ("Výsledkový list"): a "!" column after
+// every name and an "L" column after every figure, neither of them a flag, and
+// the range's dash printed after both its figures. Values are made up.
+const STATUS_COLUMN_REPORT: string[] = [
+	'Ordinace Příklad s.r.o.',
+	'Výsledkový list',
+	'Datum odběru:\t26.08.2024 09:00',
+	'Skup.\tKód\tNázev\tS\tNumVýs.\tHodn.\tRef. meze',
+	'52758\tHemolýza-index\t!\tnegat.',
+	'01153\tBilirubin celkový\t!\t21\tμmol/l\tL\t|\t| | * |\t2 17\t-',
+	'00581\tALT\t!\t0,56\tμkat/l\tL\t|\t|*|\t|\t0,17\t-\t0,78',
+	'01898\tGlukóza\t!\t4,5 mmol/l\tL\t|\t|*|\t|\t3,6 5,6\t-',
+	'13358\tB.pertussis IgG\t!\t37 arb.j.\tL\tnegativní\t0 40\t-',
+	'01678\tSedimentace\t!\t8 mm\tL\t|\t|*|\t|\t2 38\t-',
+	'03503\tEozinofily\t!\t0,7 1\tL\t|\t|*|\t|\t0 5\t-',
+	'03409\tpH\t!\t6 -\tL\t|\t| |* |\t4,5 5,5\t-',
+	'12314\tBílkovina\t!\tnegat.',
+	'03371\tKrev\t!\tnegat.',
+	'12303\tGlukóza\t!\tnegat.',
+	'12320\tUrobilinogen\t!\t3,2 μmol/l\tL\t|\t|*|\t|\t3,2 16\t-',
+	'03280\tBilirubin\t!\tnegat.',
+	'12309\tKetolátky\t!\tnegat.',
+	'30275\tSpecif.hustota\t!\t1,011 g/l\tL\t|\t|*|\t|\t1 1,05\t-',
+	'09144\tBakterie\t!\t20 10^6/l\tL\t|\t|*|\t|\t0 130\t-',
+	'12334\tHlen\t!\t102 arb.j.\tL\t|\t|*|\t|\t0 264\t-'
+];
+
+describe('parseReport, status columns and an unprefixed urine section', () => {
+	const report = parseReport(STATUS_COLUMN_REPORT.map((text) => ({ text, page: 1 })));
+	const index = buildIndex(CATALOGUE);
+	const read = report.rows.map((r) => {
+		const match = matchName(r.rawName, index, {
+			unit: r.rawUnit,
+			word: r.value === null && r.valueText !== null
+		});
+		const analyte = match ? catalogueAnalyte(match.key)! : null;
+		return {
+			name: r.rawName,
+			key: match?.key ?? null,
+			printedFlag: r.printedFlag,
+			...resolveRow(
+				{
+					value: r.value,
+					comparator: r.comparator,
+					valueText: r.valueText,
+					unit: r.rawUnit,
+					rangeLow: r.rangeLow,
+					rangeHigh: r.rangeHigh,
+					printedFlag: r.printedFlag
+				},
+				analyte,
+				{ sex: 'male', age: 32 }
+			)
+		};
+	});
+
+	it('takes neither column for a flag', () => {
+		expect(read.map((r) => [r.name, r.printedFlag])).toEqual([
+			['Hemolýza-index', 'normal'],
+			['Bilirubin celkový', null],
+			['ALT', null],
+			['Glukóza', null],
+			['B.pertussis IgG', 'normal'],
+			['Sedimentace', null],
+			['Eozinofily', null],
+			['pH', null],
+			['Bílkovina', 'normal'],
+			['Krev', 'normal'],
+			['Glukóza', 'normal'],
+			['Urobilinogen', null],
+			['Bilirubin', 'normal'],
+			['Ketolátky', 'normal'],
+			['Specif.hustota', null],
+			['Bakterie', null],
+			['Hlen', null]
+		]);
+		expect(read.flatMap((r) => r.warnings.filter((w) => /flags this/.test(w)))).toEqual([]);
+	});
+
+	it('files blood as blood and urine as urine, and flags by the range', () => {
+		expect(read.map((r) => [r.name, r.key, r.canonicalValue, r.flag])).toEqual([
+			['Hemolýza-index', 'hemolysis_index', null, 'normal'],
+			['Bilirubin celkový', 'bilirubin', 21, 'high'],
+			['ALT', 'alt', 33.6, 'normal'],
+			['Glukóza', 'glucose', 4.5, 'normal'],
+			['B.pertussis IgG', 'pertussis_igg', 37, 'normal'],
+			['Sedimentace', 'esr', 8, 'normal'],
+			['Eozinofily', 'eos_pct', 0.7, 'normal'],
+			['pH', 'urine_ph', 6, 'high'],
+			['Bílkovina', 'urine_protein', null, 'normal'],
+			['Krev', 'urine_blood', null, 'normal'],
+			['Glukóza', 'urine_glucose', null, 'normal'],
+			['Urobilinogen', 'urine_urobilinogen', 3.2, 'normal'],
+			['Bilirubin', 'urine_bilirubin', null, 'normal'],
+			['Ketolátky', 'urine_ketones', null, 'normal'],
+			['Specif.hustota', 'urine_sg', 1.011, 'normal'],
+			['Bakterie', 'urine_bacteria', 20, 'normal'],
+			['Hlen', 'urine_mucus', 102, 'normal']
+		]);
+	});
+});
+
+describe('a column every row carries', () => {
+	it('is still a flag when it agrees with the ranges', () => {
+		const lines = [
+			'Glukóza\t7,1\tH\tmmol/l\t3,9 - 5,6',
+			'Cholesterol\t6,2\tH\tmmol/l\t2,9 - 5,0',
+			'LDL\t4,4\tH\tmmol/l\t1,2 - 3,0',
+			'Triglyceridy\t2,9\tH\tmmol/l\t0,45 - 1,7',
+			'Kyselina močová\t520\tH\tµmol/l\t200 - 420'
+		].map((text) => ({ text, page: 1 }));
+		expect(parseReport(lines).rows.map((r) => r.printedFlag)).toEqual([
+			'high',
+			'high',
+			'high',
+			'high',
+			'high'
+		]);
 	});
 });
 

@@ -62,13 +62,13 @@ results** starts an empty report for values from a paper that was never scanned.
 
 ### Names in any language
 
-The catalogue knows 87 common tests across blood count, metabolism, kidney,
-liver, lipids, thyroid, iron, vitamins, inflammation, clotting, hormones and
-cardiac markers. It also knows antibodies to whooping cough, parapertussis,
-_Mycoplasma_ and _Chlamydia pneumoniae_, and the haemolysis, lipaemia and
-icterus indices a lab prints about the sample itself. It knows them by 978
-names in English, Czech, German, Polish and Spanish, with their usual
-abbreviations:
+The catalogue knows 100 common tests across blood count, metabolism, kidney,
+liver, lipids, thyroid, iron, vitamins, inflammation, clotting, hormones,
+cardiac markers and urine. It also knows antibodies to whooping cough,
+parapertussis, _Mycoplasma_ and _Chlamydia pneumoniae_, and the haemolysis,
+lipaemia and icterus indices a lab prints about the sample itself. It knows
+them by 1,114 names in English, Czech, German, Polish and Spanish, with their
+usual abbreviations:
 
 - haemoglobin is also `Hb`, `HGB`, `Hämoglobin` and `Hemoglobina`
 - TSH is also `Tyreotropin`, `hTSH` and `s-TSH`
@@ -76,7 +76,15 @@ abbreviations:
 Names are matched without regard to case, accents, punctuation or word order.
 The five-digit code a Czech lab prints before each test is ignored.
 Words such as _serum_, _plasma_, _basal_ or _nalačno_ (fasting) are ignored, and
-a near miss is still found. A name the matcher did not know, chosen by hand at
+a near miss is still found.
+
+Urine and blood share names: glucose, protein, bilirubin, leukocytes. A name
+printed with a urine code (`U-Glukóza`) is only ever a urine test. A name
+printed without one is a blood test, unless its result is a word: blood
+glucose is a figure, and urine glucose is usually `negat.`. Names only a urine
+test has, such as _pH_, _urobilinogen_ or _ketolátky_, are urine either way.
+
+A name the matcher did not know, chosen by hand at
 review, is learned when the report is confirmed. The next report from the same
 lab then matches itself.
 
@@ -120,9 +128,7 @@ says when it had to assume an adult, or either sex, because the profile is
 missing a birth date or sex.
 
 The typical ranges live in `src/lib/health/reference.ts`: every test, by sex
-and age from birth to old age, in its canonical unit. Antibody tests and the
-sample indices have none. Their cut-off belongs to the lab's test kit, so they
-are only ever compared with the range on their own report. They come from Czech and
+and age from birth to old age, in its canonical unit. They come from Czech and
 European laboratory tables (the Czech Haematology Society's blood count tables,
 Synlab CZ), harmonised and population studies (CALIPER for children, NORIP,
 Pathology Harmony), large reference laboratories (ARUP), and guidelines for
@@ -132,6 +138,11 @@ ferritin. Each test says which kind its range is, a note on what moves it,
 and its sources, all shown under _Where the typical range comes from_ on its
 page. Where a chart uses a typical range rather than a printed one, its band
 is grey and the readout says _typical range_.
+
+Antibody tests, urine tests, the atherogenic index and the sample indices have
+no typical range. Their cut-off belongs to the lab's test kit or dipstick, or
+the formula differs from lab to lab, so they are only ever compared with the
+range on their own report.
 
 A typical range is a fallback. Labs differ by method, and Czech labs print
 some limits narrower than these (men's haemoglobin from 135, vitamin D from

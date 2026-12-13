@@ -35,6 +35,8 @@ export function fromCustom(custom: CustomAnalyte): HealthAnalyte {
 		canonicalUnit: custom.canonicalUnit,
 		decimals: custom.decimals,
 		ranges: [],
+		// A household's own urine test is matched as urine, like the catalogue's.
+		...(custom.category === 'urine' ? { specimen: 'urine' as const } : {}),
 		custom: true
 	};
 }

@@ -48,6 +48,10 @@ describe('parseUnit', () => {
 		expect(parseUnit('U/ml')?.dim).toBe('activity_conc');
 	});
 
+	it('reads the Czech "jedn." (units) of a calculated index as no unit', () => {
+		expect(parseUnit('jedn.')?.dim).toBe('unitless');
+	});
+
 	it('refuses what it does not know rather than guessing', () => {
 		expect(parseUnit('furlongs/fortnight')).toBeNull();
 		expect(parseUnit('mg/stone')).toBeNull();
@@ -106,6 +110,13 @@ describe('toCanonical', () => {
 		expect(toCanonical(20, 'RU/ml', facts)).toBeNull();
 		expect(toCanonical(20, 'IU/ml', facts)).toBeNull();
 		expect(toCanonical(20, 'AU', { canonicalUnit: 'IU/ml' })).toBeNull();
+	});
+
+	it('reads the units a lab prints for a test in its own way', () => {
+		// ESR as "mm", the millimetres in the first hour.
+		expect(toCanonical(8, 'mm', analyte('esr'))).toBe(8);
+		// Urine specific gravity printed as if it were a density.
+		expect(toCanonical(1.011, 'g/l', analyte('urine_sg'))).toBe(1.011);
 	});
 
 	it('round-trips through fromCanonical', () => {

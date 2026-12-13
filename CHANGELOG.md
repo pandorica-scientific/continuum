@@ -2,6 +2,21 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.14.4 — Unreleased
+
+> Urine tests are known, an older lab layout reads row by row, and an X-ray opens whole.
+
+### ✨ Added
+
+- 🧫 **Urine tests are known tests: pH, specific gravity, protein, glucose, ketones, bilirubin, urobilinogen, blood, leukocytes, nitrite, bacteria and mucus** — a name printed without `U-` that a blood test shares, such as _Glukóza_, is read as urine when its result is a word like `negat.`, and as blood when it is a figure.
+- 🫀 **The atherogenic index (_Index aterogenity_) is a known lipid test, and the unit `jedn.` is understood** — labs compute it by different formulas, so it is held only against its report's own range.
+
+### 🐛 Fixed
+
+- 🖼️ **An X-ray or other image opens fitted to the window** — a tall picture ran off the bottom of the viewer and could not be scrolled to.
+- 🔬 **A report with a status column after each name and an `L` after each value reads its ranges and flags** — every value was flagged low, ranges printed as `2 17 -` were missed, and the `!` became part of the test's name.
+- 🩸 **The sedimentation rate printed in `mm` is charted in mm/h.**
+
 ## 0.14.3 — Unreleased
 
 > A lab report that prints the range before the value is read row by row, and antibody tests are recognised.

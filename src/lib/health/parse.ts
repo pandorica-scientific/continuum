@@ -340,6 +340,26 @@ function startsResult(tokens: string[], at: number): boolean {
 	return Boolean(readValueToken(tokens[at], tokens[at + 1]) || leadingRange(tokens, at));
 }
 
+// A mark printed in a column of its own before the value: "!" or "*" for
+// abnormal, or an arrow. Never a letter: "Vitamin A 1,2" is not flagged A.
+const MARK = /^[!*↑↓⇑⇓▲▼]$/;
+
+/** A result starting at `tokens[at]`, or right after a mark standing there. */
+function startsMarkedResult(tokens: string[], at: number): boolean {
+	return startsResult(tokens, at) || (MARK.test(tokens[at] ?? '') && startsResult(tokens, at + 1));
+}
+
+// "2 17 -": a range whose dash the PDF placed after both figures.
+const RANGE_DASH_AFTER = new RegExp(String.raw`(-?${NUMBER})\s+(-?${NUMBER})\s*[-–]\s*$`);
+
+function dashAfterRange(text: string): RangeRead | null {
+	const match = RANGE_DASH_AFTER.exec(text);
+	if (!match) return null;
+	const low = parseNumber(match[1]);
+	const high = parseNumber(match[2]);
+	return low !== null && high !== null && high >= low ? { low, high, text: match[0].trim() } : null;
+}
+
 // The national code a Czech lab prints before every test (NČLP, five digits),
 // and the row numbers other labs print. Never part of the name.
 const LAB_CODE = /^\d{4,6}$/;
@@ -371,14 +391,14 @@ function splitName(text: string): { name: string; rest: string[] } | null {
 	const cells = text
 		.split('\t')
 		.map((cell) => cell.trim())
-		.filter(Boolean);
+		.filter((cell) => cell && !RANGE_BAR.test(cell.replace(/\s+/g, '')));
 	if (cells.length > 1 && LAB_CODE.test(cells[0]) && /\p{L}/u.test(cells[1])) cells.shift();
 	if (cells.length === 0) return null;
 
 	if (cells.length > 1 && /\p{L}/u.test(cells[0]) && !readValueToken(cells[0], undefined)) {
 		const rest = cells.slice(1).flatMap((cell) => cell.split(/\s+/));
 		// A cell layout where the name's cell also holds the value ("Glukóza 5,4").
-		if (rest.length > 0 && startsResult(rest, 0)) return { name: cells[0], rest };
+		if (rest.length > 0 && startsMarkedResult(rest, 0)) return { name: cells[0], rest };
 	}
 
 	let tokens = cells.flatMap((cell) => cell.split(/\s+/)).filter(Boolean);
@@ -387,7 +407,7 @@ function splitName(text: string): { name: string; rest: string[] } | null {
 	}
 	for (let i = 1; i < tokens.length; i++) {
 		if (DATE_LIKE.test(tokens[i])) continue;
-		if (startsResult(tokens, i)) {
+		if (startsMarkedResult(tokens, i)) {
 			// Dotted leaders between name and value: "Glucosa ........ 98".
 			const name = tokens
 				.slice(0, i)
@@ -401,13 +421,34 @@ function splitName(text: string): { name: string; rest: string[] } | null {
 	return null;
 }
 
+/** One line read, with every token on it that could have been a flag. */
+interface LineRead {
+	row: ParsedRow;
+	flagTokens: string[];
+}
+
+const NO_COLUMNS: ReadonlySet<string> = new Set();
+
 export function parseLine(line: ReportLine): ParsedRow | null {
+	return readLine(line, NO_COLUMNS)?.row ?? null;
+}
+
+/** Read one line, ignoring the tokens the report prints as a column (`columnMarks`). */
+function readLine(line: ReportLine, columns: ReadonlySet<string>): LineRead | null {
 	const split = splitName(line.text);
 	if (!split) return null;
 	const { name } = split;
-	let rest = split.rest.filter((token) => !RANGE_BAR.test(token));
+	let rest = split.rest.filter((token) => !RANGE_BAR.test(token) && !columns.has(token));
 	if (!looksLikeTestName(name) || rest.length === 0) return null;
 	if (DATE_LIKE.test(rest[0])) return null;
+
+	const flagTokens: string[] = [];
+	let markFlag: Flag | null = null;
+	if (MARK.test(rest[0]) && startsResult(rest, 1)) {
+		flagTokens.push(rest[0]);
+		markFlag = FLAG_WORDS[rest[0]] ?? 'abnormal';
+		rest = rest.slice(1);
+	}
 
 	const leading = leadingRange(rest, 0);
 	if (leading) rest = rest.slice(leading.used);
@@ -418,12 +459,13 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 
 	// A flag word standing on its own just after the value.
 	let printedFlag =
-		valueRead.flag ?? (valueRead.valueText ? verdictFlag(valueRead.valueText) : null);
+		valueRead.flag ?? markFlag ?? (valueRead.valueText ? verdictFlag(valueRead.valueText) : null);
 	if (after.length > 0 && FLAG_WORDS[after[0].toLowerCase()] && !/^[-–]$/.test(after[0])) {
 		const nextIsNumber = after[1] !== undefined && parseNumber(after[1]) !== null;
 		// "L" before a figure could be a flag before the range; "-" before a
 		// figure never is. Either way it is not part of the unit.
 		if (after[0] !== '+' || !nextIsNumber) {
+			flagTokens.push(after[0]);
 			printedFlag = printedFlag ?? FLAG_WORDS[after[0].toLowerCase()];
 			after = after.slice(1);
 		}
@@ -443,24 +485,25 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 	}
 
 	// A trailing flag after unit or range.
-	const flagOf = (token: string) => FLAG_WORDS[token.toLowerCase()] ?? verdictFlag(token);
-	const flagIndex = remainder.findIndex(
-		(token, i) =>
-			flagOf(token) !== null &&
-			!/^[-–+]$/.test(token) &&
-			!(
-				i > 0 &&
-				parseNumber(remainder[i - 1]) !== null &&
-				parseNumber(remainder[i + 1] ?? '') !== null
-			)
-	);
+	const isFlag = (token: string, i: number) =>
+		flagOf(token) !== null &&
+		!/^[-–+]$/.test(token) &&
+		!(
+			i > 0 &&
+			parseNumber(remainder[i - 1]) !== null &&
+			parseNumber(remainder[i + 1] ?? '') !== null
+		);
+	flagTokens.push(...remainder.filter(isFlag));
+	const flagIndex = remainder.findIndex(isFlag);
 	if (flagIndex !== -1) {
 		printedFlag = printedFlag ?? flagOf(remainder[flagIndex]);
 		remainder = remainder.filter((_, i) => i !== flagIndex);
 	}
 
 	const remainderText = remainder.join(' ');
-	const range = leading ? leading.range : parseRange(remainderText);
+	const range = leading
+		? leading.range
+		: (parseRange(remainderText) ?? dashAfterRange(remainderText));
 	const leftover = range && !leading ? remainderText.replace(range.text, ' ') : remainderText;
 	const extraValues = leftover
 		.split(/\s+/)
@@ -479,7 +522,7 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 		if (word && word.length <= 16) rawUnit = word;
 	}
 
-	return {
+	const row: ParsedRow = {
 		line: line.text.replace(/\t/g, '  '),
 		page: line.page,
 		rawName: name,
@@ -497,6 +540,42 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 		// review form is no evidence: "Praha" after a house number is not one.
 		hasEvidence: unitAt !== null || range !== null
 	};
+	return { row, flagTokens };
+}
+
+function flagOf(token: string): Flag | null {
+	return FLAG_WORDS[token.toLowerCase()] ?? verdictFlag(token);
+}
+
+/** Where a figure sits against its own printed range, if it has one. */
+function rangeFlag(row: ParsedRow): Flag | null {
+	if (row.value === null || (row.rangeLow === null && row.rangeHigh === null)) return null;
+	if (row.rangeHigh !== null && row.value > row.rangeHigh) return 'high';
+	if (row.rangeLow !== null && row.value < row.rangeLow) return 'low';
+	return 'normal';
+}
+
+/**
+ * Marks a layout prints on every row whatever the value — a status column of
+ * "!", a column of "L" — and so not flags. A mark is a column when nearly
+ * every figure carries it and it contradicts a row's own range at least once:
+ * a report on which every value really is high keeps its H.
+ */
+function columnMarks(reads: LineRead[]): Set<string> {
+	const columns = new Set<string>();
+	const figures = reads.filter((read) => read.row.value !== null);
+	if (figures.length < 5) return columns;
+	for (const token of new Set(figures.flatMap((read) => read.flagTokens))) {
+		const carriers = figures.filter((read) => read.flagTokens.includes(token));
+		if (carriers.length < 0.8 * figures.length) continue;
+		const flag = flagOf(token);
+		const contradicted = carriers.some((read) => {
+			const actual = rangeFlag(read.row);
+			return actual !== null && actual !== flag && !(flag === 'abnormal' && actual !== 'normal');
+		});
+		if (contradicted) columns.add(token);
+	}
+	return columns;
 }
 
 // ---- The whole report ----
@@ -589,12 +668,12 @@ export function parseReport(lines: ReportLine[]): ParsedReport {
 		pages.add(line.page);
 		pagesOf.set(line.text, pages);
 	}
-	const rows: ParsedRow[] = [];
-	for (const line of lines) {
-		if ((pagesOf.get(line.text)?.size ?? 0) > 1) continue;
-		const row = parseLine(line);
-		if (row) rows.push(row);
-	}
+	const body = lines.filter((line) => (pagesOf.get(line.text)?.size ?? 0) <= 1);
+	const readAll = (columns: ReadonlySet<string>) =>
+		body.flatMap((line) => readLine(line, columns) ?? []);
+	const first = readAll(NO_COLUMNS);
+	const columns = columnMarks(first);
+	const rows = (columns.size > 0 ? readAll(columns) : first).map((read) => read.row);
 	const collected = findCollectedOn(lines);
 	return {
 		collectedOn: collected.date,

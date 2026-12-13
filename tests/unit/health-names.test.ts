@@ -29,10 +29,13 @@ describe('normalizeName', () => {
 		expect(normalizeName('S-P').text).toBe('p');
 	});
 
-	it('marks urine so it is never matched to a blood test', () => {
+	it('marks urine so it is matched to a urine test, never a blood test', () => {
 		expect(normalizeName('U-Glukóza').urine).toBe(true);
-		expect(key('U-Glukóza')).toBeNull();
+		expect(key('U-Glukóza')).toBe('urine_glucose');
+		expect(key('U-Kreatinin')).toBeNull();
 		expect(learnedKey('U-Glukóza')).toBe('urine:glukoza');
+		// A urine test chosen for a name printed without its U is learned as urine.
+		expect(learnedKey('Glukóza', true)).toBe('urine:glukoza');
 	});
 
 	it('turns %, #, rel. and abs. into tokens', () => {
@@ -44,6 +47,26 @@ describe('normalizeName', () => {
 });
 
 describe('matchName', () => {
+	it('reads an unprefixed urine section by its words and its results', () => {
+		const word = (raw: string) => matchName(raw, index, { unit: null, word: true })?.key ?? null;
+		// Names only a urine test has.
+		expect(key('pH')).toBe('urine_ph');
+		expect(key('Specif.hustota', 'g/l')).toBe('urine_sg');
+		expect(key('Urobilinogen', 'µmol/l')).toBe('urine_urobilinogen');
+		expect(word('Ketolátky')).toBe('urine_ketones');
+		expect(key('Hlen', 'arb.j.')).toBe('urine_mucus');
+		expect(key('Bakterie', '10^6/l')).toBe('urine_bacteria');
+		// Names blood tests have too: a word result is urine, a figure is blood.
+		expect(word('Glukóza')).toBe('urine_glucose');
+		expect(key('Glukóza', 'mmol/l')).toBe('glucose');
+		expect(word('Bilirubin')).toBe('urine_bilirubin');
+		expect(key('Bilirubin', 'µmol/l')).toBe('bilirubin');
+		expect(word('Bílkovina')).toBe('urine_protein');
+		expect(word('Krev')).toBe('urine_blood');
+		expect(word('Leukocyty')).toBe('urine_leukocytes');
+		expect(key('Leukocyty', '10^9/l')).toBe('wbc');
+	});
+
 	it('matches names in all five languages', () => {
 		expect(key('Glukóza')).toBe('glucose');
 		expect(key('Glucose')).toBe('glucose');

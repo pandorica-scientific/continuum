@@ -257,9 +257,14 @@
 	.stage.grab {
 		cursor: grab;
 	}
+	/* The picture fills the stage and is fitted inside it. A `max-height: 100%`
+	   here resolved against the stage's content-sized grid row, so it never
+	   applied, and a tall radiograph ran off the bottom of the stage. */
 	img {
-		max-width: 100%;
-		max-height: 100%;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
 		object-fit: contain;
 		user-select: none;
 		transition: transform var(--dur) var(--ease);

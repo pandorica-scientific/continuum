@@ -194,14 +194,14 @@ describe('a text-layer PDF', () => {
 });
 
 describe('a scan', () => {
-	it('waits for OCR, then reads what it left — and never charts urine as blood', async () => {
+	it('waits for OCR, then reads what it left — and files urine as urine, not blood', async () => {
 		const id = await scannedReport(CZECH_SCAN);
 		expect(await readReport(id, testDb)).toBe('draft');
 		const report = await loadReport(id, testDb);
 		expect(report?.source).toBe('ocr');
 		expect(report?.confidence).toBeCloseTo(0.91, 5);
 		const urine = report!.rows.find((row) => row.rawName === 'U-Glukóza');
-		expect(urine?.analyteKey).toBeNull();
+		expect(urine?.analyteKey).toBe('urine_glucose');
 		expect(report!.rows.find((row) => row.rawName === 'S-Glukóza')?.analyteKey).toBe('glucose');
 	});
 

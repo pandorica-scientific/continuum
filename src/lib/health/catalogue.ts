@@ -25,11 +25,12 @@
  * Reference ranges live in `reference.ts`, by sex and age with their sources,
  * and are joined on here: used only when a report printed none, and labelled
  * as such on screen. The range printed on a report is that lab's, for that
- * method, and always wins. Antibody tests and the sample's own indices have
- * no typical range at all (`printedRangeOnly`): the cut-off belongs to the
- * kit a lab uses, so only the range it printed means anything. LOINC codes are given
- * where the code for the canonical unit's property is certain and omitted
- * otherwise: a missing code is a gap, a wrong one is a lie.
+ * method, and always wins. Antibody tests, urine tests and the sample's own
+ * indices have no typical range at all (`printedRangeOnly`): the cut-off
+ * belongs to the kit or the dipstick a lab uses, so only the range it printed
+ * means anything. LOINC codes are given where the code for the canonical
+ * unit's property is certain and omitted otherwise: a missing code is a gap, a
+ * wrong one is a lie.
  */
 import type { ConversionFacts } from './units';
 import { REFERENCE } from './reference';
@@ -61,6 +62,7 @@ export const ANALYTE_CATEGORIES = {
 	coagulation: 'Coagulation',
 	hormones: 'Hormones',
 	cardiac: 'Heart',
+	urine: 'Urine',
 	serology: 'Antibodies & infections',
 	sample: 'Sample quality',
 	other: 'Other'
@@ -95,9 +97,16 @@ export interface Analyte extends ConversionFacts {
 	/**
 	 * No typical range exists: the cut-off and often the unit are the test
 	 * kit's own, so a value is only ever held against the range its report
-	 * printed. Antibody tests and the sample-quality indices.
+	 * printed. Antibody tests, urine tests and the sample-quality indices.
 	 */
 	printedRangeOnly?: true;
+	/**
+	 * Measured in urine. A name printed with a urine code ("U-Glukóza") is
+	 * matched only to these; one printed without it is matched to these only
+	 * when no blood test has the name, or when the result is a word — blood
+	 * glucose is never "negat.", urine glucose usually is (`names.ts`).
+	 */
+	specimen?: 'urine';
 }
 
 // An antibody test against one germ, in the classes labs measure. An alias
@@ -126,6 +135,18 @@ function antibodies(
 		canonicalUnit,
 		decimals,
 		plausible,
+		printedRangeOnly: true
+	}));
+}
+
+// Urine tests: their own category and specimen, and no typical range.
+function urine(
+	entries: Omit<Analyte, 'ranges' | 'category' | 'specimen' | 'printedRangeOnly'>[]
+): Omit<Analyte, 'ranges'>[] {
+	return entries.map((entry) => ({
+		...entry,
+		category: 'urine',
+		specimen: 'urine',
 		printedRangeOnly: true
 	}));
 }
@@ -946,6 +967,25 @@ const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 		plausible: [0.1, 30]
 	},
 	{
+		// (total − HDL) / HDL in Czech labs, total / HDL (Castelli) in others,
+		// log(TG / HDL) in a few: one name for several formulas, so a value is
+		// only ever held against the range its own report printed.
+		key: 'atherogenic_index',
+		category: 'lipids',
+		names: {
+			en: 'Atherogenic index',
+			cs: 'Index aterogenity',
+			pl: 'Wskaźnik aterogenności',
+			de: 'Atherogener Index',
+			es: 'Índice aterogénico'
+		},
+		aliases: ['Aterogenní index', 'Index of atherogenicity', 'Atherogenic index of plasma'],
+		canonicalUnit: '',
+		decimals: 2,
+		plausible: [0, 30],
+		printedRangeOnly: true
+	},
+	{
 		key: 'triglycerides',
 		category: 'lipids',
 		names: {
@@ -1271,6 +1311,8 @@ const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 			'Sed rate'
 		],
 		canonicalUnit: 'mm/h',
+		// "8 mm": the millimetres the cells fell in the first hour.
+		conversions: [{ unit: 'mm', factor: 1 }],
 		decimals: 0,
 		loinc: '4537-7',
 		plausible: [0, 200]
@@ -1453,6 +1495,209 @@ const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 		loinc: '33762-6',
 		plausible: [0, 200000]
 	},
+
+	// ---- Urine ----
+	// The dipstick and the sediment. Most results are words ("negat.", "1+"),
+	// and every lab grades its own way, so none has a typical range. The names
+	// a blood test shares (glucose, protein, bilirubin, leukocytes) are aliases
+	// here too: `names.ts` tells the two apart.
+	...urine([
+		{
+			key: 'urine_ph',
+			names: { en: 'Urine pH', cs: 'pH moči', pl: 'pH moczu', de: 'Urin-pH', es: 'pH en orina' },
+			aliases: ['pH', 'Reakce', 'Reaktion'],
+			canonicalUnit: '',
+			decimals: 1,
+			plausible: [4, 9.5]
+		},
+		{
+			key: 'urine_sg',
+			names: {
+				en: 'Urine specific gravity',
+				cs: 'Specifická hustota moči',
+				pl: 'Ciężar właściwy moczu',
+				de: 'Spezifisches Gewicht im Urin',
+				es: 'Densidad de la orina'
+			},
+			aliases: [
+				'Specifická hustota',
+				'Specif. hustota',
+				'Hustota',
+				'SG',
+				'Specific gravity',
+				'Spezifisches Gewicht',
+				'Ciężar właściwy',
+				'Densidad'
+			],
+			canonicalUnit: '',
+			// A relative density, which labs print as a density in g/ml or kg/l
+			// (the same figure), or, mistakenly, g/l.
+			conversions: [
+				{ unit: 'g/ml', factor: 1 },
+				{ unit: 'kg/l', factor: 1 },
+				{ unit: 'g/l', factor: 1 }
+			],
+			decimals: 3,
+			plausible: [1, 1.06]
+		},
+		{
+			key: 'urine_protein',
+			names: {
+				en: 'Urine protein',
+				cs: 'Bílkovina v moči',
+				pl: 'Białko w moczu',
+				de: 'Eiweiß im Urin',
+				es: 'Proteínas en orina'
+			},
+			aliases: ['Bílkovina', 'Protein', 'Proteiny', 'Eiweiß', 'Białko', 'Proteínas', 'PRO'],
+			canonicalUnit: 'g/L',
+			decimals: 2,
+			plausible: [0, 30]
+		},
+		{
+			key: 'urine_glucose',
+			names: {
+				en: 'Urine glucose',
+				cs: 'Glukóza v moči',
+				pl: 'Glukoza w moczu',
+				de: 'Glukose im Urin',
+				es: 'Glucosa en orina'
+			},
+			aliases: ['Glukóza', 'Glukosa', 'Glucose', 'Glukose', 'Glukoza', 'Glucosa', 'GLU'],
+			canonicalUnit: 'mmol/L',
+			molarMass: 180.16,
+			decimals: 1,
+			plausible: [0, 200]
+		},
+		{
+			key: 'urine_ketones',
+			names: {
+				en: 'Urine ketones',
+				cs: 'Ketolátky v moči',
+				pl: 'Ciała ketonowe w moczu',
+				de: 'Ketonkörper im Urin',
+				es: 'Cuerpos cetónicos en orina'
+			},
+			aliases: ['Ketolátky', 'Ketony', 'Ketones', 'Ketone', 'Ketonkörper', 'Ciała ketonowe', 'KET'],
+			canonicalUnit: 'mmol/L',
+			// As acetoacetate, which is what the dipstick reacts to.
+			molarMass: 102.09,
+			decimals: 1,
+			plausible: [0, 20]
+		},
+		{
+			key: 'urine_bilirubin',
+			names: {
+				en: 'Urine bilirubin',
+				cs: 'Bilirubin v moči',
+				pl: 'Bilirubina w moczu',
+				de: 'Bilirubin im Urin',
+				es: 'Bilirrubina en orina'
+			},
+			aliases: ['Bilirubin', 'Bilirubina', 'Bilirrubina', 'BIL'],
+			canonicalUnit: 'µmol/L',
+			molarMass: 584.66,
+			decimals: 0,
+			plausible: [0, 200]
+		},
+		{
+			key: 'urine_urobilinogen',
+			names: {
+				en: 'Urobilinogen',
+				cs: 'Urobilinogen',
+				pl: 'Urobilinogen',
+				de: 'Urobilinogen',
+				es: 'Urobilinógeno'
+			},
+			aliases: ['UBG', 'URO'],
+			canonicalUnit: 'µmol/L',
+			molarMass: 590.72,
+			decimals: 1,
+			plausible: [0, 300]
+		},
+		{
+			key: 'urine_blood',
+			names: {
+				en: 'Blood in urine',
+				cs: 'Krev v moči',
+				pl: 'Krew w moczu',
+				de: 'Blut im Urin',
+				es: 'Sangre en orina'
+			},
+			aliases: [
+				'Krev',
+				'Blood',
+				'Blut',
+				'Krew',
+				'Sangre',
+				'Erytrocyty',
+				'Erythrocytes',
+				'Erythrozyten',
+				'Hemoglobin',
+				'BLD',
+				'ERY'
+			],
+			canonicalUnit: '/µL',
+			decimals: 0,
+			plausible: [0, 100000]
+		},
+		{
+			key: 'urine_leukocytes',
+			names: {
+				en: 'Leukocytes in urine',
+				cs: 'Leukocyty v moči',
+				pl: 'Leukocyty w moczu',
+				de: 'Leukozyten im Urin',
+				es: 'Leucocitos en orina'
+			},
+			aliases: ['Leukocyty', 'Leukocytes', 'Leukozyten', 'Leucocitos', 'LEU'],
+			canonicalUnit: '/µL',
+			decimals: 0,
+			plausible: [0, 100000]
+		},
+		{
+			key: 'urine_nitrite',
+			names: {
+				en: 'Urine nitrite',
+				cs: 'Nitrity v moči',
+				pl: 'Azotyny w moczu',
+				de: 'Nitrit im Urin',
+				es: 'Nitritos en orina'
+			},
+			aliases: ['Nitrity', 'Nitrit', 'Nitrite', 'Azotyny', 'Nitritos', 'NIT'],
+			canonicalUnit: '',
+			decimals: 0,
+			plausible: [0, 10]
+		},
+		{
+			key: 'urine_bacteria',
+			names: {
+				en: 'Bacteria in urine',
+				cs: 'Bakterie v moči',
+				pl: 'Bakterie w moczu',
+				de: 'Bakterien im Urin',
+				es: 'Bacterias en orina'
+			},
+			aliases: ['Bakterie', 'Bacteria', 'Bakterien', 'Bacterias', 'BACT'],
+			canonicalUnit: '10^6/L',
+			decimals: 0,
+			plausible: [0, 1e7]
+		},
+		{
+			key: 'urine_mucus',
+			names: {
+				en: 'Mucus in urine',
+				cs: 'Hlen v moči',
+				pl: 'Śluz w moczu',
+				de: 'Schleim im Urin',
+				es: 'Moco en orina'
+			},
+			aliases: ['Hlen', 'Mucus', 'Schleim', 'Śluz', 'Moco', 'MUC'],
+			canonicalUnit: 'AU/ml',
+			decimals: 0,
+			plausible: [0, 100000]
+		}
+	]),
 
 	// ---- Antibodies & infections ----
 	// Czech labs abbreviate the germ ("B.pertussis", "Mycoplasma p.",
