@@ -38,6 +38,16 @@ describe('parseUnit', () => {
 		}
 	});
 
+	it('reads arbitrary units, the antibody tests a kit scales its own way', () => {
+		for (const raw of ['AU', 'AU/ml', 'arb.j.', 'arb. j.', 'a.u.', 'arb.u.']) {
+			expect(parseUnit(raw)?.dim, raw).toBe('arbitrary');
+		}
+		expect(parseUnit('RU/ml')?.dim).toBe('arbitrary');
+		expect(parseUnit('BAU/ml')?.dim).toBe('arbitrary');
+		// Not units of an enzyme: U/ml stays an activity.
+		expect(parseUnit('U/ml')?.dim).toBe('activity_conc');
+	});
+
 	it('refuses what it does not know rather than guessing', () => {
 		expect(parseUnit('furlongs/fortnight')).toBeNull();
 		expect(parseUnit('mg/stone')).toBeNull();
@@ -86,6 +96,16 @@ describe('toCanonical', () => {
 	it('will not convert across dimensions it has no bridge for', () => {
 		expect(toCanonical(5, 'mmol/l', analyte('alt'))).toBeNull();
 		expect(toCanonical(5, 'mg/dL', analyte('sodium'))).toBeNull();
+	});
+
+	it('converts an arbitrary unit only into the same kind of unit', () => {
+		const facts = { canonicalUnit: 'AU/ml' };
+		expect(toCanonical(20, 'arb.j.', facts)).toBe(20);
+		expect(toCanonical(20, 'AU', facts)).toBe(20);
+		// Another kit's scale, or an international unit, is a different number.
+		expect(toCanonical(20, 'RU/ml', facts)).toBeNull();
+		expect(toCanonical(20, 'IU/ml', facts)).toBeNull();
+		expect(toCanonical(20, 'AU', { canonicalUnit: 'IU/ml' })).toBeNull();
 	});
 
 	it('round-trips through fromCanonical', () => {

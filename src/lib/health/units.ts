@@ -41,12 +41,37 @@ export type Dimension =
 	/** Base mmol/kg. */
 	| 'osmolality'
 	/** A ratio with no unit at all: INR, pH, an index. */
-	| 'unitless';
+	| 'unitless'
+	/**
+	 * A scale a test kit defines for itself, as antibody tests do: `AU/ml`,
+	 * `arb.j.`, `RU/ml`. It has no base, so it converts only into the same kind
+	 * of unit (see `kind`), never into another kit's or into IU.
+	 */
+	| 'arbitrary';
 
 export interface ParsedUnit {
 	dim: Dimension;
 	/** value × scale = the value in the dimension's base unit. */
 	scale: number;
+	/** Which arbitrary scale, for `arbitrary` only: `au`, `ru`, `bau`. */
+	kind?: string;
+}
+
+// Arbitrary units, by the spellings labs print, with dots and a per-millilitre
+// dropped: kits print one scale as `AU` and `AU/ml` alike, and Czech labs as
+// `arb.j.` (arbitrární jednotky). Relative units and WHO binding antibody
+// units are scales of their own.
+const ARBITRARY: Record<string, string> = {
+	au: 'au',
+	arbj: 'au',
+	arbu: 'au',
+	arbunits: 'au',
+	ru: 'ru',
+	bau: 'bau'
+};
+
+function arbitraryKind(key: string): string | undefined {
+	return ARBITRARY[key.replace(/\./g, '').replace(/\/ml$/, '')];
 }
 
 const MASS: Record<string, number> = {
@@ -182,6 +207,8 @@ export function parseUnit(raw: string | null | undefined): ParsedUnit | null {
 	if (key === 'mm/h') return { dim: 'rate', scale: 1 };
 	if (key === 's') return { dim: 'time', scale: 1 };
 	if (key === 'mmol/kg' || key === 'mosm/kg') return { dim: 'osmolality', scale: 1 };
+	const kind = arbitraryKind(key);
+	if (kind) return { dim: 'arbitrary', scale: 1, kind };
 
 	// Filtration rate, normalised to body surface or not.
 	const flow = /^ml\/(min|s)(\/1\.73m2)?$/.exec(key);
@@ -224,6 +251,9 @@ export interface ConversionFacts {
 }
 
 function toBase(value: number, from: ParsedUnit, to: ParsedUnit, facts: ConversionFacts) {
+	if (from.dim === 'arbitrary' || to.dim === 'arbitrary') {
+		return from.dim === to.dim && from.kind === to.kind ? value : null;
+	}
 	if (from.dim === to.dim) return (value * from.scale) / to.scale;
 	const molarMass = facts.molarMass;
 	if (molarMass) {

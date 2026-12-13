@@ -330,6 +330,15 @@ export function matchName(
 			if (best <= limit) return choose(fuzzy, 'fuzzy', normalized, options.unit, index);
 		}
 	}
+
+	// "Leukocyty-abs": a count marked absolute though it has no percentage to
+	// tell it from. Without the marker the name may still be known, and the
+	// unit then decides as it does for any name.
+	const marked = normalizeName(raw);
+	const bare = marked.tokens.filter((token) => token !== 'pct' && token !== 'abs');
+	if (!marked.urine && bare.length > 0 && bare.length < marked.tokens.length) {
+		return matchName(bare.join(' '), index, { unit: options.unit });
+	}
 	return null;
 }
 

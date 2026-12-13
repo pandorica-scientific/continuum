@@ -35,6 +35,8 @@ describe('parseRange', () => {
 		expect(parseRange('bis 200')).toMatchObject({ low: null, high: 200 });
 		expect(parseRange('> 1,0')).toMatchObject({ low: 1, high: null });
 		expect(parseRange('od 0,27 do 4,20')).toMatchObject({ low: 0.27, high: 4.2 });
+		expect(parseRange('0,00 / 40,00')).toMatchObject({ low: 0, high: 40 });
+		expect(parseRange('135,00/ 175,00')).toMatchObject({ low: 135, high: 175 });
 	});
 });
 
@@ -142,6 +144,73 @@ describe('parseLine', () => {
 		});
 	});
 
+	it('reads a range printed before the value, behind a lab code', () => {
+		expect(row('13358\tB.pertussis IgG\t0,00 / 40,00\t20 arb.j.\tnegati')).toMatchObject({
+			rawName: 'B.pertussis IgG',
+			value: 20,
+			rawUnit: 'arb.j.',
+			rangeLow: 0,
+			rangeHigh: 40,
+			printedFlag: 'normal',
+			extraValues: 0,
+			hasEvidence: true
+		});
+		expect(row('01990\tHemoglobin\t135,00/ 175,00\t156 g/l\t|\t|*|')).toMatchObject({
+			rawName: 'Hemoglobin',
+			value: 156,
+			rawUnit: 'g/l',
+			rangeLow: 135,
+			rangeHigh: 175,
+			extraValues: 0
+		});
+		// The same row from OCR, with no cells to go by.
+		expect(row('13358 B.pertussis IgG 0,00 / 40,00 20 arb.j. negati')).toMatchObject({
+			rawName: 'B.pertussis IgG',
+			value: 20,
+			rangeHigh: 40
+		});
+	});
+
+	it('reads the 1 a Czech lab prints for a ratio as the unit, not another value', () => {
+		expect(row('02095\tHematokrit\t0,40 / 0,50\t0,45 1\t|\t|*|')).toMatchObject({
+			rawName: 'Hematokrit',
+			value: 0.45,
+			rawUnit: '1',
+			rangeLow: 0.4,
+			rangeHigh: 0.5,
+			extraValues: 0
+		});
+	});
+
+	it('reads an empty range and a word result', () => {
+		expect(row('52758\tHemolýza-index\t/\tnegat')).toMatchObject({
+			rawName: 'Hemolýza-index',
+			value: null,
+			valueText: 'negat',
+			rawRange: null,
+			printedFlag: 'normal'
+		});
+		expect(row('05465\tCh. pne/IgM MIF\t/\tnegat.')).toMatchObject({
+			rawName: 'Ch. pne/IgM MIF',
+			valueText: 'negat.'
+		});
+	});
+
+	it('reads the verdict a lab prints beside an antibody', () => {
+		expect(row('00168\tB.pertussis IgA\t0,00 / 10,00\t11 arb.j.\tsporn')).toMatchObject({
+			printedFlag: 'abnormal'
+		});
+		expect(row('16130\tAnti-B.parapertussis IgA\t0,00 / 0,90\t3,6 kU/l\tpoziti')).toMatchObject({
+			value: 3.6,
+			rawUnit: 'kU/l',
+			printedFlag: 'abnormal'
+		});
+	});
+
+	it('does not take an address for a result', () => {
+		expect(row('Nádražní 12 , 110 00 Praha 1')?.hasEvidence ?? false).toBe(false);
+	});
+
 	it('leaves headers, dates and addresses alone', () => {
 		expect(row('Datum odběru 12.03.2025 07:45')).toBeNull();
 		expect(row('Rodné číslo 850312/1234')).toBeNull();
@@ -245,6 +314,132 @@ describe('parseReport', () => {
 		expect(byKey.neut_abs.canonicalValue).toBe(3.78);
 		// The urine glucose stays unmatched rather than becoming a blood glucose.
 		expect(resolved.at(-1)?.key).toBeNull();
+	});
+});
+
+// The layout of a Czech GP's lab printout: the national lab code, the name, the
+// range BEFORE the value, value and unit in one cell, then the lab's verdict or
+// a little bar showing where the value sits. Values are made up.
+const RANGE_FIRST_REPORT: [number, string][] = [
+	[1, 'Ordinace Příklad s.r.o.'],
+	[1, 'Nádražní 12 , 110 00 Praha 1'],
+	[1, 'Laboratorní výsledky pacienta'],
+	[1, 'Pacient:\tJan Novák\tč. pojištěnce: 850101/0000\tPoj: 111'],
+	[1, 'Datum odběru: 03.02.2026 0 Datum zpracování:\t04.02.2026\tČíslo vzorku:'],
+	[1, 'Kód\tNázev\tRef. meze\tHodnota\tHodn'],
+	[1, '52758\tHemolýza-index\t/\tnegat'],
+	[1, '52770\tChylóza-index\t/\tnegat'],
+	[1, '52764\tIkterita-index\t/\tnegat'],
+	[1, '05465\tCh. pne/IgM MIF\t/\tnegat.'],
+	[1, '05459\tCh. pne/IgG MIF\t/\tnegat.'],
+	[1, '13358\tB.pertussis IgG\t0,00 / 40,00\t12 arb.j.\tnegati'],
+	[1, '00168\tB.pertussis IgA\t0,00 / 10,00\t14 arb.j.\tpoziti'],
+	[1, '16132\tAnti-B.parapertussis IgG\t0,00 / 0,90\t0,4 kU/l\tnegati'],
+	[1, '05886\tMycoplasma p. IgG\t0,00 / 16,00\t9,5 arb.j.\t|\t| |'],
+	[1, '05890\tMycoplasma p. IgM\t0,00 / 0,80\t0,3 arb.j.\t|\t|*|'],
+	[1, '01673\tErytrocyty\t4,00 / 5,80\t5,01 10^12/l |\t|*|'],
+	[1, '01990\tHemoglobin\t135,00/ 175,00\t149 g/l\t|\t|*|'],
+	[1, '02095\tHematokrit\t0,40 / 0,50\t0,44 1\t|\t|*|'],
+	[1, '1 / 2\tVytištěno:\t05.02.2026\t08:00'],
+	[2, 'Ordinace Příklad s.r.o.'],
+	[2, 'Nádražní 12 , 110 00 Praha 1'],
+	[2, 'Laboratorní výsledky pacienta'],
+	[2, '04768\tRDW\t10,00/ 15,20\t13,1 1\t|\t|*|'],
+	[2, '13808\tLeukocyty-abs\t4,00 / 10,00\t6,20 10^9/l\t|\t|*|'],
+	[2, '03616\tNeutrofily-abs\t2,00 / 7,00\t3,90 10^9/l\t|\t|*|'],
+	[2, '03620\tNeutrofily\t45,00/ 70,00\t62,9 1\t|\t|*|'],
+	[2, '03503\tEozinofily\t0,00 / 5,00\t0,7 1\t|\t|*|'],
+	[2, '20502\tLaboratorní nález obecný\t/'],
+	[2, '2 / 2\tVytištěno:\t05.02.2026\t08:00']
+];
+
+describe('parseReport, range before value', () => {
+	const report = parseReport(RANGE_FIRST_REPORT.map(([page, text]) => ({ text, page })));
+
+	it('names the practice, not the title of the page', () => {
+		expect(report.labName).toBe('Ordinace Příklad s.r.o.');
+		expect(report.collectedOn).toBe('2026-02-03');
+	});
+
+	it('reads every result row, and not the address the pages repeat', () => {
+		expect(report.rows.map((r) => r.rawName)).toEqual([
+			'Hemolýza-index',
+			'Chylóza-index',
+			'Ikterita-index',
+			'Ch. pne/IgM MIF',
+			'Ch. pne/IgG MIF',
+			'B.pertussis IgG',
+			'B.pertussis IgA',
+			'Anti-B.parapertussis IgG',
+			'Mycoplasma p. IgG',
+			'Mycoplasma p. IgM',
+			'Erytrocyty',
+			'Hemoglobin',
+			'Hematokrit',
+			'RDW',
+			'Leukocyty-abs',
+			'Neutrofily-abs',
+			'Neutrofily',
+			'Eozinofily'
+		]);
+	});
+
+	it('matches and converts every row', () => {
+		const index = buildIndex(CATALOGUE);
+		const subject = { sex: 'male' as const, age: 34 };
+		const resolved = Object.fromEntries(
+			report.rows.map((r) => {
+				const match = matchName(r.rawName, index, { unit: r.rawUnit });
+				const analyte = match ? catalogueAnalyte(match.key)! : null;
+				const result = resolveRow(
+					{
+						value: r.value,
+						comparator: r.comparator,
+						valueText: r.valueText,
+						unit: r.rawUnit,
+						rangeLow: r.rangeLow,
+						rangeHigh: r.rangeHigh,
+						printedFlag: r.printedFlag
+					},
+					analyte,
+					subject
+				);
+				return [r.rawName, { key: match?.key ?? null, ...result }];
+			})
+		);
+		const keys = Object.fromEntries(Object.entries(resolved).map(([name, r]) => [name, r.key]));
+		expect(keys).toEqual({
+			'Hemolýza-index': 'hemolysis_index',
+			'Chylóza-index': 'lipemia_index',
+			'Ikterita-index': 'icterus_index',
+			'Ch. pne/IgM MIF': 'chlamydia_pneumoniae_igm',
+			'Ch. pne/IgG MIF': 'chlamydia_pneumoniae_igg',
+			'B.pertussis IgG': 'pertussis_igg',
+			'B.pertussis IgA': 'pertussis_iga',
+			'Anti-B.parapertussis IgG': 'parapertussis_igg',
+			'Mycoplasma p. IgG': 'mycoplasma_igg',
+			'Mycoplasma p. IgM': 'mycoplasma_igm',
+			Erytrocyty: 'rbc',
+			Hemoglobin: 'hgb',
+			Hematokrit: 'hct',
+			RDW: 'rdw',
+			'Leukocyty-abs': 'wbc',
+			'Neutrofily-abs': 'neut_abs',
+			Neutrofily: 'neut_pct',
+			Eozinofily: 'eos_pct'
+		});
+		expect(resolved['B.pertussis IgG']).toMatchObject({ canonicalValue: 12, flag: 'normal' });
+		expect(resolved['B.pertussis IgA']).toMatchObject({ canonicalValue: 14, flag: 'high' });
+		expect(resolved['Anti-B.parapertussis IgG']).toMatchObject({ canonicalValue: 0.4 });
+		expect(resolved.Hemoglobin).toMatchObject({ canonicalValue: 149, flag: 'normal' });
+		// "1" is a fraction for the haematocrit and a percentage for the rest,
+		// and the printed range says which.
+		expect(resolved.Hematokrit.canonicalValue).toBeCloseTo(44, 6);
+		expect(resolved.Hematokrit.canonicalHigh).toBeCloseTo(50, 6);
+		expect(resolved.RDW).toMatchObject({ canonicalValue: 13.1, canonicalHigh: 15.2 });
+		expect(resolved.Neutrofily).toMatchObject({ canonicalValue: 62.9, flag: 'normal' });
+		expect(resolved.Eozinofily).toMatchObject({ canonicalValue: 0.7, flag: 'normal' });
+		expect(resolved['Hemolýza-index'].flag).toBe('normal');
 	});
 });
 

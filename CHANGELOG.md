@@ -2,6 +2,21 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.14.3 — Unreleased
+
+> A lab report that prints the range before the value is read row by row, and antibody tests are recognised.
+
+### ✨ Added
+
+- 🦠 **Antibodies to whooping cough, parapertussis, _Mycoplasma_ and _Chlamydia pneumoniae_, and the sample's haemolysis, lipaemia and icterus indices, are known tests** — they have no typical range, so each is held only against the range its own report printed.
+- 🧪 **A test can be kept in a unit its kit defines, such as `AU/ml` or `arb.j.`** — such a unit converts only into the same kind, never into another kit's or into IU.
+
+### 🐛 Fixed
+
+- 🔬 **A report with the range printed before the value reads each row's value, name and range** — the range's lower end was read as the result, and the lab's five-digit code became part of the test's name.
+- 🩸 **A percentage printed with the unit `1`, or none, is read as a percentage when its printed range is one** — eosinophils at 0.6 were charted as 60 %, and a count marked `-abs` with no percentage beside it now matches its test.
+- 🏠 **The address a report repeats on every page is no longer read as a result, and the practice's name, not the page title, names the lab.**
+
 ## 0.14.2 — Unreleased
 
 > A scanned document is saved once, as its PDF.

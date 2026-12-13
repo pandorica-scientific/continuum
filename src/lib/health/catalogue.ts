@@ -25,7 +25,9 @@
  * Reference ranges live in `reference.ts`, by sex and age with their sources,
  * and are joined on here: used only when a report printed none, and labelled
  * as such on screen. The range printed on a report is that lab's, for that
- * method, and always wins. LOINC codes are given
+ * method, and always wins. Antibody tests and the sample's own indices have
+ * no typical range at all (`printedRangeOnly`): the cut-off belongs to the
+ * kit a lab uses, so only the range it printed means anything. LOINC codes are given
  * where the code for the canonical unit's property is certain and omitted
  * otherwise: a missing code is a gap, a wrong one is a lie.
  */
@@ -59,6 +61,8 @@ export const ANALYTE_CATEGORIES = {
 	coagulation: 'Coagulation',
 	hormones: 'Hormones',
 	cardiac: 'Heart',
+	serology: 'Antibodies & infections',
+	sample: 'Sample quality',
 	other: 'Other'
 } as const;
 
@@ -88,6 +92,42 @@ export interface Analyte extends ConversionFacts {
 	 * and the review form says so rather than charting it.
 	 */
 	plausible: readonly [number, number];
+	/**
+	 * No typical range exists: the cut-off and often the unit are the test
+	 * kit's own, so a value is only ever held against the range its report
+	 * printed. Antibody tests and the sample-quality indices.
+	 */
+	printedRangeOnly?: true;
+}
+
+// An antibody test against one germ, in the classes labs measure. An alias
+// names the class where `{ig}` stands, or else after itself. Each
+// kit sets its own scale, so the canonical unit is the one the household's
+// lab prints: a lab printing another scale (IU/ml, RU/ml) shows its value at
+// review and does not chart it, rather than charting a number on another scale.
+function antibodies(
+	stem: string,
+	germ: { en: string; cs: string; pl: string; de: string; es: string },
+	aliases: string[],
+	classes: readonly ('IgG' | 'IgA' | 'IgM')[],
+	canonicalUnit: string,
+	decimals: number,
+	plausible: readonly [number, number]
+): Omit<Analyte, 'ranges'>[] {
+	return classes.map((ig) => ({
+		key: `${stem}_${ig.toLowerCase()}`,
+		category: 'serology',
+		names: Object.fromEntries(
+			Object.entries(germ).map(([lang, name]) => [lang, `${name} ${ig}`])
+		) as unknown as AnalyteNames,
+		aliases: aliases.map((alias) =>
+			alias.includes('{ig}') ? alias.replace('{ig}', ig) : `${alias} ${ig}`
+		),
+		canonicalUnit,
+		decimals,
+		plausible,
+		printedRangeOnly: true
+	}));
 }
 
 // The white-cell differential is printed twice, as a share and as a count, and
@@ -1412,6 +1452,149 @@ const ENTRIES: readonly Omit<Analyte, 'ranges'>[] = [
 		decimals: 0,
 		loinc: '33762-6',
 		plausible: [0, 200000]
+	},
+
+	// ---- Antibodies & infections ----
+	// Czech labs abbreviate the germ ("B.pertussis", "Mycoplasma p.",
+	// "Ch. pne/IgM MIF"); a leading B is read as a blood specimen code and
+	// dropped, so the bare species name is an alias too.
+	...antibodies(
+		'pertussis',
+		{
+			en: 'Bordetella pertussis',
+			cs: 'Bordetella pertussis',
+			pl: 'Bordetella pertussis',
+			de: 'Bordetella pertussis',
+			es: 'Bordetella pertussis'
+		},
+		[
+			'Pertussis',
+			'B. pertussis',
+			'Anti-B. pertussis',
+			'Anti-Bordetella pertussis',
+			'Pertuse',
+			'Černý kašel',
+			'Keuchhusten',
+			'Krztusiec',
+			'Tos ferina'
+		],
+		['IgG', 'IgA', 'IgM'],
+		'AU/ml',
+		1,
+		[0, 10000]
+	),
+	...antibodies(
+		'parapertussis',
+		{
+			en: 'Bordetella parapertussis',
+			cs: 'Bordetella parapertussis',
+			pl: 'Bordetella parapertussis',
+			de: 'Bordetella parapertussis',
+			es: 'Bordetella parapertussis'
+		},
+		['Parapertussis', 'B. parapertussis', 'Anti-B. parapertussis', 'Anti-Bordetella parapertussis'],
+		['IgG', 'IgA', 'IgM'],
+		'kU/l',
+		2,
+		[0, 1000]
+	),
+	...antibodies(
+		'mycoplasma',
+		{
+			en: 'Mycoplasma pneumoniae',
+			cs: 'Mycoplasma pneumoniae',
+			pl: 'Mycoplasma pneumoniae',
+			de: 'Mycoplasma pneumoniae',
+			es: 'Mycoplasma pneumoniae'
+		},
+		['Mycoplasma', 'M. pneumoniae', 'Anti-Mycoplasma pneumoniae', 'Mykoplazma', 'Mykoplasmen'],
+		['IgG', 'IgA', 'IgM'],
+		'AU/ml',
+		1,
+		[0, 10000]
+	),
+	// Often by microimmunofluorescence (MIF): a titre or just a verdict, and the
+	// method printed after the class ("Ch. pne/IgM MIF").
+	...antibodies(
+		'chlamydia_pneumoniae',
+		{
+			en: 'Chlamydia pneumoniae',
+			cs: 'Chlamydia pneumoniae',
+			pl: 'Chlamydia pneumoniae',
+			de: 'Chlamydia pneumoniae',
+			es: 'Chlamydia pneumoniae'
+		},
+		[
+			'Chlamydia pneumoniae {ig} MIF',
+			'Chlamydophila pneumoniae',
+			'C. pneumoniae',
+			'Anti-Chlamydia pneumoniae'
+		],
+		['IgG', 'IgA', 'IgM'],
+		'',
+		0,
+		[0, 100000]
+	),
+
+	// ---- Sample quality ----
+	// How the tube arrived: red from burst cells, milky from fat, yellow from
+	// bilirubin. A high index can skew other results on the same report. An
+	// index, or a verdict such as "negat".
+	{
+		key: 'hemolysis_index',
+		category: 'sample',
+		names: {
+			en: 'Haemolysis index',
+			cs: 'Hemolytický index',
+			pl: 'Indeks hemolizy',
+			de: 'Hämolyse-Index',
+			es: 'Índice de hemólisis'
+		},
+		aliases: ['Hemolýza-index', 'Index hemolýzy', 'Hemolysis index', 'H-Index', 'Hämolyseindex'],
+		canonicalUnit: '',
+		decimals: 0,
+		plausible: [0, 100000],
+		printedRangeOnly: true
+	},
+	{
+		key: 'lipemia_index',
+		category: 'sample',
+		names: {
+			en: 'Lipaemia index',
+			cs: 'Lipemický index',
+			pl: 'Indeks lipemii',
+			de: 'Lipämie-Index',
+			es: 'Índice de lipemia'
+		},
+		aliases: [
+			'Chylóza-index',
+			'Index chylózy',
+			'Chylozita',
+			'Lipemia index',
+			'Lipemic index',
+			'L-Index',
+			'Lipämieindex'
+		],
+		canonicalUnit: '',
+		decimals: 0,
+		plausible: [0, 100000],
+		printedRangeOnly: true
+	},
+	{
+		key: 'icterus_index',
+		category: 'sample',
+		names: {
+			en: 'Icterus index',
+			cs: 'Ikterický index',
+			pl: 'Indeks ikteryczności',
+			de: 'Ikterus-Index',
+			es: 'Índice de ictericia'
+		},
+		aliases: ['Ikterita-index', 'Index ikterity', 'Icteric index', 'I-Index', 'Ikterusindex'],
+		canonicalUnit: '',
+		decimals: 0,
+		plausible: [0, 100000],
+		printedRangeOnly: true
 	}
 ];
 

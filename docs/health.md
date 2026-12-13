@@ -62,15 +62,19 @@ results** starts an empty report for values from a paper that was never scanned.
 
 ### Names in any language
 
-The catalogue knows 72 common tests across blood count, metabolism, kidney,
+The catalogue knows 87 common tests across blood count, metabolism, kidney,
 liver, lipids, thyroid, iron, vitamins, inflammation, clotting, hormones and
-cardiac markers. It knows them by 933 names in English, Czech, German, Polish
-and Spanish, with their usual abbreviations:
+cardiac markers. It also knows antibodies to whooping cough, parapertussis,
+_Mycoplasma_ and _Chlamydia pneumoniae_, and the haemolysis, lipaemia and
+icterus indices a lab prints about the sample itself. It knows them by 978
+names in English, Czech, German, Polish and Spanish, with their usual
+abbreviations:
 
 - haemoglobin is also `Hb`, `HGB`, `Hämoglobin` and `Hemoglobina`
 - TSH is also `Tyreotropin`, `hTSH` and `s-TSH`
 
 Names are matched without regard to case, accents, punctuation or word order.
+The five-digit code a Czech lab prints before each test is ignored.
 Words such as _serum_, _plasma_, _basal_ or _nalačno_ (fasting) are ignored, and
 a near miss is still found. A name the matcher did not know, chosen by hand at
 review, is learned when the report is confirmed. The next report from the same
@@ -88,12 +92,22 @@ printed is converted to that unit:
 The value and unit as printed are kept beside the converted one. A unit that
 cannot be converted for that test is shown at review and never charted.
 
+Antibody tests are measured in units the test kit defines: `AU/ml`, `arb.j.`
+(Czech for arbitrary units), `RU/ml`. These convert only into the same kind of
+unit. `arb.j.` and `AU/ml` are one scale, but `RU/ml` or `IU/ml` from another
+lab is a different number, so it is shown at review and not charted. A test of your
+own can be kept in such a unit.
+
 Some labs print one test in two ways that cannot be converted. White cells
 come as a percentage or a count, and aPTT as seconds or, in Czech labs, as a
 ratio to the lab's normal plasma. Each way is a test of its own, sharing its
 names, and the printed unit decides which a line belongs to: `%` or `10^9/l`,
 `s` or `ratio`, `R` or `1`. A line read with no unit beside the figure is the
 ratio.
+
+Czech labs also print `1`, or nothing, for a fraction and a percentage alike:
+haematocrit as `0,45 1` and RDW as `12,6 1`. The printed range decides which.
+A range up to `0,50` is a fraction, and a range up to `15,2` is a percentage.
 
 ### Ranges for this person
 
@@ -106,7 +120,9 @@ says when it had to assume an adult, or either sex, because the profile is
 missing a birth date or sex.
 
 The typical ranges live in `src/lib/health/reference.ts`: every test, by sex
-and age from birth to old age, in its canonical unit. They come from Czech and
+and age from birth to old age, in its canonical unit. Antibody tests and the
+sample indices have none. Their cut-off belongs to the lab's test kit, so they
+are only ever compared with the range on their own report. They come from Czech and
 European laboratory tables (the Czech Haematology Society's blood count tables,
 Synlab CZ), harmonised and population studies (CALIPER for children, NORIP,
 Pathology Harmony), large reference laboratories (ARUP), and guidelines for

@@ -97,12 +97,22 @@ export function resolveRow(
 	let high = row.rangeHigh;
 	const canonical = parseUnit(analyte.canonicalUnit);
 
-	if (!unit || unit.trim() === '') {
-		if (canonical?.dim === 'fraction' && unitKey(analyte.canonicalUnit) === '%' && value <= 1) {
-			// "Hematokrit 0,42" — a fraction printed without its l/l.
-			unit = 'l/l';
-			warnings.push('No unit printed; read as a fraction (l/l).');
-		} else if (canonical?.dim !== 'unitless') {
+	const blank = !unit || unit.trim() === '';
+	if ((blank || unitKey(unit ?? '') === '1') && unitKey(analyte.canonicalUnit) === '%') {
+		// "Hematokrit 0,42" is a fraction, "RDW 12,6" a percentage, and a Czech
+		// lab prints both with no unit or with "1". The printed range says which;
+		// without one, the value does.
+		const fraction = high !== null ? high <= 1 : value <= 1;
+		unit = fraction ? 'l/l' : '%';
+		if (blank) {
+			warnings.push(
+				fraction ? 'No unit printed; read as a fraction (l/l).' : 'No unit printed; assumed %.'
+			);
+		} else if (!fraction) {
+			warnings.push('Printed with the unit 1, but the range is a percentage; read as %.');
+		}
+	} else if (blank) {
+		if (canonical?.dim !== 'unitless') {
 			unit = analyte.canonicalUnit;
 			warnings.push(`No unit printed; assumed ${analyte.canonicalUnit}.`);
 		}

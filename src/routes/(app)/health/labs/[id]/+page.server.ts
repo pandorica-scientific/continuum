@@ -145,7 +145,7 @@ export const actions: Actions = {
 		if (!parseUnit(unit)) {
 			return fail(400, {
 				on: 'analyte',
-				message: `“${unit}” is not a unit this can convert. Try a form like mmol/l, µg/l, U/l or %.`
+				message: `“${unit}” is not a unit this can convert. Try a form like mmol/l, µg/l, U/l, AU/ml or %.`
 			});
 		}
 		const key = await createCustomAnalyte({

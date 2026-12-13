@@ -4,9 +4,12 @@ import { CATALOGUE, type Sex } from '#lib/health/catalogue.ts';
 import { REFERENCE } from '#lib/health/reference.ts';
 import { typicalRange } from '#lib/health/ranges.ts';
 
+// Antibody tests and sample indices have no typical range: the kit sets the cut-off.
+const TYPICAL = CATALOGUE.filter((a) => !a.printedRangeOnly);
+
 describe('the typical reference ranges', () => {
-	it('cover every test in the catalogue, and nothing else', () => {
-		expect(Object.keys(REFERENCE).sort()).toEqual(CATALOGUE.map((a) => a.key).sort());
+	it('cover every test in the catalogue that has one, and nothing else', () => {
+		expect(Object.keys(REFERENCE).sort()).toEqual(TYPICAL.map((a) => a.key).sort());
 	});
 
 	it('never give one person two bands at once', () => {
@@ -45,7 +48,7 @@ describe('the typical reference ranges', () => {
 	});
 
 	it('have an adult range for both sexes for every test but PSA', () => {
-		const missing = CATALOGUE.flatMap((analyte) =>
+		const missing = TYPICAL.flatMap((analyte) =>
 			(['female', 'male'] as Sex[])
 				.filter((sex) => !(analyte.key === 'psa' && sex === 'female'))
 				.filter((sex) => {

@@ -9,8 +9,10 @@
  * which knows only words and spaces. Both are read by one set of rules here,
  * which looks for the parts of a row by their shape rather than by column:
  * the value is the first figure after the name, the unit is whatever the unit
- * parser accepts, the range is two figures with a dash between them or one
- * after a `<`.
+ * parser accepts, the range is two figures with a dash or a slash between them
+ * or one after a `<`. Some labs print the range before the value; a range
+ * standing where the value should be, with a value right after it, is read as
+ * such.
  *
  * Nothing here decides what a row MEANS. Which analyte a name is, whether the
  * value is plausible, which way the flag points — `names.ts` and
@@ -122,7 +124,20 @@ const FLAG_WORDS: Record<string, Flag> = {
 };
 
 const QUALITATIVE =
-	/^(negat\p{L}*|neg\.?|pozit\p{L}*|posit\p{L}*|pos\.?|dodatni\p{L}*|ujemn\p{L}*|nonreactive|non-reactive|reaktiv\p{L}*|nereaktiv\p{L}*|stopy|traces?|spuren|indicios|nalezeno|nenalezeno|detected|nachweisbar|detectado)$/iu;
+	/^(negat\p{L}*|neg|pozit\p{L}*|posit\p{L}*|pos|dodatni\p{L}*|ujemn\p{L}*|nonreactive|non-reactive|reaktiv\p{L}*|nereaktiv\p{L}*|sporn\p{L}*|hrani[cč]n\p{L}*|equivocal|borderline|grenzwertig|stopy|traces?|spuren|indicios|nalezeno|nenalezeno|detected|nachweisbar|detectado)\.?$/iu;
+
+/**
+ * What a lab's verdict word says: an antibody test prints "negativní",
+ * "sporný" (borderline) or "pozitivní" beside the figure, often cut short to
+ * fit its column. Borderline is not normal, so it is abnormal here.
+ */
+export function verdictFlag(token: string): Flag | null {
+	const word = fold(token).replace(/\.$/, '');
+	if (/^(nereaktiv|nonreactive|non-reactive|negat|neg$|ujemn)/.test(word)) return 'normal';
+	if (/^(pozit|posit|pos$|dodatn|reaktiv|reactive)/.test(word)) return 'abnormal';
+	if (/^(sporn|hranic|equivoc|borderline|grenzw|dudos|watpl)/.test(word)) return 'abnormal';
+	return null;
+}
 
 // A name containing one of these words is a header, an address or a label for
 // the patient, not a test.
@@ -261,7 +276,7 @@ interface RangeRead {
 	text: string;
 }
 
-const SEP = String.raw`\s*(?:-|–|—|\.\.\.?|÷|do|to|bis|hasta|až|az)\s*`;
+const SEP = String.raw`\s*(?:-|–|—|\.\.\.?|÷|\/|do|to|bis|hasta|až|az)\s*`;
 const RANGE_BOTH = new RegExp(
 	String.raw`[([]?\s*(?:od\s+|von\s+|de\s+|from\s+)?(-?${NUMBER})${SEP}(-?${NUMBER})\s*[)\]]?`,
 	'i'
@@ -291,6 +306,47 @@ export function parseRange(text: string): RangeRead | null {
 	return null;
 }
 
+const RANGE_ONLY = new RegExp(String.raw`^(-?${NUMBER})${SEP}(-?${NUMBER})$`, 'i');
+
+interface LeadingRange {
+	range: RangeRead | null;
+	used: number;
+}
+
+/**
+ * A range printed where the value would be, before it: "0,00 / 40,00 20",
+ * "135,00/ 175,00 156", or a lone "/" for a range the lab left empty. Only
+ * when a value follows, so a value with a range after it is never taken for
+ * one.
+ */
+function leadingRange(tokens: string[], at: number): LeadingRange | null {
+	const valueAt = (i: number) =>
+		tokens[i] !== undefined && readValueToken(tokens[i], tokens[i + 1]);
+	if (tokens[at] === '/' && valueAt(at + 1)) return { range: null, used: 1 };
+	for (let used = 1; used <= 3 && at + used <= tokens.length; used++) {
+		const text = tokens.slice(at, at + used).join(' ');
+		const both = RANGE_ONLY.exec(text);
+		if (!both) continue;
+		const low = parseNumber(both[1]);
+		const high = parseNumber(both[2]);
+		if (low === null || high === null || high < low) return null;
+		return valueAt(at + used) ? { range: { low, high, text }, used } : null;
+	}
+	return null;
+}
+
+/** Whether a result starts at `tokens[at]`: a value, or a range with a value after it. */
+function startsResult(tokens: string[], at: number): boolean {
+	return Boolean(readValueToken(tokens[at], tokens[at + 1]) || leadingRange(tokens, at));
+}
+
+// The national code a Czech lab prints before every test (NČLP, five digits),
+// and the row numbers other labs print. Never part of the name.
+const LAB_CODE = /^\d{4,6}$/;
+
+// The little bar some labs draw to show where a value sits in its range.
+const RANGE_BAR = /^[|*]*\|[|*]*$/;
+
 /** The longest run of up to four tokens the unit parser accepts, earliest first. */
 function findUnit(tokens: string[]): { start: number; length: number; unit: string } | null {
 	for (let start = 0; start < tokens.length; start++) {
@@ -316,21 +372,22 @@ function splitName(text: string): { name: string; rest: string[] } | null {
 		.split('\t')
 		.map((cell) => cell.trim())
 		.filter(Boolean);
+	if (cells.length > 1 && LAB_CODE.test(cells[0]) && /\p{L}/u.test(cells[1])) cells.shift();
 	if (cells.length === 0) return null;
 
 	if (cells.length > 1 && /\p{L}/u.test(cells[0]) && !readValueToken(cells[0], undefined)) {
 		const rest = cells.slice(1).flatMap((cell) => cell.split(/\s+/));
-		const firstRest = rest[0];
 		// A cell layout where the name's cell also holds the value ("Glukóza 5,4").
-		if (firstRest !== undefined && readValueToken(firstRest, rest[1])) {
-			return { name: cells[0], rest };
-		}
+		if (rest.length > 0 && startsResult(rest, 0)) return { name: cells[0], rest };
 	}
 
-	const tokens = cells.flatMap((cell) => cell.split(/\s+/)).filter(Boolean);
+	let tokens = cells.flatMap((cell) => cell.split(/\s+/)).filter(Boolean);
+	if (tokens.length > 1 && LAB_CODE.test(tokens[0]) && /\p{L}/u.test(tokens[1])) {
+		tokens = tokens.slice(1);
+	}
 	for (let i = 1; i < tokens.length; i++) {
 		if (DATE_LIKE.test(tokens[i])) continue;
-		if (readValueToken(tokens[i], tokens[i + 1])) {
+		if (startsResult(tokens, i)) {
 			// Dotted leaders between name and value: "Glucosa ........ 98".
 			const name = tokens
 				.slice(0, i)
@@ -347,16 +404,21 @@ function splitName(text: string): { name: string; rest: string[] } | null {
 export function parseLine(line: ReportLine): ParsedRow | null {
 	const split = splitName(line.text);
 	if (!split) return null;
-	const { name, rest } = split;
+	const { name } = split;
+	let rest = split.rest.filter((token) => !RANGE_BAR.test(token));
 	if (!looksLikeTestName(name) || rest.length === 0) return null;
 	if (DATE_LIKE.test(rest[0])) return null;
+
+	const leading = leadingRange(rest, 0);
+	if (leading) rest = rest.slice(leading.used);
 
 	const valueRead = readValueToken(rest[0], rest[1]);
 	if (!valueRead) return null;
 	let after = rest.slice(valueRead.used);
 
 	// A flag word standing on its own just after the value.
-	let printedFlag = valueRead.flag;
+	let printedFlag =
+		valueRead.flag ?? (valueRead.valueText ? verdictFlag(valueRead.valueText) : null);
 	if (after.length > 0 && FLAG_WORDS[after[0].toLowerCase()] && !/^[-–]$/.test(after[0])) {
 		const nextIsNumber = after[1] !== undefined && parseNumber(after[1]) !== null;
 		// "L" before a figure could be a flag before the range; "-" before a
@@ -367,7 +429,12 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 		}
 	}
 
-	const unitAt = findUnit(after);
+	// Czech labs print "1" as the unit of a ratio, straight after the figure.
+	const unitAt =
+		findUnit(after) ??
+		(after[0] === '1' && !/^([-–—/]|do|to)$/.test(after[1] ?? '')
+			? { start: 0, length: 1, unit: '1' }
+			: null);
 	let rawUnit: string | null = null;
 	let remainder = after;
 	if (unitAt) {
@@ -376,9 +443,10 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 	}
 
 	// A trailing flag after unit or range.
+	const flagOf = (token: string) => FLAG_WORDS[token.toLowerCase()] ?? verdictFlag(token);
 	const flagIndex = remainder.findIndex(
 		(token, i) =>
-			FLAG_WORDS[token.toLowerCase()] !== undefined &&
+			flagOf(token) !== null &&
 			!/^[-–+]$/.test(token) &&
 			!(
 				i > 0 &&
@@ -387,13 +455,13 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 			)
 	);
 	if (flagIndex !== -1) {
-		printedFlag = printedFlag ?? FLAG_WORDS[remainder[flagIndex].toLowerCase()];
+		printedFlag = printedFlag ?? flagOf(remainder[flagIndex]);
 		remainder = remainder.filter((_, i) => i !== flagIndex);
 	}
 
 	const remainderText = remainder.join(' ');
-	const range = parseRange(remainderText);
-	const leftover = range ? remainderText.replace(range.text, ' ') : remainderText;
+	const range = leading ? leading.range : parseRange(remainderText);
+	const leftover = range && !leading ? remainderText.replace(range.text, ' ') : remainderText;
 	const extraValues = leftover
 		.split(/\s+/)
 		.filter((token) => token && parseNumber(token.replace(/^[<>≤≥]=?/, '')) !== null).length;
@@ -405,6 +473,7 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 			(token) =>
 				/[\p{L}%]/u.test(token) &&
 				!FLAG_WORDS[token.toLowerCase()] &&
+				!verdictFlag(token) &&
 				!/^(od|do|to|bis|von|hasta|de|max|min|až|az)$/i.test(token)
 		);
 		if (word && word.length <= 16) rawUnit = word;
@@ -424,7 +493,9 @@ export function parseLine(line: ReportLine): ParsedRow | null {
 		rangeHigh: range?.high ?? null,
 		printedFlag,
 		extraValues,
-		hasEvidence: rawUnit !== null || range !== null
+		// A unit the parser knows, or a range. A word kept as the unit for the
+		// review form is no evidence: "Praha" after a house number is not one.
+		hasEvidence: unitAt !== null || range !== null
 	};
 }
 
@@ -490,18 +561,37 @@ function findCollectedOn(lines: ReportLine[]): { date: string | null; labelled: 
 const LAB_WORDS =
 	/laborato|labor\b|labormedizin|diagnosti|synlab|unilabs|medila|spadia|alab\b|cerba|eurofins|bioscientia|limbach|labcorp|quest diagnostics|agel|biolab|laboratorio|analizy|analisis|análisis/i;
 
+// "Laboratorní výsledky pacienta", "Laboratory report": the page's title or a
+// section heading, which says "laboratory" without naming one.
+const TITLE_WORDS =
+	/v[yý]sledk|\bresults?\b|\breport\b|befund|wyniki|resultados|n[aá]lez|pozn[aá]mk|protokol|[zž][aá]dank/i;
+
+// A company's legal form: the practice or lab that printed the page, when no
+// line says "laboratory".
+const COMPANY =
+	/(^|\s)(s\.\s?r\.\s?o\.|spol\.\s?s\s?r\.\s?o\.|a\.\s?s\.|gmbh|sp\.\s?z\s?o\.\s?o\.|s\.\s?a\.|ltd\.?|inc\.?|llc)(?=\s|,|$)/i;
+
 function findLabName(lines: ReportLine[]): string | null {
-	for (const line of lines.slice(0, 40)) {
-		if (!LAB_WORDS.test(line.text)) continue;
-		const text = line.text.replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
-		if (text.length >= 3) return text.slice(0, 80);
-	}
-	return null;
+	const head = lines.slice(0, 40).map((line) => line.text.replace(/\s+/g, ' ').trim());
+	const found =
+		head.find((text) => LAB_WORDS.test(text) && !TITLE_WORDS.test(text)) ??
+		head.find((text) => COMPANY.test(text));
+	return found && found.length >= 3 ? found.slice(0, 80) : null;
 }
 
 export function parseReport(lines: ReportLine[]): ParsedReport {
+	// A line every page repeats word for word is the page's header or footer —
+	// the lab's address, say — and never a result.
+	const pagesOf = new Map<string, Set<number>>();
+	for (const line of lines) {
+		if (line.page === null) continue;
+		const pages = pagesOf.get(line.text) ?? new Set<number>();
+		pages.add(line.page);
+		pagesOf.set(line.text, pages);
+	}
 	const rows: ParsedRow[] = [];
 	for (const line of lines) {
+		if ((pagesOf.get(line.text)?.size ?? 0) > 1) continue;
 		const row = parseLine(line);
 		if (row) rows.push(row);
 	}
