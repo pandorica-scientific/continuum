@@ -40,6 +40,13 @@ export interface TrendMarker {
 	kind: 'start' | 'stop';
 }
 
+/** A stretch of time shaded behind the readings, such as while a condition lasted. */
+export interface TrendSpan {
+	from: string;
+	/** Null while it goes on: shaded to the chart's right edge. */
+	to: string | null;
+}
+
 /** A level drawn across the chart, such as where a critical zone begins. */
 export interface TrendLimit {
 	value: number;
@@ -68,6 +75,8 @@ export interface TrendGeometry {
 	xTicks: { x: number; label: string }[];
 	/** `lane` is the label's row, so labels of markers close together do not overprint. */
 	markers: (TrendMarker & { x: number; lane: number })[];
+	/** The span's visible part, or null when it falls outside the readings' time. */
+	span: { x: number; w: number } | null;
 	/**
 	 * The limits that fall inside the value axis. One outside it is left off
 	 * rather than stretching the axis to reach it, which would flatten the
@@ -160,7 +169,8 @@ export function trendGeometry(
 	width: number,
 	height: number,
 	format: (value: number) => string = (v) => String(v),
-	limits: readonly TrendLimit[] = []
+	limits: readonly TrendLimit[] = [],
+	span: TrendSpan | null = null
 ): TrendGeometry {
 	const plot = {
 		x: PAD.left,
@@ -178,7 +188,8 @@ export function trendGeometry(
 			yTicks: [],
 			xTicks: [],
 			markers: [],
-			limits: []
+			limits: [],
+			span: null
 		};
 	}
 
@@ -271,6 +282,15 @@ export function trendGeometry(
 		.filter((limit) => limit.value >= axis.min && limit.value <= axis.max)
 		.map((limit) => ({ ...limit, y: yFor(limit.value) }));
 
+	// Clipped to the plot: a condition that began years before the first
+	// reading shades from the left edge, one still going to the right.
+	let placedSpan: TrendGeometry['span'] = null;
+	if (span) {
+		const left = Math.max(plot.x, xFor(dayNumber(span.from)));
+		const right = Math.min(plot.x + plot.w, span.to ? xFor(dayNumber(span.to)) : Infinity);
+		if (right > left) placedSpan = { x: left, w: right - left };
+	}
+
 	return {
 		plot,
 		points: placed,
@@ -279,7 +299,8 @@ export function trendGeometry(
 		yTicks,
 		xTicks,
 		markers: placedMarkers,
-		limits: placedLimits
+		limits: placedLimits,
+		span: placedSpan
 	};
 }
 

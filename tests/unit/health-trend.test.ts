@@ -138,6 +138,21 @@ describe('trendGeometry', () => {
 		expect(g.markers.map((m) => m.lane)).toEqual([0, 1, 0]);
 	});
 
+	it('shades a span between its dates, clipped to the plot', () => {
+		const points = [point('2024-01-01', 5), point('2024-12-01', 5)];
+		const shade = (from: string, to: string | null) =>
+			trendGeometry(points, [], 800, 260, String, [], { from, to }).span;
+		const g = trendGeometry(points, [], 800, 260);
+		const inside = shade('2024-03-01', '2024-06-01')!;
+		expect(inside.x).toBeGreaterThan(g.plot.x);
+		expect(inside.x + inside.w).toBeLessThan(g.plot.x + g.plot.w);
+		// Began before the first reading and still going: edge to edge.
+		expect(shade('2019-01-01', null)).toEqual({ x: g.plot.x, w: g.plot.w });
+		// Over and done before the first reading: nothing to shade.
+		expect(shade('2019-01-01', '2019-03-01')).toBeNull();
+		expect(g.span).toBeNull();
+	});
+
 	it('draws nothing for nothing', () => {
 		expect(trendGeometry([], [], 800, 260).points).toEqual([]);
 	});

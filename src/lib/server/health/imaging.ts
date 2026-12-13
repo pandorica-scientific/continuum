@@ -14,7 +14,7 @@
  * what a person looks at.
  */
 import { ownLink } from './records';
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { extname } from 'node:path';
 import { db, type Queryable } from '#lib/server/db/index.ts';
@@ -143,6 +143,47 @@ export async function saveStudy(
 	const newId = uuidv7();
 	await handle.insert(imagingStudy).values({ id: newId, personId, ...input });
 	return newId;
+}
+
+/**
+ * The studies that belong to a condition, chosen from the condition's page:
+ * those given are linked to it, moving any from another condition, and those
+ * linked to it but not given are let go. A study has one condition, so this
+ * is the same link the study's own form sets. False when the condition is not
+ * this person's.
+ */
+export async function setConditionStudies(
+	personId: string,
+	conditionId: string,
+	studyIds: readonly string[],
+	handle: Queryable = db
+): Promise<boolean> {
+	return handle.transaction(async (tx) => {
+		const [condition] = await tx
+			.select({ id: healthCondition.id })
+			.from(healthCondition)
+			.where(and(eq(healthCondition.id, conditionId), eq(healthCondition.personId, personId)))
+			.for('update');
+		if (!condition) return false;
+		const chosen = [...new Set(studyIds)];
+		await tx
+			.update(imagingStudy)
+			.set({ conditionId: null })
+			.where(
+				and(
+					eq(imagingStudy.personId, personId),
+					eq(imagingStudy.conditionId, conditionId),
+					chosen.length ? notInArray(imagingStudy.id, chosen) : undefined
+				)
+			);
+		if (chosen.length) {
+			await tx
+				.update(imagingStudy)
+				.set({ conditionId })
+				.where(and(eq(imagingStudy.personId, personId), inArray(imagingStudy.id, chosen)));
+		}
+		return true;
+	});
 }
 
 /** Remove a study, its pictures and their files. */

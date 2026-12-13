@@ -83,7 +83,11 @@
 						{MODALITY[s.modality]}{s.bodyPart ? ` · ${s.bodyPart}` : ''}
 					</span>
 				</button>
-				{#if s.conditionName}<Pill hue="teal">{s.conditionName}</Pill>{/if}
+				{#if s.conditionName}
+					<a class="condition" href="/health/conditions/{s.conditionId}">
+						<Pill hue="teal">{s.conditionName}</Pill>
+					</a>
+				{/if}
 				<span class="mono quiet">{s.takenOn ?? 'no date'}</span>
 			</header>
 
@@ -247,6 +251,9 @@
 {/if}
 
 <style>
+	.condition {
+		text-decoration: none;
+	}
 	.list {
 		display: grid;
 		gap: var(--space-6);

@@ -1,5 +1,5 @@
 {
-  "id": "96ad8d25-e524-4494-9f45-d870e42ba3aa",
+  "id": "73e1c9f6-372e-4bb6-8d5f-3dd6ff761725",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -9161,6 +9161,13 @@
           "primaryKey": false,
           "notNull": true,
           "default": "''"
+        },
+        "analyte_keys": {
+          "name": "analyte_keys",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
         },
         "created_at": {
           "name": "created_at",

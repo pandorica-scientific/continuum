@@ -248,6 +248,22 @@ That puts _TSH fell after Euthyrox went to 75 µg_ on one chart.
   Only a vaccine's latest dose counts towards that, so a booster clears the old
   reminder.
 
+### One condition on one page
+
+A condition's name opens its own page: everything that goes with it, together.
+
+- **Lab tests** are the ones chosen to follow it, such as its antibodies or
+  CRP. A test is chosen rather than a single result, so a report confirmed
+  later shows here without being linked. Each test is charted over all its
+  results, with the time the condition lasted shaded and its medicines marked
+  where they began and ended. A result printed as a word, such as `negat.`, is
+  listed under the chart. Any test with a confirmed result can be chosen.
+- **Imaging** lists the studies chosen for it, viewable in place. A study goes
+  with one condition, so choosing it here moves it from another. The study's
+  own form sets the same link.
+- **Medicines** and **visits** are the ones that name the condition.
+- **Documents** are the paperwork filed against it.
+
 ## Imaging
 
 An imaging study is one sitting, such as _chest X-ray, 12 March_. It holds the

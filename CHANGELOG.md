@@ -2,6 +2,14 @@
 
 ✨ Added · 🔧 Changed · 🐛 Fixed · 🔒 Security
 
+## 0.15.0 — Unreleased
+
+> A condition has a page of its own, with the tests that follow it charted over time.
+
+### ✨ Added
+
+- 🩺 **A condition opens on its own page, with the lab tests chosen to follow it, its imaging, medicines, visits and documents** — each test is charted over all its results with the condition's dates shaded, and a report confirmed later shows there without being linked.
+
 ## 0.14.4 — Unreleased
 
 > Urine tests are known, an older lab layout reads row by row, and an X-ray opens whole.

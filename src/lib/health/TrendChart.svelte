@@ -9,13 +9,15 @@
 		trendGeometry,
 		type TrendLimit,
 		type TrendMarker,
-		type TrendPoint
+		type TrendPoint,
+		type TrendSpan
 	} from './trend';
 
 	let {
 		points,
 		markers = [],
 		limits = [],
+		span = null,
 		unit,
 		decimals,
 		title,
@@ -24,6 +26,8 @@
 		points: TrendPoint[];
 		markers?: TrendMarker[];
 		limits?: TrendLimit[];
+		/** Shaded behind the readings, such as while a condition lasted. */
+		span?: TrendSpan | null;
 		unit: string;
 		decimals: number;
 		title: string;
@@ -47,7 +51,7 @@
 
 	const g = $derived(
 		// A tick is a round number already; printing it as one drops the noise.
-		trendGeometry(points, markers, width, height, (v) => String(Number(v.toFixed(4))), limits)
+		trendGeometry(points, markers, width, height, (v) => String(Number(v.toFixed(4))), limits, span)
 	);
 	const active = $derived(hover === null ? null : g.points[hover]);
 	const flip = $derived(active !== null && active.x > g.plot.x + g.plot.w / 2);
@@ -68,6 +72,9 @@
 			onpointermove={move}
 			onpointerleave={() => (hover = null)}
 		>
+			{#if g.span}
+				<rect x={g.span.x} y={g.plot.y} width={g.span.w} height={g.plot.h} class="span" />
+			{/if}
 			{#each g.bands as band, i (i)}
 				<path d={band.path} class="band" class:typical={band.typical} />
 			{/each}
@@ -150,6 +157,10 @@
 	svg {
 		display: block;
 		touch-action: pan-y;
+	}
+	/* Behind the band, and fainter than it: when, not what is normal. */
+	.span {
+		fill: var(--teal-wash);
 	}
 	.band {
 		fill: var(--green-wash);

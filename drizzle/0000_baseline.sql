@@ -965,6 +965,7 @@ CREATE TABLE "health_condition" (
 	"onset_on" date,
 	"resolved_on" date,
 	"notes" text DEFAULT '' NOT NULL,
+	"analyte_keys" text[] DEFAULT '{}' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint

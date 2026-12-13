@@ -13,7 +13,7 @@
  * learned wording, so the same lab's next report matches itself.
  */
 import { MATCH_NOTES, matchNotesFor } from '#lib/health/view.ts';
-import { and, asc, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { db, type Db, type Queryable } from '#lib/server/db/index.ts';
 import {
@@ -906,6 +906,92 @@ export async function analyteSummaries(
 		previous: points.length > 1 ? points[points.length - 2] : null,
 		recent: points.slice(-12).map((point) => point.value)
 	}));
+}
+
+export interface MeasuredTest {
+	key: string;
+	/** Confirmed results, figures and words alike. */
+	count: number;
+	lastOn: string;
+}
+
+/** Every test this person has a confirmed result for, whether a figure or a word. */
+export async function measuredTests(
+	personId: string,
+	handle: Queryable = db
+): Promise<MeasuredTest[]> {
+	const rows = await handle
+		.select({
+			key: labResult.analyteKey,
+			count: sql<number>`count(*)::int`,
+			lastOn: sql<string>`max(${labReport.collectedOn})::text`
+		})
+		.from(labResult)
+		.innerJoin(labReport, eq(labReport.id, labResult.reportId))
+		.where(
+			and(
+				eq(labReport.personId, personId),
+				eq(labReport.status, 'confirmed'),
+				eq(labResult.included, true),
+				isNotNull(labResult.analyteKey),
+				isNotNull(labReport.collectedOn)
+			)
+		)
+		.groupBy(labResult.analyteKey);
+	return rows.map((row) => ({ key: row.key!, count: row.count, lastOn: row.lastOn }));
+}
+
+export interface WordReading {
+	reportId: string;
+	collectedOn: string;
+	text: string;
+	flag: EnumValue<'lab_result.flag'> | null;
+}
+
+/**
+ * Results printed as a word — `negat.`, `pozit.`, `hraniční` — for the tests
+ * given, oldest first. A chart has no place for them, so they are listed.
+ */
+export async function wordReadings(
+	personId: string,
+	keys: readonly string[],
+	handle: Queryable = db
+): Promise<Map<string, WordReading[]>> {
+	const byKey = new Map<string, WordReading[]>();
+	if (keys.length === 0) return byKey;
+	const rows = await handle
+		.select({
+			key: labResult.analyteKey,
+			reportId: labReport.id,
+			collectedOn: labReport.collectedOn,
+			text: labResult.valueText,
+			flag: labResult.flag
+		})
+		.from(labResult)
+		.innerJoin(labReport, eq(labReport.id, labResult.reportId))
+		.where(
+			and(
+				eq(labReport.personId, personId),
+				eq(labReport.status, 'confirmed'),
+				eq(labResult.included, true),
+				inArray(labResult.analyteKey, [...keys]),
+				isNull(labResult.canonicalValue),
+				isNotNull(labResult.valueText),
+				isNotNull(labReport.collectedOn)
+			)
+		)
+		.orderBy(asc(labReport.collectedOn), asc(labResult.sort));
+	for (const row of rows) {
+		const list = byKey.get(row.key!) ?? [];
+		list.push({
+			reportId: row.reportId,
+			collectedOn: row.collectedOn!,
+			text: row.text!,
+			flag: row.flag
+		});
+		byKey.set(row.key!, list);
+	}
+	return byKey;
 }
 
 export interface MedicationSpan {

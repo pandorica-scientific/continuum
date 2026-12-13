@@ -172,6 +172,12 @@ export const healthCondition = pgTable(
 		onsetOn: date('onset_on'),
 		resolvedOn: date('resolved_on'),
 		notes: text('notes').notNull().default(''),
+		/**
+		 * The tests that follow this condition, as analyte keys: a catalogue key
+		 * or a `lab_analyte.key`. A test rather than a result, so a report
+		 * confirmed later shows on the condition without anybody linking it.
+		 */
+		analyteKeys: text('analyte_keys').array().notNull().default([]),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow()
 	},
 	(table) => [index('health_condition_person_idx').on(table.personId)]

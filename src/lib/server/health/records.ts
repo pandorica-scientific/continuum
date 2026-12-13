@@ -12,6 +12,7 @@
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { uuidv7 } from 'uuidv7';
 import { db, type Queryable } from '#lib/server/db/index.ts';
+import { loadRegistry } from './analytes';
 import {
 	healthCondition,
 	healthVisit,
@@ -30,9 +31,26 @@ export interface ConditionRow {
 	onsetOn: string | null;
 	resolvedOn: string | null;
 	notes: string;
+	/** The tests chosen to follow it, in the order chosen. */
+	analyteKeys: string[];
 }
 
-export type ConditionInput = Omit<ConditionRow, 'id'>;
+/** What the condition form edits; the tests are chosen apart from it. */
+export type ConditionInput = Omit<ConditionRow, 'id' | 'analyteKeys'>;
+
+/** More than this is a lab panel, not the few tests that tell one story. */
+export const CONDITION_TESTS_MAX = 40;
+
+const conditionColumns = {
+	id: healthCondition.id,
+	name: healthCondition.name,
+	code: healthCondition.code,
+	status: healthCondition.status,
+	onsetOn: healthCondition.onsetOn,
+	resolvedOn: healthCondition.resolvedOn,
+	notes: healthCondition.notes,
+	analyteKeys: healthCondition.analyteKeys
+};
 
 /**
  * A condition or visit id only if it is this person's own: a stale id, or one
@@ -61,15 +79,7 @@ export async function listConditions(
 	handle: Queryable = db
 ): Promise<ConditionRow[]> {
 	return handle
-		.select({
-			id: healthCondition.id,
-			name: healthCondition.name,
-			code: healthCondition.code,
-			status: healthCondition.status,
-			onsetOn: healthCondition.onsetOn,
-			resolvedOn: healthCondition.resolvedOn,
-			notes: healthCondition.notes
-		})
+		.select(conditionColumns)
 		.from(healthCondition)
 		.where(eq(healthCondition.personId, personId))
 		.orderBy(
@@ -77,6 +87,47 @@ export async function listConditions(
 			sql`${healthCondition.onsetOn} desc nulls last`,
 			asc(healthCondition.name)
 		);
+}
+
+/** One of this person's conditions, or null for an id that is not theirs. */
+export async function loadCondition(
+	personId: string,
+	id: string,
+	handle: Queryable = db
+): Promise<ConditionRow | null> {
+	const [row] = await handle
+		.select(conditionColumns)
+		.from(healthCondition)
+		.where(and(eq(healthCondition.id, id), eq(healthCondition.personId, personId)))
+		.limit(1);
+	return row ?? null;
+}
+
+/**
+ * Which tests follow a condition. Keys the registry does not know are dropped,
+ * as are repeats; the order given is kept. False when the condition is not
+ * this person's.
+ */
+export async function setConditionTests(
+	personId: string,
+	id: string,
+	keys: readonly string[],
+	handle: Queryable = db
+): Promise<boolean> {
+	return handle.transaction(async (tx) => {
+		const [condition] = await tx
+			.select({ id: healthCondition.id })
+			.from(healthCondition)
+			.where(and(eq(healthCondition.id, id), eq(healthCondition.personId, personId)))
+			.for('update');
+		if (!condition) return false;
+		const registry = await loadRegistry(tx);
+		const chosen = [...new Set(keys)]
+			.filter((key) => registry.has(key))
+			.slice(0, CONDITION_TESTS_MAX);
+		await tx.update(healthCondition).set({ analyteKeys: chosen }).where(eq(healthCondition.id, id));
+		return true;
+	});
 }
 
 export async function saveCondition(

@@ -18,9 +18,16 @@ import {
 	createManualReport,
 	loadReport,
 	listMedications,
+	listStudies,
+	loadCondition,
+	measuredTests,
 	readReport,
 	saveCondition,
 	saveMedication,
+	saveStudy,
+	setConditionStudies,
+	setConditionTests,
+	wordReadings,
 	saveProfile,
 	saveReview,
 	uploadReport,
@@ -436,5 +443,107 @@ describe('records', () => {
 		expect(
 			(await listMedications(personId, testDb)).find((m) => m.id === stale)?.conditionId
 		).toBeNull();
+	});
+
+	it('follows the tests chosen for a condition, and lists the results printed as words', async () => {
+		const id = await createManualReport(
+			{ personId, collectedOn: '2026-08-21', labName: 'GP' },
+			testDb
+		);
+		const row = (analyteKey: string, value: string, unit: string, range: string): RowEdit => ({
+			id: null,
+			included: true,
+			analyteKey,
+			rawName: '',
+			value,
+			unit,
+			range
+		});
+		await saveReview(
+			id,
+			{
+				personId,
+				collectedOn: '2026-08-21',
+				labName: 'GP',
+				note: '',
+				removed: [],
+				rows: [row('crp', '12', 'mg/L', '0 - 5'), row('chlamydia_pneumoniae_igm', 'negat.', '', '')]
+			},
+			testDb
+		);
+		expect(await confirmReport(id, testDb)).toMatchObject({ ok: true });
+
+		const condition = await saveCondition(personId, null, conditionInput('Pneumonia'), testDb);
+		const chosen = ['crp', 'no_such_test', 'crp', 'chlamydia_pneumoniae_igm'];
+		expect(await setConditionTests(personId, condition, chosen, testDb)).toBe(true);
+		expect((await loadCondition(personId, condition, testDb))?.analyteKeys).toEqual([
+			'crp',
+			'chlamydia_pneumoniae_igm'
+		]);
+		// Somebody else's condition is not this person's to change.
+		const other = await makePerson(testDb, { name: 'Someone else' });
+		expect(await setConditionTests(other.id, condition, ['crp'], testDb)).toBe(false);
+		expect(await loadCondition(other.id, condition, testDb)).toBeNull();
+
+		const measured = await measuredTests(personId, testDb);
+		expect(measured.map((m) => m.key).sort()).toEqual(['chlamydia_pneumoniae_igm', 'crp']);
+		expect(measured.every((m) => m.count === 1 && m.lastOn === '2026-08-21')).toBe(true);
+
+		const words = await wordReadings(personId, chosen, testDb);
+		expect(words.get('crp')).toBeUndefined();
+		expect(words.get('chlamydia_pneumoniae_igm')).toMatchObject([
+			{ collectedOn: '2026-08-21', text: 'negat.' }
+		]);
+	});
+
+	it('links imaging to a condition from its page, moving it from another', async () => {
+		const study = (title: string, conditionId: string | null) =>
+			saveStudy(
+				personId,
+				null,
+				{
+					takenOn: '2026-08-21',
+					modality: 'xray',
+					bodyPart: 'chest',
+					title,
+					findings: '',
+					visitId: null,
+					conditionId
+				},
+				testDb
+			);
+		const pneumonia = await saveCondition(personId, null, conditionInput('Pneumonia'), testDb);
+		const asthma = await saveCondition(personId, null, conditionInput('Asthma'), testDb);
+		const before = await study('Chest, before', pneumonia);
+		const after = await study('Chest, after', null);
+		const theirs = await study('Chest, asthma', asthma);
+		const other = await makePerson(testDb, { name: 'Someone else' });
+		const strangers = await saveStudy(
+			other.id,
+			null,
+			{
+				takenOn: null,
+				modality: 'xray',
+				bodyPart: '',
+				title: 'Not ours',
+				findings: '',
+				visitId: null,
+				conditionId: null
+			},
+			testDb
+		);
+
+		expect(await setConditionStudies(personId, pneumonia, [after, theirs, strangers], testDb)).toBe(
+			true
+		);
+		const linked = new Map((await listStudies(personId, testDb)).map((s) => [s.id, s.conditionId]));
+		expect(linked.get(before)).toBeNull();
+		expect(linked.get(after)).toBe(pneumonia);
+		expect(linked.get(theirs)).toBe(pneumonia);
+		expect((await listStudies(other.id, testDb))[0].conditionId).toBeNull();
+
+		expect(await setConditionStudies(other.id, pneumonia, [strangers], testDb)).toBe(false);
+		expect(await setConditionStudies(personId, pneumonia, [], testDb)).toBe(true);
+		expect((await listStudies(personId, testDb)).every((s) => s.conditionId === null)).toBe(true);
 	});
 });

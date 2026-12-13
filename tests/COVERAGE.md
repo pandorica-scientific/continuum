@@ -9,8 +9,8 @@ test named for a behaviour often exercises several modules.
 Before adding a test file, run `npm run test:where <module>` and read what is
 already here. Extend an existing file when the behaviour belongs with it.
 
-4038 static tests across 373 files, covering 315 modules.
-229 modules under `src/lib` are imported by no test.
+4065 static tests across 373 files, covering 315 modules.
+231 modules under `src/lib` are imported by no test.
 
 ## Modules
 
@@ -228,20 +228,20 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/health/analytes.ts`
 
-- `tests/unit/health-names.test.ts` (unit, 16 tests)
+- `tests/unit/health-names.test.ts` (unit, 17 tests)
 
 ### `src/lib/health/canonical.ts`
 
-- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/unit/health-parse.test.ts` (unit, 42 tests)
 
 ### `src/lib/health/catalogue.ts`
 
-- `tests/integration/health-labs.test.ts` (integration, 11 tests)
-- `tests/unit/health-names.test.ts` (unit, 16 tests)
-- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/integration/health-labs.test.ts` (integration, 13 tests)
+- `tests/unit/health-names.test.ts` (unit, 17 tests)
+- `tests/unit/health-parse.test.ts` (unit, 42 tests)
 - `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
 - `tests/unit/health-reference.test.ts` (unit, 5 tests)
-- `tests/unit/health-units.test.ts` (unit, 16 tests)
+- `tests/unit/health-units.test.ts` (unit, 20 tests)
 
 ### `src/lib/health/expr.ts`
 
@@ -253,12 +253,12 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/health/names.ts`
 
-- `tests/unit/health-names.test.ts` (unit, 16 tests)
-- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/unit/health-names.test.ts` (unit, 17 tests)
+- `tests/unit/health-parse.test.ts` (unit, 42 tests)
 
 ### `src/lib/health/parse.ts`
 
-- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/unit/health-parse.test.ts` (unit, 42 tests)
 
 ### `src/lib/health/pattern-data.ts`
 
@@ -272,8 +272,8 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/health/ranges.ts`
 
-- `tests/integration/health-labs.test.ts` (integration, 11 tests)
-- `tests/unit/health-parse.test.ts` (unit, 30 tests)
+- `tests/integration/health-labs.test.ts` (integration, 13 tests)
+- `tests/unit/health-parse.test.ts` (unit, 42 tests)
 - `tests/unit/health-pattern-data.test.ts` (unit, 14 tests)
 - `tests/unit/health-reference.test.ts` (unit, 5 tests)
 
@@ -283,11 +283,11 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/health/trend.ts`
 
-- `tests/unit/health-trend.test.ts` (unit, 14 tests)
+- `tests/unit/health-trend.test.ts` (unit, 15 tests)
 
 ### `src/lib/health/units.ts`
 
-- `tests/unit/health-units.test.ts` (unit, 16 tests)
+- `tests/unit/health-units.test.ts` (unit, 20 tests)
 
 ### `src/lib/icons.ts`
 
@@ -579,7 +579,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 - `tests/unit/scan-exif.test.ts` (unit, 36 tests)
 - `tests/unit/scan-upload-path.test.ts` (unit, 14 tests)
-- `tests/unit/uploads.test.ts` (unit, 11 tests)
+- `tests/unit/uploads.test.ts` (unit, 16 tests)
 
 ### `src/lib/scan/core/arena.ts`
 
@@ -928,7 +928,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `tests/integration/extract-routing.test.ts` (integration, 6 tests)
 - `tests/integration/extract-staleness.test.ts` (integration, 6 tests)
 - `tests/integration/fixtures.test.ts` (integration, 15 tests)
-- `tests/integration/health-labs.test.ts` (integration, 11 tests)
+- `tests/integration/health-labs.test.ts` (integration, 13 tests)
 - `tests/integration/import-acknowledge.test.ts` (integration, 4 tests)
 - `tests/integration/import-integrity.test.ts` (integration, 33 tests)
 - `tests/integration/lane-proposals.test.ts` (integration, 6 tests)
@@ -1139,7 +1139,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/server/health/index.ts`
 
-- `tests/integration/health-labs.test.ts` (integration, 11 tests)
+- `tests/integration/health-labs.test.ts` (integration, 13 tests)
 
 ### `src/lib/server/health/patterns.ts`
 
@@ -1687,7 +1687,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 
 ### `src/lib/uploads.ts`
 
-- `tests/unit/uploads.test.ts` (unit, 11 tests)
+- `tests/unit/uploads.test.ts` (unit, 16 tests)
 
 ## Modules imported by no test
 
@@ -1777,6 +1777,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/documents/TimelineView.svelte`
 - `src/lib/documents/WalletView.svelte`
 - `src/lib/documents/YearDossierView.svelte`
+- `src/lib/health/ConditionDialog.svelte`
 - `src/lib/health/FindingList.svelte`
 - `src/lib/health/ImageViewer.svelte`
 - `src/lib/health/PersonSwitch.svelte`
@@ -1887,6 +1888,7 @@ already here. Extend an existing file when the behaviour belongs with it.
 - `src/lib/server/documents/identity.ts`
 - `src/lib/server/documents/screen.ts`
 - `src/lib/server/health/analytes.ts`
+- `src/lib/server/health/conditionForm.ts`
 - `src/lib/server/health/documents.ts`
 - `src/lib/server/health/form.ts`
 - `src/lib/server/health/imaging.ts`
