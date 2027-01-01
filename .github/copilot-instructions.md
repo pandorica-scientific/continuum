@@ -51,7 +51,8 @@ npm run dev
 Use these checks before submitting changes:
 
 ```sh
-npm run lint                 # ESLint, Prettier check, design-token check
+npm run lint                 # ESLint plus prettier --check
+npm run design:tokens:check  # separate from lint; a no-op without design_system/
 npm run check                # SvelteKit sync plus strict svelte-check
 npm test                     # all Vitest unit, acceptance, and integration tests
 npm run build                # production build; prepares OpenCV assets first
@@ -132,7 +133,7 @@ for current values.
   component branches. Check both themes for UI changes.
 - Every `.ts` and `.svelte` file under `src/` needs the
   `// SPDX-License-Identifier: AGPL-3.0-or-later` header. ESLint can add it
-  with `npm run lint -- --fix`.
+  with `npx eslint --fix <file>`.
 
 ## Tests and documentation
 
