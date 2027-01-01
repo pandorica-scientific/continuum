@@ -539,10 +539,13 @@ describe('the demo seed', () => {
 	it('files the payslips into their lane, not merely onto the employer', async () => {
 		// A payslip in the card's history leaves the month it covers reading as a
 		// hole, which is the one thing this shelf exists to be right about.
+		// The seed files the twelve months before the current one, so the year to
+		// draw is the previous month's: thisYear is empty every January.
+		const payslipYear = Number(today.slice(5, 7)) === 1 ? thisYear - 1 : thisYear;
 		const shelves = await listShelves(testDb);
 		const incomeTax = await loadDossier(
 			shelves.find((s) => s.key === 'income_tax')!,
-			thisYear,
+			payslipYear,
 			testDb,
 			today
 		);

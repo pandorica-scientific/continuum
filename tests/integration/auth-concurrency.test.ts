@@ -20,6 +20,9 @@ import { makePerson } from './fixtures';
 let harness: Harness;
 let testDb: TestDb;
 
+/** Ahead of `new Date()` on any run date, so a live token is not an expired one. */
+const unexpiredAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
 function testCookies(): Cookies {
 	const values = new Map<string, string>();
 	return {
@@ -143,7 +146,7 @@ describe('authentication concurrency', () => {
 		await testDb.insert(schema.enrollmentToken).values({
 			id: hashToken(raw),
 			personId: rowId('person-a'),
-			expiresAt: new Date('2027-01-01T00:00:00Z')
+			expiresAt: unexpiredAt
 		});
 		const cookies = testCookies();
 
@@ -171,7 +174,7 @@ describe('authentication concurrency', () => {
 		await testDb.insert(schema.enrollmentToken).values({
 			id: hashToken(raw),
 			personId: rowId('person-a'),
-			expiresAt: new Date('2027-01-01T00:00:00Z')
+			expiresAt: unexpiredAt
 		});
 		const firstCookies = testCookies();
 		const secondCookies = testCookies();
@@ -228,7 +231,7 @@ describe('authentication concurrency', () => {
 			id: hashToken('stale-token'),
 			personId: rowId('person-a'),
 			authGeneration: 0,
-			expiresAt: new Date('2027-01-01T00:00:00Z')
+			expiresAt: unexpiredAt
 		});
 
 		expect(await validateSession(cookies, testDb)).toBeNull();
