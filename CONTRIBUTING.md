@@ -47,6 +47,37 @@ npm install
 npm run dev
 ```
 
+`.env.example` points `DATABASE_URL` at
+`postgres://continuum:continuum@localhost:5432/continuum`, but `compose.yaml`
+does not publish 5432. [docs/install.md](docs/install.md) says only the app
+container can reach `db`. Publish the port only in the checkout overlay, nested
+under `services:` in `compose.override.yaml`, and add that entry before
+`docker compose up -d db`. [README.md](README.md) still has the gap: its local
+setup is `docker compose up -d db` without publishing 5432.
+`compose.yaml` stays unpublished.
+
+```yaml
+services:
+  db:
+    ports:
+      - '5432:5432'
+```
+
+`npm ci` runs `prepare`, which runs `svelte-kit sync` and sets `core.hooksPath`
+to `.githooks`.
+
+The overlay builds only the `app` service from `docker/Dockerfile`
+(`pull_policy: build`). `mdns` still uses `kerth92/continuum:latest` with
+`pull_policy: always`, so it still pulls unless the overlay is extended.
+Robert's Mac runs `kerth92/continuum` (`app`, `mdns`) and `db`
+(`postgres:18-alpine`). `compose.yaml` maps `${CONTINUUM_PORT:-80}:3000`.
+`mdns` uses the host network.
+
+Migrations run at boot: `runMigrations` is a boot step in
+`src/lib/server/boot/defaults.ts`, `hooks.server.ts` warms that boot at start,
+and every request awaits it. `npm run dev` applies `drizzle/0000_baseline.sql`
+once it can connect. `npm run db:migrate` is not a setup step.
+
 The stack is SvelteKit (Svelte 5, TypeScript strict) over PostgreSQL via
 Drizzle. Read [ARCHITECTURE.md](ARCHITECTURE.md) before your first change — it
 explains the extension seams, and most features are meant to be added by writing
@@ -61,6 +92,20 @@ npm run lint       # eslint + prettier --check
 npm run check      # svelte-check, TypeScript strict
 npm test           # unit + embedded-PostgreSQL integration tests (vitest)
 ```
+
+`npm run design:tokens:check` is separate from `npm run lint`, and it is a
+no-op without `design_system/`.
+
+The `checks` job uses `actions/setup-node` with `node-version: 26` on
+`ubuntu-latest`. It runs `npm ci`, `npm run version:check`, `npm run lint`,
+`npm run check`, and `npm test`. `node:26-alpine` is the Dockerfile base, not
+the checks runner.
+
+`npm run version:check` fails when the lockfile or `docs/install.md` disagrees
+with `package.json`. A missing `## <version>` heading in `CHANGELOG.md` warns
+here and fails the release job. Integration tests call `startPostgres` in
+`tests/integration/harness.ts` (embedded Postgres, a free port, data under
+`scratch-workspace/`).
 
 `npm run format` applies Prettier. CI additionally builds the multi-architecture
 Docker image, so a change that breaks `docker/Dockerfile` fails the pipeline
@@ -173,6 +218,55 @@ that signs in is ever not the account images live under — a Docker Hub
 organisation, say — set `DOCKERHUB_NAMESPACE` as well; it defaults to the
 sign-in account.
 
+## Known traps
+
+These are easy to mistake for a broken checkout. They are doing what they were
+built to do.
+
+- The pre-commit hook runs `scripts/sync-version.mjs` and re-stages
+  `package-lock.json` and `docs/install.md` only when that file is already
+  staged and still dirty.
+- If `node` is missing, the hook tries Homebrew, `/usr/local`, Volta, fnm, and
+  nvm. If it is still missing, it prints
+  `pre-commit: no node on PATH, skipping the version sync — CI still checks it.`
+  and exits 0, leaving the commit alone.
+- `predev` and `npm run build` always run `scripts/build-scan-worker.mjs`. Only
+  `rebuildIfStale()` in `src/lib/server/scan/child.ts` rewrites
+  `build/scan-worker.cjs` when scan sources are newer, and it does nothing when
+  `NODE_ENV=production`. The worker is CommonJS because
+  `await import('@techstark/opencv-js')` hangs; leave `mupdf` and `libheif-js`
+  external too.
+- OCR and map tests skip without `tessdata/` and `geodata/`. Fetch them with
+  `npm run fetch:tessdata` and `npm run fetch:geodata`.
+- The runtime image deletes npm. `docker/entrypoint.sh` runs `node build`, or
+  the `compose` / `mdns` commands.
+- adapter-node rejects a body over 512K unless `BODY_SIZE_LIMIT` is set. The
+  image and Compose set that to `32M`.
+- `tsconfig.json` extends `$app/tsconfig`, which `svelte-kit sync` writes into
+  `node_modules/$app/`. `npm ci` (through `prepare`) and `npm run check` both
+  run it. Without it, editors report every import as unresolved.
+- If `.svelte-kit/generated/dev/env/config.js` is rewritten while `npm run dev`
+  runs (seen after a Vitest run in another terminal), Vite hot-reloads it but
+  `set_env` does not run again. Every `$app/env/private` value then reads as
+  unset, and every page returns 500 with `DATABASE_URL is not set`. Restart the
+  dev server.
+- SvelteKit's default cookie is `Secure` on every host but `localhost`, and a
+  browser drops it over plain http on `continuum.local`. Pass
+  `secure: cookieSecure()` (`src/lib/server/auth/cookies.ts`) to every
+  `cookies.set` and `cookies.delete`.
+- Embedded Postgres chooses a free port and stores data under
+  `scratch-workspace/`. Do not pin a port. `package.json` has no `engines`
+  field, and `.npmrc` sets `engine-strict=true`.
+- With Node 26's npm 11, `npm ci` warns that `esbuild`, `tesseract.js`, and
+  `@embedded-postgres/linux-x64` have install scripts not covered by
+  `allowScripts` and skips them. Lint, check, the full test suite, and build
+  still pass. Approving them writes `allowScripts` into `package.json`, so keep
+  that out of unrelated commits.
+- On Docker Desktop (Mac or Windows), `continuum.local` is not announced
+  because the announcer sits in Docker Desktop's VM. Open
+  `http://<computer name>.local` or `localhost`. Linux Docker hosts announce
+  it. See [docs/install.md](docs/install.md).
+
 ## The two rules the codebase follows
 
 Both come from [ARCHITECTURE.md](ARCHITECTURE.md), and a review will hold you to
@@ -188,6 +282,10 @@ them:
    parser in `src/lib/server/import/standards/` plus a rule in `format.ts`,
    never touching the import screen. Adding a BANK usually means no code at all
    — see below.
+
+An API endpoint is another seam. The bearer API is `src/routes/api/v1/`. Use
+`json` and `authorizeApiRequest` in `src/lib/server/api/respond.ts`, and
+`money()` in `src/lib/api/serialise.ts`.
 
 ### Money
 
